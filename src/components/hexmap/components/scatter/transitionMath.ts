@@ -1,5 +1,5 @@
 // Transition math on typed arrays mutated in place, so frames allocate nothing.
-import { easeCubicOut } from "d3";
+import { easeCubicIn, easeCubicOut } from "d3";
 
 // One value per song, by song index. mix: 0 = star white, 1 = region color.
 export type Channels = {
@@ -36,7 +36,8 @@ export const copyChannels = (source: Channels, into: Channels): void => {
 // Per song, as fractions of the transition: position moves over
 // [moveStart, moveEnd], color and alpha change over [tintStart, tintEnd], and
 // before that alpha eases down to at most dimAlpha over [0, dimEnd]. A song
-// with easeOut set moves decelerating (see Stage).
+// with easeOut set moves decelerating (see Stage). passage says whether a
+// song is leaving, arriving or neither (see beginTransition).
 export type SongWindows = {
 	moveStart: Float32Array;
 	moveEnd: Float32Array;
@@ -44,8 +45,22 @@ export type SongWindows = {
 	tintEnd: Float32Array;
 	dimAlpha: Float32Array;
 	easeOut: Uint8Array;
+	passage: Uint8Array;
 	dimEnd: number;
 };
+
+export const STAYING = 0;
+export const LEAVING = 1;
+export const ARRIVING = 2;
+
+// In plot heights: how far a leaving song rises, and an arriving one drops
+// from. Far enough that no song is on screen at any home zoom, including the
+// uncentered home view, which sits lower on the screen.
+export const PASSAGE_RISE = 2.5;
+
+// A leaving song stays lit for most of its rise and fades over the rest; an
+// arriving one lights up over the start of its drop.
+const PASSAGE_FADE_SHARE = 0.35;
 
 const UNDIMMED_ALPHA = Infinity;
 
@@ -56,6 +71,7 @@ export const createWindows = (count: number): SongWindows => ({
 	tintEnd: new Float32Array(count),
 	dimAlpha: new Float32Array(count).fill(UNDIMMED_ALPHA),
 	easeOut: new Uint8Array(count),
+	passage: new Uint8Array(count),
 	dimEnd: 0
 });
 
@@ -71,8 +87,10 @@ export const writeWholeWindows = (windows: SongWindows): void => {
 };
 
 // Writes endpoints into from/to and each song's windows, tinting as it moves.
-// A song the target doesn't place (NaN) fades out in place; a song with no
-// position yet fades in at its target. Returns whether anything will move.
+// Songs come and go in an orderly way, keeping their x: one leaving (shown
+// now, but unplaced or hidden by the target) rises straight up off the top,
+// and one arriving (unshown now) drops straight down into its place from
+// above. Hidden songs stay put. Returns whether anything will move.
 export const beginTransition = (
 	current: Channels,
 	target: Channels,
@@ -89,14 +107,35 @@ export const beginTransition = (
 	for (let i = 0; i < current.x.length; i++) {
 		const placed = !Number.isNaN(target.x[i]) && !Number.isNaN(target.y[i]);
 		const hasPosition = !Number.isNaN(current.x[i]);
-		to.x[i] = placed ? target.x[i] : current.x[i];
-		to.y[i] = placed ? target.y[i] : current.y[i];
+		const shown = hasPosition && current.alpha[i] > 0;
+		const showing = placed && target.alpha[i] > 0;
+		const passage = shown
+			? showing
+				? STAYING
+				: LEAVING
+			: showing
+				? ARRIVING
+				: STAYING;
+		windows.passage[i] = passage;
+		// Hidden songs with somewhere to be stay there.
+		const toTarget =
+			passage === ARRIVING || (shown && showing) || (!hasPosition && placed);
+		to.x[i] = toTarget ? target.x[i] : current.x[i];
+		to.y[i] = toTarget
+			? target.y[i]
+			: current.y[i] + (passage === LEAVING ? PASSAGE_RISE : 0);
 		to.alpha[i] = placed ? target.alpha[i] : 0;
-		from.x[i] = hasPosition ? current.x[i] : to.x[i];
-		from.y[i] = hasPosition ? current.y[i] : to.y[i];
+		from.x[i] = passage === ARRIVING || !hasPosition ? to.x[i] : current.x[i];
+		from.y[i] =
+			passage === ARRIVING
+				? to.y[i] + PASSAGE_RISE
+				: hasPosition
+					? current.y[i]
+					: to.y[i];
 		from.alpha[i] = current.alpha[i];
 		to.mix[i] = target.mix[i];
-		from.mix[i] = hasPosition ? current.mix[i] : to.mix[i];
+		from.mix[i] =
+			hasPosition && passage !== ARRIVING ? current.mix[i] : to.mix[i];
 		moveStart[i] = stagger ? staggerStart(clamp01(stagger[i]), window) : 0;
 		moveEnd[i] = window === null || !stagger ? 1 : moveStart[i] + window;
 		tintStart[i] = moveStart[i];
@@ -217,16 +256,39 @@ export const stepTransition = (
 		copyChannels(to, current);
 		return;
 	}
-	const { moveStart, moveEnd, tintStart, tintEnd, dimAlpha, easeOut } = windows;
+	const { moveStart, moveEnd, tintStart, tintEnd, dimAlpha, easeOut, passage } =
+		windows;
 	const dimmed = through(t, 0, windows.dimEnd, easing);
 	for (let i = 0; i < count; i++) {
+		const kind = passage[i];
+		// Leaving songs speed up as they go; arriving ones slow to a stop.
 		const moved = through(
 			t,
 			moveStart[i],
 			moveEnd[i],
-			easeOut[i] ? easeCubicOut : easing
+			kind === LEAVING
+				? easeCubicIn
+				: easeOut[i] || kind === ARRIVING
+					? easeCubicOut
+					: easing
 		);
-		const tinted = through(t, tintStart[i], tintEnd[i], easing);
+		const tintSpan = tintEnd[i] - tintStart[i];
+		const tinted =
+			kind === LEAVING
+				? through(
+						t,
+						tintEnd[i] - tintSpan * PASSAGE_FADE_SHARE,
+						tintEnd[i],
+						easing
+					)
+				: kind === ARRIVING
+					? through(
+							t,
+							tintStart[i],
+							tintStart[i] + tintSpan * PASSAGE_FADE_SHARE,
+							easing
+						)
+					: through(t, tintStart[i], tintEnd[i], easing);
 		const waitingAlpha = Math.min(from.alpha[i], dimAlpha[i]);
 		const alpha = from.alpha[i] + (waitingAlpha - from.alpha[i]) * dimmed;
 		current.x[i] = from.x[i] + (to.x[i] - from.x[i]) * moved;

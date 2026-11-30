@@ -15,7 +15,7 @@ import {
 } from "./transitionMath.js";
 
 // Per-song targets by song index: x, y (0–1 across the plot; NaN = not
-// placed, fades out in place), alpha, mix (0 = star white, 1 = region color),
+// placed: rises off the top), alpha, mix (0 = star white, 1 = region color),
 // plus optional stagger (0–1 per song) and staggerWindow.
 export type TransitionTarget = Channels & {
 	stagger?: Float32Array | null;

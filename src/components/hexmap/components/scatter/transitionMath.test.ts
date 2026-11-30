@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { easeCubicInOut } from "d3";
 import {
+	ARRIVING,
+	LEAVING,
+	PASSAGE_RISE,
 	STAGGER_SPAN,
 	beginTransition,
 	createChannels,
@@ -46,10 +49,10 @@ const setUp = (
 
 describe("stepTransition", () => {
 	it("starts at the current values and ends exactly at the target", () => {
-		const current = channels([0, 0.5], [0, 1], [1, 0]);
+		const current = channels([0, 0.5], [0, 1], [1, 0.5]);
 		const { at } = setUp(current, channels([1, 0.25], [0.5, 0], [1, 1]));
 		expect([...at(0).x]).toEqual([0, 0.5]);
-		expect([...at(0).alpha]).toEqual([1, 0]);
+		expect([...at(0).alpha]).toEqual([1, 0.5]);
 		const end = at(1);
 		expect([...end.x]).toEqual([1, 0.25]);
 		expect([...end.y]).toEqual([0.5, 0]);
@@ -57,7 +60,7 @@ describe("stepTransition", () => {
 	});
 
 	it("moves monotonically toward the target", () => {
-		const current = channels([0], [1], [0]);
+		const current = channels([0], [1], [1]);
 		const { at } = setUp(current, channels([1], [0], [1]));
 		let previous = -Infinity;
 		for (let t = 0; t <= 1.0001; t += 0.05) {
@@ -143,27 +146,58 @@ describe("beginTransition", () => {
 		expect(setUp(current, channels([0.2], [0.3], [0])).changed).toBe(true);
 	});
 
-	it("fades out an unplaced song where it is", () => {
-		const current = channels([0.2], [0.3], [1]);
-		const { to } = setUp(current, channels([NaN], [NaN], [1]));
-		expect(to.x[0]).toBeCloseTo(0.2);
-		expect(to.y[0]).toBeCloseTo(0.3);
-		expect(to.alpha[0]).toBe(0);
+	it.each([
+		["unplaced", channels([NaN], [NaN], [1])],
+		["hidden", channels([0.9], [0.1], [0])]
+	])(
+		"sends an %s song straight up off the top, lit until near the end",
+		(_, target) => {
+			const current = channels([0.2], [0.3], [1]);
+			const { to, windows, at } = setUp(current, target);
+			expect(windows.passage[0]).toBe(LEAVING);
+			expect(to.x[0]).toBeCloseTo(0.2);
+			expect(to.y[0]).toBeCloseTo(0.3 + PASSAGE_RISE);
+			expect(to.alpha[0]).toBe(0);
+			const midway = at(0.5);
+			expect(midway.x[0]).toBeCloseTo(0.2);
+			expect(midway.y[0]).toBeGreaterThan(0.3);
+			expect(midway.alpha[0]).toBe(1);
+		}
+	);
+
+	it.each([
+		["with no position yet", channels([NaN], [NaN], [0])],
+		["hidden elsewhere", channels([0.1], [0.9], [0])]
+	])("drops a song %s straight down into place from above", (_, current) => {
+		const { from, windows, at } = setUp(current, channels([0.6], [0.4], [1]));
+		expect(windows.passage[0]).toBe(ARRIVING);
+		expect(from.x[0]).toBeCloseTo(0.6);
+		expect(from.y[0]).toBeCloseTo(0.4 + PASSAGE_RISE);
+		let previous = Infinity;
+		for (let t = 0; t <= 1.0001; t += 0.1) {
+			const drawn = at(Math.min(t, 1));
+			expect(drawn.x[0]).toBeCloseTo(0.6);
+			expect(drawn.y[0]).toBeLessThanOrEqual(previous);
+			previous = drawn.y[0];
+		}
+		expect(at(0.5).alpha[0]).toBe(1);
+		expect(at(1).y[0]).toBeCloseTo(0.4);
 	});
 
-	it("fades a song with no position yet in at its target", () => {
-		const current = channels([NaN], [NaN], [0]);
-		const { from, at } = setUp(current, channels([0.6], [0.4], [1]));
-		expect(from.x[0]).toBeCloseTo(0.6);
-		const midway = at(0.5);
-		expect(midway.x[0]).toBeCloseTo(0.6);
-		expect(midway.alpha[0]).toBeCloseTo(0.5);
+	it("leaves a hidden song where it is", () => {
+		const current = channels([0.1], [0.9], [0]);
+		const { to, changed } = setUp(current, channels([0.6], [0.4], [0]));
+		expect(changed).toBe(false);
+		expect([to.x[0], to.y[0]]).toEqual([
+			expect.closeTo(0.1),
+			expect.closeTo(0.9)
+		]);
 	});
 });
 
 describe("a stagger window", () => {
 	it("runs each song over the window from its own start", () => {
-		const current = channels([0, 0], [0, 0], [0, 0]);
+		const current = channels([0, 0], [0, 0], [0.5, 0.5]);
 		const target = channels([0, 0], [0, 0], [1, 1]);
 		const count = 2;
 		const from = createChannels(count);
@@ -186,9 +220,9 @@ describe("a stagger window", () => {
 			stepTransition(from, to, current, windows, t, (x) => x);
 			return [...current.alpha];
 		};
-		expect(at(0.125)[0]).toBeCloseTo(0.5);
-		expect(at(0.3)).toEqual([1, 0]);
-		expect(at(0.875)[1]).toBeCloseTo(0.5);
+		expect(at(0.125)[0]).toBeCloseTo(0.75);
+		expect(at(0.3)).toEqual([1, 0.5]);
+		expect(at(0.875)[1]).toBeCloseTo(0.75);
 	});
 });
 
@@ -305,7 +339,7 @@ describe("staged transitions", () => {
 		const target = channels(
 			[0.1, 0.2, 0.3],
 			[0.4, 0.5, 0.6],
-			[1, 0.5, 0],
+			[1, 0.5, 0.2],
 			[1, 1, 0.5]
 		);
 		const end = staged(current, target, [0, 1, 2]).at(1);
