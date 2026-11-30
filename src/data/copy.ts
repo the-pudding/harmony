@@ -784,7 +784,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: `This progression is ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades, and was found in a full ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of songs.`
+							value: `This progression is ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades. It’s in ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of the decade’s songs, and a full ${percent(stats.axisOfAwesomeIn2000s.peakYearSharePercent)} in its peak year, ${stats.axisOfAwesomeIn2000s.peakYear}.`
 						},
 						{
 							type: "text",

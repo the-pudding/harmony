@@ -135,9 +135,15 @@ const decadeShare = (name: string, decadeStart: number) => {
 	});
 	const sharePercent = (inDecade.matching / inDecade.songs) * 100;
 	const elsewherePercent = (elsewhere.matching / elsewhere.songs) * 100;
+	// The decade's year with the highest share (as its by-year chart draws it).
+	const peak = buildProgressionShareByYear(name)()
+		.filter(({ year }) => year >= decadeStart && year < decadeStart + 10)
+		.reduce((best, row) => (row.percent > best.percent ? row : best));
 	return {
 		sharePercent: round(sharePercent),
-		timesOtherDecades: round(sharePercent / elsewherePercent)
+		timesOtherDecades: round(sharePercent / elsewherePercent),
+		peakYear: peak.year,
+		peakYearSharePercent: peak.percent
 	};
 };
 
