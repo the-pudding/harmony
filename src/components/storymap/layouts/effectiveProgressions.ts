@@ -12,11 +12,7 @@ import { GUIDE_BOTTOM_RIGHT_CLEARANCE } from "$components/hexmap/components/scat
 import type { SongTable } from "../songTable.js";
 import { hashUnit } from "./seededRandom.js";
 import { yearStagger } from "./stagger.js";
-import {
-	PHONE_MAX_FRAME_WIDTH,
-	STAR_RADIUS,
-	type TimelineParams
-} from "./timeline.js";
+import { PHONE_MAX_FRAME_WIDTH, type TimelineParams } from "./timeline.js";
 import type { Guide, Layout, LayoutFrame, LayoutResult } from "./types.js";
 
 export type EffectiveProgressionsParams = TimelineParams;
@@ -37,9 +33,12 @@ const BAND_GAP_PX = 3;
 const LOOP_GAP_PX = 10;
 const gapAbove = (band: number) => (band === 0 ? LOOP_GAP_PX : BAND_GAP_PX);
 const DECADE_GAP_PX = { phone: 4, wide: 14 };
-// A dot's radius as a share of the spacing between dots.
-const RADIUS_PER_SPACING = 0.36;
+// A dot's radius as a share of the spacing between dots: just under half,
+// so neighbors nearly touch.
+const RADIUS_PER_SPACING = 0.45;
 const MIN_RADIUS = 1;
+// So a chart of few songs doesn't draw them as blobs.
+const MAX_RADIUS = 6;
 const LABEL_GAP_PX = 8;
 const LINE_HEIGHT_PX = { regular: 14, medium: 16, large: 20 };
 
@@ -59,6 +58,7 @@ type PackedBar = {
 		share: number;
 		rect: Rect;
 	}[];
+	// The smallest distance between neighboring dots, in px.
 	spacing: number;
 };
 
@@ -112,6 +112,9 @@ const packBar = (
 	const spacing = Math.sqrt(
 		(rect.width * stackHeight) / Math.max(1, songs.length)
 	);
+	// The tightest grid cell actually used, which rounding to whole rows and
+	// columns can make a little smaller than the nominal spacing.
+	let tightest = spacing;
 	let bottom = rect.y;
 	const segments = byBand.map((members, band) => {
 		const share = songs.length === 0 ? 0 : members.length / songs.length;
@@ -127,6 +130,7 @@ const packBar = (
 			const columns = Math.ceil(members.length / rows);
 			const cellWidth = segment.width / columns;
 			const cellHeight = segment.height / rows;
+			tightest = Math.min(tightest, cellWidth, cellHeight);
 			members.forEach((index, order) => {
 				x[index] = segment.x + (Math.floor(order / rows) + 0.5) * cellWidth;
 				y[index] = segment.y + ((order % rows) + 0.5) * cellHeight;
@@ -134,7 +138,7 @@ const packBar = (
 		}
 		return { band: HOMOGENEITY_BANDS[band], share, rect: segment };
 	});
-	return { segments, spacing };
+	return { segments, spacing: tightest };
 };
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
@@ -246,7 +250,7 @@ const chartLayout = (
 		),
 		pointRadius: Math.max(
 			MIN_RADIUS,
-			Math.min(STAR_RADIUS, spacing * RADIUS_PER_SPACING)
+			Math.min(MAX_RADIUS, spacing * RADIUS_PER_SPACING)
 		),
 		stagger: yearStagger(songs),
 		guides: guidesFor(packed, chartBars)
@@ -316,19 +320,35 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 						byDecade.set(decade, members);
 					}
 					const decades = [...byDecade].sort(([a], [b]) => a - b);
-					const width =
+					// Bars are as wide as the years they cover, so the first
+					// decade's is narrower (the songs start in 1958, so the 1950s
+					// are two years).
+					const firstYear = Math.min(...placed.map((i) => songs.year[i]));
+					const yearsOf = (decade: number) =>
+						decade + DECADE_LENGTH - Math.max(decade, firstYear);
+					const totalYears = decades.reduce(
+						(total, [decade]) => total + yearsOf(decade),
+						0
+					);
+					const yearWidth =
 						(frame.width - gutter - RIGHT_PX - gap * (decades.length - 1)) /
-						decades.length;
-					return decades.map(([decade, members], column) => ({
-						songs: members,
-						label: phone ? `’${String(decade).slice(2)}` : `${decade}s`,
-						rect: {
-							x: gutter + column * (width + gap),
-							y: DECADE_FOOTER_PX,
-							width,
-							height: frame.height - DECADE_FOOTER_PX
-						}
-					}));
+						totalYears;
+					let left = gutter;
+					return decades.map(([decade, members]) => {
+						const width = yearsOf(decade) * yearWidth;
+						const x = left;
+						left += width + gap;
+						return {
+							songs: members,
+							label: phone ? `’${String(decade).slice(2)}` : `${decade}s`,
+							rect: {
+								x,
+								y: DECADE_FOOTER_PX,
+								width,
+								height: frame.height - DECADE_FOOTER_PX
+							}
+						};
+					});
 				},
 				(packed, bars) => [
 					// Bands are named beside the first decade's bar.

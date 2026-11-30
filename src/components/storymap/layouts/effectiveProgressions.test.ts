@@ -136,6 +136,20 @@ describe("effectiveProgressions layouts", () => {
 		expect(single().guides!.some((guide) => guide.kind === "box")).toBe(false);
 	});
 
+	it("makes a decade's bar as wide as the years it covers", () => {
+		// Songs from 1968 on: the 1960s cover two years, the 1970s ten.
+		const snapshot = fixtureSnapshot();
+		snapshot.years = snapshot.years!.map((_, i) => (i < 3 ? 1968 + i : 1975));
+		const boxes = effectiveProgressionsByDecadeLayout
+			.compute(
+				{ songs: buildSongTable(snapshot), frame },
+				DEFAULT_TIMELINE_PARAMS
+			)
+			.guides!.flatMap((guide) => (guide.kind === "box" ? [guide] : []));
+		expect(boxes).toHaveLength(2);
+		expect(boxes[0].width / boxes[1].width).toBeCloseTo(2 / 10, 1);
+	});
+
 	it("caches by frame size through computeLayout", () => {
 		const a = computeLayout(
 			"effectiveProgressions",
