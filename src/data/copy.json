@@ -30,10 +30,6 @@
 						{
 							"type": "text",
 							"value": "Here it is alongside all [7,260] Billboard top-20 hits from 1958 to 2026."
-						},
-						{
-							"type": "text",
-							"value": "[TK: Rick Beato quotes, etc.]"
 						}
 					],
 					"map": {
@@ -48,7 +44,7 @@
 					"text": [
 						{
 							"type": "text",
-							"value": "In 2009, when the Australian comedy group “Axis of Awesome” performed a viral sketch showing that a surprising number of these pop songs – from Journey’s “Don’t Stop Believin’” to Beyoncé’s “If I Were A Boy” – are built off of the same four chords."
+							"value": "In 2009, the Australian comedy group “Axis of Awesome” performed a viral sketch showing that a surprising number of these pop songs – from Journey’s “Don’t Stop Believin’” to Beyoncé’s “If I Were A Boy” – are built off of the same four chords."
 						}
 					],
 					"map": {
@@ -96,7 +92,7 @@
 								"li": [
 									"built on a single four-chord progression <span class=motif>progression-names</span>",
 									"looped for the entire song <span class=motif>loop</span>",
-									"and recycled decade after decade? <span class=motif>timeline</span>"
+									"recycled decade after decade <span class=motif>timeline</span>"
 								]
 							}
 						},
@@ -190,7 +186,7 @@
 						},
 						{
 							"type": "text",
-							"value": "Rotate the circles, and you can see that these progressions all take the same shape."
+							"value": "Rotate the circles, and you can see that these progressions all take the same shape, just from different starting places."
 						}
 					],
 					"stage": {
@@ -357,10 +353,6 @@
 						{
 							"type": "text",
 							"value": "Over here is another large cluster, <strong class=progression>la bamba</strong>."
-						},
-						{
-							"type": "text",
-							"value": "This is a classic progression used across many genres, like rock, blues, and pop."
 						}
 					],
 					"map": {
@@ -530,7 +522,7 @@
 								"li": [
 									"<s><span class=\"sr-only\">crossed out: </span>built on a single four-chord progression <span class=motif>progression</span></s>",
 									"looped for the entire song <span class=motif>loop</span>",
-									"and recycled decade after decade? <span class=motif>timeline</span>"
+									"recycled decade after decade <span class=motif>timeline</span>"
 								]
 							}
 						}
@@ -611,7 +603,7 @@
 								"li": [
 									"<s><span class=\"sr-only\">crossed out: </span>built on a single four-chord progression <span class=motif>progression</span></s>",
 									"<s><span class=\"sr-only\">crossed out: </span>looped for the entire song <span class=motif>loop</span></s>",
-									"and recycled decade after decade? <span class=motif>timeline</span>"
+									"recycled decade after decade <span class=motif>timeline</span>"
 								]
 							}
 						}
@@ -708,7 +700,7 @@
 								"li": [
 									"<s><span class=\"sr-only\">crossed out: </span>built on a single four-chord progression <span class=motif>progression</span></s>",
 									"<s><span class=\"sr-only\">crossed out: </span>looped for the entire song <span class=motif>loop</span></s>",
-									"<s>and recycled decade after decade? <span class=motif>timeline</span></s>"
+									"<s>recycled decade after decade <span class=motif>timeline</span></s>"
 								]
 							}
 						}
