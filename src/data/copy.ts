@@ -683,7 +683,15 @@ const copy: Copy = {
 								]
 							}
 						}
-					]
+					],
+					map: {
+						visible: "true",
+						centered: "true",
+						movable: "false",
+						hoverable: "false",
+						colorClusters: FOUR_CHORDS_FAMILY,
+						showLabels: FOUR_CHORDS_FAMILY
+					}
 				},
 				{
 					text: [
@@ -881,7 +889,11 @@ const copy: Copy = {
 								]
 							}
 						}
-					]
+					],
+					map: {
+						visible: "true",
+						focusCluster: "doo wop"
+					}
 				}
 			]
 		},
