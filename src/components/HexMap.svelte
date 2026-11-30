@@ -28,7 +28,9 @@
 	import { revealStages } from "$components/storymap/revealStages.js";
 	import {
 		DEFAULT_FOCUS_SCALE,
-		SONG_FOCUS_SCALE
+		SONG_FOCUS_SCALE,
+		EMPHASIS_DIMMED_SONG_ALPHA,
+		ZOOM_OUT_TRANSITION_MS
 	} from "$components/hexmap/components/scatter/constants.js";
 	import {
 		frameRect,
@@ -96,6 +98,10 @@
 		linkedSongKey?: string | null;
 		// Called with the song the pointer hovers on the map, or null.
 		onSongHover?: (songKey: string | null) => void;
+		// Songs the user picked as a group (e.g. an artist's in search):
+		// emphasized like the scene's (see MapScene songs.emphasized), and
+		// while exploring, the view fits them.
+		emphasizedSongKeys?: readonly string[] | null;
 		// Enlarged and labeled without fading the rest; wins over searchedSongKey.
 		spotlitSongKey?: string | null;
 		// Small inert markers with no labels, kept bright on a dimmed scene.
@@ -135,6 +141,7 @@
 		chordsSongKey = null,
 		linkedSongKey = null,
 		onSongHover = undefined,
+		emphasizedSongKeys = null,
 		spotlitSongKey = null,
 		litSongKeys = [],
 		onStagedRevealChange = undefined,
@@ -191,6 +198,8 @@
 
 	// Focused cluster's featured songs, else the scene's own, else (UMAP only)
 	// every featured song; ~50 large markers would cover other layouts.
+	// hidePlayer drops the featured songs, leaving them plain dots; songs the
+	// scene (or its stage) makes playable stay.
 	const playableSongKeys = $derived.by(() => {
 		if (focusCluster !== undefined) {
 			return playerHidden
@@ -198,6 +207,7 @@
 				: new Set(featuredSongsOf(focusCluster).map(({ songKey }) => songKey));
 		}
 		if (scene.songs.playable.length > 0) return new Set(scene.songs.playable);
+		if (hidePlayer) return new Set<string>();
 		return layoutName === "umap" ? featuredSongKeys : new Set<string>();
 	});
 
@@ -208,11 +218,13 @@
 	);
 
 	// highlightSongs are drawn the same, but aren't playable unless featured.
-	const outlinedSongKeys = $derived(
-		playableSongKeys.size + highlightedSongKeys.size === 0
-			? null
-			: new Set([...playableSongKeys, ...highlightedSongKeys])
-	);
+	// Under an emphasis, only its songs are marked.
+	const outlinedSongKeys = $derived.by(() => {
+		const marked = [...playableSongKeys, ...highlightedSongKeys].filter(
+			(songKey) => emphasis?.has(songKey) ?? true
+		);
+		return marked.length === 0 ? null : new Set(marked);
+	});
 	const inertOutlinedSongKeys = $derived(
 		new Set(
 			[...highlightedSongKeys].filter(
@@ -263,14 +275,15 @@
 		scene.songs.only?.length === 1 ? scene.songs.only[0] : null
 	);
 
-	const dimExceptSongKeys = $derived(
-		scene.songs.dimmed
-			? new Set([
-					...(outlinedSongKeys ?? []),
-					...(spotlitSongKey === null ? [] : [spotlitSongKey])
-				])
-			: null
-	);
+	// An emphasis dims everything outside it.
+	const dimExceptSongKeys = $derived.by(() => {
+		if (emphasis !== null) return emphasis;
+		if (!scene.songs.dimmed) return null;
+		return new Set([
+			...(outlinedSongKeys ?? []),
+			...(spotlitSongKey === null ? [] : [spotlitSongKey])
+		]);
+	});
 
 	// A focused cluster isn't labeled.
 	const labelsVisible = $derived(!hideLabels && focusCluster === undefined);
@@ -328,6 +341,62 @@
 		songs?.coverageBySongKey ?? new Map<string, ProgressionCoverage[]>()
 	);
 
+	// A scene's emphasis arrives in stages: when the camera was on a cluster
+	// or song, the view zooms out first, and only then does the rest fade.
+	let shownSceneEmphasis = $state.raw<MapScene["songs"]["emphasized"]>(null);
+	let previousCameraKind: MapScene["camera"]["kind"] | null = null;
+	// What the scene last asked for, so a re-derived scene asking the same
+	// doesn't restart (or skip) the wait.
+	let requestedEmphasisKey: string | null = null;
+	let emphasisTimer: ReturnType<typeof setTimeout> | undefined;
+	$effect(() => {
+		const next = scene.songs.emphasized;
+		const cameraWasFocused =
+			previousCameraKind === "cluster" || previousCameraKind === "song";
+		previousCameraKind = scene.camera.kind;
+		const key = next === null ? null : JSON.stringify(next);
+		if (key === requestedEmphasisKey) return;
+		requestedEmphasisKey = key;
+		clearTimeout(emphasisTimer);
+		if (next === null || !cameraWasFocused || untrack(() => instantCamera)) {
+			shownSceneEmphasis = next;
+			return;
+		}
+		shownSceneEmphasis = null;
+		emphasisTimer = setTimeout(
+			() => (shownSceneEmphasis = next),
+			ZOOM_OUT_TRANSITION_MS
+		);
+	});
+	$effect(() => () => clearTimeout(emphasisTimer));
+
+	// The scene's emphasized songs (its own, and every song with any of its
+	// progressions) and the user's, together; null when neither emphasizes.
+	const emphasis = $derived.by(() => {
+		const sceneEmphasis = shownSceneEmphasis;
+		if (sceneEmphasis === null && emphasizedSongKeys === null) return null;
+		const songKeys = new Set([
+			...(sceneEmphasis?.songKeys ?? []),
+			...(emphasizedSongKeys ?? [])
+		]);
+		const progressionNames = new Set(
+			(sceneEmphasis?.progressions ?? []).map((name) => name.toLowerCase())
+		);
+		if (progressionNames.size > 0) {
+			for (const [songKey, coverage] of coverageBySongKey) {
+				if (
+					coverage.some(
+						({ name, coveragePercent }) =>
+							coveragePercent > 0 && progressionNames.has(name.toLowerCase())
+					)
+				) {
+					songKeys.add(songKey);
+				}
+			}
+		}
+		return songKeys;
+	});
+
 	// A song needs at least this much of the explored cluster's progression
 	// to be lit up when it sits outside the cluster's outline.
 	const OUTSIDE_HUB_MIN_COVERAGE_PERCENT = 40;
@@ -380,15 +449,24 @@
 	const densityClusters = $derived(clusters.map(({ cluster }) => cluster));
 
 	// While a cluster is focused, only its songs (in every cluster by that
-	// name) can be hovered.
-	const hoverableSongKeys = $derived(
-		focusCluster === undefined
-			? null
-			: new Set(
-					clusters
-						.filter(({ name }) => sameClusterName(name, focusCluster))
-						.flatMap(({ cluster }) => cluster.songKeys)
-				)
+	// name) can be hovered; under an emphasis, only its songs.
+	const hoverableSongKeys = $derived.by(() => {
+		if (focusCluster === undefined) return emphasis;
+		const members = clusters
+			.filter(({ name }) => sameClusterName(name, focusCluster))
+			.flatMap(({ cluster }) => cluster.songKeys);
+		return new Set(
+			emphasis === null
+				? members
+				: members.filter((songKey) => emphasis.has(songKey))
+		);
+	});
+
+	// The user's group of songs, fit to the view while exploring.
+	const zoomSongKeys = $derived(
+		explorable && emphasizedSongKeys !== null && emphasizedSongKeys.length > 0
+			? new Set(emphasizedSongKeys)
+			: null
 	);
 
 	const clusterNames = $derived(
@@ -556,12 +634,17 @@
 				{instantLayout}
 				{visibleSongKeys}
 				{dimExceptSongKeys}
+				dimmedAlpha={emphasis === null ? undefined : EMPHASIS_DIMMED_SONG_ALPHA}
+				dimToGray={emphasis !== null}
+				coloredClusterNames={scene.colorClusters}
+				hexes={scene.hexes && emphasis === null}
 				revealStagger={reveal?.stagger ?? null}
 				revealOriginSongKey={reveal?.originSongKey ?? null}
 				revealStages={sceneRevealStages}
 				onStagedRevealChange={onStagedRevealChange ?? null}
 				selectedClusterName={explorable ? exploredClusterName : null}
 				zoomSongKey={explorable ? searchZoomSongKey : null}
+				{zoomSongKeys}
 				spotlitSongKey={spotlitSongKey ??
 					loneSongKey ??
 					cycleSongKey ??

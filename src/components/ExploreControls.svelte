@@ -12,7 +12,7 @@
 	const FEATURED_EMOJI = "🔊";
 
 	const explore = getContext("explore");
-	const { pickSong, pickCluster } = explore;
+	const { pickSong, pickCluster, pickArtist, clearArtist } = explore;
 	const featuredSongKeys = new Set(reference.map((d) => d.songKey));
 
 	const normalize = (text) =>
@@ -26,6 +26,7 @@
 
 	let songs = $state.raw([]);
 	let clusters = $state.raw([]);
+	let artists = $state.raw([]);
 	let query = $state("");
 	let open = $state(false);
 	let activeIndex = $state(0);
@@ -33,7 +34,13 @@
 
 	onMount(() => {
 		loadHexMapSnapshot().then(
-			({ songKeys, titles, artists, popularity, clusters: mapClusters }) => {
+			({
+				songKeys,
+				titles,
+				artists: songArtists,
+				popularity,
+				clusters: mapClusters
+			}) => {
 				const clusterNameByIndex = new Map();
 				for (const cluster of mapClusters) {
 					for (const i of cluster.songIndexes) {
@@ -41,7 +48,7 @@
 					}
 				}
 				songs = songKeys.map((songKey, i) => {
-					const artist = artists[i].join(", ");
+					const artist = songArtists[i].join(", ");
 					return {
 						songKey,
 						title: titles[i],
@@ -54,6 +61,25 @@
 						searchBoth: normalize(`${titles[i]} ${artist}`)
 					};
 				});
+				// Each credited artist once, with all their songs.
+				const artistByName = new Map();
+				songArtists.forEach((names, i) => {
+					for (const name of names) {
+						let artist = artistByName.get(name);
+						if (!artist) {
+							artist = {
+								name,
+								songKeys: [],
+								popularity: 0,
+								searchName: normalize(name)
+							};
+							artistByName.set(name, artist);
+						}
+						artist.songKeys.push(songKeys[i]);
+						artist.popularity += popularity[i];
+					}
+				});
+				artists = [...artistByName.values()];
 				// Far-away repeats share a name with a larger cluster (listed
 				// first), and picking by name zooms to that one anyway.
 				const seen = new Set();
@@ -86,31 +112,33 @@
 
 	const songResults = (q) => {
 		const words = q.split(" ");
-		return songs
-			.flatMap((song) => {
-				if (!words.every((word) => song.searchBoth.includes(word))) return [];
-				const startsWith = [
-					song.searchTitle,
-					song.searchArtist,
-					song.searchBoth
-				].some((text) => text.startsWith(q));
-				return [{ song, rank: startsWith ? 0 : 1 }];
-			})
-			// Featured songs (the ones with clips) first within a rank: a big
-			// artist's chart hits would otherwise crowd them out of the list.
-			.sort(
-				(a, b) =>
-					a.rank - b.rank ||
-					b.song.featured - a.song.featured ||
-					b.song.popularity - a.song.popularity
-			)
-			.map(({ song }) => ({
-				type: "song",
-				key: song.songKey,
-				song,
-				title: highlightSegments(song.title, words),
-				detail: highlightSegments(song.artist, words)
-			}));
+		return (
+			songs
+				.flatMap((song) => {
+					if (!words.every((word) => song.searchBoth.includes(word))) return [];
+					const startsWith = [
+						song.searchTitle,
+						song.searchArtist,
+						song.searchBoth
+					].some((text) => text.startsWith(q));
+					return [{ song, rank: startsWith ? 0 : 1 }];
+				})
+				// Featured songs (the ones with clips) first within a rank: a big
+				// artist's chart hits would otherwise crowd them out of the list.
+				.sort(
+					(a, b) =>
+						a.rank - b.rank ||
+						b.song.featured - a.song.featured ||
+						b.song.popularity - a.song.popularity
+				)
+				.map(({ song }) => ({
+					type: "song",
+					key: song.songKey,
+					song,
+					title: highlightSegments(song.title, words),
+					detail: highlightSegments(song.artist, words)
+				}))
+		);
 	};
 
 	// Clusters whose progressions start with the query come first, then
@@ -125,7 +153,9 @@
 				}
 				return best ? [{ cluster, rank: best.rank, match: best }] : [];
 			})
-			.sort((a, b) => a.rank - b.rank || b.cluster.songCount - a.cluster.songCount)
+			.sort(
+				(a, b) => a.rank - b.rank || b.cluster.songCount - a.cluster.songCount
+			)
 			.map(({ cluster, match }) => ({
 				type: "cluster",
 				key: cluster.name,
@@ -147,7 +177,9 @@
 				if (!words.every((word) => name.includes(word))) return [];
 				return [{ cluster, rank: name.startsWith(q) ? 0 : 1 }];
 			})
-			.sort((a, b) => a.rank - b.rank || b.cluster.songCount - a.cluster.songCount)
+			.sort(
+				(a, b) => a.rank - b.rank || b.cluster.songCount - a.cluster.songCount
+			)
 			.map(({ cluster }) => ({
 				type: "cluster",
 				key: cluster.name,
@@ -159,11 +191,37 @@
 			}));
 	};
 
+	// The artists credited with every word of the query, name prefix
+	// matches first, then the most popular; only the top few, so a short
+	// query still leaves room for songs.
+	const MAX_ARTIST_RESULTS = 4;
+	const artistResults = (q) => {
+		const words = q.split(" ");
+		return artists
+			.flatMap((artist) => {
+				if (!words.every((word) => artist.searchName.includes(word))) return [];
+				return [{ artist, rank: artist.searchName.startsWith(q) ? 0 : 1 }];
+			})
+			.sort(
+				(a, b) => a.rank - b.rank || b.artist.popularity - a.artist.popularity
+			)
+			.slice(0, MAX_ARTIST_RESULTS)
+			.map(({ artist }) => ({
+				type: "artist",
+				key: `artist:${artist.name}`,
+				artist,
+				title: highlightSegments(artist.name, words),
+				detail: plain(
+					`Artist · ${artist.songKeys.length} song${artist.songKeys.length === 1 ? "" : "s"}`
+				)
+			}));
+	};
+
 	const results = $derived.by(() => {
 		if (parsed.kind !== "text") return clusterResults(parsed.codes);
 		const q = normalize(query);
 		if (!q) return [];
-		return [...clusterNameResults(q), ...songResults(q)];
+		return [...clusterNameResults(q), ...artistResults(q), ...songResults(q)];
 	});
 
 	$effect(() => {
@@ -185,13 +243,30 @@
 		query = "";
 	});
 
+	// Likewise the artist last picked here: once the map drops their songs
+	// (a click on empty map, another pick), the box clears.
+	let pickedArtistName = $state(null);
+	$effect(() => {
+		if (pickedArtistName === null) return;
+		if (explore.artistName === pickedArtistName) return;
+		pickedArtistName = null;
+		query = "";
+	});
+
 	const choose = (result) => {
 		open = false;
 		committed = true;
+		pickedArtistName = null;
 		if (result.type === "cluster") {
 			pickedSongKey = null;
+			clearArtist();
 			query = result.cluster.name;
 			pickCluster(result.cluster.name);
+		} else if (result.type === "artist") {
+			pickedSongKey = null;
+			query = result.artist.name;
+			pickArtist(result.artist.name, result.artist.songKeys);
+			pickedArtistName = result.artist.name;
 		} else {
 			query = `${result.song.title} — ${result.song.artist}`;
 			pickSong(result.song.songKey, result.song.clusterName);
@@ -220,7 +295,9 @@
 	};
 </script>
 
-{#snippet highlighted(segments)}{#each segments as segment, i (i)}{#if segment.match}<mark
+{#snippet highlighted(
+	segments
+)}{#each segments as segment, i (i)}{#if segment.match}<mark
 				>{segment.text}</mark
 			>{:else}{segment.text}{/if}{/each}{/snippet}
 
@@ -242,6 +319,11 @@
 				open = true;
 				pickedSongKey = null;
 				committed = false;
+				// Typing replaces a picked artist; their songs let go.
+				if (pickedArtistName !== null) {
+					pickedArtistName = null;
+					clearArtist();
+				}
 			}}
 			onfocus={() => (open = true)}
 			onblur={() => {

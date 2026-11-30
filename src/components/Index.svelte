@@ -22,7 +22,7 @@
 	import Methods from "$components/Methods.svelte";
 	import CMS from "$components/helpers/CMS.svelte";
 	import { fade } from "svelte/transition";
-	import copy from "$data/copy.json";
+	import copy from "$data/copy";
 	import {
 		parseMapScene,
 		STAGE_SCENE,
@@ -321,6 +321,11 @@
 		pickSong: (songKey, clusterName) =>
 			explore.searchSong(songKey, clusterName),
 		pickCluster: (clusterName) => explore.pickCluster(clusterName),
+		pickArtist: (name, songKeys) => explore.pickArtist(name, songKeys),
+		clearArtist: () => explore.clearArtist(),
+		get artistName() {
+			return explore.artist?.name;
+		},
 		get searchedSongKey() {
 			return explore.searchedSongKey;
 		}
@@ -443,6 +448,7 @@
 		onSampleClick={stageMap.onSongClick ?? explore.playSong}
 		exploredClusterName={explore.clusterName ?? null}
 		searchedSongKey={explore.searchedSongKey ?? null}
+		emphasizedSongKeys={explore.artist?.songKeys ?? null}
 		onClusterPick={explore.pickCluster}
 		onUserMove={explore.userMoved}
 		chordsSongKey={explore.chordsSongKey ?? null}

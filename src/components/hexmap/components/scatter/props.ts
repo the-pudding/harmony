@@ -30,6 +30,16 @@ export type EmbeddingScatterProps = {
 	visibleSongKeys?: ReadonlySet<string> | null;
 	// Drawn songs not in this set are dimmed to DIMMED_SONG_ALPHA.
 	dimExceptSongKeys?: ReadonlySet<string> | null;
+	// How faint dimExceptSongKeys dims the rest (default DIMMED_SONG_ALPHA).
+	dimmedAlpha?: number;
+	// The songs dimExceptSongKeys dims also lose their color, fading to
+	// star gray along with their alpha.
+	dimToGray?: boolean;
+	// Only these clusters (by name) keep their color; every other cluster's
+	// hexes and dots are drawn in grayscale. Null colors them all.
+	coloredClusterNames?: readonly string[] | null;
+	// Off: a hex layout stays as dots at every zoom. On by default.
+	hexes?: boolean;
 	// Per-song stagger (0–1, see STAGGER_SPAN) for a reveal; overrides the layout's own.
 	revealStagger?: Float32Array | null;
 	// The song a reveal ripples from; spotlit without fading the rest.
@@ -71,6 +81,10 @@ export type EmbeddingScatterProps = {
 	// stays movable. Unless another song is playing, it's spotlit like
 	// playingSongKey, even if it isn't outlined.
 	zoomSongKey?: string | null;
+	// Songs the user picked as a group (e.g. an artist's): the view animates
+	// to fit them when they're set, like selectedClusterName, which wins
+	// (as does zoomSongKey).
+	zoomSongKeys?: ReadonlySet<string> | null;
 	// The song whose details the page has open: spotlit like
 	// playingSongKey (which wins), but the view doesn't move.
 	openSongId?: string | null;

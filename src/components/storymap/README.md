@@ -17,7 +17,7 @@ and zoom. Slides declare what the map should look like; the code animates there.
 ## Writing a `{.map}` block
 
 The keys, their values and their defaults are documented in
-`src/data/copy.d.ts` (`CopyMap`); unknown keys and layouts log a warning in
+`src/data/copy.ts` (`CopyMap`); unknown keys and layouts log a warning in
 dev. Song keys are the dataset's (e.g. `journey__dont-stop-believin`), and
 `followVideo` / `litVideoSongs` take a video id from `src/data/videoCues.ts`.
 Booleans are the strings `true` / `false`.

@@ -1,6 +1,6 @@
 // A slide's map, typed. parseMapScene turns the flat `{.map}` keys from the
 // copy (all strings) into a MapScene.
-import type { CopyMap } from "$data/copy.json";
+import type { CopyMap } from "$data/copy";
 import type { YearSpan } from "./layouts/progressionOverTime.js";
 
 export type MapScene = {
@@ -20,6 +20,11 @@ export type MapScene = {
 	chart: { progression: string | null; highlight: YearSpan | null };
 	// Where framed layouts sit: below the story text, or the whole screen.
 	frame: "text" | "full";
+	// False keeps a hex layout (UMAP) as dots, even zoomed out.
+	hexes: boolean;
+	// Only these clusters (by name) keep their color; the rest go gray.
+	// Null colors every cluster.
+	colorClusters: readonly string[] | null;
 	camera:
 		| { kind: "home"; centered: boolean }
 		// Unscripted: the view stays wherever it is.
@@ -35,6 +40,14 @@ export type MapScene = {
 		playable: readonly string[];
 		// Everything not highlighted is drawn faint.
 		dimmed: boolean;
+		// Emphasized: these songs, plus every song with any of these
+		// progressions (by name), stay bright and hoverable; the rest drop
+		// to a faint alpha and ignore the pointer, and the map shows dots.
+		// Null when the slide emphasizes nothing.
+		emphasized: {
+			songKeys: readonly string[];
+			progressions: readonly string[];
+		} | null;
 		// Spotlights the sky's named songs in turn (SKY_CYCLE_SONGS).
 		cycle: boolean;
 	};
@@ -67,12 +80,15 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 	layout: { name: "umap" },
 	chart: NO_CHART,
 	frame: "text",
+	hexes: true,
+	colorClusters: null,
 	camera: { kind: "home", centered: false },
 	songs: {
 		only: null,
 		highlighted: [],
 		playable: [],
 		dimmed: false,
+		emphasized: null,
 		cycle: false
 	},
 	media: { followVideo: null, litVideoSongs: null },
@@ -88,12 +104,15 @@ export const STAGE_SCENE: MapScene = {
 	layout: { name: "offstage" },
 	chart: NO_CHART,
 	frame: "text",
+	hexes: true,
+	colorClusters: null,
 	camera: { kind: "stay" },
 	songs: {
 		only: null,
 		highlighted: [],
 		playable: [],
 		dimmed: false,
+		emphasized: null,
 		cycle: false
 	},
 	media: { followVideo: null, litVideoSongs: null },
@@ -107,6 +126,8 @@ const KNOWN_KEYS = new Set<string>([
 	"visible",
 	"layout",
 	"frame",
+	"dots",
+	"colorClusters",
 	"focusCluster",
 	"focusSong",
 	"centered",
@@ -114,6 +135,8 @@ const KNOWN_KEYS = new Set<string>([
 	"highlightSongs",
 	"playableSongs",
 	"dimmed",
+	"emphasizeSongs",
+	"emphasizeProgressions",
 	"cycleSongs",
 	"followVideo",
 	"litVideoSongs",
@@ -200,16 +223,28 @@ export const parseMapScene = (
 				? { kind: "song", songKey: focusSong }
 				: { kind: "home", centered: parseBoolean(copyMap.centered) ?? false };
 
+	const emphasizedSongKeys = parseList(copyMap.emphasizeSongs);
+	const emphasizedProgressions = parseList(copyMap.emphasizeProgressions);
+
 	return {
 		layout,
 		chart: NO_CHART,
 		frame,
+		hexes: parseBoolean(copyMap.dots) !== true,
+		colorClusters: parseList(copyMap.colorClusters),
 		camera,
 		songs: {
 			only: parseList(copyMap.onlySongs),
 			highlighted: parseList(copyMap.highlightSongs) ?? [],
 			playable: parseList(copyMap.playableSongs) ?? [],
 			dimmed: parseBoolean(copyMap.dimmed) ?? false,
+			emphasized:
+				emphasizedSongKeys === null && emphasizedProgressions === null
+					? null
+					: {
+							songKeys: emphasizedSongKeys ?? [],
+							progressions: emphasizedProgressions ?? []
+						},
 			cycle: parseBoolean(copyMap.cycleSongs) ?? false
 		},
 		media: {

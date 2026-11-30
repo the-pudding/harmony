@@ -1,5 +1,5 @@
 rank,name,chordProgression,scale,group,avgCoveragePercent,songCount,songSharePercent
-1,imagine,I-IV-I-IV,major,"Happy, major-y progressions",2.727,820,11.295
+1,imagine,I-IV-I-IV,major,"Happy, major-y progressions",2.724,819,11.281
 2,la bamba,I-IV-V,major,"Happy, major-y progressions",2.154,722,9.945
 3,doo wop,I-vi-IV-V,major,"Happy, major-y progressions",1.715,350,4.821
 4,free fallin,I-IV-I-V,major,"Happy, major-y progressions",1.631,514,7.08
@@ -20,7 +20,7 @@ rank,name,chordProgression,scale,group,avgCoveragePercent,songCount,songSharePer
 19,i iv vamp,i-iv-i-iv,minor,Minor-y progressions,0.536,109,1.501
 20,the boy is mine,i-v-i-v,minor,Minor-y progressions,0.536,89,1.226
 21,party rock,i-VII-VI,minor,Minor-y progressions,0.494,166,2.287
-22,jazz ii-V-I,ii-bii-I,major,Jazzy progressions,0.493,356,4.904
+22,jazz ii-V-I,ii-bii-I,major,Jazzy progressions,0.494,356,4.904
 23,silly love songs,I-iii-IV,major,"Happy, major-y progressions",0.428,219,3.017
 24,(mini)axis of awesome,I-V-vi,major,Axis of awesome,0.413,273,3.76
 25,Cheerleader (chorus),I-IV-V-IV,major,"Happy, major-y progressions",0.411,148,2.039
@@ -31,7 +31,7 @@ rank,name,chordProgression,scale,group,avgCoveragePercent,songCount,songSharePer
 30,whatcha say,IV-I-vi-V,major,"Happy, major-y progressions",0.307,58,0.799
 31,my boo,i-VII-VI-VII,minor,Minor-y progressions,0.305,88,1.212
 32,jazz changes (dominant-y),III-VI-II-V,major,Jazzy progressions,0.291,140,1.928
-33,shivers,vi-IV-I-V,major,"Happy, major-y progressions",0.286,113,1.556
+33,shivers,vi-IV-I-V,major,"Happy, major-y progressions",0.287,113,1.556
 34,viva la vida,IV-V-I-vi,major,"Happy, major-y progressions",0.26,122,1.68
 35,paradise,ii-IV-I-V,major,"Happy, major-y progressions",0.258,57,0.785
 36,emo walk down,I-Imaj7-vi-V-IV,major,"Happy, major-y progressions",0.245,87,1.198

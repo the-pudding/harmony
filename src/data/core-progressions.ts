@@ -250,6 +250,19 @@ const axisOfAwesomeProgressions: ProgressionGroup = {
 	]
 };
 
+// "The four chords": axis of awesome (I-V-vi-IV) and the named progressions
+// that recombine the same four chords in another order. The story groups
+// them as one family (slides 23–26), wherever they sit in the groups above.
+export const FOUR_CHORDS_FAMILY = [
+	"axis of awesome", // I-V-vi-IV
+	"shivers", // vi-IV-I-V
+	"whatcha say", // IV-I-vi-V
+	"viva la vida", // IV-V-I-vi
+	"mr. brightside", // I-IV-vi-V
+	"never getting back together", // IV-I-V-vi
+	"doo wop" // I-vi-IV-V
+] as const;
+
 const minoryProgressions: ProgressionGroup = {
 	name: "Minor-y progressions",
 	description: "Progressions that are minor-y",

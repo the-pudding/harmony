@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount, untrack } from "svelte";
 	import { prefersReducedMotion } from "svelte/motion";
-	import { zoomIdentity, type ZoomTransform } from "d3";
+	import { interpolateLab, zoomIdentity, type ZoomTransform } from "d3";
 	import { createDelayedHoverTooltip } from "../../../routes/demo/shared/delayedHoverTooltip.svelte.js";
 	import { createClickAfterDragGuard } from "../../../routes/demo/shared/clickAfterDragGuard.js";
 	import {
@@ -27,6 +27,7 @@
 		OUTLINED_POINT_RADIUS,
 		CLUSTERABLE_METHODS,
 		HEX_THEME_COLORS,
+		GRAYED_HEX_TOWARD_BACKGROUND,
 		MAX_PIXEL_RATIO,
 		TWEEN_DURATION_MS,
 		LAYOUT_CHANGE_TWEEN_MS,
@@ -140,6 +141,7 @@
 	import { besideLabel, type PinPose } from "./scatter/songPinMath.js";
 	import type { MapMark } from "./scatter/songPins.svelte.js";
 	import { songDots } from "$runes/songDots.svelte.js";
+	import { sameClusterName } from "$data/clusterName.js";
 	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (perf meter): see src/utils/perfParam.js.
 	import { readPerfParam, createPerfMeter } from "$utils/perfParam";
 	import {
@@ -160,6 +162,10 @@
 		coClusterSongKeys,
 		visibleSongKeys = null,
 		dimExceptSongKeys = null,
+		dimmedAlpha = DIMMED_SONG_ALPHA,
+		dimToGray = false,
+		coloredClusterNames = null,
+		hexes = true,
 		revealStagger = null,
 		revealOriginSongKey = null,
 		revealStages = null,
@@ -177,6 +183,7 @@
 		instantLayout = false,
 		selectedClusterName = null,
 		zoomSongKey = null,
+		zoomSongKeys = null,
 		openSongId = null,
 		spotlitSongKey = null,
 		spotlightFadesOthers = true,
@@ -235,7 +242,19 @@
 
 	const interactive = $derived(movable || hoverable);
 
-	const hexColors = $derived(HEX_THEME_COLORS[theme]);
+	// With only some clusters colored, the unclustered grays sink toward
+	// the background along with the grayed clusters (see regionFills).
+	const hexColors = $derived.by(() => {
+		const colors = HEX_THEME_COLORS[theme];
+		if (coloredClusterNames === null) return colors;
+		const sink = (color: string) =>
+			interpolateLab(color, colors.labelHalo)(GRAYED_HEX_TOWARD_BACKGROUND);
+		return {
+			...colors,
+			unmatched: sink(colors.unmatched),
+			ambiguous: sink(colors.ambiguous)
+		};
+	});
 
 	let containerEl = $state<HTMLDivElement | null>(null);
 	let canvasEl = $state<HTMLCanvasElement | null>(null);
@@ -383,7 +402,7 @@
 		);
 	});
 
-	// 0 = hidden by visibleSongKeys, DIMMED_SONG_ALPHA = dimmed by dimExceptSongKeys.
+	// 0 = hidden by visibleSongKeys, dimmedAlpha = dimmed by dimExceptSongKeys.
 	const targetAlpha = $derived.by(() => {
 		const alpha = new Float32Array(songs.count);
 		for (let index = 0; index < songs.count; index++) {
@@ -392,15 +411,24 @@
 				visibleSongKeys !== null && !visibleSongKeys.has(songKey)
 					? 0
 					: dimExceptSongKeys !== null && !dimExceptSongKeys.has(songKey)
-						? DIMMED_SONG_ALPHA
+						? dimmedAlpha
 						: 1;
 		}
 		return alpha;
 	});
 
-	const targetMix = $derived(
-		new Float32Array(songs.count).fill(layout.color === "region" ? 1 : 0)
-	);
+	// dimToGray: songs dimmed by dimExceptSongKeys also fade to star gray.
+	const targetMix = $derived.by(() => {
+		const mix = new Float32Array(songs.count).fill(
+			layout.color === "region" ? 1 : 0
+		);
+		if (dimToGray && dimExceptSongKeys !== null) {
+			for (let index = 0; index < songs.count; index++) {
+				if (!dimExceptSongKeys.has(songs.keys[index])) mix[index] = 0;
+			}
+		}
+		return mix;
+	});
 
 	// Carries what the target was placed for, so timing can tell a resize or
 	// frame change from a new layout.
@@ -598,9 +626,10 @@
 	const isAccented = (songKey: string): boolean =>
 		accentFillColor !== null && (accentSongKeys?.has(songKey) ?? false);
 
-	// The layout bins songs into hexes when zoomed out (UMAP does).
+	// The layout bins songs into hexes when zoomed out (UMAP does), unless
+	// hexes are turned off.
 	const hexMode = $derived(
-		layout.aggregate === "hex" && progressionSharesBySongKey !== null
+		hexes && layout.aggregate === "hex" && progressionSharesBySongKey !== null
 	);
 
 	const regionColorByName = $derived(
@@ -641,7 +670,21 @@
 			themeColors: hexColors,
 			regionBySongKey: clusterRegionBySongKey,
 			strayRegionBySongKey,
-			sharesBySongKey: progressionSharesBySongKey
+			sharesBySongKey: progressionSharesBySongKey,
+			isColored:
+				coloredClusterNames === null
+					? null
+					: (name) =>
+							coloredClusterNames.some((colored) =>
+								sameClusterName(colored, name)
+							),
+			grayToward:
+				coloredClusterNames === null
+					? null
+					: {
+							color: HEX_THEME_COLORS[theme].labelHalo,
+							amount: GRAYED_HEX_TOWARD_BACKGROUND
+						}
 		})
 	);
 
@@ -1477,6 +1520,9 @@
 		},
 		get zoomSongKey() {
 			return zoomSongKey;
+		},
+		get zoomSongKeys() {
+			return zoomSongKeys;
 		},
 		get selectedSongKey() {
 			return selectedSongKey;

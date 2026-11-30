@@ -1,4 +1,4 @@
-import { interpolateLab } from "d3";
+import { interpolateLab, lab } from "d3";
 import {
 	averageProgressionShare,
 	type ClusterRegion,
@@ -134,14 +134,34 @@ export const createRegionFills = ({
 	themeColors,
 	regionBySongKey,
 	strayRegionBySongKey = null,
-	sharesBySongKey
+	sharesBySongKey,
+	isColored = null,
+	grayToward = null
 }: {
 	colorByRegionName: ReadonlyMap<string, string>;
 	themeColors: HexThemeColors;
 	regionBySongKey: ReadonlyMap<string, ClusterRegion> | null;
 	strayRegionBySongKey?: ReadonlyMap<string, ClusterRegion> | null;
 	sharesBySongKey: ReadonlyMap<string, readonly ProgressionShare[]> | null;
+	// Regions this returns false for are drawn in grayscale (same
+	// lightness, no hue). Omit to color every region.
+	isColored?: ((name: string) => boolean) | null;
+	// Where grays sink toward (the map's background) and how far, 0 to 1.
+	grayToward?: { color: string; amount: number } | null;
 }): RegionFills => {
+	// Grays are cached by color, since hexes ask for them every frame.
+	const grayByColor = new Map<string, string>();
+	const toGray = (color: string): string => {
+		let gray = grayByColor.get(color);
+		if (gray === undefined) {
+			const plain = lab(lab(color).l, 0, 0).formatRgb();
+			gray = grayToward
+				? interpolateLab(plain, grayToward.color)(grayToward.amount)
+				: plain;
+			grayByColor.set(color, gray);
+		}
+		return gray;
+	};
 	// Lab, not HCL: blending toward a near-gray in HCL rotates the hue
 	// (red drifts to magenta), which makes one cluster look multicolored.
 	const interpolatorByName = new Map(
@@ -155,7 +175,10 @@ export const createRegionFills = ({
 			name === null ? undefined : interpolatorByName.get(name);
 		if (!interpolate) return themeColors.unmatched;
 		const strength = 1 - gradient * (1 - Math.min(1, Math.max(0, share)));
-		return interpolate(MIN_REGION_TINT + (1 - MIN_REGION_TINT) * strength);
+		const color = interpolate(
+			MIN_REGION_TINT + (1 - MIN_REGION_TINT) * strength
+		);
+		return isColored && !isColored(name!) ? toGray(color) : color;
 	};
 	const songRegionFill: RegionFills["songRegionFill"] = (songKey, gradient) => {
 		const region =

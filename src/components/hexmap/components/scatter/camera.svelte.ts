@@ -35,6 +35,7 @@ export type CameraInput = {
 	readonly instantCamera: boolean;
 	readonly selectedClusterName: string | null;
 	readonly zoomSongKey: string | null;
+	readonly zoomSongKeys: ReadonlySet<string> | null;
 	readonly selectedSongKey: string | null;
 	readonly clusters: readonly DensityCluster[];
 	readonly clusterNames: ReadonlyMap<string, string>;
@@ -216,6 +217,28 @@ export const createCamera = (input: CameraInput) => {
 		if (input.width === 0 || input.height === 0) return;
 		untrack(() => {
 			const target = clusterTarget(clusterName);
+			if (target) animateTo(canvas, constrain(target), FOCUS_TRANSITION_MS);
+		});
+	});
+
+	// Fits zoomSongKeys, again whenever the frame or size changes, unless a
+	// picked cluster or song takes the view.
+	$effect(() => {
+		const songKeys = input.zoomSongKeys;
+		const canvas = input.canvas;
+		void input.focusFrame;
+		if (input.zoomSongKey || input.selectedClusterName) return;
+		if (!songKeys || songKeys.size === 0 || !canvas || !zoomBehavior) return;
+		if (input.width === 0 || input.height === 0) return;
+		untrack(() => {
+			const target = view.clusterFocusTransform(
+				input.viewSize,
+				[...songKeys].flatMap((songKey) => {
+					const base = input.basePixelOf(songKey);
+					return base ? [base] : [];
+				}),
+				{ hexMode: input.hexMode, focusFrame: input.focusFrame }
+			);
 			if (target) animateTo(canvas, constrain(target), FOCUS_TRANSITION_MS);
 		});
 	});

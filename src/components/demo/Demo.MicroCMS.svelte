@@ -1,6 +1,6 @@
 <script lang="ts">
-	import copy from "$data/copy.json";
-	import raw from "$data/copy.json?raw";
+	import copy from "$data/copy";
+	import raw from "$data/copy.ts?raw";
 	import CMS from "$components/helpers/CMS.svelte";
 	import Test from "$components/demo/Demo.MicroCMSTest.svelte";
 

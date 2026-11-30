@@ -15,7 +15,12 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 		chordsSongKey: undefined as string | undefined,
 		// A song picked in search, which the map spotlights, until a pick
 		// on the map, playing another song or opening other chords.
-		searchedSongKey: undefined as string | undefined
+		searchedSongKey: undefined as string | undefined,
+		// An artist picked in search, whose songs the map emphasizes, until
+		// another pick in search or a click on empty map.
+		artist: undefined as
+			| { name: string; songKeys: readonly string[] }
+			| undefined
 	});
 
 	return {
@@ -35,6 +40,9 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 		get searchedSongKey() {
 			return state.searchedSongKey;
 		},
+		get artist() {
+			return state.artist;
+		},
 
 		// A cluster picked on the map: its hex, its title, or a dot in it.
 		pickCluster(clusterName: string | null, songKey: string | null = null) {
@@ -45,6 +53,7 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 			});
 			if (result.kind === "keep") return;
 			state.searchedSongKey = undefined;
+			if (clusterName === null && songKey === null) state.artist = undefined;
 			// A hex or title click closes the chords; a dot's click opens
 			// its own right after (see clickIntent).
 			if (songKey === null) state.chordsSongKey = undefined;
@@ -82,6 +91,7 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 		// cluster (or the song, when it's in none).
 		searchSong(songKey: string, clusterName: string | null = null) {
 			audio.muted = false;
+			state.artist = undefined;
 			const result = resolveClusterPick({
 				clusterName,
 				songKey,
@@ -92,6 +102,20 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 			state.playingSongKey =
 				result.kind === "set" ? result.playingSongKey : undefined;
 			state.searchedSongKey = songKey;
+		},
+
+		// An artist picked in search: the map emphasizes their songs and
+		// fits them, with nothing explored or playing.
+		pickArtist(name: string, songKeys: readonly string[]) {
+			state.artist = { name, songKeys };
+			state.clusterName = undefined;
+			state.playingSongKey = undefined;
+			state.chordsSongKey = undefined;
+			state.searchedSongKey = undefined;
+		},
+
+		clearArtist() {
+			state.artist = undefined;
 		},
 
 		// The user panned or zoomed away.
@@ -109,6 +133,7 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 			state.playingSongKey = undefined;
 			state.chordsSongKey = undefined;
 			state.searchedSongKey = undefined;
+			state.artist = undefined;
 		}
 	};
 };

@@ -30,7 +30,7 @@
 		arrivingForward = false
 	} = $props();
 
-	// copy.json passes "false" as a string
+	// copy.ts passes "false" as a string
 	const showHome = $derived(labelHome !== false && labelHome !== "false");
 	const rotateTogether = $derived(
 		sameRotation === true || sameRotation === "true"

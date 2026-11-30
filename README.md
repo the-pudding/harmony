@@ -218,7 +218,7 @@ For locally hosted fonts, simply add the font to the `static/assets` folder and 
 
 ## Copy
 
-The story text lives in `src/data/copy.json`, which is the source of truth. Edit it directly.
+The story text lives in `src/data/copy.ts`, which is the source of truth. Edit it directly; numbers quoted in the text come from `src/data/charts/story-stats.json` (`npm run charts`).
 
 ## Structural Overview
 

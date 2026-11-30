@@ -71,6 +71,10 @@ export const REDUCED_MOTION_FADE_MS = 200;
 export const FRAME_RESIZE_TWEEN_MS = 400;
 // Songs not marked on a dimmed slide are drawn at this alpha.
 export const DIMMED_SONG_ALPHA = 0.35;
+// Songs left out of an emphasized set (see MapScene songs.emphasized) are
+// drawn at this alpha, in gray: faint, so the set stands out across the
+// whole map.
+export const EMPHASIS_DIMMED_SONG_ALPHA = 0.08;
 // Hexes fade in after songs settle and the camera stops, and out before
 // songs move away. Hex labels fade in once the hexes are in.
 export const HEX_FADE_IN_MS = 500;
@@ -228,6 +232,10 @@ export const HEX_THEME_COLORS = {
 		labelHalo: "#ffffff"
 	}
 } as const;
+// With only some clusters colored (coloredClusterNames), how far the other
+// clusters' grays and the unclustered hexes' grays sink toward the
+// background (0 = unchanged, 1 = background).
+export const GRAYED_HEX_TOWARD_BACKGROUND = 0.65;
 // Faintest a hex can get, so even a mixed hex keeps a hint of its hue.
 export const MIN_REGION_TINT = 0.2;
 // How much hexes fade by progression share when fully zoomed out (0 = solid

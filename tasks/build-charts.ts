@@ -10,6 +10,7 @@ import { csvFormat } from "d3";
 import type { SongInput } from "../src/chord-processing/types.js";
 import { applyHandReviewedCorrections } from "../src/data/applyHandReviewedCorrections.js";
 import { progressionGroupNameByProgressionName } from "../src/data/core-progressions.util.js";
+import { FOUR_CHORDS_FAMILY } from "../src/data/core-progressions.js";
 import { groupSongs } from "../src/data/songBrowser.js";
 import { sortAllSongs } from "../src/data/songBrowserData.js";
 import { toCalendarYear } from "../src/data/songYear.js";
@@ -106,6 +107,56 @@ const buildChordShares = () => {
 		}));
 };
 
+// Whether a song contains any of these core progressions at least once.
+const hasAnyProgression = (
+	coverage: (typeof coverages)[number],
+	names: readonly string[]
+) => coverage.progressionCounts.some((p) => p.isCore && names.includes(p.name));
+
+const songSharePercent = (names: readonly string[]) =>
+	round(
+		(coverages.filter((coverage) => hasAnyProgression(coverage, names)).length /
+			songs.length) *
+			100
+	);
+
+// A progression in one decade's songs vs. every other decade's: its share
+// of the decade's songs, and how many times its share elsewhere that is.
+const decadeShare = (name: string, decadeStart: number) => {
+	const inDecade = { songs: 0, matching: 0 };
+	const elsewhere = { songs: 0, matching: 0 };
+	songs.forEach((song, i) => {
+		if (song.year === undefined) return;
+		const year = toCalendarYear(song.year);
+		const bucket =
+			year >= decadeStart && year < decadeStart + 10 ? inDecade : elsewhere;
+		bucket.songs++;
+		if (hasAnyProgression(coverages[i], [name])) bucket.matching++;
+	});
+	const sharePercent = (inDecade.matching / inDecade.songs) * 100;
+	const elsewherePercent = (elsewhere.matching / elsewhere.songs) * 100;
+	return {
+		sharePercent: round(sharePercent),
+		timesOtherDecades: round(sharePercent / elsewherePercent)
+	};
+};
+
+// The numbers quoted in the story's text (see copy.ts), in one object.
+const buildStoryStats = () => {
+	const chordShares = buildChordShares();
+	const chordPercent = (chord: string) =>
+		chordShares.find((row) => row.chord === chord)?.percent ?? 0;
+	return {
+		songCount: songs.length,
+		axisOfAwesomeSongSharePercent: songSharePercent(["axis of awesome"]),
+		fourChordsFamilySongSharePercent: songSharePercent(FOUR_CHORDS_FAMILY),
+		primaryChordsSharePercent: round(
+			chordPercent("I") + chordPercent("IV") + chordPercent("V")
+		),
+		axisOfAwesomeIn2000s: decadeShare("axis of awesome", 2000)
+	};
+};
+
 // Each decade's top signature progression (most over-represented vs. the whole
 // corpus), as ranked on the history page.
 const decadeHistory = computeDecadeHistory(
@@ -155,3 +206,8 @@ charts.forEach(({ file, build }) => {
 	fs.writeFileSync(outputPath, csvFormat(rows) + "\n");
 	console.log(`${rows.length} rows → ${path.relative(ROOT, outputPath)}`);
 });
+
+const statsPath = path.join(OUTPUT_DIR, "story-stats.json");
+const stats = buildStoryStats();
+fs.writeFileSync(statsPath, JSON.stringify(stats, null, "\t") + "\n");
+console.log(stats, `→ ${path.relative(ROOT, statsPath)}`);

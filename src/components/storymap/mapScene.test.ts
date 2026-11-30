@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import copy from "$data/copy.json";
-import type { CopyMap } from "$data/copy.json";
+import copy from "$data/copy";
+import type { CopyMap } from "$data/copy";
 import {
 	DEFAULT_MAP_SCENE,
 	parseMapScene,

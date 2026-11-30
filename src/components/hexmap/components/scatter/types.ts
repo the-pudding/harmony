@@ -43,5 +43,8 @@ export type ClusterHit = {
 	geometry: ClusterEllipse2D;
 };
 
-export type HexThemeColors =
-	(typeof HEX_THEME_COLORS)[keyof typeof HEX_THEME_COLORS];
+// Any theme's color roles, as plain strings, so a map can adjust them.
+export type HexThemeColors = Record<
+	keyof (typeof HEX_THEME_COLORS)["dark"],
+	string
+>;
