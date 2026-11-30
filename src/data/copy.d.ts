@@ -28,7 +28,7 @@ declare module "$data/copy.json" {
 		onlySongs?: CopyList;
 		// Drawn enlarged and labeled, but not playable.
 		highlightSongs?: CopyList;
-		// Enlarged, labeled, with a 🎧, and clickable to play.
+		// Enlarged, labeled, with a play icon, and clickable to play.
 		playableSongs?: CopyList;
 		// Everything not highlighted is drawn faint.
 		dimmed?: string;

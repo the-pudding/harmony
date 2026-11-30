@@ -33,7 +33,7 @@
 
 	const { songId, onClose, onPickSong }: Props = $props();
 
-	const FEATURED_EMOJI = "🎧";
+	const FEATURED_EMOJI = "🔊";
 	// At most this many songs, each at least this similar (cosine, 0 to 1).
 	const SIMILAR_COUNT = 5;
 	const SIMILAR_MIN_SCORE = 0.5;

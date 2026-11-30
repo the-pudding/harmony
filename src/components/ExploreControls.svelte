@@ -9,7 +9,7 @@
 	} from "$data/progressionQuery.js";
 	import { highlightSegments } from "$data/searchHighlight.js";
 
-	const FEATURED_EMOJI = "🎧";
+	const FEATURED_EMOJI = "🔊";
 
 	const explore = getContext("explore");
 	const { pickSong, pickCluster } = explore;

@@ -182,6 +182,9 @@
 	// since defaults are only evaluated once and focusCluster changes over
 	// the life of the map.
 	const explorable = $derived(movable && focusCluster === undefined);
+	// While exploring, cluster outlines rest a little faded; the hovered
+	// title's, the explored cluster's and the playing song's draw full.
+	const EXPLORE_RESTING_OUTLINE_ALPHA = 0.7;
 
 	// A focused cluster drawn without its player: no featured songs, no clicks.
 	const playerHidden = $derived(hidePlayer && focusCluster !== undefined);
@@ -535,7 +538,6 @@
 				{inertOutlinedSongKeys}
 				smallOutlinedSongKeys={litSongKeySet}
 				{hoverableSongKeys}
-				outlinedTitlePrefix="🎧"
 				{playingSongKey}
 				{playingClipProgressFraction}
 				movable={explorable}
@@ -592,6 +594,7 @@
 				{linkedSongKey}
 				onSongHover={onSongHover ?? null}
 				mergedTitleClusterName={explorable ? exploredClusterName : null}
+				restingOutlineAlpha={explorable ? EXPLORE_RESTING_OUTLINE_ALPHA : 1}
 				onMergedTitleAnchor={onExploredTitleAnchor ?? null}
 				{pinCanvas}
 			/>

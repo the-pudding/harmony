@@ -3,17 +3,26 @@
 	import { SMALL_TITLE_ZOOM } from "$components/hexmap/components/scatter/constants.js";
 
 	// A cluster's name over its progression's chords: the player's header
-	// at full size (with arrows, given onPrev/onNext), and every cluster's
-	// label on the map at dot zoom at small size, so the two look the same.
+	// at full size, and every cluster's label on the map at dot zoom at
+	// small size, so the two look the same. Given onPlay, a pulsing speaker
+	// on the name's corner starts its examples; once one plays (playing), labeled
+	// arrows (given onPrev/onNext) step through them instead. A playable
+	// title on the map (inside its own button) shows the speaker alone.
 	let {
 		cluster,
 		// [{ seconds, roman }] for the playing song, lighting up its chord
 		chords = undefined,
 		currentTime = 0,
 		size = "full",
+		playing = false,
+		onPlay = null,
 		onPrev = null,
-		onNext = null
+		onNext = null,
+		playable = false
 	} = $props();
+
+	const showPlay = $derived(onPlay !== null && !playing);
+	const showArrows = $derived(playing && (onPrev !== null || onNext !== null));
 </script>
 
 <div
@@ -22,13 +31,35 @@
 	style:zoom={size === "small" ? SMALL_TITLE_ZOOM : null}
 >
 	<div class="header">
-		{#if onPrev}
-			<button aria-label="Previous song" onclick={onPrev}>&larr;</button>
-		{/if}
-		<div class="name">{cluster}</div>
-		{#if onNext}
-			<button aria-label="Next song" onclick={onNext}>&rarr;</button>
-		{/if}
+		<div class="side start">
+			{#if showArrows && onPrev}
+				<div class="control">
+					<button aria-label="Previous song" onclick={onPrev}>&larr;</button>
+					<span class="label" aria-hidden="true">previous song</span>
+				</div>
+			{/if}
+		</div>
+		<div class="name">
+			{cluster}
+			{#if showPlay}
+				<button class="play" aria-label="Play examples" onclick={onPlay}>
+					<span class="speaker" aria-hidden="true">🔊</span>
+					<span class="label" aria-hidden="true">play examples</span>
+				</button>
+			{:else if playable && !playing}
+				<span class="play" aria-hidden="true">
+					<span class="speaker">🔊</span>
+				</span>
+			{/if}
+		</div>
+		<div class="side end">
+			{#if showArrows && onNext}
+				<div class="control">
+					<button aria-label="Next song" onclick={onNext}>&rarr;</button>
+					<span class="label" aria-hidden="true">next song</span>
+				</div>
+			{/if}
+		</div>
 	</div>
 	<SyncedChords {cluster} {chords} {currentTime} />
 </div>
@@ -44,19 +75,110 @@
 	   pointer-events from its wrapper (ClusterTitles), so the chords take
 	   clicks along with the name when the wrapper is a button. */
 
+	/* Equal sides keep the name centered whether a control sits on one
+	   side, both or neither. */
 	.header {
-		display: flex;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
 		gap: 1rem;
 		margin-bottom: 1rem;
 	}
 
+	.side {
+		display: flex;
+	}
+
+	.side.start {
+		justify-content: flex-end;
+	}
+
+	.side.end {
+		justify-content: flex-start;
+	}
+
+	/* The label hangs over its button, so it doesn't shift the name. */
+	.control {
+		position: relative;
+		display: flex;
+	}
+
+	.label {
+		position: absolute;
+		bottom: calc(100% + 0.25rem);
+		left: 50%;
+		transform: translateX(-50%);
+		font-family: var(--font-sans);
+		font-size: 0.5625rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		white-space: nowrap;
+		color: #fff;
+		opacity: 0.6;
+		pointer-events: none;
+		text-shadow: 0 0 6px #09090b;
+	}
+
 	.name {
+		position: relative;
 		font-family: var(--font-serif);
 		font-size: var(--32px);
 		white-space: nowrap;
 		text-shadow:
 			0 0 6px #09090b,
 			0 0 12px #09090b;
+	}
+
+	/* Just the speaker, no button frame, just past the name's top right
+	   corner (so it doesn't shift the name). */
+	.play {
+		position: absolute;
+		top: 0;
+		left: 100%;
+		display: inline-block;
+		transform: translate(0, -50%);
+		padding: 0.125rem;
+		background: none;
+		border: none;
+	}
+
+	.play:hover {
+		background: none;
+	}
+
+	/* The button runs taller than the speaker glyph, so this tucks the
+	   label down to the same visible gap as over the arrows' frames. */
+	.play .label {
+		bottom: calc(100% - 5px);
+	}
+
+	.speaker {
+		display: inline-block;
+		font-size: 1.75rem;
+		line-height: 1;
+		animation: pulse 1.6s ease-in-out infinite;
+	}
+
+	@keyframes pulse {
+		0%,
+		100% {
+			transform: scale(1);
+			opacity: 0.85;
+		}
+		50% {
+			transform: scale(1.12);
+			opacity: 1;
+		}
+	}
+
+	/* The map's titles hold still: only the open player's speaker pulses. */
+	.small .speaker {
+		animation: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.speaker {
+			animation: none;
+		}
 	}
 </style>

@@ -38,6 +38,9 @@ export type ClusterOutlineOptions = {
 	drawnFraction: number;
 	// Fades clusters without the spotlit song along with their dots.
 	spotlight: Spotlight;
+	// Scales every outline's stroke but activeClusterHashes' (1: none).
+	restingOutlineAlpha?: number;
+	activeClusterHashes?: ReadonlySet<string> | null;
 };
 
 // How much a cluster's annotations fade while a song is spotlit, like its
@@ -69,7 +72,9 @@ export const drawClusterOutlines = (
 		showNames,
 		countClusterHash,
 		drawnFraction,
-		spotlight
+		spotlight,
+		restingOutlineAlpha = 1,
+		activeClusterHashes = null
 	}: ClusterOutlineOptions
 ): ClusterHit[] => {
 	const { context } = scene;
@@ -110,7 +115,9 @@ export const drawClusterOutlines = (
 						CLUSTER_UNNAMED_STROKE_ALPHA
 					)) * clusterSpotlightAlpha(cluster, spotlight);
 
-		context.globalAlpha = strokeAlpha;
+		context.globalAlpha =
+			strokeAlpha *
+			(activeClusterHashes?.has(cluster.hash) ? 1 : restingOutlineAlpha);
 		context.setLineDash(CLUSTER_DASH_PATTERN);
 		context.strokeStyle = CLUSTER_STROKE_COLOR;
 		context.lineWidth = CLUSTER_STROKE_WIDTH;

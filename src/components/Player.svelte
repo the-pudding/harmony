@@ -89,6 +89,11 @@
 		else playNext();
 	};
 	const playPrev = () => step(-1);
+	// The speaker beside the name: an explicit ask to hear, so it unmutes.
+	const playExamples = () => {
+		audio.muted = false;
+		playingSongKey = songs[0].songKey;
+	};
 
 	const stopAtEnd = (song) => {
 		const audioEl = audioEls[song.songKey];
@@ -153,6 +158,8 @@
 			{cluster}
 			chords={currentTimeData}
 			{currentTime}
+			playing={currentSong !== undefined}
+			onPlay={songs.length > 0 ? playExamples : null}
 			onPrev={songs.length > 1 ? playPrev : null}
 			onNext={songs.length > 1 ? playNext : null}
 		/>

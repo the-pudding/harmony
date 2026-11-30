@@ -31,7 +31,7 @@ export type MapScene = {
 		only: readonly string[] | null;
 		// Enlarged, labeled and inert.
 		highlighted: readonly string[];
-		// Enlarged, labeled, 🎧, clickable to play.
+		// Enlarged, labeled, with a play icon, clickable to play.
 		playable: readonly string[];
 		// Everything not highlighted is drawn faint.
 		dimmed: boolean;

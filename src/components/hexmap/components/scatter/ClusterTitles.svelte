@@ -4,14 +4,33 @@
 
 	// Each cluster's small title under its outline at dot zoom (see
 	// placeClusterTitles). With onSelect, clicking one picks its cluster,
-	// like clicking its hex.
+	// like clicking its hex. With isPlayable, a speaker marks the titles
+	// whose cluster has examples to play.
 	let {
 		titles,
-		onSelect = null
+		onSelect = null,
+		isPlayable = null,
+		onHover = null
 	}: {
 		titles: readonly ClusterTitleSpot[];
 		onSelect?: ((name: string) => void) | null;
+		isPlayable?: ((name: string) => boolean) | null;
+		// The title under the pointer (null when it leaves).
+		onHover?: ((name: string | null) => void) | null;
 	} = $props();
+
+	let hoveredName = $state<string | null>(null);
+	const hover = (name: string | null) => {
+		hoveredName = name;
+		onHover?.(name);
+	};
+
+	// A title removed under the pointer never sees it leave.
+	$effect(() => {
+		if (hoveredName !== null && !titles.some(({ name }) => name === hoveredName)) {
+			hover(null);
+		}
+	});
 </script>
 
 {#each titles as title (title.hash)}
@@ -22,13 +41,19 @@
 			style:top="{title.y}px"
 			style:--fade={title.opacity}
 			aria-label="Explore {title.name}"
+			onpointerenter={() => hover(title.name)}
+			onpointerleave={() => hover(null)}
 			onclick={(event) => {
 				// the map underneath would treat it as a background click
 				event.stopPropagation();
 				onSelect(title.name);
 			}}
 		>
-			<ClusterTitle cluster={title.name} size="small" />
+			<ClusterTitle
+				cluster={title.name}
+				size="small"
+				playable={isPlayable?.(title.name) ?? false}
+			/>
 		</button>
 	{:else}
 		<div

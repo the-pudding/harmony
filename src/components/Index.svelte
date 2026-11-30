@@ -835,6 +835,30 @@
 		opacity: 0.75;
 	}
 
+	/* A playable song's dot on the map, inline in the copy: a white ring
+	   around a play triangle (see drawPlayIcon in songMark.ts). */
+	.text :global(span.play-icon) {
+		position: relative;
+		display: inline-block;
+		width: 1.25em;
+		height: 1.25em;
+		vertical-align: -0.3em;
+		border: 0.125em solid #fff;
+		border-radius: 50%;
+	}
+
+	.text :global(span.play-icon)::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 54%;
+		width: 0.45em;
+		height: 0.5em;
+		background: #fff;
+		clip-path: polygon(0 0, 100% 50%, 0 100%);
+		transform: translate(-50%, -50%);
+	}
+
 	.text :global(h2) {
 		font-family: var(--font-serif);
 		font-weight: bold;

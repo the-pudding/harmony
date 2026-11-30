@@ -202,8 +202,12 @@ export type EmbeddingScatterProps = {
 	// "basic" shows only title, year and artist.
 	tooltipDetail?: "full" | "basic" | "label";
 	// Hex mode: whether a region, by name, has playable songs; its tooltip
-	// then shows outlinedTitlePrefix before the name.
+	// then shows outlinedTitlePrefix before the name, and its title at dot
+	// zoom a speaker.
 	hexHasPlayableSongs?: ((regionName: string) => boolean) | null;
+	// Hex mode: how strongly cluster outlines draw at rest (1: full), all
+	// but the hovered title's, the selected cluster's and the playing song's.
+	restingOutlineAlpha?: number;
 	// Hex mode, at dot zoom: called to open or close a song's full chords
 	// when a song that isn't outlined is clicked (right after its cluster
 	// goes to onClusterClick), or when an outlined song's label is clicked.

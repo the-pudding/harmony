@@ -224,6 +224,7 @@
 		linkedSongKey = null,
 		onSongHover = null,
 		mergedTitleClusterName = null,
+		restingOutlineAlpha = 1,
 		onMergedTitleAnchor = null,
 		pinCanvas = null
 	}: Props = $props();
@@ -333,6 +334,32 @@
 	const resolvedClusterNames = $derived(
 		clusterNames ?? new Map<string, string>()
 	);
+
+	// The cluster title under the pointer, by name.
+	let hoveredTitleName = $state<string | null>(null);
+
+	// Outlines drawn at full strength while restingOutlineAlpha fades the
+	// rest: the hovered title's, the selected cluster's and the playing
+	// song's.
+	const activeOutlineHashes = $derived.by(() => {
+		if (restingOutlineAlpha === 1) return null;
+		const names = new Set(
+			[hoveredTitleName, selectedClusterName]
+				.filter((name): name is string => name !== null)
+				.map(normalizeName)
+		);
+		const hashes = new Set<string>();
+		for (const cluster of clusters) {
+			const name = resolvedClusterNames.get(cluster.hash);
+			if (
+				(name !== undefined && names.has(normalizeName(name))) ||
+				(playingSongKey !== null && cluster.songKeys.includes(playingSongKey))
+			) {
+				hashes.add(cluster.hash);
+			}
+		}
+		return hashes;
+	});
 
 	// Each cluster outline from the last dot frame, so hover and click
 	// hit-testing don't refit them on every mousemove.
@@ -992,7 +1019,9 @@
 						? null
 						: (hoveredClusterHit?.cluster.hash ?? null),
 					drawnFraction: outlineDraw.current,
-					spotlight: markers ? spotlight.current : NO_SPOTLIGHT
+					spotlight: markers ? spotlight.current : NO_SPOTLIGHT,
+					restingOutlineAlpha,
+					activeClusterHashes: activeOutlineHashes
 				})
 			: [];
 		setTitleSpots(
@@ -1583,6 +1612,8 @@
 
 	<ClusterTitles
 		titles={placedTitles.titles}
+		isPlayable={hexHasPlayableSongs}
+		onHover={(name) => (hoveredTitleName = name)}
 		onSelect={onClusterClick
 			? (name) => {
 					delayedTooltip.clearHover();

@@ -290,7 +290,7 @@
 						},
 						{
 							"type": "text",
-							"value": "<span class=small>Hear some below by clicking on the dots! Only select songs labeled with 🎧 are playable."
+							"value": "<span class=small>Hear some below by clicking on the dots! Only select songs labeled with <span class=play-icon role=img aria-label=\"a play button\"></span> are playable."
 						}
 					],
 					"map": {
