@@ -130,15 +130,16 @@
 		cursor: not-allowed;
 	}
 
-	/* A tab attached to its screen edge, as in the Kevin Bacon story: a dark
-	   plate with a light border, so the chevron stands out over the map. */
+	/* A tab attached to its screen edge, as in the Kevin Bacon story: a light
+	   border with a see-through fill, so on small screens the chart's labels
+	   under it still show. */
 	button.notch {
 		--bleed: 3px;
 		width: calc(40px + var(--bleed)) !important;
 		height: 3.5rem !important;
 		align-items: center;
 		justify-content: center;
-		background: var(--color-aubergine, #13051d);
+		background: transparent;
 		border: 1px solid var(--color-gray-300);
 		color: #fff;
 	}
@@ -163,7 +164,7 @@
 	}
 
 	button.notch:not(:disabled):hover {
-		background: oklch(0.106 0.053 309.2);
+		background: rgb(255 255 255 / 0.08);
 	}
 
 	button.notch span {

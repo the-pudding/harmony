@@ -151,6 +151,8 @@ type GutterLine = {
 	color?: string;
 	weight?: "regular" | "bold";
 	size?: "regular" | "medium" | "large";
+	// Takes its room in the stack but isn't drawn.
+	hidden?: boolean;
 };
 
 // Lines in the gutter beside a rect, centered on its middle.
@@ -164,25 +166,27 @@ const gutterLabel = (
 		rect.y +
 		rect.height / 2 +
 		heights.reduce((total, height) => total + height, 0) / 2;
-	return lines.map((line, index) => {
+	return lines.flatMap(({ hidden, ...line }, index) => {
 		const center = top - heights[index] / 2;
 		top -= heights[index];
+		if (hidden) return [];
 		return {
-			kind: "label",
+			kind: "label" as const,
 			...line,
 			x: (rect.x - LABEL_GAP_PX) / frame.width,
 			y: center / frame.height,
-			align: "right"
+			align: "right" as const
 		};
 	});
 };
 
 // A band's name in the gutter. Readers start at the top, so the top band's
-// also says what the names count, and its share (if given) what it's of.
+// also says what the names count, and its share what it's of. Hidden shares
+// still take their room, so the names sit where they did when shown.
 const bandLabel = (
 	frame: LayoutFrame,
 	{ band, share, rect }: PackedBar["segments"][number],
-	{ explained, withShare }: { explained: boolean; withShare: boolean }
+	{ explained, shareHidden }: { explained: boolean; shareHidden: boolean }
 ): Guide[] =>
 	gutterLabel(frame, rect, [
 		{
@@ -202,21 +206,21 @@ const bandLabel = (
 					}
 				]
 			: []),
-		...(withShare ? [{ text: percent(share), size: "medium" as const }] : []),
-		...(withShare && explained ? [{ text: "of all songs" }] : [])
+		{ text: percent(share), size: "medium", hidden: shareHidden },
+		...(explained ? [{ text: "of all songs", hidden: shareHidden }] : [])
 	]);
 
 // Labels for a bar's non-empty bands, the top one explained.
 const bandLabels = (
 	frame: LayoutFrame,
 	{ segments }: PackedBar,
-	withShare: boolean
+	shareHidden: boolean
 ): Guide[] => {
 	const shown = segments.filter(({ share }) => share > 0);
 	return shown.flatMap((segment, index) =>
 		bandLabel(frame, segment, {
 			explained: index === shown.length - 1,
-			withShare
+			shareHidden
 		})
 	);
 };
@@ -283,7 +287,7 @@ export const effectiveProgressionsLayout: Layout<EffectiveProgressionsParams> =
 				frame,
 				(placed) => [{ songs: placed, rect }],
 				([bar]) => [
-					...bandLabels(frame, bar, true),
+					...bandLabels(frame, bar, false),
 					{
 						kind: "label",
 						text: "← older",
@@ -376,7 +380,7 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 				},
 				(packed, bars) => [
 					// Bands are named beside the first decade's bar.
-					...bandLabels(frame, packed[0], false),
+					...bandLabels(frame, packed[0], true),
 					// Each decade's ≈1 band is boxed, its share on the box's top
 					// edge, over the songs.
 					...packed.flatMap(({ segments: [loop] }, column) => {

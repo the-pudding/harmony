@@ -8,7 +8,7 @@
 	let visibleSections = $derived(
 		sections.filter((d) => !NOT_CHAPTERS.includes(d.title))
 	);
-	// "Getting loopier <span class=motif>loop</span>" -> text + motif parts
+	// "Looped the whole song? <span class=motif>loop</span>" -> text + motif parts
 	const titleParts = (title) =>
 		title
 			.split(MOTIF_SPAN_RE)
