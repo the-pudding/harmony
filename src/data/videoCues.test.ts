@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { cueAt, videoCues } from "./videoCues.js";
+import {
+	AXIS_EXAMPLE_SONG_KEYS,
+	cueAt,
+	videoCues,
+	videoSongKeys
+} from "./videoCues.js";
 
 const cues = [0, 10, 20, 30].map((startSeconds) => ({ startSeconds }));
 
@@ -28,24 +33,36 @@ describe("cueAt", () => {
 });
 
 describe("videoCues", () => {
-	it("lists the examples video's 38 songs in order, sorted by time", () => {
-		const examples = videoCues.examples;
-		expect(examples).toHaveLength(38);
-		expect(examples[0]).toMatchObject({
-			song: "Don't Stop Believing",
-			songKey: "journey__dont-stop-believin",
-			startSeconds: 0
-		});
-		for (let i = 1; i < examples.length; i++) {
-			expect(examples[i].startSeconds).toBeGreaterThan(
-				examples[i - 1].startSeconds
-			);
-		}
-		expect(examples.filter((cue) => cue.songKey !== null)).toHaveLength(21);
-		expect(examples.at(-1)!.startSeconds).toBeLessThan(33.218);
+	it("cues the examples video's four songs where their captions start", () => {
+		expect(
+			videoCues.examples.map(({ song, songKey, startSeconds }) => [
+				song,
+				songKey,
+				startSeconds
+			])
+		).toEqual([
+			["Don't Stop Believing", "journey__dont-stop-believin", 0.298],
+			["You're Beautiful", "james-blunt__youre-beautiful", 8.529],
+			["Forever Young", null, 16.675],
+			["I'm Yours", "jason-mraz__im-yours", 24.513]
+		]);
 	});
 
 	it("has no cues for dead-simple", () => {
 		expect(videoCues["dead-simple"]).toBeUndefined();
+	});
+});
+
+describe("videoSongKeys", () => {
+	it("stands the examples video for all 21 of Axis of Awesome's examples in our data, its own first", () => {
+		const keys = videoSongKeys.examples;
+		expect(keys).toHaveLength(21);
+		expect(AXIS_EXAMPLE_SONG_KEYS).toHaveLength(21);
+		expect(new Set(keys)).toEqual(new Set(AXIS_EXAMPLE_SONG_KEYS));
+		expect(keys.slice(0, 3)).toEqual([
+			"journey__dont-stop-believin",
+			"james-blunt__youre-beautiful",
+			"jason-mraz__im-yours"
+		]);
 	});
 });

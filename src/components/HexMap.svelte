@@ -258,6 +258,18 @@
 		scene.songs.only === null ? null : new Set(scene.songs.only)
 	);
 
+	// scene.songs.beckon: pulses until it's first played
+	// on this slide.
+	const beckon = $derived(scene.songs.beckon);
+	let beckonPlayed = $state(false);
+	$effect(() => {
+		void beckon;
+		beckonPlayed = false;
+	});
+	$effect(() => {
+		if (beckon && playingSongKey === beckon.songKey) beckonPlayed = true;
+	});
+
 	// scene.songs.cycle: the sky's named songs, spotlit one after another.
 	const CYCLE_START_MS = 1500;
 	const CYCLE_BEAT_MS = 3000;
@@ -266,6 +278,24 @@
 	const CYCLE_FADE_OUT_MS = 6500;
 	let cycleIndex = 0;
 	let cycleSongKey = $state<string | null>(null);
+	// The main map, to see where a song's dot is.
+	let mainScatter = $state<ReturnType<typeof EmbeddingScatter>>();
+	// How far a cycled song's dot keeps from the page's [data-sky-clear]
+	// elements (e.g. the title), so its label isn't under them either.
+	const CYCLE_CLEARANCE_PX = 24;
+	const behindSkyClear = (songKey: string): boolean => {
+		const point = mainScatter?.songViewportPoint(songKey);
+		if (!point) return false;
+		return [...document.querySelectorAll("[data-sky-clear]")].some((el) => {
+			const box = el.getBoundingClientRect();
+			return (
+				point.x > box.left - CYCLE_CLEARANCE_PX &&
+				point.x < box.right + CYCLE_CLEARANCE_PX &&
+				point.y > box.top - CYCLE_CLEARANCE_PX &&
+				point.y < box.bottom + CYCLE_CLEARANCE_PX
+			);
+		});
+	};
 	const cycling = $derived(scene.songs.cycle);
 	$effect(() => {
 		if (!cycling || !songs) {
@@ -277,8 +307,15 @@
 			table.indexOf.has(songKey)
 		);
 		if (cycleSongs.length === 0) return;
+		// The next song in turn whose dot isn't behind text, if any is clear.
 		const next = () => {
-			cycleSongKey = cycleSongs[cycleIndex++ % cycleSongs.length];
+			for (let tries = 0; tries < cycleSongs.length; tries++) {
+				const songKey = cycleSongs[cycleIndex++ % cycleSongs.length];
+				if (!behindSkyClear(songKey)) {
+					cycleSongKey = songKey;
+					return;
+				}
+			}
 		};
 		let interval = 0;
 		const start = setTimeout(() => {
@@ -535,7 +572,7 @@
 			? devLayout
 			: scene.layout.name
 	);
-	// Not on other layouts (e.g. slide 0's lone star) or on an immovable map.
+	// Not on other layouts (e.g. slide 1's lone star) or on an immovable map.
 	const insetShown = $derived(
 		viewTransform.k >= INSET_MIN_ZOOM && layoutName === "umap" && movable
 	);
@@ -618,6 +655,7 @@
 	{#if songs && umapResult && mainResult && songs.count > 0}
 		<div class="fade-wrap" in:fade={{ duration: 500 }}>
 			<EmbeddingScatter
+				bind:this={mainScatter}
 				{songs}
 				layout={mainResult}
 				songByKey={NO_SONGS}
@@ -639,6 +677,7 @@
 				{playingClipProgressFraction}
 				movable={explorable}
 				{hoverable}
+				songTooltips={scene.interaction.hoverable}
 				clickable={!playerHidden}
 				showLabels={labelsVisible && !rotateLabels}
 				showRotatingLabels={labelsVisible && rotateLabels}
@@ -702,6 +741,7 @@
 				onSongHover={onSongHover ?? null}
 				mergedTitleClusterName={explorable ? exploredClusterName : null}
 				restingOutlineAlpha={explorable ? EXPLORE_RESTING_OUTLINE_ALPHA : 1}
+				beckonSongKey={beckon && !beckonPlayed ? beckon.songKey : null}
 				onMergedTitleAnchor={onExploredTitleAnchor ?? null}
 				{pinCanvas}
 			/>

@@ -13,17 +13,17 @@ import {
 	PHONE_STAR_RADIUS,
 	STAR_RADIUS
 } from "./timeline.js";
-import type { Layout } from "./types.js";
+import type { Layout, LayoutFrame } from "./types.js";
 
 export type SkyParams = Record<string, never>;
 
 // Stars run this far past the frame on every side, so zooming out from the
 // opening song never shows where they end.
 const SKY_BLEED = 0.15;
-// The opening song, which slide 0 zooms in on: centered across, so the sky
-// reaches as far either way, and low, below the text, videos and title card.
+// The opening song, which slide 1 zooms in on: centered across, so the sky
+// reaches as far either way, and low, below the text, videos and title card
+// (on a phone, in the bottom band, above the corner's controls).
 const OPENING_SPOT: [number, number] = [0.5, 0.17];
-const TALL_OPENING_SPOT: [number, number] = [0.5, 0.09];
 // A few brightness levels (few, so dots still batch), faint to full.
 const STAR_FILLS = [0.4, 0.6, 0.8, 1].map(
 	(level) =>
@@ -39,28 +39,76 @@ const COLUMN_GAP = 40;
 const MIN_SIDE_BAND = 60;
 // Kept off the frame's very edge, 0–1.
 const EDGE = 0.03;
+// A phone's band of named songs, as tall as this share of the frame.
+const PHONE_BAND_HEIGHT = 0.09;
+
+// The page's fixed controls over the sky, in px from the frame's edges, kept
+// clear of named songs' dots and labels (which run right of their dots):
+// the previous/next tabs (Tap.svelte: 40px wide, 56px tall, centered on the
+// height) and, bottom right, the mute toggle with the sound note above it
+// (IntroHints.svelte).
+const TAB_CLEARANCE = { left: 64, right: 200, halfHeight: 60 };
+const CORNER_CLEARANCE = { width: 240, height: 108 };
+// Tries at a spot clear of them before keeping the last.
+const SPOT_TRIES = 16;
 
 type Band = { x0: number; x1: number; y0: number; y1: number };
 
 // Where named songs go, 0–1 across the frame, y up: down both sides of the
-// text column, or, without room there, along the bottom below it.
-const namedSongBands = (frameWidth: number): Band[] => {
-	const columnEdge =
-		0.5 + (TEXT_COLUMN_WIDTH / 2 + COLUMN_GAP) / Math.max(frameWidth, 1);
-	const sideWidth = (1 - EDGE - columnEdge) * frameWidth;
+// text column, or, without room there, along the bottom below it, above the
+// corner's controls.
+const namedSongBands = (frame: LayoutFrame): Band[] => {
+	const width = Math.max(frame.width, 1);
+	const columnEdge = 0.5 + (TEXT_COLUMN_WIDTH / 2 + COLUMN_GAP) / width;
+	const sideWidth = (1 - EDGE - columnEdge) * width;
 	if (sideWidth >= MIN_SIDE_BAND) {
 		return [
 			{ x0: EDGE, x1: 1 - columnEdge, y0: 0.06, y1: 0.94 },
 			{ x0: columnEdge, x1: 1 - EDGE, y0: 0.06, y1: 0.94 }
 		];
 	}
-	return [{ x0: 0.08, x1: 0.92, y0: 0.04, y1: 0.14 }];
+	const y0 = CORNER_CLEARANCE.height / Math.max(frame.height, 1);
+	return [{ x0: 0.08, x1: 0.92, y0, y1: y0 + PHONE_BAND_HEIGHT }];
 };
 
-const spotIn = (bands: Band[], songKey: string): [number, number] => {
+// Whether a spot (0–1, y up) is under the tabs or the corner's controls.
+const underControls = ([x, y]: [number, number], frame: LayoutFrame) => {
+	const px = x * frame.width;
+	const fromBottom = y * frame.height;
+	const fromMiddle = Math.abs(fromBottom - frame.height / 2);
+	const byTabs =
+		fromMiddle < TAB_CLEARANCE.halfHeight &&
+		(px < TAB_CLEARANCE.left || px > frame.width - TAB_CLEARANCE.right);
+	const byCorner =
+		px > frame.width - CORNER_CLEARANCE.width &&
+		fromBottom < CORNER_CLEARANCE.height;
+	return byTabs || byCorner;
+};
+
+const spotIn = (
+	bands: Band[],
+	songKey: string,
+	frame: LayoutFrame
+): [number, number] => {
+	let spot = bandSpot(bands, songKey, 0);
+	for (let attempt = 1; attempt < SPOT_TRIES; attempt++) {
+		if (!underControls(spot, frame)) break;
+		spot = bandSpot(bands, songKey, attempt);
+	}
+	return spot;
+};
+
+// A song's spot in the bands, 0–1, y up; a later attempt draws another
+// (the first is the same as ever, so songs clear of everything don't move).
+const bandSpot = (
+	bands: Band[],
+	songKey: string,
+	attempt: number
+): [number, number] => {
+	const salt = attempt === 0 ? "" : `-${attempt}`;
 	const areas = bands.map(({ x0, x1, y0, y1 }) => (x1 - x0) * (y1 - y0));
 	const total = areas.reduce((sum, area) => sum + area, 0);
-	let pick = hashUnit(songKey, "sky-band") * total;
+	let pick = hashUnit(songKey, `sky-band${salt}`) * total;
 	let band = bands[bands.length - 1];
 	for (let index = 0; index < bands.length; index++) {
 		if (pick < areas[index]) {
@@ -70,8 +118,8 @@ const spotIn = (bands: Band[], songKey: string): [number, number] => {
 		pick -= areas[index];
 	}
 	return [
-		band.x0 + hashUnit(songKey, "sky-named-x") * (band.x1 - band.x0),
-		band.y0 + hashUnit(songKey, "sky-named-y") * (band.y1 - band.y0)
+		band.x0 + hashUnit(songKey, `sky-named-x${salt}`) * (band.x1 - band.x0),
+		band.y0 + hashUnit(songKey, `sky-named-y${salt}`) * (band.y1 - band.y0)
 	];
 };
 
@@ -79,7 +127,7 @@ export const skyLayout: Layout<SkyParams> = {
 	name: "sky",
 	framed: true,
 	compute: ({ songs, frame }) => {
-		const bands = namedSongBands(frame.width);
+		const bands = namedSongBands(frame);
 		const x = new Float32Array(songs.count);
 		const y = new Float32Array(songs.count);
 		const fill: (string | null)[] = new Array(songs.count).fill(null);
@@ -87,11 +135,13 @@ export const skyLayout: Layout<SkyParams> = {
 			const songKey = songs.keys[index];
 			if (songKey === SKY_OPENING_SONG) {
 				[x[index], y[index]] =
-					bands.length > 1 ? OPENING_SPOT : TALL_OPENING_SPOT;
+					bands.length > 1
+						? OPENING_SPOT
+						: [0.5, (bands[0].y0 + bands[0].y1) / 2];
 				continue;
 			}
 			if (SKY_PINNED_SONGS.has(songKey)) {
-				[x[index], y[index]] = spotIn(bands, songKey);
+				[x[index], y[index]] = spotIn(bands, songKey, frame);
 				continue;
 			}
 			const span = 1 + SKY_BLEED * 2;

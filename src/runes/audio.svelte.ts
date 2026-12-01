@@ -1,7 +1,8 @@
 import { untrack } from "svelte";
 
+// Starts muted; leaving the title slide (Index's onTap) turns sound on.
 export const audio = $state({
-	muted: false,
+	muted: true,
 	stops: 0,
 	clipProgressFraction: 0
 });

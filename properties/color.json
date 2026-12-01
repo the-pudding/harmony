@@ -53,6 +53,22 @@
 		},
 		"yellow": {
 			"value": "oklch(0.8897 0.1781 108.83)"
+		},
+		"accent-1": {
+			"value": "#d4d4d8",
+			"comment": "Gray (accent-1) to purple (accent-5): also section 3's effective-progression bands, \u22481 to 6+"
+		},
+		"accent-2": {
+			"value": "#bcb9e4"
+		},
+		"accent-3": {
+			"value": "#a89cee"
+		},
+		"accent-4": {
+			"value": "#977ef4"
+		},
+		"accent-5": {
+			"value": "#8b5cf6"
 		}
 	}
 }

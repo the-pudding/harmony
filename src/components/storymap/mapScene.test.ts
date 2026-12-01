@@ -119,7 +119,7 @@ describe("parseMapScene on the real copy", () => {
 			layout: { name: "sky" },
 			frame: "full",
 			songs: { ...DEFAULT_MAP_SCENE.songs, cycle: true },
-			interaction: { movable: false, hoverable: true, tooltip: "label" }
+			interaction: { movable: false, hoverable: false, tooltip: "label" }
 		});
 		const focused = mapBlocks.find((map) => map.focusCluster);
 		expect(parseMapScene(focused)!.camera).toEqual({
@@ -129,10 +129,12 @@ describe("parseMapScene on the real copy", () => {
 	});
 
 	it("parses the intro's story-map blocks", () => {
-		expect(sceneBlocks.length).toBeGreaterThanOrEqual(5);
-		const [dot, sky, dimmed, follow, lit] = sceneBlocks.map(
+		expect(sceneBlocks.length).toBeGreaterThanOrEqual(6);
+		// The landing slide opens the story (spot-checked above).
+		const [landing, dot, sky, dimmed, follow, lit] = sceneBlocks.map(
 			(map) => parseMapScene(map)!
 		);
+		expect(landing.songs.cycle).toBe(true);
 		expect(dot).toMatchObject({
 			layout: { name: "sky" },
 			frame: "full",

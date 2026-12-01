@@ -224,6 +224,9 @@ export type EmbeddingScatterProps = {
 	pixelRatio?: number | null;
 	// Hex mode: a simpler song tooltip (see HexSongTooltip).
 	simpleSongTooltip?: boolean;
+	// False keeps hovering (for playable songs' clicks and cursor) but shows
+	// no song tooltip.
+	songTooltips?: boolean;
 	// "basic" shows only title, year and artist.
 	tooltipDetail?: "full" | "basic" | "label";
 	// Hex mode: whether a region, by name, has playable songs; its tooltip
@@ -233,6 +236,8 @@ export type EmbeddingScatterProps = {
 	// Hex mode: how strongly cluster outlines draw at rest (1: full), all
 	// but the hovered title's, the selected cluster's and the playing song's.
 	restingOutlineAlpha?: number;
+	// A song pulsing to ask for a click (null: none).
+	beckonSongKey?: string | null;
 	// Hex mode, at dot zoom: called to open or close a song's full chords
 	// when a song that isn't outlined is clicked (right after its cluster
 	// goes to onClusterClick), or when an outlined song's label is clicked.

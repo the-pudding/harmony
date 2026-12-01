@@ -8,10 +8,9 @@ export type VideoCue = {
 	startSeconds: number;
 };
 
-const EXAMPLES_SECONDS = 33.218;
-
-// PLACEHOLDER timings: spread evenly, not the real start of each song.
-const examples = (
+// The songs Axis of Awesome's four-chord medley names, in order (artist,
+// title, and its key in our data, or null when it isn't in it).
+const AXIS_MEDLEY = (
 	[
 		["Journey", "Don't Stop Believing", "journey__dont-stop-believin"],
 		["James Blunt", "You're Beautiful", "james-blunt__youre-beautiful"],
@@ -68,17 +67,46 @@ const examples = (
 		["Axis Of Awesome", "Birdplane", null],
 		["Missy Higgins", "Scar", null]
 	] as const
-).map(
-	([artist, song, songKey], i): VideoCue => ({
-		artist,
-		song,
-		songKey,
-		startSeconds: (i * EXAMPLES_SECONDS) / 38
-	})
+).map(([artist, song, songKey]) => ({ artist, song, songKey }));
+
+// The medley's songs that are in our data: Axis of Awesome's "examples".
+export const AXIS_EXAMPLE_SONG_KEYS: readonly string[] = AXIS_MEDLEY.flatMap(
+	({ songKey }) => (songKey === null ? [] : [songKey])
 );
+
+// A medley song by its key, or by title when it isn't in our data.
+const medleySong = (keyOrTitle: string) => {
+	const song = AXIS_MEDLEY.find(
+		({ songKey, song }) => songKey === keyOrTitle || song === keyOrTitle
+	);
+	if (!song) throw new Error(`not in the medley: ${keyOrTitle}`);
+	return song;
+};
+
+// The "examples" clip plays four of the medley's songs; each starts where its
+// first caption does (static/assets/video/examples.vtt).
+const examples: VideoCue[] = [
+	{ ...medleySong("journey__dont-stop-believin"), startSeconds: 0.298 },
+	{ ...medleySong("james-blunt__youre-beautiful"), startSeconds: 8.529 },
+	// Alphaville's, not in our data: nothing on the map lights up for it.
+	{ ...medleySong("Forever Young"), startSeconds: 16.675 },
+	{ ...medleySong("jason-mraz__im-yours"), startSeconds: 24.513 }
+];
 
 // Keyed by the stage's `videoId`.
 export const videoCues: Record<string, VideoCue[]> = { examples };
+
+// Every song a video stands for, by its `videoId`, which a later slide can
+// light (litVideoSongs): the examples clip plays four of Axis of Awesome's
+// examples but stands for all of them, its own four first.
+export const videoSongKeys: Record<string, readonly string[]> = {
+	examples: [
+		...new Set([
+			...examples.flatMap(({ songKey }) => (songKey === null ? [] : [songKey])),
+			...AXIS_EXAMPLE_SONG_KEYS
+		])
+	]
+};
 
 // Index of the last cue started at `seconds` (the first before any starts),
 // or -1. `cues` must be sorted by `startSeconds`.

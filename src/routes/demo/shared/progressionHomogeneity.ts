@@ -1,4 +1,4 @@
-import { interpolateHcl, rgb } from "d3";
+import variables from "$data/variables.json";
 import type { SongProgressionCount } from "../define-chord-progression/compute-coverage-of-all-songs/index.js";
 
 export type ProgressionShare = {
@@ -25,9 +25,6 @@ export type HomogeneityBand = {
 	upperBound: number;
 };
 
-const SIMPLE_COLOR = "#d4d4d8";
-const COMPLEX_COLOR = "#8b5cf6";
-
 const BAND_DEFINITIONS: readonly Omit<HomogeneityBand, "color">[] = [
 	{ id: "single", label: "≈1 progression", shortLabel: "≈1", upperBound: 1.5 },
 	{ id: "pair", label: "≈2 progressions", shortLabel: "≈2", upperBound: 2.5 },
@@ -41,13 +38,19 @@ const BAND_DEFINITIONS: readonly Omit<HomogeneityBand, "color">[] = [
 	}
 ];
 
-const interpolateSimpleToComplex = interpolateHcl(SIMPLE_COLOR, COMPLEX_COLOR);
+// Gray to purple, one per band, from the design tokens (properties/color.json,
+// also --color-accent-* in variables.css): an HCL ramp from #d4d4d8 to
+// #8b5cf6.
+const BAND_COLORS: Record<HomogeneityBandId, string> = {
+	single: variables.color["accent-1"],
+	pair: variables.color["accent-2"],
+	trio: variables.color["accent-3"],
+	several: variables.color["accent-4"],
+	many: variables.color["accent-5"]
+};
 
 export const HOMOGENEITY_BANDS: readonly HomogeneityBand[] = BAND_DEFINITIONS.map(
-	(band, index) => ({
-		...band,
-		color: rgb(interpolateSimpleToComplex(index / (BAND_DEFINITIONS.length - 1))).formatHex()
-	})
+	(band) => ({ ...band, color: BAND_COLORS[band.id] })
 );
 
 export const MOST_HOMOGENEOUS_BAND = HOMOGENEITY_BANDS[0];

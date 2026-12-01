@@ -31,7 +31,7 @@
 	import { chordify } from "$utils/chordify";
 	import { onMount, setContext } from "svelte";
 	import { storyMedia } from "$runes/storyMedia.svelte";
-	import { videoCues } from "$data/videoCues";
+	import { videoCues, videoSongKeys } from "$data/videoCues";
 	import { createExplore } from "$runes/explore.svelte";
 	import { sameClusterName } from "$data/clusterName";
 	import { spanStyle } from "$routes/demo/record/timelineStyles";
@@ -40,10 +40,6 @@
 	import { stageMap } from "$runes/stageMap.svelte";
 	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (1/4): see src/utils/slideParam.js. Delete this import.
 	import { readSlideParam, writeSlideParam } from "$utils/slideParam";
-	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (muted 1/3): ?muted=true|false URL
-	// persistence. See src/utils/mutedParam.js for removal instructions. Delete
-	// this import.
-	import { readMutedParam, writeMutedParam } from "$utils/mutedParam";
 	import mutedSvg from "$svg/muted.svg";
 	import unmutedSvg from "$svg/unmuted.svg";
 
@@ -82,11 +78,6 @@
 	onMount(() => {
 		if (slideI !== 0) textRemount = true;
 	});
-	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (muted 2/3): delete these two lines.
-	const initialMuted = readMutedParam();
-	if (initialMuted !== undefined) audio.muted = initialMuted;
-	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (muted 3/3): delete the next line entirely.
-	$effect(() => writeMutedParam(audio.muted));
 	let { text, stage, overlay, map } = $derived(allSlides[slideI]);
 	let { component: stageComponentName, ...stageProps } = $derived(stage ?? {});
 	let { component: overlayComponentName, ...overlayProps } = $derived(
@@ -161,9 +152,29 @@
 	);
 	const songKeysOf = (cues) =>
 		cues.flatMap(({ songKey }) => (songKey === null ? [] : [songKey]));
+	// litVideoSongs: every song the video stands for, its own (lit already
+	// as it played) at once, then the rest one after another.
+	const LIT_STAGGER_DELAY_MS = 400;
+	const LIT_STAGGER_MS = 120;
+	let litVideo = $derived(mapScene?.media.litVideoSongs ?? null);
+	let litVideoShown = $state(0);
+	$effect(() => {
+		if (!litVideo) return;
+		const total = (videoSongKeys[litVideo] ?? []).length;
+		litVideoShown = songKeysOf(videoCues[litVideo] ?? []).length;
+		let timer;
+		const step = () => {
+			if (litVideoShown >= total) return;
+			litVideoShown++;
+			timer = setTimeout(step, LIT_STAGGER_MS);
+		};
+		timer = setTimeout(step, LIT_STAGGER_DELAY_MS);
+		return () => clearTimeout(timer);
+	});
 	let litSongKeys = $derived.by(() => {
-		const litVideo = mapScene?.media.litVideoSongs;
-		if (litVideo) return songKeysOf(videoCues[litVideo] ?? []);
+		if (litVideo) {
+			return (videoSongKeys[litVideo] ?? []).slice(0, litVideoShown);
+		}
 		if (!followedCues || storyMedia.cueIndex <= 0) return [];
 		return songKeysOf(followedCues.slice(0, storyMedia.cueIndex));
 	});
@@ -405,13 +416,36 @@
 		// use the dispatch-time path: handlers like the mute toggle can swap
 		// out event.target before the click bubbles here
 		if (event.composedPath().some((el) => el.matches?.(INTERACTIVE))) return;
+		// the title slide has no arrows: a click anywhere enters the piece
+		if (slideI === 0) {
+			onTap("right");
+			return;
+		}
 		stopAllAudio();
 		// the map clears its own song on background clicks
 		if (articleEl?.contains(event.target)) explore.stopPlaying();
 	};
 
+	// An outgoing stage fades out over the incoming one, except the title
+	// card: the next slide's text pushes the stage down as it leaves, so a
+	// fade would show it sliding. Checked on the leaving node itself, since
+	// the slide has already changed by now.
+	const leaveStage = (node) =>
+		node.querySelector(".landing-root")
+			? { duration: 0 }
+			: fade(node, { duration: 250 });
+
+	// A click anywhere on the title slide enters the piece, so it all looks
+	// clickable.
+	$effect(() => {
+		document.body.classList.toggle("click-anywhere", slideI === 0);
+		return () => document.body.classList.remove("click-anywhere");
+	});
+
 	const onTap = (dir) => {
 		if (dir === "right" && slideI < allSlides.length - 1) {
+			// entering the piece from the title slide turns the sound on
+			if (slideI === 0) audio.muted = false;
 			goToSlide(slideI + 1);
 		} else if (dir === "left" && slideI > 0) {
 			goToSlide(slideI - 1);
@@ -423,15 +457,13 @@
 	ontap={onTap}
 	size="64px"
 	showArrows
-	disable={explore.chordsSongKey
+	disable={explore.chordsSongKey || slideI === 0
 		? ["left", "right"]
-		: [
-				...(slideI === 0 ? ["left"] : []),
-				...(slideI === allSlides.length - 1 ? ["right"] : [])
-			]}
+		: slideI === allSlides.length - 1
+			? ["right"]
+			: []}
 	arrowStroke="#fff"
 	notch
-	pan={slideI === 0}
 	enableKeyboard={true}
 />
 
@@ -556,11 +588,7 @@
 			bind:clientHeight={clusterFrameHeight}
 		>
 			{#key StageComponent}
-				<div
-					class="stage-slot"
-					class:awaiting-map={stageWaits}
-					out:fade={{ duration: 250 }}
-				>
+				<div class="stage-slot" class:awaiting-map={stageWaits} out:leaveStage>
 					{#if StageComponent}
 						<!-- a fresh <video>/<track> per video, or the old track's cues linger -->
 						{#key stageProps.videoId}
@@ -638,14 +666,17 @@
 
 <IntroHints {slideI} />
 
-<button
-	class="mute-toggle"
-	aria-label="Mute"
-	aria-pressed={audio.muted}
-	onclick={() => (audio.muted = !audio.muted)}
->
-	{@html audio.muted ? mutedSvg : unmutedSvg}
-</button>
+<!-- not on the title slide: entering the piece turns the sound on -->
+{#if slideI !== 0}
+	<button
+		class="mute-toggle"
+		aria-label="Mute"
+		aria-pressed={audio.muted}
+		onclick={() => (audio.muted = !audio.muted)}
+	>
+		{@html audio.muted ? mutedSvg : unmutedSvg}
+	</button>
+{/if}
 
 <style>
 	.map-layer {
@@ -849,6 +880,34 @@
 	.text :global(span.small) {
 		font-size: var(--12px);
 		opacity: 0.75;
+	}
+
+	:global(body.click-anywhere),
+	:global(body.click-anywhere *) {
+		cursor: pointer !important;
+	}
+
+	/* A keyboard arrow key, inline in the copy (copy.ts's arrowKey) */
+	/* centered on the line's capitals: middle sits on the x-height, a
+	   touch low */
+	.text :global(span.key) {
+		position: relative;
+		top: -1px;
+		display: inline-flex;
+		vertical-align: middle;
+		padding: 3px;
+		border-radius: 2px;
+		background: #fff;
+	}
+
+	.text :global(span.key svg) {
+		width: 0.625rem;
+		height: 0.625rem;
+		fill: none;
+		stroke: #222;
+		stroke-width: 5px;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 
 	/* A playable song's dot on the map, inline in the copy: a white ring

@@ -28,6 +28,11 @@
 	--color-green: oklch(0.6506 0.0971 191.52);
 	--color-red: oklch(0.677 0.2117 30.54);
 	--color-yellow: oklch(0.8897 0.1781 108.83);
+	--color-accent-1: #d4d4d8; /** Gray (accent-1) to purple (accent-5): also section 3's effective-progression bands, ≈1 to 6+ */
+	--color-accent-2: #bcb9e4;
+	--color-accent-3: #a89cee;
+	--color-accent-4: #977ef4;
+	--color-accent-5: #8b5cf6;
 	--12px: 0.75rem;
 	--14px: 0.875rem;
 	--16px: 1rem;

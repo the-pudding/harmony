@@ -227,6 +227,7 @@
 		onUserMove = null,
 		pixelRatio: pixelRatioOverride = null,
 		simpleSongTooltip = false,
+		songTooltips = true,
 		tooltipDetail = "full",
 		hexHasPlayableSongs = null,
 		onSongChordsToggle = null,
@@ -236,6 +237,7 @@
 		onSongHover = null,
 		mergedTitleClusterName = null,
 		restingOutlineAlpha = 1,
+		beckonSongKey = null,
 		onMergedTitleAnchor = null,
 		pinCanvas = null
 	}: Props = $props();
@@ -834,6 +836,8 @@
 	);
 	let perfEl = $state<HTMLPreElement | null>(null);
 	let rotatingLabelsEl = $state<HTMLDivElement | null>(null);
+	// The beckoning song's pulse, moved onto its dot in draw().
+	let beckonEl = $state<HTMLDivElement | null>(null);
 	let drawnDots = 0;
 
 	// Each marked song's resting radius and placed label offset, from the
@@ -891,6 +895,14 @@
 		}
 		if (hexOpacity >= 1) drawGuides(scene, guides, frame, "over");
 		context.globalAlpha = 1;
+		if (beckonEl) {
+			const mark = beckonSongKey ? mapMarkOf(beckonSongKey)?.now : null;
+			beckonEl.style.visibility = mark ? "visible" : "hidden";
+			if (mark) {
+				beckonEl.style.transform = `translate(${mark.x}px, ${mark.y}px)`;
+				beckonEl.style.setProperty("--dot-radius", `${mark.r}px`);
+			}
+		}
 		const labelsOpacity =
 			hexLabelFade.current === 1 ? "" : String(hexLabelFade.current);
 		if (rotatingLabelsEl && rotatingLabelsEl.style.opacity !== labelsOpacity) {
@@ -1246,6 +1258,15 @@
 		const index = songs.indexOf.get(songKey);
 		if (!isDrawnIndex(index) || !(transition.alpha[index] > 0)) return null;
 		return toScreen({ nx: transition.x[index], ny: transition.y[index] });
+	};
+
+	// Where a song's dot is drawn, in viewport px (e.g. to keep a spotlight
+	// off text over the map), or null if it isn't drawn.
+	export const songViewportPoint = (songKey: string): Point2D | null => {
+		const point = songScreen(songKey);
+		if (!point || !canvasEl) return null;
+		const { left, top } = canvasEl.getBoundingClientRect();
+		return { x: left + point.x, y: top + point.y };
 	};
 
 	// The outlinedSongKeys song whose marker is under the anchor, give or
@@ -1703,7 +1724,8 @@
 	});
 
 	const tooltipVisible = $derived(
-		delayedTooltip.tooltipSongKey !== null &&
+		songTooltips &&
+			delayedTooltip.tooltipSongKey !== null &&
 			isDrawn(delayedTooltip.tooltipSongKey)
 	);
 </script>
@@ -1774,6 +1796,13 @@
 			: null}
 	/>
 
+	{#if beckonSongKey}
+		<!-- placed on the song's dot in draw(); a ring pulses out from it -->
+		<div class="beckon" bind:this={beckonEl} aria-hidden="true">
+			<span class="beckon-ring"></span>
+		</div>
+	{/if}
+
 	<!-- faded with the hex labels in draw() -->
 	<div class="rotating-labels" bind:this={rotatingLabelsEl}>
 		<RotatingLabels
@@ -1827,6 +1856,46 @@
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
+	}
+
+	/* At the dot's center (translated there in draw()), --dot-radius wide. */
+	.beckon {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 0;
+		height: 0;
+		pointer-events: none;
+		visibility: hidden;
+	}
+
+	.beckon-ring {
+		position: absolute;
+		left: calc(-1 * var(--dot-radius, 8px));
+		top: calc(-1 * var(--dot-radius, 8px));
+		width: calc(2 * var(--dot-radius, 8px));
+		height: calc(2 * var(--dot-radius, 8px));
+		border: 2px solid #fff;
+		border-radius: 50%;
+		animation: beckon-pulse 1.8s ease-out infinite;
+	}
+
+	@keyframes beckon-pulse {
+		0% {
+			transform: scale(1);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(3);
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.beckon-ring {
+			animation: none;
+			opacity: 0.6;
+		}
 	}
 
 	canvas {

@@ -3,7 +3,7 @@
 // side of the text column, never behind the text, videos or title card.
 import { featuredSongKeys } from "./featuredClusters.js";
 import { signatureSongs } from "./signatureSongs.js";
-import { videoCues } from "./videoCues.js";
+import { videoSongKeys } from "./videoCues.js";
 
 // Slide 0's lone star, which the map zooms out from.
 export const SKY_OPENING_SONG = "journey__dont-stop-believin";
@@ -52,10 +52,9 @@ export const SKY_EXAMPLE_SONGS = [
 	])
 ];
 
-// Songs the videos show (and slide 0's lone star), lit while they play.
-const VIDEO_SONGS = Object.values(videoCues).flatMap((cues) =>
-	cues.flatMap(({ songKey }) => (songKey === null ? [] : [songKey]))
-);
+// Songs the videos show or stand for (and slide 1's lone star), lit while
+// they play and after.
+const VIDEO_SONGS = Object.values(videoSongKeys).flat();
 
 // Every song placed around the edge and held in place.
 export const SKY_PINNED_SONGS: ReadonlySet<string> = new Set([

@@ -26,8 +26,7 @@ export type MapScene = {
 	// Only these clusters (by name) keep their color; the rest go gray.
 	// Null colors every cluster.
 	colorClusters: readonly string[] | null;
-	camera:
-		// Zoomed out, resting as fit says (see mapFitTransform).
+	camera: // Zoomed out, resting as fit says (see mapFitTransform).
 		// hold keeps the previous slide's resting view exactly.
 		| { kind: "home"; fit: MapFit; hold: boolean }
 		// Unscripted: the view stays wherever it is.
@@ -59,6 +58,8 @@ export type MapScene = {
 		} | null;
 		// Spotlights the sky's named songs in turn (SKY_CYCLE_SONGS).
 		cycle: boolean;
+		// A song pulsing until it's played.
+		beckon: { songKey: string } | null;
 	};
 	// Video ids.
 	media: { followVideo: string | null; litVideoSongs: string | null };
@@ -98,7 +99,8 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 		playable: [],
 		dimmed: false,
 		emphasized: null,
-		cycle: false
+		cycle: false,
+		beckon: null
 	},
 	media: { followVideo: null, litVideoSongs: null },
 	labels: { hidden: false, only: null, rotate: false },
@@ -122,7 +124,8 @@ export const STAGE_SCENE: MapScene = {
 		playable: [],
 		dimmed: false,
 		emphasized: null,
-		cycle: false
+		cycle: false,
+		beckon: null
 	},
 	media: { followVideo: null, litVideoSongs: null },
 	labels: { hidden: true, only: null, rotate: false },
@@ -150,6 +153,7 @@ const KNOWN_KEYS = new Set<string>([
 	"emphasizeColor",
 	"emphasizeGrayColor",
 	"cycleSongs",
+	"beckonSong",
 	"followVideo",
 	"litVideoSongs",
 	"hideLabels",
@@ -244,6 +248,7 @@ export const parseMapScene = (
 						hold: parseBoolean(copyMap.holdView) ?? false
 					};
 
+	const beckonSongKey = parseText(copyMap.beckonSong);
 	const emphasizedSongKeys = parseList(copyMap.emphasizeSongs);
 	const emphasizedProgressions = parseList(copyMap.emphasizeProgressions);
 
@@ -268,7 +273,8 @@ export const parseMapScene = (
 							color: parseText(copyMap.emphasizeColor) ?? null,
 							grayColor: parseText(copyMap.emphasizeGrayColor) ?? null
 						},
-			cycle: parseBoolean(copyMap.cycleSongs) ?? false
+			cycle: parseBoolean(copyMap.cycleSongs) ?? false,
+			beckon: beckonSongKey ? { songKey: beckonSongKey } : null
 		},
 		media: {
 			followVideo: parseText(copyMap.followVideo) ?? null,

@@ -15,9 +15,6 @@
 //          `{#key textRemount}` block around the slide text (keep the
 //          `{#key text}` inside it); `onMount` may then be unused
 //
-// Also remove the sibling dev-only feature in src/utils/mutedParam.js (see its
-// header; its 3 spots in Index.svelte are labeled "muted").
-//
 // What it does: mirrors the current slide in the URL as ?slide=N so a reload
 // resumes on the same slide.
 // =============================================================================

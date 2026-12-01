@@ -26,7 +26,12 @@
 		"blue": "oklch(0.4759 0.2842 276.25)",
 		"green": "oklch(0.6506 0.0971 191.52)",
 		"red": "oklch(0.677 0.2117 30.54)",
-		"yellow": "oklch(0.8897 0.1781 108.83)"
+		"yellow": "oklch(0.8897 0.1781 108.83)",
+		"accent-1": "#d4d4d8",
+		"accent-2": "#bcb9e4",
+		"accent-3": "#a89cee",
+		"accent-4": "#977ef4",
+		"accent-5": "#8b5cf6"
 	},
 	"": {
 		"12px": "0.75rem",

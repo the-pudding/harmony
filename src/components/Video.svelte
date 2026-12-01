@@ -8,8 +8,11 @@
 	import { storyMedia } from "$runes/storyMedia.svelte";
 
 	// onStage: centered under the story text, leaving a band of map below it;
-	// its bottom edge is published for the map's frame.
-	let { videoId, caption, onStage = false } = $props();
+	// its bottom edge is published for the map's frame. autoplay (true, or
+	// "true" from the copy) starts it playing as soon as it's shown.
+	let { videoId, caption, onStage = false, autoplay = false } = $props();
+
+	const autoplays = $derived(autoplay === true || autoplay === "true");
 
 	const appState = getContext("state");
 
@@ -75,6 +78,13 @@
 	});
 
 	$effect(() => () => storyMedia.clearCue());
+
+	// Once per video shown. A browser may refuse to play before the reader
+	// has interacted; then it waits behind its play button as usual.
+	$effect(() => {
+		if (!autoplays || !videoEl) return;
+		videoEl.play().catch(() => {});
+	});
 
 	const positionCues = (track) => {
 		const apply = () => {

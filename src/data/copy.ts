@@ -64,6 +64,8 @@ export type CopyMap = {
 	// "true" on the sky: spotlights its big hits and the piece's example
 	// songs, one after another (see skySongs.ts).
 	cycleSongs?: string;
+	// A song (by key) to pulse until it's played, asking for a click.
+	beckonSong?: string;
 	// A video's id (see videoCues.ts): the map follows it as it plays.
 	followVideo?: string;
 	// A video's id whose songs start out already lit.
@@ -132,6 +134,10 @@ export type Copy = {
 	sections: CopySection[];
 };
 
+// A keyboard arrow key, for text that says the arrow keys step through.
+const arrowKey = (direction: "left" | "right") =>
+	`<span class=key role=img aria-label="${direction} arrow key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${direction === "left" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}"/></svg></span>`;
+
 const copy: Copy = {
 	meta: {
 		title: "Mapping every pop hit's chords",
@@ -142,11 +148,31 @@ const copy: Copy = {
 			title: "Intro",
 			slides: [
 				{
+					text: [],
+					map: {
+						visible: "true",
+						layout: "sky",
+						movable: "false",
+						hoverable: "false",
+						tooltip: "label",
+						cycleSongs: "true"
+					},
+					stage: {
+						component: "Landing",
+						hed: "Mapping every pop hit's chords",
+						byline:
+							"By <a href=https://pudding.cool/author/michelle-pera-mcghee/ target=_blank>Michelle Pera-McGhee</a> and <a href=https://pudding.cool/author/david-mora/ target=_blank>David Mora</a>"
+					}
+				},
+				{
 					text: [
 						{
 							type: "text",
-							value:
-								"This is one pop hit, represented with a dot. Click to hear a snippet."
+							value: "This is one pop hit, represented with a dot."
+						},
+						{
+							type: "text",
+							value: `<span class=small>Click the arrows to advance, or use the keyboard ${arrowKey("left")} ${arrowKey("right")}</span>`
 						}
 					],
 					map: {
@@ -155,6 +181,7 @@ const copy: Copy = {
 						focusSong: "journey__dont-stop-believin",
 						onlySongs: ["journey__dont-stop-believin"],
 						playableSongs: ["journey__dont-stop-believin"],
+						beckonSong: "journey__dont-stop-believin",
 						movable: "false",
 						hoverable: "false",
 						tooltip: "label"
@@ -181,7 +208,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"In 2009, the Australian comedy group \"Axis of Awesome\" performed a viral sketch showing that a surprising number of these pop songs - from Journey's \"Don't Stop Believin'\" to Beyoncé's \"If I Were A Boy\" - are built off of the same four chords."
+								'In 2009, the Australian comedy group "Axis of Awesome" performed a viral sketch showing that a surprising number of these pop songs - from Journey\'s "Don\'t Stop Believin\'" to Beyoncé\'s "If I Were A Boy" - are built off of the same four chords.'
 						}
 					],
 					map: {
@@ -194,7 +221,8 @@ const copy: Copy = {
 					},
 					stage: {
 						component: "Video",
-						videoId: "dead-simple"
+						videoId: "dead-simple",
+						autoplay: "true"
 					}
 				},
 				{
@@ -215,7 +243,8 @@ const copy: Copy = {
 					},
 					stage: {
 						component: "Video",
-						videoId: "examples"
+						videoId: "examples",
+						autoplay: "true"
 					}
 				},
 				{
@@ -223,7 +252,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Axis of Awesome helped cement 3 big beliefs about pop. Namely, that most pop songs are:"
+								"Axis of Awesome helped cement 3 big beliefs about pop. That songs are:"
 						},
 						{
 							type: "ol",
@@ -248,23 +277,6 @@ const copy: Copy = {
 						dimmed: "true",
 						movable: "false",
 						tooltip: "label"
-					}
-				},
-				{
-					text: [],
-					map: {
-						visible: "true",
-						layout: "sky",
-						movable: "false",
-						hoverable: "true",
-						tooltip: "label",
-						cycleSongs: "true"
-					},
-					stage: {
-						component: "Landing",
-						hed: "Mapping every pop hit's chords",
-						byline:
-							"By <a href=https://pudding.cool/author/michelle-pera-mcghee/ target=_blank>Michelle Pera-McGhee</a> and <a href=https://pudding.cool/author/david-mora/ target=_blank>David Mora</a>"
 					}
 				},
 				{
@@ -313,7 +325,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"\"Let It Be\", \"Don't Stop Believin'\", and \"Wagon Wheel\" all have different chords on paper."
+								'"Let It Be", "Don\'t Stop Believin\'", and "Wagon Wheel" all have different chords on paper.'
 						}
 					],
 					stage: {
@@ -527,7 +539,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"[Down here], we find the <strong class=progression>imagine</strong> cluster, with lots of songs that use <span class=chords>I-IV-I-IV</span>, like \"Imagine\" or \"Walk On The Wild Side.\""
+								'[Down here], we find the <strong class=progression>imagine</strong> cluster, with lots of songs that use <span class=chords>I-IV-I-IV</span>, like "Imagine" or "Walk On The Wild Side."'
 						}
 					],
 					map: {
@@ -613,7 +625,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Like in \"You're Still The One\" by Shania Twain, where it ends on the <span class=chord>V</span>. My ear, at least, is waiting for it to finally return home to the <span class=chord>I</span>."
+								'Like in "You\'re Still The One" by Shania Twain, where it ends on the <span class=chord>V</span>. My ear, at least, is waiting for it to finally return home to the <span class=chord>I</span>.'
 						},
 						{
 							type: "Video",
@@ -640,7 +652,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"These four chords (<i>the</i> \"four chords\") show up again and again on this map, just sometimes in a different order."
+								'These four chords (<i>the</i> "four chords") show up again and again on this map, just sometimes in a different order.'
 						}
 					],
 					map: {
@@ -658,7 +670,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Notice when \"Africa\" and \"If I Were A Boy\" enter in the <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>Axis of Awesome medley.</a> They start staggered from the other songs so that they line up properly."
+								'Notice when "Africa" and "If I Were A Boy" enter in the <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>Axis of Awesome medley.</a> They start staggered from the other songs so that they line up properly.'
 						}
 					],
 					map: {

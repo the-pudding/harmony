@@ -1,11 +1,15 @@
 <script>
+	import { MediaQuery } from "svelte/reactivity";
 	import Header from "$components/Header.svelte";
 
 	let { hed, byline } = $props();
+
+	const touch = new MediaQuery("(pointer: coarse)", false);
 </script>
 
 <div class="landing-root">
-	<div class="content frosted" style="--blur: 2px">
+	<!-- data-sky-clear: the sky's cycling spotlight keeps out from behind it -->
+	<div class="content frosted" style="--blur: 0.5px" data-sky-clear>
 		<div class="header">
 			<Header />
 		</div>
@@ -14,6 +18,14 @@
 			<h1>{@html hed}</h1>
 
 			<div class="byline">{@html byline}</div>
+
+			<!-- the slide has no arrows: a click anywhere (Index) enters the piece -->
+			<div class="cue">
+				<div class="continue">
+					{touch.current ? "Tap" : "Click"} anywhere to continue
+				</div>
+				<div class="sound">(There will be sound!)</div>
+			</div>
 		</div>
 	</div>
 </div>
@@ -45,7 +57,7 @@
 	}
 
 	.header :global(header) {
-		height: clamp(4rem, 22cqh, 10rem);
+		height: clamp(3.25rem, 15cqh, 7.25rem);
 	}
 
 	.header :global(.wordmark) {
@@ -64,12 +76,37 @@
 		font-weight: bold;
 		margin: 0 auto;
 		text-align: center;
-		font-size: clamp(1.5rem, min(7cqh, 9cqw), var(--48px, 48px));
+		font-size: clamp(2rem, min(10cqh, 11cqw), 4.5rem);
 		line-height: 1.1;
 	}
 
 	.byline {
 		text-align: center;
 		font-size: clamp(0.75rem, 3cqh, 1rem);
+	}
+
+	:global(.byline a) {
+		font-weight: bold;
+		color: var(--color-accent-2);
+		text-decoration-color: var(--color-accent-2);
+	}
+
+	.cue {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.25rem;
+		text-align: center;
+	}
+
+	.continue {
+		text-transform: uppercase;
+		font-weight: 700;
+		font-size: clamp(1rem, 2.75cqh, 0.875rem);
+	}
+
+	.sound {
+		color: var(--color-gray-300);
+		font-size: clamp(0.75rem, 3cqh, 0.875rem);
 	}
 </style>
