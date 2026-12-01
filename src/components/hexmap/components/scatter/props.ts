@@ -7,6 +7,7 @@ import type { LayoutResult } from "../../../storymap/layouts/types.js";
 import type { SongTable } from "../../../storymap/songTable.js";
 import type { RevealStages } from "../../../storymap/revealStages.js";
 import type { MapFrame } from "./types.js";
+import type { MapFit } from "./viewport.js";
 import type {
 	ClusterRegion,
 	ProgressionShare
@@ -102,10 +103,10 @@ export type EmbeddingScatterProps = {
 	// hex mode the cluster is scaled to almost fill its height and
 	// centered in it; otherwise the cluster focuses as usual.
 	focusFrame?: { top: number; height: number } | null;
-	// Shifts the resting view and focus targets down by this many screen
-	// pixels, e.g. to leave room for text over the top of the map.
-	// Unframed layouts only; framed ones use mapFrame.
-	offsetY?: number;
+	// How a boxed layout (the UMAP) rests when zoomed out: "whole" (the
+	// default) is all in view with a margin; "edge" fills out to near the
+	// canvas's edges, cropping its sides on a phone (see mapFitTransform).
+	mapFit?: MapFit;
 	// Rect framed layouts (layout.framed) fill; unframed layouts ignore it.
 	mapFrame?: MapFrame;
 	// Optional blanket emphasis set (used by /story to highlight a whole

@@ -27,7 +27,13 @@ export type CopyMap = {
 	// Zoom in on this cluster (by name), or on this one song (by key).
 	focusCluster?: string;
 	focusSong?: string;
-	centered?: string;
+	// How the map rests zoomed out (no focusCluster or focusSong): "edge"
+	// (the default) fills out to near the screen's edges and never gets
+	// narrower than a small tablet, so a phone crops its sides; "whole"
+	// keeps all of it in view below the text with a wide margin, even on a
+	// phone, for slides where every cluster and label has to be seen. Either way it's never
+	// wider than a small laptop's screen.
+	fit?: string;
 	// Everyone else fades out.
 	onlySongs?: CopyList;
 	// Drawn enlarged and labeled, but not playable.
@@ -459,6 +465,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
+						fit: "edge",
 						hoverable: "false",
 						movable: "false"
 					}
@@ -478,6 +485,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
+						fit: "edge",
 						hoverable: "false",
 						movable: "false"
 					}
@@ -546,6 +554,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
+						fit: "edge",
 						movable: "false",
 						hoverable: "false",
 						hideLabels: "true"
@@ -587,6 +596,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
+						fit: "edge",
 						movable: "false",
 						hoverable: "false",
 						hideLabels: "true"
@@ -650,7 +660,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						centered: "true",
+						fit: "whole",
 						movable: "false",
 						dots: "true",
 						emphasizeProgressions: FOUR_CHORDS_FAMILY,
@@ -668,7 +678,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						centered: "true",
+						fit: "whole",
 						movable: "false",
 						hoverable: "false",
 						colorClusters: FOUR_CHORDS_FAMILY,
@@ -700,7 +710,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						centered: "true",
+						fit: "whole",
 						movable: "false",
 						hoverable: "false",
 						colorClusters: FOUR_CHORDS_FAMILY,
@@ -942,7 +952,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						centered: "true"
+						fit: "whole"
 					}
 				},
 				{

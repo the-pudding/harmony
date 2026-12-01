@@ -65,6 +65,9 @@ export type LayoutResult = {
 	y: Float32Array;
 	// Placed inside the map's frame rather than across the whole plot.
 	framed: boolean;
+	// Placed inside the map box (see mapBox in viewport.ts), which caps the
+	// map's width and ratio, rather than across the whole plot.
+	boxed?: boolean;
 	// "hex" bins into hexes when zoomed out; "none" draws dots.
 	aggregate: "hex" | "none";
 	color: "star" | "region";

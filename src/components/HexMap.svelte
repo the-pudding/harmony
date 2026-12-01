@@ -155,9 +155,14 @@
 	const focusCluster = $derived(
 		scene.camera.kind === "cluster" ? scene.camera.name : undefined
 	);
-	const centered = $derived(
-		scene.camera.kind === "home" && scene.camera.centered
-	);
+	// How the zoomed-out map rests; a slide that isn't zoomed out leaves it
+	// as it was, so zooming out of a cluster on the explore slide (or after
+	// a focused slide) rests the same way.
+	let lastMapFit: "edge" | "whole" = "edge";
+	const mapFit = $derived.by(() => {
+		if (scene.camera.kind === "home") lastMapFit = scene.camera.fit;
+		return lastMapFit;
+	});
 	const movable = $derived(scene.interaction.movable);
 	// Stays clickable without hovering, or its songs couldn't be played.
 	const hoverable = $derived(
@@ -288,9 +293,6 @@
 
 	// A focused cluster isn't labeled.
 	const labelsVisible = $derived(!hideLabels && focusCluster === undefined);
-
-	// How far below center the map sits when not centered.
-	const UNCENTERED_OFFSET_Y = 280;
 
 	const NO_SONG_KEYS = new Set<string>();
 	const NO_SONGS = new Map();
@@ -666,9 +668,7 @@
 				accentFillColor={outsideHub?.color ?? null}
 				{focusFrame}
 				{mapFrame}
-				offsetY={centered || focusCluster !== undefined
-					? 0
-					: UNCENTERED_OFFSET_Y}
+				{mapFit}
 				{theme}
 				simpleSongTooltip
 				tooltipDetail={scene.interaction.tooltip}

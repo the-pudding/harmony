@@ -26,7 +26,7 @@ const legacyMapProps = (map: Record<string, any>) => {
 		hoverable: parseBoolean(map.hoverable),
 		hideLabels: parseBoolean(map.hideLabels),
 		rotateLabels: parseBoolean(map.rotateLabels),
-		centered: parseBoolean(map.centered),
+		fit: map.fit?.trim() || undefined,
 		hidePlayer: parseBoolean(map.hidePlayer),
 		highlightSongs: map.highlightSongs
 			? [map.highlightSongs]
@@ -48,7 +48,7 @@ const HEXMAP_DEFAULTS = {
 	hoverable: true,
 	hideLabels: false,
 	rotateLabels: false,
-	centered: false,
+	fit: "edge",
 	hidePlayer: false,
 	highlightSongs: []
 };
@@ -60,7 +60,7 @@ const propsFromScene = (scene: MapScene) => ({
 	hoverable: scene.interaction.hoverable,
 	hideLabels: scene.labels.hidden,
 	rotateLabels: scene.labels.rotate,
-	centered: scene.camera.kind === "home" && scene.camera.centered,
+	fit: scene.camera.kind === "home" ? scene.camera.fit : "edge",
 	hidePlayer: scene.player.hidden,
 	highlightSongs: [...scene.songs.highlighted]
 });
@@ -288,14 +288,14 @@ describe("parseMapScene", () => {
 		});
 	});
 
-	it("reads labels, interaction, centered and the player", () => {
+	it("reads labels, interaction, fit and the player", () => {
 		const scene = parse({
 			hideLabels: "true",
 			showLabels: "a, b",
 			rotateLabels: "true",
 			movable: "false",
 			hoverable: "false",
-			centered: "true",
+			fit: "whole",
 			hidePlayer: "true"
 		});
 		expect(scene.labels).toEqual({
@@ -308,7 +308,7 @@ describe("parseMapScene", () => {
 			hoverable: false,
 			tooltip: "full"
 		});
-		expect(scene.camera).toEqual({ kind: "home", centered: true });
+		expect(scene.camera).toEqual({ kind: "home", fit: "whole" });
 		expect(scene.player).toEqual({ hidden: true });
 	});
 });

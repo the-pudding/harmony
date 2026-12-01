@@ -191,7 +191,7 @@
 		spotlightFadeInMs = undefined,
 		spotlightFadeOutMs = undefined,
 		focusFrame = null,
-		offsetY = 0,
+		mapFit = "whole",
 		mapFrame = view.NO_MAP_FRAME,
 		emphasizedSongKeys = null,
 		showClusterOutlines = true,
@@ -439,8 +439,9 @@
 		layoutName: string;
 		revealing: boolean;
 		revealStages: RevealStages | null;
-		// Framed layouts only (null and 0 otherwise).
+		// Framed layouts only (null otherwise).
 		frame: MapFrame | null;
+		// The canvas size framed and boxed layouts were placed for (0 otherwise).
 		width: number;
 		height: number;
 	};
@@ -474,6 +475,21 @@
 			revealStages,
 			layoutName: layout.name
 		};
+		if (layout.boxed) {
+			// Placed across the map box, which only depends on the canvas size.
+			const size = { width, height };
+			const x = new Float32Array(songs.count);
+			const y = new Float32Array(songs.count);
+			for (let index = 0; index < songs.count; index++) {
+				const position = view.boxedToPlot(size, {
+					nx: layout.x[index],
+					ny: layout.y[index]
+				});
+				x[index] = position.nx;
+				y[index] = position.ny;
+			}
+			return { ...placed, x, y, frame: null, width, height };
+		}
 		if (!layout.framed) {
 			return {
 				...placed,
@@ -767,21 +783,34 @@
 
 	const clustersAvailable = $derived(CLUSTERABLE_METHODS.has(method));
 
-	// Framed layouts keep clear of the text with mapFrame instead. Offstage
-	// keeps the last layout's offset, so songs fading out don't shift first.
-	let heldOffsetY = 0;
-	const viewOffsetY = $derived.by(() => {
-		if (layout.name !== "offstage") heldOffsetY = layout.framed ? 0 : offsetY;
-		return heldOffsetY;
-	});
-	const viewSize = $derived({ width, height, offsetY: viewOffsetY });
+	const viewSize = $derived({ width, height, offsetY: 0 });
 	const viewport = $derived({ ...viewSize, transform });
 	const plot = $derived(view.plotSize(viewSize));
 
 	const toBasePixel = (position: Position) =>
 		view.toBasePixel(viewSize, position);
 	const toScreen = (position: Position) => view.toScreen(viewport, position);
-	const homeTransform = $derived(view.homeTransform(viewSize.offsetY));
+	// The resting view: a boxed layout (the UMAP) rests as mapFit says;
+	// others unzoomed. Offstage keeps the last layout's, so songs fading out
+	// don't shift first.
+	let heldHomeTransform: ZoomTransform = zoomIdentity;
+	const homeTransform = $derived.by(() => {
+		if (layout.name !== "offstage") {
+			const next = layout.boxed
+				? view.mapFitTransform(
+						{ width, height },
+						mapFit,
+						focusFrame && focusFrame.height > 0 ? focusFrame.top : 0
+					)
+				: zoomIdentity;
+			// Same view, same object, so the camera doesn't re-home.
+			const held = heldHomeTransform;
+			if (next.k !== held.k || next.x !== held.x || next.y !== held.y) {
+				heldHomeTransform = next;
+			}
+		}
+		return heldHomeTransform;
+	});
 
 	let watercolorCanvas: HTMLCanvasElement | null = null;
 	const watercolorLayer = (): HTMLCanvasElement => {

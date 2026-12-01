@@ -6,6 +6,23 @@ import { SONG_LABEL_LINE_HEIGHT_PX } from "../songLabelText.js";
 // Space between the canvas edge and the plotted area, in pixels.
 export const PLOT_MARGIN = 32;
 export const MIN_ZOOM = 1;
+// The zoomed-out story map (the UMAP) sits in a box of its own, centered on
+// the canvas inside MAP_BOX_MARGIN (see mapBox in viewport.ts): never wider
+// than MAP_MAX_WIDTH, however big the screen, with its width/height ratio
+// kept within MAP_ASPECT, so it's never squeezed tall on a phone or
+// stretched thin on a wide screen. At rest it's either:
+// - "whole": all of it in view below the text, MAP_WHOLE_TEXT_GAP under the
+//   text and MAP_WHOLE_MARGIN from the other edges (zooming out if needed);
+// - "edge": out to MAP_EDGE_MARGIN from the edges, and never narrower than
+//   MAP_EDGE_MIN_WIDTH, even if a phone then crops its sides.
+export const MAP_MAX_WIDTH = 1200;
+export const MAP_ASPECT = { min: 1, max: 1.8 } as const;
+export const MAP_BOX_MARGIN = 32;
+// The larger of min and this fraction of the canvas width, in pixels.
+export const MAP_WHOLE_MARGIN = { min: 24, fraction: 0.07 } as const;
+export const MAP_WHOLE_TEXT_GAP = 24;
+export const MAP_EDGE_MARGIN = 12;
+export const MAP_EDGE_MIN_WIDTH = 640;
 export const MAX_ZOOM = 40;
 // How far past the plot's edges the view can pan, in screen pixels.
 export const PAN_EDGE_PADDING = 200;

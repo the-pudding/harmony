@@ -3,6 +3,13 @@ import {
 	CLUSTER_FOCUS_PADDING,
 	FRAME_FOCUS_FILL,
 	HEX_FOCUS_SCALE,
+	MAP_ASPECT,
+	MAP_EDGE_MARGIN,
+	MAP_EDGE_MIN_WIDTH,
+	MAP_MAX_WIDTH,
+	MAP_BOX_MARGIN,
+	MAP_WHOLE_MARGIN,
+	MAP_WHOLE_TEXT_GAP,
 	MAX_CLUSTER_FOCUS_SCALE,
 	MAX_ZOOM,
 	MIN_ZOOM,
@@ -89,6 +96,93 @@ export const framedToPlot = (
 	});
 };
 
+// The box a boxed layout (the UMAP) fills, in base pixels: as big as fits
+// inside MAP_BOX_MARGIN, at most MAP_MAX_WIDTH wide, its ratio clamped to
+// MAP_ASPECT, centered on the canvas.
+export const mapBox = ({
+	width,
+	height
+}: Pick<ViewSize, "width" | "height">): {
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+} => {
+	const roomWidth = Math.max(1, width - MAP_BOX_MARGIN * 2);
+	const roomHeight = Math.max(1, height - MAP_BOX_MARGIN * 2);
+	const aspect = Math.min(
+		Math.max(roomWidth / roomHeight, MAP_ASPECT.min),
+		MAP_ASPECT.max
+	);
+	const boxWidth = Math.min(MAP_MAX_WIDTH, roomWidth, roomHeight * aspect);
+	const boxHeight = boxWidth / aspect;
+	return {
+		x: (width - boxWidth) / 2,
+		y: (height - boxHeight) / 2,
+		width: boxWidth,
+		height: boxHeight
+	};
+};
+
+// Converts a position across the map box (y up) to one across the plot.
+export const boxedToPlot = (
+	size: Pick<ViewSize, "width" | "height">,
+	position: Position
+): Position => {
+	const box = mapBox(size);
+	return fromBasePixel(size, {
+		x: box.x + position.nx * box.width,
+		y: box.y + (1 - position.ny) * box.height
+	});
+};
+
+// How the zoomed-out map rests: "whole" fits the map box below textBottom
+// (the bottom of any text over the map, in canvas pixels), with
+// MAP_WHOLE_MARGIN around it, zooming out if it doesn't fit; "edge" zooms in until the box reaches MAP_EDGE_MARGIN from
+// the canvas's sides or top and bottom (no wider than MAP_MAX_WIDTH), and
+// at least to MAP_EDGE_MIN_WIDTH wide, cropping its sides on a phone.
+export type MapFit = "edge" | "whole";
+
+export const mapFitTransform = (
+	size: Pick<ViewSize, "width" | "height">,
+	fit: MapFit,
+	textBottom = 0
+): ZoomTransform => {
+	const box = mapBox(size);
+	if (box.width <= 0 || box.height <= 0) return zoomIdentity;
+	if (fit === "whole") {
+		const margin = Math.max(
+			MAP_WHOLE_MARGIN.min,
+			size.width * MAP_WHOLE_MARGIN.fraction
+		);
+		const top = Math.max(margin, textBottom + MAP_WHOLE_TEXT_GAP);
+		const bottom = size.height - margin;
+		const roomWidth = Math.max(1, size.width - margin * 2);
+		const roomHeight = Math.max(1, bottom - top);
+		const scale = Math.min(
+			1,
+			roomWidth / box.width,
+			roomHeight / box.height
+		);
+		return zoomIdentity
+			.translate(
+				size.width / 2 - (box.x + box.width / 2) * scale,
+				(top + bottom) / 2 - (box.y + box.height / 2) * scale
+			)
+			.scale(scale);
+	}
+	const fill = Math.min(
+		(size.width - MAP_EDGE_MARGIN * 2) / box.width,
+		(size.height - MAP_EDGE_MARGIN * 2) / box.height,
+		MAP_MAX_WIDTH / box.width
+	);
+	const scale = Math.max(1, fill, MAP_EDGE_MIN_WIDTH / box.width);
+	// The box is centered on the canvas, so zoom about the canvas center.
+	return zoomIdentity
+		.translate((size.width * (1 - scale)) / 2, (size.height * (1 - scale)) / 2)
+		.scale(scale);
+};
+
 export const toScreen = (viewport: Viewport, position: Position): Point2D => {
 	const base = toBasePixel(viewport, position);
 	return {
@@ -136,10 +230,6 @@ export const isOnScreen = (
 	screen.y >= -margin &&
 	screen.x <= width + margin &&
 	screen.y <= height + margin;
-
-// The full, unzoomed view, shifted down by offsetY.
-export const homeTransform = (offsetY: number): ZoomTransform =>
-	zoomIdentity.translate(0, offsetY);
 
 // A view at this scale with base centered on the canvas (below offsetY).
 export const transformCenteredOn = (

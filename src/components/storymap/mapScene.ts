@@ -2,6 +2,7 @@
 // copy (all strings) into a MapScene.
 import type { CopyMap } from "$data/copy";
 import type { YearSpan } from "./layouts/progressionOverTime.js";
+import type { MapFit } from "$components/hexmap/components/scatter/viewport.js";
 
 export type MapScene = {
 	// offstage is only for STAGE_SCENE; no `{.map}` block can ask for it.
@@ -26,7 +27,8 @@ export type MapScene = {
 	// Null colors every cluster.
 	colorClusters: readonly string[] | null;
 	camera:
-		| { kind: "home"; centered: boolean }
+		// Zoomed out, resting as fit says (see mapFitTransform).
+		| { kind: "home"; fit: MapFit }
 		// Unscripted: the view stays wherever it is.
 		| { kind: "stay" }
 		| { kind: "cluster"; name: string }
@@ -88,7 +90,7 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 	frame: "text",
 	hexes: true,
 	colorClusters: null,
-	camera: { kind: "home", centered: false },
+	camera: { kind: "home", fit: "edge" },
 	songs: {
 		only: null,
 		highlighted: [],
@@ -136,7 +138,7 @@ const KNOWN_KEYS = new Set<string>([
 	"colorClusters",
 	"focusCluster",
 	"focusSong",
-	"centered",
+	"fit",
 	"onlySongs",
 	"highlightSongs",
 	"playableSongs",
@@ -168,6 +170,7 @@ const LAYOUT_NAMES = [
 	"progressionOverTime"
 ] as const;
 const FRAME_NAMES = ["text", "full"] as const;
+const FIT_NAMES = ["edge", "whole"] as const;
 const TOOLTIP_NAMES = ["full", "basic", "label"] as const;
 
 const parseBoolean = (value: unknown): boolean | undefined =>
@@ -219,6 +222,10 @@ export const parseMapScene = (
 		warn(`unknown tooltip "${tooltipName}" (using full)`);
 	}
 
+	const fitName = parseText(copyMap.fit) ?? "edge";
+	const fit = FIT_NAMES.find((name) => name === fitName) ?? "edge";
+	if (fit !== fitName) warn(`unknown fit "${fitName}" (using edge)`);
+
 	const focusCluster = parseText(copyMap.focusCluster);
 	const focusSong = parseText(copyMap.focusSong);
 	if (focusCluster !== undefined && focusSong !== undefined) {
@@ -229,7 +236,7 @@ export const parseMapScene = (
 			? { kind: "cluster", name: focusCluster }
 			: focusSong !== undefined
 				? { kind: "song", songKey: focusSong }
-				: { kind: "home", centered: parseBoolean(copyMap.centered) ?? false };
+				: { kind: "home", fit };
 
 	const emphasizedSongKeys = parseList(copyMap.emphasizeSongs);
 	const emphasizedProgressions = parseList(copyMap.emphasizeProgressions);

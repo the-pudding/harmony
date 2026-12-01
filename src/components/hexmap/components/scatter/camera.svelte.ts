@@ -24,7 +24,7 @@ export type CameraInput = {
 	readonly height: number;
 	readonly viewSize: ViewSize;
 	readonly transform: ZoomTransform;
-	// The full, unzoomed view, shifted down by offsetY.
+	// The resting, zoomed-out view (see mapFitTransform).
 	readonly homeTransform: ZoomTransform;
 	readonly hexMode: boolean;
 	readonly focusFrame: FocusFrame | null;
@@ -106,6 +106,17 @@ export const createCamera = (input: CameraInput) => {
 			{ hexMode: input.hexMode, focusFrame: input.focusFrame }
 		);
 	};
+
+	// The resting view can zoom out past MIN_ZOOM (a "whole" map that has to
+	// fit under tall text), so gestures may go as far out as it does.
+	$effect(() => {
+		void input.canvas;
+		void input.movable;
+		zoomBehavior?.scaleExtent([
+			Math.min(MIN_ZOOM, input.homeTransform.k),
+			MAX_ZOOM
+		]);
+	});
 
 	const isScripted = () =>
 		input.focusClusterName !== undefined || input.focusSongKey !== undefined;
@@ -265,9 +276,9 @@ export const createCamera = (input: CameraInput) => {
 		});
 	});
 
-	// Without a scripted focus, moves to the resting view when offsetY
-	// changes: a jump the first time, then animated. (With one, the effect
-	// above re-targets instead, since its targets depend on offsetY too.)
+	// Without a scripted focus, moves to the resting view when it changes:
+	// a jump the first time, then animated. (With one, the effect above
+	// re-targets instead.)
 	let hasPlacedHome = false;
 	$effect(() => {
 		const target = input.homeTransform;

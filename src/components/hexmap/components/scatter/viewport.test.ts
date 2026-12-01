@@ -2,6 +2,12 @@ import { zoomIdentity } from "d3";
 import { describe, expect, it } from "vitest";
 import {
 	HEX_FOCUS_SCALE,
+	MAP_ASPECT,
+	MAP_EDGE_MARGIN,
+	MAP_EDGE_MIN_WIDTH,
+	MAP_MAX_WIDTH,
+	MAP_WHOLE_MARGIN,
+	MAP_WHOLE_TEXT_GAP,
 	MIN_ZOOM,
 	PAN_EDGE_PADDING,
 	PLOT_MARGIN
@@ -14,6 +20,9 @@ import {
 	fromBasePixel,
 	NO_MAP_FRAME,
 	isOnScreen,
+	mapBox,
+	mapFitTransform,
+	type MapFit,
 	plotSize,
 	screenProjection,
 	screenX,
@@ -222,5 +231,51 @@ describe("clusterFocusTransform", () => {
 		})!;
 		expect(t.k).toBeGreaterThanOrEqual(HEX_FOCUS_SCALE);
 		expect(t.applyY(130)).toBeCloseTo(400);
+	});
+});
+
+describe("mapBox and mapFitTransform", () => {
+	const scaledWidth = (size: { width: number; height: number }, fit: MapFit) =>
+		mapBox(size).width * mapFitTransform(size, fit).k;
+
+	it("never draws the map wider than MAP_MAX_WIDTH", () => {
+		const huge = { width: 3000, height: 1600 };
+		expect(mapBox(huge).width).toBe(MAP_MAX_WIDTH);
+		expect(scaledWidth(huge, "edge")).toBeCloseTo(MAP_MAX_WIDTH);
+		// Centered, with blank space either side.
+		expect(mapBox(huge).x).toBeCloseTo((3000 - MAP_MAX_WIDTH) / 2);
+	});
+
+	it("keeps the whole map in view, below the text, on a phone", () => {
+		const phone = { width: 390, height: 800 };
+		const box = mapBox(phone);
+		const t = mapFitTransform(phone, "whole", 400);
+		expect(box.width / box.height).toBeGreaterThanOrEqual(MAP_ASPECT.min);
+		expect(t.applyX(box.x)).toBeGreaterThanOrEqual(MAP_WHOLE_MARGIN.min - 1e-9);
+		expect(t.applyY(box.y)).toBeGreaterThanOrEqual(400 + MAP_WHOLE_TEXT_GAP - 1e-9);
+		expect(t.applyY(box.y + box.height)).toBeLessThanOrEqual(
+			800 - MAP_WHOLE_MARGIN.min + 1e-9
+		);
+	});
+
+	it("never zooms the whole map in past 1x", () => {
+		expect(mapFitTransform({ width: 3000, height: 1600 }, "whole").k).toBe(1);
+	});
+
+	it("crops a phone's sides at the edge fit, but keeps it in view vertically", () => {
+		const phone = { width: 390, height: 800 };
+		expect(scaledWidth(phone, "edge")).toBeCloseTo(MAP_EDGE_MIN_WIDTH);
+		const t = mapFitTransform(phone, "edge");
+		const box = mapBox(phone);
+		expect(t.applyY(box.y)).toBeGreaterThanOrEqual(0);
+		expect(t.applyY(box.y + box.height)).toBeLessThanOrEqual(800);
+	});
+
+	it("fits the edge view inside the screen on a short laptop", () => {
+		const laptop = { width: 1280, height: 600 };
+		const t = mapFitTransform(laptop, "edge");
+		const box = mapBox(laptop);
+		expect(t.applyY(box.y)).toBeCloseTo(MAP_EDGE_MARGIN);
+		expect(t.applyY(box.y + box.height)).toBeCloseTo(600 - MAP_EDGE_MARGIN);
 	});
 });

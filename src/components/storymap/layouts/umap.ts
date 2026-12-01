@@ -57,6 +57,7 @@ export const umapLayout: Layout<UmapParams> = {
 			x,
 			y,
 			framed: false,
+			boxed: true,
 			aggregate: "hex",
 			color: "region",
 			pointRadius: POINT_RADIUS,
