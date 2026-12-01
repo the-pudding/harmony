@@ -222,19 +222,24 @@
 	const TEXT_PADDING = 32;
 	let clusterFrameEl = $state();
 	let clusterFrameHeight = $state(0);
-	// Consecutive slides showing the same stage component: the text box keeps
-	// the height of the longest of their texts, so the stage (the room left
-	// under the text) stays the same size while it steps through them.
+	// Consecutive slides showing the same stage component, or the same family
+	// of chart: the text box keeps the height of the longest of their texts,
+	// so the stage or chart (the room left under the text) stays the same size
+	// while it steps through them.
+	const CHART_RUN_LAYOUTS = new Set([
+		"effectiveProgressions",
+		"effectiveProgressionsByDecade"
+	]);
+	const runKey = (slide) =>
+		slide.stage?.component ??
+		(CHART_RUN_LAYOUTS.has(slide.map?.layout) ? "effectiveProgressions" : null);
 	let stageRun = $derived.by(() => {
-		const name = allSlides[slideI].stage?.component;
+		const name = runKey(allSlides[slideI]);
 		if (!name) return [];
 		let first = slideI;
 		let last = slideI;
-		while (first > 0 && allSlides[first - 1].stage?.component === name) first--;
-		while (
-			last < allSlides.length - 1 &&
-			allSlides[last + 1].stage?.component === name
-		)
+		while (first > 0 && runKey(allSlides[first - 1]) === name) first--;
+		while (last < allSlides.length - 1 && runKey(allSlides[last + 1]) === name)
 			last++;
 		return last > first ? allSlides.slice(first, last + 1) : [];
 	});

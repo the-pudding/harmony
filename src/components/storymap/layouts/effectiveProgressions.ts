@@ -33,9 +33,14 @@ const BAND_GAP_PX = 3;
 const LOOP_GAP_PX = 10;
 const gapAbove = (band: number) => (band === 0 ? LOOP_GAP_PX : BAND_GAP_PX);
 const DECADE_GAP_PX = { phone: 4, wide: 14 };
-// A dot's radius as a share of the spacing between dots: just under half,
-// so neighbors nearly touch.
-const RADIUS_PER_SPACING = 0.45;
+// A dot's radius as a share of the spacing between dots: half, so
+// neighbors touch.
+const RADIUS_PER_SPACING = 0.5;
+// Bars differ in how many songs a year they hold, so dots sized for the
+// densest bar leave gaps in the sparser ones. Dots are sized between the
+// densest and the typical bar instead, overlapping a little in the densest
+// but never by more than this share of their diameter.
+const MAX_OVERLAP = 0.2;
 const MIN_RADIUS = 1;
 // So a chart of few songs doesn't draw them as blobs.
 const MAX_RADIUS = 6;
@@ -237,7 +242,13 @@ const chartLayout = (
 		x[index] /= frame.width;
 		y[index] /= frame.height;
 	}
-	const spacing = Math.min(...packed.map((bar) => bar.spacing));
+	const spacings = packed.map((bar) => bar.spacing).sort((a, b) => a - b);
+	const tightest = spacings[0];
+	const typical = spacings[Math.floor(spacings.length / 2)];
+	const spacing = Math.min(
+		Math.sqrt(tightest * typical),
+		tightest / (1 - MAX_OVERLAP)
+	);
 	return {
 		name,
 		x,
@@ -320,12 +331,29 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 						byDecade.set(decade, members);
 					}
 					const decades = [...byDecade].sort(([a], [b]) => a - b);
-					// Bars are as wide as the years they cover, so the first
-					// decade's is narrower (the songs start in 1958, so the 1950s
-					// are two years).
-					const firstYear = Math.min(...placed.map((i) => songs.year[i]));
-					const yearsOf = (decade: number) =>
-						decade + DECADE_LENGTH - Math.max(decade, firstYear);
+					// Bars are as wide as the years they cover, so the first and
+					// last decades' are narrower (the songs run from 1958 to
+					// 2026), and those are labeled with their years.
+					const years = placed.map((i) => songs.year[i]);
+					const firstYear = Math.min(...years);
+					const lastYear = Math.max(...years);
+					const spanOf = (decade: number) => ({
+						start: Math.max(decade, firstYear),
+						end: Math.min(decade + DECADE_LENGTH - 1, lastYear)
+					});
+					const yearsOf = (decade: number) => {
+						const { start, end } = spanOf(decade);
+						return end - start + 1;
+					};
+					const labelOf = (decade: number) => {
+						const { start, end } = spanOf(decade);
+						const short = (year: number) => `’${String(year).slice(2)}`;
+						if (yearsOf(decade) === DECADE_LENGTH) {
+							return phone ? short(decade) : `${decade}s`;
+						}
+						const range = `${String(end).slice(2)}`;
+						return phone ? `${short(start)}–${range}` : `${start}–${range}`;
+					};
 					const totalYears = decades.reduce(
 						(total, [decade]) => total + yearsOf(decade),
 						0
@@ -340,7 +368,7 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 						left += width + gap;
 						return {
 							songs: members,
-							label: phone ? `’${String(decade).slice(2)}` : `${decade}s`,
+							label: labelOf(decade),
 							rect: {
 								x,
 								y: DECADE_FOOTER_PX,

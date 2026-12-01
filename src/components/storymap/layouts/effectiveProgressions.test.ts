@@ -136,18 +136,24 @@ describe("effectiveProgressions layouts", () => {
 		expect(single().guides!.some((guide) => guide.kind === "box")).toBe(false);
 	});
 
-	it("makes a decade's bar as wide as the years it covers", () => {
-		// Songs from 1968 on: the 1960s cover two years, the 1970s ten.
+	it("sizes and labels each decade's bar by the years it covers", () => {
+		// Songs from 1968 to 1975: the 1960s cover two years, the 1970s six.
 		const snapshot = fixtureSnapshot();
 		snapshot.years = snapshot.years!.map((_, i) => (i < 3 ? 1968 + i : 1975));
-		const boxes = effectiveProgressionsByDecadeLayout
-			.compute(
-				{ songs: buildSongTable(snapshot), frame },
-				DEFAULT_TIMELINE_PARAMS
-			)
-			.guides!.flatMap((guide) => (guide.kind === "box" ? [guide] : []));
+		const { guides } = effectiveProgressionsByDecadeLayout.compute(
+			{ songs: buildSongTable(snapshot), frame },
+			DEFAULT_TIMELINE_PARAMS
+		);
+		const boxes = guides.flatMap((guide) =>
+			guide.kind === "box" ? [guide] : []
+		);
 		expect(boxes).toHaveLength(2);
-		expect(boxes[0].width / boxes[1].width).toBeCloseTo(2 / 10, 1);
+		expect(boxes[0].width / boxes[1].width).toBeCloseTo(2 / 6, 1);
+		const texts = guides.flatMap((guide) =>
+			guide.kind === "label" ? [guide.text] : []
+		);
+		expect(texts).toContain("1968–69");
+		expect(texts).toContain("1970–75");
 	});
 
 	it("caches by frame size through computeLayout", () => {

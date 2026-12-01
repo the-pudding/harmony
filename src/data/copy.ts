@@ -62,8 +62,9 @@ export type CopyMap = {
 	rotateLabels?: string;
 	movable?: string;
 	hoverable?: string;
-	// "full" (default), "basic" (title, year, artist and the bar of
-	// progressions, without the summary or click hint), or "label"
+	// "full" (default), "basic" (title, year, artist, the bar of
+	// progressions and the song's effective progressions, without the rest
+	// of the summary or the click hint), or "label"
 	// (title, year and artist only).
 	tooltip?: string;
 	hidePlayer?: string;
@@ -725,6 +726,10 @@ const copy: Copy = {
 							type: "text",
 							value:
 								"There’s a pretty even split between songs with few progressions and songs with a lot of progressions."
+						},
+						{
+							type: "text",
+							value: "But that has changed over time."
 						}
 					],
 					map: {
@@ -740,10 +745,6 @@ const copy: Copy = {
 				},
 				{
 					text: [
-						{
-							type: "text",
-							value: "But that has changed over time."
-						},
 						{
 							type: "text",
 							value:

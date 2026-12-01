@@ -2,7 +2,8 @@
 	// A pared-down song tooltip for the hex map: title, year and artist, one
 	// bar splitting the song by matched progression (in each progression's
 	// map color, labeled where it belongs to a cluster), and a hint at what
-	// clicking does. basic leaves out the summary and the hint.
+	// clicking does. basic (section 3's charts) trades the summary for just the
+	// song's effective progressions, and leaves out the hint.
 	import coreProgressionsData from "$data/core-progressions.js";
 	import type { GroupedSong } from "../../../data/songBrowser.js";
 	import { toCalendarYear } from "../../../data/songYear.js";
@@ -53,7 +54,17 @@
 
 	<ProgressionShareBar {segments} />
 
-	{#if !basic}
+	{#if basic}
+		{#if homogeneity}
+			<div class="summary">
+				<strong
+					>{formatEffectiveProgressionCount(
+						homogeneity.effectiveProgressionCount
+					)}</strong
+				> effective progressions
+			</div>
+		{/if}
+	{:else}
 		<div class="summary">
 			<strong>{result.explainedPercent}%</strong> of song matched
 			{#if homogeneity}
