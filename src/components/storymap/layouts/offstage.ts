@@ -1,6 +1,6 @@
 // No song placed, so the map can empty itself behind a slide that shows no
-// map. The transition sends every shown song straight up off the top, keeping
-// its x, and the next map slide drops them back down into place.
+// map: every shown song fades out where it is, and the next map slide fades
+// them back in at its own positions.
 import { umapLayout, type UmapParams } from "./umap.js";
 import type { Layout } from "./types.js";
 

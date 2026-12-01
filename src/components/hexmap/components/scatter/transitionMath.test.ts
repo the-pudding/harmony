@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { easeCubicInOut } from "d3";
 import {
-	ARRIVING,
-	LEAVING,
-	PASSAGE_RISE,
 	STAGGER_SPAN,
 	beginTransition,
 	createChannels,
@@ -149,39 +146,37 @@ describe("beginTransition", () => {
 	it.each([
 		["unplaced", channels([NaN], [NaN], [1])],
 		["hidden", channels([0.9], [0.1], [0])]
-	])(
-		"sends an %s song straight up off the top, lit until near the end",
-		(_, target) => {
-			const current = channels([0.2], [0.3], [1]);
-			const { to, windows, at } = setUp(current, target);
-			expect(windows.passage[0]).toBe(LEAVING);
-			expect(to.x[0]).toBeCloseTo(0.2);
-			expect(to.y[0]).toBeCloseTo(0.3 + PASSAGE_RISE);
-			expect(to.alpha[0]).toBe(0);
-			const midway = at(0.5);
-			expect(midway.x[0]).toBeCloseTo(0.2);
-			expect(midway.y[0]).toBeGreaterThan(0.3);
-			expect(midway.alpha[0]).toBe(1);
-		}
-	);
+	])("fades out an %s song where it is", (_, target) => {
+		const current = channels([0.2], [0.3], [1]);
+		const { to, at } = setUp(current, target);
+		expect([to.x[0], to.y[0], to.alpha[0]]).toEqual([
+			expect.closeTo(0.2),
+			expect.closeTo(0.3),
+			0
+		]);
+		const midway = at(0.5);
+		expect([midway.x[0], midway.y[0]]).toEqual([
+			expect.closeTo(0.2),
+			expect.closeTo(0.3)
+		]);
+		expect(midway.alpha[0]).toBeCloseTo(0.5);
+	});
 
 	it.each([
 		["with no position yet", channels([NaN], [NaN], [0])],
 		["hidden elsewhere", channels([0.1], [0.9], [0])]
-	])("drops a song %s straight down into place from above", (_, current) => {
-		const { from, windows, at } = setUp(current, channels([0.6], [0.4], [1]));
-		expect(windows.passage[0]).toBe(ARRIVING);
-		expect(from.x[0]).toBeCloseTo(0.6);
-		expect(from.y[0]).toBeCloseTo(0.4 + PASSAGE_RISE);
-		let previous = Infinity;
-		for (let t = 0; t <= 1.0001; t += 0.1) {
-			const drawn = at(Math.min(t, 1));
-			expect(drawn.x[0]).toBeCloseTo(0.6);
-			expect(drawn.y[0]).toBeLessThanOrEqual(previous);
-			previous = drawn.y[0];
-		}
-		expect(at(0.5).alpha[0]).toBe(1);
-		expect(at(1).y[0]).toBeCloseTo(0.4);
+	])("fades a song %s in at its target, without moving", (_, current) => {
+		const { from, at } = setUp(current, channels([0.6], [0.4], [1]));
+		expect([from.x[0], from.y[0]]).toEqual([
+			expect.closeTo(0.6),
+			expect.closeTo(0.4)
+		]);
+		const midway = at(0.5);
+		expect([midway.x[0], midway.y[0]]).toEqual([
+			expect.closeTo(0.6),
+			expect.closeTo(0.4)
+		]);
+		expect(midway.alpha[0]).toBeCloseTo(0.5);
 	});
 
 	it("leaves a hidden song where it is", () => {
