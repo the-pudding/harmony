@@ -465,7 +465,29 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"These colored clusters are concentrated similar songs, labeled by their main chord progression. Songs in grey don't have enough close neighbors to belong to any cluster; their mix of progressions is too unusual."
+								"Each color is a cluster, a concentration of similar songs. Songs in grey don't have enough close neighbors to belong to any cluster; their mix of progressions is too unusual."
+						}
+					],
+					map: {
+						visible: "true",
+						fit: "edge",
+						dots: "true",
+						hideLabels: "true",
+						hoverable: "false",
+						movable: "false"
+					}
+				},
+				{
+					text: [
+						{
+							type: "text",
+							value:
+								"To make the clusters easier to see, we'll draw the map as hexagons, each colored by the songs inside it."
+						},
+						{
+							type: "text",
+							value:
+								"Each cluster is labeled by its main chord progression, the one most of its songs lean on."
 						}
 					],
 					map: {
@@ -685,9 +707,7 @@ const copy: Copy = {
 						visible: "true",
 						fit: "whole",
 						movable: "false",
-						hoverable: "false",
-						colorClusters: FOUR_CHORDS_FAMILY,
-						showLabels: FOUR_CHORDS_FAMILY
+						hoverable: "false"
 					}
 				}
 			]
