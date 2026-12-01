@@ -162,6 +162,13 @@ describe("beginTransition", () => {
 		expect(midway.alpha[0]).toBeCloseTo(0.5);
 	});
 
+	it("keeps a leaving song's color as it fades", () => {
+		const current = channels([0.2], [0.3], [1], [1]);
+		const { to, at } = setUp(current, channels([NaN], [NaN], [1], [0]));
+		expect(to.mix[0]).toBe(1);
+		expect(at(0.5).mix[0]).toBe(1);
+	});
+
 	it.each([
 		["with no position yet", channels([NaN], [NaN], [0])],
 		["hidden elsewhere", channels([0.1], [0.9], [0])]

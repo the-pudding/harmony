@@ -1052,7 +1052,8 @@
 	};
 
 	// The layout's per-song fills, blended from the previous layout's (star
-	// white where either has none) until the songs arrive.
+	// white where either has none) until the songs arrive; songs the new
+	// layout doesn't show keep their old fill.
 	const blendFill = createFillBlend();
 	// A layout without fills is all star white.
 	const STAR_FILLS: readonly (string | null)[] = [];
@@ -1072,12 +1073,15 @@
 		if (outgoing === null) {
 			return incoming === STAR_FILLS ? null : (index) => incoming[index];
 		}
+		// Songs leaving keep their color as they fade.
 		return (index) =>
-			blendFill(
-				outgoing[index] ?? STAR_FILL,
-				incoming[index] ?? STAR_FILL,
-				progress
-			);
+			isDrawnIndex(index)
+				? blendFill(
+						outgoing[index] ?? STAR_FILL,
+						incoming[index] ?? STAR_FILL,
+						progress
+					)
+				: outgoing[index];
 	};
 
 	const NO_SPOTLIGHT = { emphasis: new Map<string, number>(), fade: 0 };

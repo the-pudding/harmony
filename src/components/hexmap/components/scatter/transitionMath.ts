@@ -72,7 +72,7 @@ export const writeWholeWindows = (windows: SongWindows): void => {
 
 // Writes endpoints into from/to and each song's windows, tinting as it moves.
 // Songs come and go without moving: one leaving (shown now, but unplaced or
-// hidden by the target) fades out where it is, and one arriving (not shown
+// hidden by the target) fades out where it is, in its color, and one arriving (not shown
 // now) fades in at its target. Hidden songs stay put. Returns whether
 // anything will change.
 export const beginTransition = (
@@ -102,7 +102,8 @@ export const beginTransition = (
 		from.x[i] = arriving || !hasPosition ? to.x[i] : current.x[i];
 		from.y[i] = arriving || !hasPosition ? to.y[i] : current.y[i];
 		from.alpha[i] = current.alpha[i];
-		to.mix[i] = target.mix[i];
+		// A leaving song keeps its color as it fades.
+		to.mix[i] = shown && !showing ? current.mix[i] : target.mix[i];
 		from.mix[i] = hasPosition && !arriving ? current.mix[i] : to.mix[i];
 		moveStart[i] = stagger ? staggerStart(clamp01(stagger[i]), window) : 0;
 		moveEnd[i] = window === null || !stagger ? 1 : moveStart[i] + window;
