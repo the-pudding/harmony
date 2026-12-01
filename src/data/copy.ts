@@ -807,8 +807,15 @@ const copy: Copy = {
 						}
 					],
 					stage: {
-						component: "ClusterPercentOverTime",
-						cluster: "axis of awesome"
+						component: "Signatures",
+						focus: "2000s",
+						navigable: "false"
+					},
+					map: {
+						visible: "true",
+						layout: "progressionOverTime",
+						movable: "false",
+						tooltip: "basic"
 					}
 				},
 				{
@@ -826,6 +833,12 @@ const copy: Copy = {
 					],
 					stage: {
 						component: "Signatures"
+					},
+					map: {
+						visible: "true",
+						layout: "progressionOverTime",
+						movable: "false",
+						tooltip: "basic"
 					}
 				},
 				{
@@ -844,6 +857,12 @@ const copy: Copy = {
 					stage: {
 						component: "Signatures",
 						focus: "1950s-60s"
+					},
+					map: {
+						visible: "true",
+						layout: "progressionOverTime",
+						movable: "false",
+						tooltip: "basic"
 					}
 				},
 				{
