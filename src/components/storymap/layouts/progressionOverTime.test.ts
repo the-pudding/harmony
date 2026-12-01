@@ -4,8 +4,8 @@ import { fixtureSnapshot } from "../testSnapshot.js";
 import type { Guide } from "./types.js";
 import {
 	containsProgression,
-	MUTED_SONG_FILL,
 	progressionOverTimeLayout,
+	yAxisFor,
 	type ProgressionOverTimeParams
 } from "./progressionOverTime.js";
 
@@ -13,6 +13,7 @@ const frame = { width: 1000, height: 600 };
 const COLOR = "#ff8800";
 // In the fixture, songs with index % 3 === 0 have only "I V vi IV"; the
 // others also have "vi IV I V". Nobody has "I IV V".
+const EVERYONE = "I V vi IV";
 const PROGRESSION = "vi IV I V";
 
 // Several songs share each year: 1970 x 14, 1980 x 14, 1990 x 12, the rest
@@ -33,6 +34,7 @@ const params = (
 	progression: PROGRESSION,
 	color: COLOR,
 	highlight: null,
+	axisProgressions: [],
 	...overrides
 });
 
@@ -49,84 +51,80 @@ const run = (
 };
 
 describe("progressionOverTime layout", () => {
-	it("leaves songs without a year unplaced and the rest inside the frame", () => {
+	it("places only dated songs with the progression, inside the frame", () => {
 		for (const snapshot of [fixtureSnapshot(), crowdedSnapshot()]) {
 			const { songs, layout } = run(snapshot);
 			let placed = 0;
 			for (let index = 0; index < songs.count; index++) {
-				if (songs.year[index] > 0) {
+				if (
+					songs.year[index] > 0 &&
+					containsProgression(songs, index, PROGRESSION)
+				) {
 					placed++;
 					for (const value of [layout.x[index], layout.y[index]]) {
 						expect(value).toBeGreaterThanOrEqual(0);
 						expect(value).toBeLessThanOrEqual(1);
 					}
+					expect(layout.fill![index]).toBe(COLOR);
 				} else {
 					expect(layout.x[index]).toBeNaN();
 					expect(layout.y[index]).toBeNaN();
 				}
 			}
 			expect(placed).toBeGreaterThan(0);
-			expect(placed).toBeLessThan(songs.count);
 		}
 	});
 
-	it("stacks matching songs below non-matching ones within each year", () => {
+	it.each([
+		["there is no progression", null],
+		["nobody has the progression", "I IV V"]
+	])("places no one when %s", (_, progression) => {
+		const { layout } = run(crowdedSnapshot(), { progression });
+		expect(Array.from(layout.x).every(Number.isNaN)).toBe(true);
+	});
+
+	it("stacks each year's songs as high as their share, on an axis topped by the highest share", () => {
 		const { songs, layout } = run(crowdedSnapshot());
-		let checkedYears = 0;
-		for (const year of [1970, 1980, 1990]) {
-			const members = Array.from({ length: songs.count }, (_, i) => i).filter(
-				(i) => songs.year[i] === year
-			);
-			const matching = members.filter((i) =>
-				containsProgression(songs, i, PROGRESSION)
-			);
-			const rest = members.filter((i) => !matching.includes(i));
-			expect(matching.length).toBeGreaterThan(0);
-			expect(rest.length).toBeGreaterThan(0);
-			const highestMatch = Math.max(...matching.map((i) => layout.y[i]));
-			const lowestRest = Math.min(...rest.map((i) => layout.y[i]));
-			expect(highestMatch).toBeLessThan(lowestRest);
-			checkedYears++;
-		}
-		expect(checkedYears).toBe(3);
+		const top = Math.max(
+			...[1970, 1980, 1990].map((year) => {
+				const members = Array.from(songs.year.keys()).filter(
+					(i) => songs.year[i] === year
+				);
+				return (
+					members.filter((i) => containsProgression(songs, i, PROGRESSION))
+						.length / members.length
+				);
+			})
+		);
+		const ticks = layout.guides.flatMap((g) =>
+			g.kind === "label" && g.id?.startsWith("progressionOverTime:y:")
+				? [g.text]
+				: []
+		);
+		expect(ticks[0]).toBe("0%");
+		const { step } = yAxisFor(top);
+		expect(ticks).toHaveLength(Math.floor(top / step + 1e-9) + 1);
 	});
 
-	it("fills matching songs with the color and the others muted", () => {
-		const { songs, layout } = run(crowdedSnapshot());
-		for (let index = 0; index < songs.count; index++) {
-			if (songs.year[index] === 0) continue;
-			expect(layout.fill![index]).toBe(
-				containsProgression(songs, index, PROGRESSION) ? COLOR : MUTED_SONG_FILL
-			);
-		}
-		expect(layout.fill!.filter((f) => f === COLOR).length).toBeGreaterThan(0);
-		expect(
-			layout.fill!.filter((f) => f === MUTED_SONG_FILL).length
-		).toBeGreaterThan(0);
+	it("keeps the axis when the progression changes, given the same axis progressions", () => {
+		const axisProgressions = [PROGRESSION, EVERYONE];
+		const ticksOf = (progression: string) =>
+			run(crowdedSnapshot(), { progression, axisProgressions })
+				.layout.guides.filter((g) => g.kind === "label")
+				.filter((g) => "id" in g && g.id?.startsWith("progressionOverTime:y:"));
+		expect(ticksOf(PROGRESSION)).toEqual(ticksOf(EVERYONE));
 	});
 
-	it("mutes everyone when there is no progression", () => {
-		const { songs, layout } = run(crowdedSnapshot(), { progression: null });
-		for (let index = 0; index < songs.count; index++) {
-			if (songs.year[index] > 0) {
-				expect(layout.fill![index]).toBe(MUTED_SONG_FILL);
-			}
-		}
-	});
-
-	it("mutes everyone when nobody has the progression", () => {
-		const { songs, layout } = run(crowdedSnapshot(), {
-			progression: "I IV V"
-		});
-		for (let index = 0; index < songs.count; index++) {
-			if (songs.year[index] > 0) {
-				expect(layout.fill![index]).toBe(MUTED_SONG_FILL);
-			}
-		}
+	it("ticks the axis at a round step up to exactly the highest share", () => {
+		expect(yAxisFor(0.23)).toEqual({ top: 0.23, step: 0.05 });
+		expect(yAxisFor(0.08)).toEqual({ top: 0.08, step: 0.02 });
+		expect(yAxisFor(1)).toEqual({ top: 1, step: 0.2 });
 	});
 
 	it("puts later years further right", () => {
-		const { songs, layout } = run(fixtureSnapshot());
+		const { songs, layout } = run(fixtureSnapshot(), {
+			progression: EVERYONE
+		});
 		const placed = Array.from({ length: songs.count }, (_, i) => i)
 			.filter((i) => songs.year[i] > 0)
 			.sort((a, b) => songs.year[a] - songs.year[b]);
@@ -148,43 +146,27 @@ describe("progressionOverTime layout", () => {
 	it("keeps each song in its year's column when the progression changes", () => {
 		const snapshot = crowdedSnapshot();
 		const songs = buildSongTable(snapshot);
-		const columnWidth = (frame.width - 48 - 0) / 69; // upper bound on a column
 		const a = run(snapshot, { progression: PROGRESSION }).layout;
-		const b = run(snapshot, { progression: "I V vi IV" }).layout;
-		const none = run(snapshot, { progression: null }).layout;
-		for (const other of [b, none]) {
-			for (let index = 0; index < songs.count; index++) {
-				if (songs.year[index] === 0) continue;
-				// Songs may swap cells within their year, but stay in its column.
-				expect(
-					Math.abs(other.x[index] - a.x[index]) * frame.width
-				).toBeLessThan(columnWidth);
-			}
-		}
-		// Column membership is exact: ordering by x never mixes years.
+		const b = run(snapshot, { progression: EVERYONE }).layout;
 		const years = [1970, 1980, 1990];
 		const xRange = (layout: typeof a, year: number) => {
 			const xs = Array.from({ length: songs.count }, (_, i) => i)
-				.filter((i) => songs.year[i] === year)
+				.filter((i) => songs.year[i] === year && !Number.isNaN(layout.x[i]))
 				.map((i) => layout.x[i]);
 			return [Math.min(...xs), Math.max(...xs)];
 		};
-		for (const layout of [a, b, none]) {
+		for (const layout of [a, b]) {
 			for (let i = 1; i < years.length; i++) {
 				expect(xRange(layout, years[i])[0]).toBeGreaterThan(
 					xRange(layout, years[i - 1])[1]
 				);
 			}
 		}
-		// The sets of x values per year are unchanged: the progression only
-		// reorders songs within a year.
 		for (const year of years) {
-			const xsOf = (layout: typeof a) =>
-				Array.from({ length: songs.count }, (_, i) => i)
-					.filter((i) => songs.year[i] === year)
-					.map((i) => layout.x[i])
-					.sort((p, q) => p - q);
-			expect(xsOf(b)).toEqual(xsOf(a));
+			const [aLeft, aRight] = xRange(a, year);
+			const [bLeft, bRight] = xRange(b, year);
+			expect(aLeft).toBeGreaterThanOrEqual(bLeft - 1e-6);
+			expect(aRight).toBeLessThanOrEqual(bRight + 1e-6);
 		}
 	});
 

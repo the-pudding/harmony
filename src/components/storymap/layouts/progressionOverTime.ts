@@ -1,11 +1,10 @@
 // Section 4's chart, drawn with the songs themselves: a column per release
-// year, each a 100% stack of that year's songs, so every year stands as tall
-// as the others whatever its song count. Songs that contain the featured
-// progression fill each column from the bottom in its color; everyone else
-// stacks above them in a muted gray. The colored area is the progression's
-// share of each year's songs (as in tasks/build-charts.ts). Changing the
-// progression only reorders songs within their year, so the chart updates
-// in place. Songs with no year aren't placed.
+// year, where the songs that contain the featured progression stack from
+// the bottom in its color, each standing for its share of that year's songs
+// (as in tasks/build-charts.ts), so a stack's height is the progression's
+// share of the year whatever the year's song count. Other songs aren't
+// placed. The y axis tops out at the highest share any of axisProgressions
+// (the story's charts) reaches, so it holds still from chart to chart.
 import { GUIDE_BOTTOM_RIGHT_CLEARANCE } from "$components/hexmap/components/scatter/constants.js";
 import type { SongTable } from "../songTable.js";
 import { hashUnit } from "./seededRandom.js";
@@ -27,16 +26,16 @@ export type ProgressionOverTimeParams = {
 	color: string;
 	// Shaded, with its share of songs over it.
 	highlight: YearSpan | null;
+	// Every progression the chart will feature, so its y axis fits them all.
+	axisProgressions: readonly string[];
 };
 
 export const DEFAULT_PROGRESSION_OVER_TIME_PARAMS: ProgressionOverTimeParams = {
 	progression: null,
 	color: "#f4f4f5",
-	highlight: null
+	highlight: null,
+	axisProgressions: []
 };
-
-// Songs without the progression: there, but well behind it.
-export const MUTED_SONG_FILL = "rgba(82, 82, 91, 0.45)";
 
 // Room in px, inside the frame, for the % labels on the left and the decade
 // labels under the columns; the right side stays clear of the mute button.
@@ -49,7 +48,10 @@ const SHARE_GAP_PX = 18;
 // A dot's radius as a share of its cell's shorter side: just touching.
 const RADIUS_PER_CELL = 0.5;
 const MIN_RADIUS = 1;
-const Y_TICKS = [0, 0.25, 0.5, 0.75, 1];
+// Tick steps (shares) to choose from, finest first: the finest that puts at
+// most MAX_Y_TICK_STEPS ticks above 0.
+const Y_TICK_STEPS = [0.01, 0.02, 0.05, 0.1, 0.2];
+const MAX_Y_TICK_STEPS = 5;
 const DECADE_LENGTH = 10;
 
 const YEAR_COUNT = TIMELINE_LAST_YEAR - TIMELINE_FIRST_YEAR + 1;
@@ -83,10 +85,43 @@ const songsByYear = (songs: SongTable): number[][] => {
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
+// The highest share of any year's songs that contain any of progressions.
+const highestShare = (
+	songs: SongTable,
+	columns: readonly number[][],
+	progressions: readonly string[]
+): number => {
+	let highest = 0;
+	for (const progression of progressions) {
+		for (const members of columns) {
+			if (members.length === 0) continue;
+			let matching = 0;
+			for (const index of members) {
+				if (containsProgression(songs, index, progression)) matching++;
+			}
+			highest = Math.max(highest, matching / members.length);
+		}
+	}
+	return highest;
+};
+
+// The axis tops out at exactly the highest share, ticked at a round step.
+export const yAxisFor = (highest: number): { top: number; step: number } => {
+	const top = Math.min(1, Math.max(highest, Y_TICK_STEPS[0]));
+	const step =
+		Y_TICK_STEPS.find(
+			(step) => Math.floor(top / step + 1e-9) <= MAX_Y_TICK_STEPS
+		) ?? Y_TICK_STEPS[Y_TICK_STEPS.length - 1];
+	return { top, step };
+};
+
 export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 	name: "progressionOverTime",
 	framed: true,
-	compute: ({ songs, frame }, { progression, color, highlight }) => {
+	compute: (
+		{ songs, frame },
+		{ progression, color, highlight, axisProgressions }
+	) => {
 		const phone = frame.width < PHONE_MAX_FRAME_WIDTH;
 		const gutter = phone ? GUTTER_PX.phone : GUTTER_PX.wide;
 		const plot = {
@@ -97,11 +132,19 @@ export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 		};
 		const columnWidth = plot.width / YEAR_COUNT;
 		const columns = songsByYear(songs);
+		const axis = yAxisFor(
+			highestShare(songs, columns, [
+				...axisProgressions,
+				...(progression === null ? [] : [progression])
+			])
+		);
+		// The height a year's every song would stack to.
+		const fullHeight = plot.height / axis.top;
 		// One dot-column count for every year, so dots line up across years;
 		// only their row spacing differs. Square cells for the busiest year,
 		// so its dots aren't squeezed (the rest get taller cells).
 		const busiest = Math.max(1, ...columns.map((members) => members.length));
-		const spacing = Math.sqrt((columnWidth * plot.height) / busiest);
+		const spacing = Math.sqrt((columnWidth * fullHeight) / busiest);
 		const perRow = Math.max(1, Math.round(columnWidth / spacing));
 		const cellWidth = columnWidth / perRow;
 
@@ -114,20 +157,18 @@ export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 		let smallestCell = Infinity;
 		columns.forEach((members, column) => {
 			if (members.length === 0) return;
-			const matching: number[] = [];
-			const rest: number[] = [];
-			for (const index of members) {
-				const has =
-					progression !== null &&
-					containsProgression(songs, index, progression);
-				(has ? matching : rest).push(index);
-				fill[index] = has ? color : MUTED_SONG_FILL;
-			}
+			const matching = members.filter(
+				(index) =>
+					progression !== null && containsProgression(songs, index, progression)
+			);
 			const rows = Math.ceil(members.length / perRow);
-			const cellHeight = plot.height / rows;
-			smallestCell = Math.min(smallestCell, cellWidth, cellHeight);
+			const cellHeight = fullHeight / rows;
+			if (matching.length > 0) {
+				smallestCell = Math.min(smallestCell, cellWidth, cellHeight);
+			}
 			const left = plot.x + column * columnWidth;
-			[...matching, ...rest].forEach((index, order) => {
+			matching.forEach((index, order) => {
+				fill[index] = color;
 				x[index] = (left + ((order % perRow) + 0.5) * cellWidth) / frame.width;
 				y[index] =
 					(plot.y + (Math.floor(order / perRow) + 0.5) * cellHeight) /
@@ -146,15 +187,22 @@ export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 			aggregate: "none",
 			color: "star",
 			fill,
-			pointRadius: Math.max(
-				MIN_RADIUS,
-				Math.min(STAR_RADIUS, smallestCell * RADIUS_PER_CELL)
-			),
+			pointRadius: Number.isFinite(smallestCell)
+				? Math.max(
+						MIN_RADIUS,
+						Math.min(STAR_RADIUS, smallestCell * RADIUS_PER_CELL)
+					)
+				: STAR_RADIUS,
 			guides: [
-				...axisGuides(frame, plot, phone),
+				...axisGuides(frame, plot, phone, axis),
 				...(progression === null
 					? []
-					: [trendLine(frame, plot, color, { columns, matchCount })]),
+					: [
+							trendLine(frame, plot, color, axis.top, {
+								columns,
+								matchCount
+							})
+						]),
 				...(highlight
 					? highlightGuides(frame, plot, highlight, color, {
 							columns,
@@ -176,6 +224,7 @@ const trendLine = (
 	frame: LayoutFrame,
 	plot: Plot,
 	color: string,
+	axisTop: number,
 	{ columns, matchCount }: { columns: number[][]; matchCount: Int32Array }
 ): Guide => ({
 	kind: "line",
@@ -188,7 +237,8 @@ const trendLine = (
 					{
 						x: columnX(plot, TIMELINE_FIRST_YEAR + column + 0.5) / frame.width,
 						y:
-							(plot.y + (matchCount[column] / members.length) * plot.height) /
+							(plot.y +
+								(matchCount[column] / members.length / axisTop) * plot.height) /
 							frame.height
 					}
 				]
@@ -202,17 +252,22 @@ const columnX = (plot: Plot, year: number) =>
 const axisGuides = (
 	frame: LayoutFrame,
 	plot: Plot,
-	phone: boolean
+	phone: boolean,
+	{ top, step }: { top: number; step: number }
 ): Guide[] => {
-	const ticks = Y_TICKS.map(
-		(share): Guide => ({
-			kind: "label",
-			id: `progressionOverTime:y:${share}`,
-			text: percent(share),
-			x: (plot.x - LABEL_GAP_PX) / frame.width,
-			y: (plot.y + share * plot.height) / frame.height,
-			align: "right"
-		})
+	const ticks = Array.from(
+		{ length: Math.floor(top / step + 1e-9) + 1 },
+		(_, tick): Guide => {
+			const share = tick * step;
+			return {
+				kind: "label",
+				id: `progressionOverTime:y:${tick}`,
+				text: percent(share),
+				x: (plot.x - LABEL_GAP_PX) / frame.width,
+				y: (plot.y + (share / top) * plot.height) / frame.height,
+				align: "right"
+			};
+		}
 	);
 	const decades: Guide[] = [];
 	const firstDecade =

@@ -38,6 +38,7 @@
 	} from "$components/hexmap/components/scatter/viewport.js";
 	import type { MapFrame } from "$components/hexmap/components/scatter/types.js";
 	import { DEFAULT_PROGRESSION_OVER_TIME_PARAMS } from "$components/storymap/layouts/progressionOverTime.js";
+	import { signatureProgressionNames } from "$data/signatureProgressions.js";
 	import {
 		DEFAULT_MAP_SCENE,
 		type MapScene
@@ -530,7 +531,8 @@
 			(scene.chart.progression &&
 				mapColors.byProgression.get(scene.chart.progression)) ||
 			DEFAULT_PROGRESSION_OVER_TIME_PARAMS.color,
-		highlight: scene.chart.highlight
+		highlight: scene.chart.highlight,
+		axisProgressions: signatureProgressionNames
 	});
 
 	// UMAP and offstage (which leaves from UMAP) take the purity settings,

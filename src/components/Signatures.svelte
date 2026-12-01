@@ -2,12 +2,7 @@
 	import { tick as nextTick, untrack } from "svelte";
 	import Chord from "$components/Chord.svelte";
 	import { CHORD_SIZE } from "$routes/demo/design/chord-viz/watercolor.js";
-	import progressionsData from "$data/charts/top-progressions.csv";
-	import {
-		isDecadeByYearFile,
-		keyFromByYearFile,
-		slugFromByYearFile
-	} from "$utils/clusterChartFile";
+	import { signatureProgressions } from "$data/signatureProgressions";
 	import { activeChordIndex } from "$utils/activeChordIndex";
 	import { attachAudio, audio, onStopAll } from "$runes/audio.svelte";
 	import {
@@ -34,28 +29,9 @@
 	// the copy's values are strings
 	const canNavigate = $derived(navigable !== false && navigable !== "false");
 
-	// Only the decade files' names are needed (which signature each decade
-	// has); the chart itself is the map's (progressionOverTime).
-	const files = Object.keys(import.meta.glob("$data/charts/*_by_year.csv"));
-
-	const toSlide = (label, filePath) => {
-		const slug = slugFromByYearFile(filePath);
-		const progression = progressionsData.find(
-			(d) => d.name.replace(/[()]/g, "").trim().replace(/\s+/g, "-") === slug
-		);
-		return {
-			label,
-			name: progression?.name ?? slug,
-			chords: progression?.chordProgression.split("-") ?? [],
-			scale: progression?.scale ?? "major"
-		};
-	};
-
-	// each decade's signature, newest first
-	const slides = files
-		.filter(isDecadeByYearFile)
-		.map((filePath) => toSlide(keyFromByYearFile(filePath), filePath))
-		.sort((a, b) => b.label.localeCompare(a.label));
+	// each decade's signature, newest first; the chart itself is the map's
+	// (progressionOverTime)
+	const slides = signatureProgressions;
 
 	// chords use the global `span.chords[data-chords]` spacing (as in Player),
 	// which sizes them at 2.5em; this font size keeps them at their full size

@@ -17,9 +17,10 @@ export type CopyMap = {
 	// drifting night sky; fills the screen by default), or section 3's
 	// charts of songs by effective progressions, "effectiveProgressions"
 	// (one bar) and "effectiveProgressionsByDecade" (a bar per decade),
-	// or section 4's "progressionOverTime" (a 100% stack of each year's
-	// songs, the featured progression's at the bottom; the Signatures
-	// stage picks the progression and the decade it highlights).
+	// or section 4's "progressionOverTime" (a column per year of the
+	// featured progression's songs, as tall as their share of the year's
+	// songs; the Signatures stage picks the progression and the decade it
+	// highlights).
 	layout?: string;
 	// "text" (default) sits below the story text; "full" fills the screen.
 	frame?: string;
