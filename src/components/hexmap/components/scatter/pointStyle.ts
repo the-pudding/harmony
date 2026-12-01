@@ -31,6 +31,7 @@ export const createPointStyle = ({
 	smallOutlinedSongKeys = null,
 	pinnedSongKeys = null,
 	pointRadius = POINT_RADIUS,
+	radiusScaleFor = null,
 	...alphaArgs
 }: Omit<ScatterPointAlphaArgs, "songKey"> & {
 	spotlight: Spotlight;
@@ -41,7 +42,12 @@ export const createPointStyle = ({
 	pinnedSongKeys?: ReadonlySet<string> | null;
 	// A plain dot's radius, which the layout sets (stars are smaller).
 	pointRadius?: number;
+	// Per song, a multiple of pointRadius for its plain dot (1 if not given).
+	radiusScaleFor?: ((songKey: string) => number) | null;
 }) => {
+	const plainRadiusFor = (songKey: string): number =>
+		radiusScaleFor ? pointRadius * radiusScaleFor(songKey) : pointRadius;
+
 	const emphasisFor = (songKey: string): number =>
 		spotlight.emphasis.get(songKey) ?? 0;
 
@@ -63,7 +69,7 @@ export const createPointStyle = ({
 			? smallOutlinedSongKeys?.has(songKey)
 				? SMALL_OUTLINED_POINT_RADIUS
 				: OUTLINED_POINT_RADIUS
-			: pointRadius;
+			: plainRadiusFor(songKey);
 
 	const radiusFor = (songKey: string): number => {
 		if (isMarked(songKey)) {
@@ -74,7 +80,7 @@ export const createPointStyle = ({
 			);
 		}
 		if (songKey === alphaArgs.selectedSongKey) return SELECTED_POINT_RADIUS;
-		return pointRadius;
+		return plainRadiusFor(songKey);
 	};
 
 	// scatterPointAlpha, faded further while another song is spotlit.

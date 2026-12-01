@@ -26,24 +26,19 @@ const GUTTER_PX = { phone: 80, wide: 96 };
 const RIGHT_PX = GUIDE_BOTTOM_RIGHT_CLEARANCE;
 const SINGLE_BAR_FOOTER_PX = 20;
 const DECADE_FOOTER_PX = 24;
-// Between stacked bands, and between decade bars.
-const BAND_GAP_PX = 3;
-// Above ≈1, wide enough to still show between its box's thick border and
-// the band above.
-const LOOP_GAP_PX = 10;
-const gapAbove = (band: number) => (band === 0 ? LOOP_GAP_PX : BAND_GAP_PX);
+// Between stacked bands; above ≈1 it's also wide enough to still show
+// between its box's thick border and the band above.
+const BAND_GAP_PX = 10;
+// How far each decade's ≈1 box sits outside its songs.
+const BOX_OUTSET_PX = 1.5;
 const DECADE_GAP_PX = { phone: 4, wide: 14 };
-// A dot's radius as a share of the spacing between dots: half, so
-// neighbors touch.
-const RADIUS_PER_SPACING = 0.5;
-// Bars differ in how many songs a year they hold, so dots sized for the
-// densest bar leave gaps in the sparser ones. Dots are sized between the
-// densest and the typical bar instead, overlapping a little in the densest
-// but never by more than this share of their diameter.
-const MAX_OVERLAP = 0.2;
+// Bars, and bands within them, differ in how many songs they hold, so each
+// band's dots are sized to its own grid: neighbors overlap by the same
+// amount everywhere, this share of the tightest grid's spacing.
+const OVERLAP_PER_SPACING = 0.12;
 const MIN_RADIUS = 1;
 // So a chart of few songs doesn't draw them as blobs.
-const MAX_RADIUS = 6;
+const MAX_RADIUS = 8;
 const LABEL_GAP_PX = 8;
 const LINE_HEIGHT_PX = { regular: 14, medium: 16, large: 20 };
 
@@ -96,12 +91,14 @@ const chronological = (songs: SongTable, bandIndex: Int8Array): number[] => {
 
 // Stacks a bar's bands in its rect (px, y up) and fills each band's
 // rectangle with its songs in a grid, column by column, so earlier songs sit
-// left of later ones. Writes px positions into x and y.
+// left of later ones. Writes px positions into x and y, and each song's
+// grid spacing (its cell's narrower side) into cell.
 const packBar = (
 	{ songs, rect }: Bar,
 	bandIndex: Int8Array,
 	x: Float32Array,
-	y: Float32Array
+	y: Float32Array,
+	cell: Float32Array
 ): PackedBar => {
 	const byBand = HOMOGENEITY_BANDS.map(() => [] as number[]);
 	for (const index of songs) byBand[bandIndex[index]].push(index);
@@ -110,8 +107,7 @@ const packBar = (
 		byBand
 			.slice(0, -1)
 			.reduce(
-				(total, members, band) =>
-					total + (members.length > 0 ? gapAbove(band) : 0),
+				(total, members) => total + (members.length > 0 ? BAND_GAP_PX : 0),
 				0
 			);
 	const spacing = Math.sqrt(
@@ -130,13 +126,14 @@ const packBar = (
 			height: stackHeight * share
 		};
 		if (members.length > 0) {
-			bottom += segment.height + gapAbove(band);
+			bottom += segment.height + BAND_GAP_PX;
 			const rows = Math.max(1, Math.round(segment.height / spacing));
 			const columns = Math.ceil(members.length / rows);
 			const cellWidth = segment.width / columns;
 			const cellHeight = segment.height / rows;
 			tightest = Math.min(tightest, cellWidth, cellHeight);
 			members.forEach((index, order) => {
+				cell[index] = Math.min(cellWidth, cellHeight);
 				x[index] = segment.x + (Math.floor(order / rows) + 0.5) * cellWidth;
 				y[index] = segment.y + ((order % rows) + 0.5) * cellHeight;
 			});
@@ -237,17 +234,18 @@ const chartLayout = (
 	const x = new Float32Array(songs.count).fill(NaN);
 	const y = new Float32Array(songs.count).fill(NaN);
 	const chartBars = bars(chronological(songs, bandIndex));
-	const packed = chartBars.map((bar) => packBar(bar, bandIndex, x, y));
+	const cell = new Float32Array(songs.count).fill(NaN);
+	const packed = chartBars.map((bar) => packBar(bar, bandIndex, x, y, cell));
 	for (let index = 0; index < songs.count; index++) {
 		x[index] /= frame.width;
 		y[index] /= frame.height;
 	}
-	const spacings = packed.map((bar) => bar.spacing).sort((a, b) => a - b);
-	const tightest = spacings[0];
-	const typical = spacings[Math.floor(spacings.length / 2)];
-	const spacing = Math.min(
-		Math.sqrt(tightest * typical),
-		tightest / (1 - MAX_OVERLAP)
+	const tightest = Math.min(...packed.map((bar) => bar.spacing));
+	const overlap = tightest * OVERLAP_PER_SPACING;
+	const radiusFor = (spacing: number) =>
+		Math.max(MIN_RADIUS, Math.min(MAX_RADIUS, (spacing + overlap) / 2));
+	const radius = Float32Array.from(cell, (spacing) =>
+		Number.isNaN(spacing) ? NaN : radiusFor(spacing)
 	);
 	return {
 		name,
@@ -259,10 +257,8 @@ const chartLayout = (
 		fill: Array.from(bandIndex, (band) =>
 			band < 0 ? null : HOMOGENEITY_BANDS[band].color
 		),
-		pointRadius: Math.max(
-			MIN_RADIUS,
-			Math.min(MAX_RADIUS, spacing * RADIUS_PER_SPACING)
-		),
+		pointRadius: radiusFor(tightest),
+		radius,
 		stagger: yearStagger(songs),
 		guides: guidesFor(packed, chartBars)
 	};
@@ -386,7 +382,7 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 					...packed.flatMap(({ segments: [loop] }, column) => {
 						const { rect } = bars[column];
 						const centerX = (rect.x + rect.width / 2) / frame.width;
-						const outset = BAND_GAP_PX / 2;
+						const outset = BOX_OUTSET_PX;
 						const boxTop = loop.rect.y + loop.rect.height + outset;
 						return [
 							{

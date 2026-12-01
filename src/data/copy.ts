@@ -726,10 +726,6 @@ const copy: Copy = {
 							type: "text",
 							value:
 								"There’s a pretty even split between songs with few progressions and songs with a lot of progressions."
-						},
-						{
-							type: "text",
-							value: "But that has changed over time."
 						}
 					],
 					map: {
@@ -745,6 +741,10 @@ const copy: Copy = {
 				},
 				{
 					text: [
+						{
+							type: "text",
+							value: "But that has changed over time."
+						},
 						{
 							type: "text",
 							value:

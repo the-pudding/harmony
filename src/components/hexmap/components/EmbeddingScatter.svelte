@@ -767,12 +767,14 @@
 
 	const clustersAvailable = $derived(CLUSTERABLE_METHODS.has(method));
 
-	// Framed layouts keep clear of the text with mapFrame instead.
-	const viewSize = $derived({
-		width,
-		height,
-		offsetY: layout.framed ? 0 : offsetY
+	// Framed layouts keep clear of the text with mapFrame instead. Offstage
+	// keeps the last layout's offset, so songs fading out don't shift first.
+	let heldOffsetY = 0;
+	const viewOffsetY = $derived.by(() => {
+		if (layout.name !== "offstage") heldOffsetY = layout.framed ? 0 : offsetY;
+		return heldOffsetY;
 	});
+	const viewSize = $derived({ width, height, offsetY: viewOffsetY });
 	const viewport = $derived({ ...viewSize, transform });
 	const plot = $derived(view.plotSize(viewSize));
 
@@ -1005,6 +1007,50 @@
 		return drawnRadius;
 	};
 
+	// Each song's radius as a multiple of the layout's pointRadius (null when
+	// the layout sizes every dot alike), eased from the previous layout's
+	// until the songs arrive.
+	const radiusScales = new WeakMap<LayoutResult, Float32Array | null>();
+	const radiusScalesOf = (of: LayoutResult): Float32Array | null => {
+		if (!radiusScales.has(of)) {
+			radiusScales.set(
+				of,
+				of.radius
+					? Float32Array.from(of.radius, (radius) =>
+							Number.isNaN(radius) ? 1 : radius / of.pointRadius
+						)
+					: null
+			);
+		}
+		return radiusScales.get(of) ?? null;
+	};
+	let scaleLayout: LayoutResult | null = null;
+	// Set while easing from another layout: its scales (null = all 1).
+	let scalesFrom: { scales: Float32Array | null } | null = null;
+	const scaleAt = (scales: Float32Array | null, index: number): number =>
+		scales?.[index] ?? 1;
+	const radiusScaleFor = (): ((songKey: string) => number) | null => {
+		const incoming = radiusScalesOf(layout);
+		if (scaleLayout !== layout) {
+			scalesFrom =
+				scaleLayout === null ? null : { scales: radiusScalesOf(scaleLayout) };
+			scaleLayout = layout;
+		}
+		const { progress } = transition;
+		if (progress >= 1 || scalesFrom?.scales === incoming) scalesFrom = null;
+		const from = scalesFrom;
+		if (from === null) {
+			return incoming === null
+				? null
+				: (songKey) => scaleAt(incoming, songs.indexOf.get(songKey) ?? -1);
+		}
+		return (songKey) => {
+			const index = songs.indexOf.get(songKey) ?? -1;
+			const start = scaleAt(from.scales, index);
+			return start + (scaleAt(incoming, index) - start) * progress;
+		};
+	};
+
 	// The layout's per-song fills, blended from the previous layout's (star
 	// white where either has none) until the songs arrive.
 	const blendFill = createFillBlend();
@@ -1062,6 +1108,7 @@
 		const songRegionFill = markFill();
 		const style = createPointStyle({
 			pointRadius: dotRadius(),
+			radiusScaleFor: radiusScaleFor(),
 			spotlight: markers ? spotlight.current : NO_SPOTLIGHT,
 			outlinedSongKeys: markers ? outlinedSongKeys : null,
 			smallOutlinedSongKeys,

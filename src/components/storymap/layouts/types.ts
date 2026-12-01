@@ -72,6 +72,9 @@ export type LayoutResult = {
 	fill?: readonly (string | null)[];
 	// Dot radius at 1×, in screen px.
 	pointRadius: number;
+	// Per song, a radius at 1× drawn instead of pointRadius (e.g. a chart
+	// sizing each bar's dots to fill it).
+	radius?: Float32Array;
 	guides: readonly Guide[];
 	// Per-song transition stagger (0–1).
 	stagger?: Float32Array;
