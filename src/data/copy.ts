@@ -473,6 +473,7 @@ const copy: Copy = {
 						fit: "edge",
 						dots: "true",
 						hideLabels: "true",
+						hidePlayer: "true",
 						hoverable: "false",
 						movable: "false"
 					}
