@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount, untrack } from "svelte";
 	import { prefersReducedMotion } from "svelte/motion";
-	import { interpolateLab, zoomIdentity, type ZoomTransform } from "d3";
+	import { hcl, interpolateLab, zoomIdentity, type ZoomTransform } from "d3";
 	import { createDelayedHoverTooltip } from "../../../routes/demo/shared/delayedHoverTooltip.svelte.js";
 	import { createClickAfterDragGuard } from "../../../routes/demo/shared/clickAfterDragGuard.js";
 	import {
@@ -28,6 +28,7 @@
 		CLUSTERABLE_METHODS,
 		HEX_THEME_COLORS,
 		GRAYED_HEX_TOWARD_BACKGROUND,
+		GRAY_FILL_MAX_CHROMA,
 		MAX_PIXEL_RATIO,
 		TWEEN_DURATION_MS,
 		LAYOUT_CHANGE_TWEEN_MS,
@@ -197,6 +198,8 @@
 		showClusterNames = true,
 		familyEmphasisSongKeys = null,
 		emphasisFillColor = null,
+		filledSongKeys = null,
+		grayFillColor = null,
 		accentSongKeys = null,
 		accentFillColor = null,
 		outlinedSongKeys = null,
@@ -622,6 +625,28 @@
 					nx: transitionTarget.x[index],
 					ny: transitionTarget.y[index]
 				});
+
+	// Whether a fill is gray enough for grayFillColor, by color.
+	const grayByFill = new Map<string, boolean>();
+	const isGrayFill = (fill: string): boolean => {
+		let gray = grayByFill.get(fill);
+		if (gray === undefined) {
+			gray = !(hcl(fill).c > GRAY_FILL_MAX_CHROMA);
+			grayByFill.set(fill, gray);
+		}
+		return gray;
+	};
+	// grayFillColor in place of filledSongKeys' gray fills.
+	const withGrayFill =
+		(fill: (songKey: string) => string) =>
+		(songKey: string): string => {
+			const own = fill(songKey);
+			return grayFillColor !== null &&
+				(filledSongKeys?.has(songKey) ?? false) &&
+				isGrayFill(own)
+				? grayFillColor
+				: own;
+		};
 
 	const isAccented = (songKey: string): boolean =>
 		accentFillColor !== null && (accentSongKeys?.has(songKey) ?? false);
@@ -1084,10 +1109,10 @@
 			style,
 			fill: createDotFill({
 				emphasisFillColor,
-				emphasizedSongKeys,
+				emphasizedSongKeys: emphasizedSongKeys ?? filledSongKeys,
 				mix: transition.mix,
 				// In hexMode, region colors follow the zoom's gradient.
-				regionFill: songRegionFill ?? songRegionFillAt(1),
+				regionFill: withGrayFill(songRegionFill ?? songRegionFillAt(1)),
 				mixFill,
 				accentFillColor,
 				isAccented,

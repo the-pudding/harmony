@@ -74,6 +74,9 @@ export const DIMMED_SONG_ALPHA = 0.35;
 // Songs left out of an emphasized set (see MapScene songs.emphasized) are
 // drawn at this alpha, in gray: faint, so the set stands out across the
 // whole map.
+// A dot fill at or below this chroma (CIE LCh) counts as gray for
+// grayFillColor: unclustered songs, and ones faded far toward gray.
+export const GRAY_FILL_MAX_CHROMA = 15;
 export const EMPHASIS_DIMMED_SONG_ALPHA = 0.08;
 // Hexes fade in after songs settle and the camera stops, and out before
 // songs move away. Hex labels fade in once the hexes are in.

@@ -637,6 +637,12 @@
 				dimmedAlpha={emphasis === null ? undefined : EMPHASIS_DIMMED_SONG_ALPHA}
 				dimToGray={emphasis !== null}
 				coloredClusterNames={scene.colorClusters}
+				filledSongKeys={shownSceneEmphasis?.color ||
+				shownSceneEmphasis?.grayColor
+					? emphasis
+					: null}
+				emphasisFillColor={shownSceneEmphasis?.color ?? null}
+				grayFillColor={shownSceneEmphasis?.grayColor ?? null}
 				hexes={scene.hexes && emphasis === null}
 				revealStagger={reveal?.stagger ?? null}
 				revealOriginSongKey={reveal?.originSongKey ?? null}

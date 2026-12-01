@@ -23,7 +23,7 @@ export const createDotFill = ({
 	starFill = null
 }: {
 	emphasisFillColor: string | null;
-	emphasizedSongKeys: Set<string> | null;
+	emphasizedSongKeys: ReadonlySet<string> | null;
 	// 0 = star white, 1 = region color, by song index.
 	mix: Float32Array;
 	regionFill: (songKey: string) => string;

@@ -130,6 +130,13 @@ export type EmbeddingScatterProps = {
 	familyEmphasisSongKeys?: Set<string> | null;
 	// Overrides the fill of songs in emphasizedSongKeys; null keeps their normal color.
 	emphasisFillColor?: string | null;
+	// Songs filled with emphasisFillColor without emphasizedSongKeys'
+	// dimming of the rest (emphasizedSongKeys wins when both are set).
+	filledSongKeys?: ReadonlySet<string> | null;
+	// Of filledSongKeys, the ones whose own fill is gray (see
+	// GRAY_FILL_MAX_CHROMA) are filled with this instead; the rest keep
+	// their colors. Used without emphasisFillColor.
+	grayFillColor?: string | null;
 	// Fill color for songs in accentSongKeys. Unlike emphasizedSongKeys it
 	// dims nothing, so the rest of the map keeps its structure. Accented
 	// dots are drawn last so they sit on top of the dots around them.

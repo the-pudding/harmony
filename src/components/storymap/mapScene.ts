@@ -47,6 +47,12 @@ export type MapScene = {
 		emphasized: {
 			songKeys: readonly string[];
 			progressions: readonly string[];
+			// Their dots' fill; null keeps their own colors.
+			color: string | null;
+			// The fill of just those whose own color is gray (see
+			// GRAY_FILL_MAX_CHROMA), so they stand apart from the dimmed
+			// grays; null keeps them gray.
+			grayColor: string | null;
 		} | null;
 		// Spotlights the sky's named songs in turn (SKY_CYCLE_SONGS).
 		cycle: boolean;
@@ -137,6 +143,8 @@ const KNOWN_KEYS = new Set<string>([
 	"dimmed",
 	"emphasizeSongs",
 	"emphasizeProgressions",
+	"emphasizeColor",
+	"emphasizeGrayColor",
 	"cycleSongs",
 	"followVideo",
 	"litVideoSongs",
@@ -243,7 +251,9 @@ export const parseMapScene = (
 					? null
 					: {
 							songKeys: emphasizedSongKeys ?? [],
-							progressions: emphasizedProgressions ?? []
+							progressions: emphasizedProgressions ?? [],
+							color: parseText(copyMap.emphasizeColor) ?? null,
+							grayColor: parseText(copyMap.emphasizeGrayColor) ?? null
 						},
 			cycle: parseBoolean(copyMap.cycleSongs) ?? false
 		},

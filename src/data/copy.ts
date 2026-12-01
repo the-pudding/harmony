@@ -40,6 +40,10 @@ export type CopyMap = {
 	// go faint and can't be hovered, and the map shows dots.
 	emphasizeSongs?: CopyList;
 	emphasizeProgressions?: CopyList;
+	// A CSS color the emphasized songs' dots are filled with (e.g. "#ffffff").
+	emphasizeColor?: string;
+	// A CSS color for just the emphasized dots that would otherwise be gray.
+	emphasizeGrayColor?: string;
 	// "true" keeps the map as dots when zoomed out, instead of hexes.
 	dots?: string;
 	// Only these clusters (comma-separated names) keep their color; the
@@ -641,6 +645,7 @@ const copy: Copy = {
 						movable: "false",
 						dots: "true",
 						emphasizeProgressions: FOUR_CHORDS_FAMILY,
+						emphasizeGrayColor: "#c4c4c8",
 						hidePlayer: "true"
 					}
 				},
