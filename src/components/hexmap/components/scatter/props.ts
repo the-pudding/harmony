@@ -107,6 +107,9 @@ export type EmbeddingScatterProps = {
 	// default) is all in view with a margin; "edge" fills out to near the
 	// canvas's edges, cropping its sides on a phone (see mapFitTransform).
 	mapFit?: MapFit;
+	// The bottom of any text over the map, in canvas pixels: a "whole" map
+	// rests below it.
+	restingTextBottom?: number;
 	// Rect framed layouts (layout.framed) fill; unframed layouts ignore it.
 	mapFrame?: MapFrame;
 	// Optional blanket emphasis set (used by /story to highlight a whole

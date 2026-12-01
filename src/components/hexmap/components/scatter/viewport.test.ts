@@ -20,6 +20,7 @@ import {
 	fromBasePixel,
 	NO_MAP_FRAME,
 	isOnScreen,
+	edgeTopInset,
 	mapBox,
 	mapFitTransform,
 	type MapFit,
@@ -256,6 +257,15 @@ describe("mapBox and mapFitTransform", () => {
 		expect(t.applyY(box.y + box.height)).toBeLessThanOrEqual(
 			800 - MAP_WHOLE_MARGIN.min + 1e-9
 		);
+	});
+
+	it("starts the edge map lower on a tall screen, but not on a phone", () => {
+		const tall = { width: 1440, height: 1000 };
+		const box = mapBox(tall);
+		const t = mapFitTransform(tall, "edge");
+		expect(t.applyY(box.y)).toBeGreaterThan(MAP_EDGE_MARGIN + 100);
+		expect(t.applyY(box.y + box.height)).toBeLessThanOrEqual(1000);
+		expect(edgeTopInset({ width: 390, height: 900 })).toBe(0);
 	});
 
 	it("never zooms the whole map in past 1x", () => {

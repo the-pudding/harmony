@@ -14,7 +14,10 @@ export const MIN_ZOOM = 1;
 // - "whole": all of it in view below the text, MAP_WHOLE_TEXT_GAP under the
 //   text and MAP_WHOLE_MARGIN from the other edges (zooming out if needed);
 // - "edge": out to MAP_EDGE_MARGIN from the edges, and never narrower than
-//   MAP_EDGE_MIN_WIDTH, even if a phone then crops its sides.
+//   MAP_EDGE_MIN_WIDTH, even if a phone then crops its sides. Text may
+//   cover its top, but on taller screens (past MAP_EDGE_TOP.fromHeight,
+//   wider than MAP_EDGE_TOP.minWidth) it starts lower: fraction of the
+//   height past that, up to max px, so phones keep the full height.
 export const MAP_MAX_WIDTH = 1200;
 export const MAP_ASPECT = { min: 1, max: 1.8 } as const;
 export const MAP_BOX_MARGIN = 32;
@@ -23,6 +26,12 @@ export const MAP_WHOLE_MARGIN = { min: 24, fraction: 0.07 } as const;
 export const MAP_WHOLE_TEXT_GAP = 24;
 export const MAP_EDGE_MARGIN = 12;
 export const MAP_EDGE_MIN_WIDTH = 640;
+export const MAP_EDGE_TOP = {
+	fromHeight: 650,
+	fraction: 0.7,
+	max: 400,
+	minWidth: 600
+} as const;
 export const MAX_ZOOM = 40;
 // How far past the plot's edges the view can pan, in screen pixels.
 export const PAN_EDGE_PADDING = 200;

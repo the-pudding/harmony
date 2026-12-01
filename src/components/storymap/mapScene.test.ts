@@ -308,7 +308,7 @@ describe("parseMapScene", () => {
 			hoverable: false,
 			tooltip: "full"
 		});
-		expect(scene.camera).toEqual({ kind: "home", fit: "whole" });
+		expect(scene.camera).toEqual({ kind: "home", fit: "whole", hold: false });
 		expect(scene.player).toEqual({ hidden: true });
 	});
 });

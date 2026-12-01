@@ -28,7 +28,8 @@ export type MapScene = {
 	colorClusters: readonly string[] | null;
 	camera:
 		// Zoomed out, resting as fit says (see mapFitTransform).
-		| { kind: "home"; fit: MapFit }
+		// hold keeps the previous slide's resting view exactly.
+		| { kind: "home"; fit: MapFit; hold: boolean }
 		// Unscripted: the view stays wherever it is.
 		| { kind: "stay" }
 		| { kind: "cluster"; name: string }
@@ -90,7 +91,7 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 	frame: "text",
 	hexes: true,
 	colorClusters: null,
-	camera: { kind: "home", fit: "edge" },
+	camera: { kind: "home", fit: "edge", hold: false },
 	songs: {
 		only: null,
 		highlighted: [],
@@ -139,6 +140,7 @@ const KNOWN_KEYS = new Set<string>([
 	"focusCluster",
 	"focusSong",
 	"fit",
+	"holdView",
 	"onlySongs",
 	"highlightSongs",
 	"playableSongs",
@@ -236,7 +238,11 @@ export const parseMapScene = (
 			? { kind: "cluster", name: focusCluster }
 			: focusSong !== undefined
 				? { kind: "song", songKey: focusSong }
-				: { kind: "home", fit };
+				: {
+						kind: "home",
+						fit,
+						hold: parseBoolean(copyMap.holdView) ?? false
+					};
 
 	const emphasizedSongKeys = parseList(copyMap.emphasizeSongs);
 	const emphasizedProgressions = parseList(copyMap.emphasizeProgressions);

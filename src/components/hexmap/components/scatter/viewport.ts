@@ -6,6 +6,7 @@ import {
 	MAP_ASPECT,
 	MAP_EDGE_MARGIN,
 	MAP_EDGE_MIN_WIDTH,
+	MAP_EDGE_TOP,
 	MAP_MAX_WIDTH,
 	MAP_BOX_MARGIN,
 	MAP_WHOLE_MARGIN,
@@ -143,6 +144,18 @@ export const boxedToPlot = (
 // at least to MAP_EDGE_MIN_WIDTH wide, cropping its sides on a phone.
 export type MapFit = "edge" | "whole";
 
+// How much lower the "edge" map starts on a tall screen (see MAP_EDGE_TOP).
+export const edgeTopInset = ({
+	width,
+	height
+}: Pick<ViewSize, "width" | "height">): number =>
+	width <= MAP_EDGE_TOP.minWidth
+		? 0
+		: Math.min(
+				MAP_EDGE_TOP.max,
+				Math.max(0, (height - MAP_EDGE_TOP.fromHeight) * MAP_EDGE_TOP.fraction)
+			);
+
 export const mapFitTransform = (
 	size: Pick<ViewSize, "width" | "height">,
 	fit: MapFit,
@@ -171,15 +184,19 @@ export const mapFitTransform = (
 			)
 			.scale(scale);
 	}
+	const top = MAP_EDGE_MARGIN + edgeTopInset(size);
+	const bottom = size.height - MAP_EDGE_MARGIN;
 	const fill = Math.min(
 		(size.width - MAP_EDGE_MARGIN * 2) / box.width,
-		(size.height - MAP_EDGE_MARGIN * 2) / box.height,
+		(bottom - top) / box.height,
 		MAP_MAX_WIDTH / box.width
 	);
-	const scale = Math.max(1, fill, MAP_EDGE_MIN_WIDTH / box.width);
-	// The box is centered on the canvas, so zoom about the canvas center.
+	const scale = Math.max(fill, MAP_EDGE_MIN_WIDTH / box.width);
 	return zoomIdentity
-		.translate((size.width * (1 - scale)) / 2, (size.height * (1 - scale)) / 2)
+		.translate(
+			size.width / 2 - (box.x + box.width / 2) * scale,
+			(top + bottom) / 2 - (box.y + box.height / 2) * scale
+		)
 		.scale(scale);
 };
 

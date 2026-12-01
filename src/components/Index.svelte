@@ -222,17 +222,22 @@
 	const TEXT_PADDING = 32;
 	let clusterFrameEl = $state();
 	let clusterFrameHeight = $state(0);
-	// Consecutive slides showing the same stage component, or the same family
-	// of chart: the text box keeps the height of the longest of their texts,
-	// so the stage or chart (the room left under the text) stays the same size
-	// while it steps through them.
+	// Consecutive slides showing the same stage component, the same family
+	// of chart, or the whole map (fit: whole, which fits under the text): the
+	// text box keeps the height of the longest of their texts, so the stage,
+	// chart or map (the room left under the text) stays put while it steps
+	// through them.
 	const CHART_RUN_LAYOUTS = new Set([
 		"effectiveProgressions",
 		"effectiveProgressionsByDecade"
 	]);
 	const runKey = (slide) =>
 		slide.stage?.component ??
-		(CHART_RUN_LAYOUTS.has(slide.map?.layout) ? "effectiveProgressions" : null);
+		(CHART_RUN_LAYOUTS.has(slide.map?.layout)
+			? "effectiveProgressions"
+			: slide.map?.fit === "whole" && slide.map?.holdView !== "true"
+				? "wholeMap"
+				: null);
 	let stageRun = $derived.by(() => {
 		const name = runKey(allSlides[slideI]);
 		if (!name) return [];

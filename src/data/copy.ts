@@ -34,6 +34,11 @@ export type CopyMap = {
 	// phone, for slides where every cluster and label has to be seen. Either way it's never
 	// wider than a small laptop's screen.
 	fit?: string;
+	// "true" keeps the previous slide's zoomed-out view exactly, whatever
+	// this slide's text (e.g. a long text over a map that's just background).
+	// Consecutive "whole" slides otherwise keep the text box at their
+	// tallest text's height, so the map doesn't move between them.
+	holdView?: string;
 	// Everyone else fades out.
 	onlySongs?: CopyList;
 	// Drawn enlarged and labeled, but not playable.
@@ -711,6 +716,7 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						fit: "whole",
+						holdView: "true",
 						movable: "false",
 						hoverable: "false",
 						colorClusters: FOUR_CHORDS_FAMILY,

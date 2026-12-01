@@ -155,13 +155,28 @@
 	const focusCluster = $derived(
 		scene.camera.kind === "cluster" ? scene.camera.name : undefined
 	);
-	// How the zoomed-out map rests; a slide that isn't zoomed out leaves it
-	// as it was, so zooming out of a cluster on the explore slide (or after
-	// a focused slide) rests the same way.
+	// How the zoomed-out map rests, and the bottom of the text it rests
+	// under ("whole" fits below it). A slide that isn't zoomed out, or holds
+	// the view, leaves both as they were: zooming out of a cluster on the
+	// explore slide (or after a focused slide) rests the same way, and a
+	// held slide's own text doesn't move the map.
 	let lastMapFit: "edge" | "whole" = "edge";
+	let lastTextBottom = 0;
+	const settingRest = $derived(
+		scene.camera.kind === "home" && !scene.camera.hold
+	);
 	const mapFit = $derived.by(() => {
-		if (scene.camera.kind === "home") lastMapFit = scene.camera.fit;
+		if (scene.camera.kind === "home" && settingRest) {
+			lastMapFit = scene.camera.fit;
+		}
 		return lastMapFit;
+	});
+	const restingTextBottom = $derived.by(() => {
+		if (settingRest) {
+			lastTextBottom =
+				focusFrame && focusFrame.height > 0 ? focusFrame.top : 0;
+		}
+		return lastTextBottom;
 	});
 	const movable = $derived(scene.interaction.movable);
 	// Stays clickable without hovering, or its songs couldn't be played.
@@ -669,6 +684,7 @@
 				{focusFrame}
 				{mapFrame}
 				{mapFit}
+				{restingTextBottom}
 				{theme}
 				simpleSongTooltip
 				tooltipDetail={scene.interaction.tooltip}

@@ -192,6 +192,7 @@
 		spotlightFadeOutMs = undefined,
 		focusFrame = null,
 		mapFit = "whole",
+		restingTextBottom = 0,
 		mapFrame = view.NO_MAP_FRAME,
 		emphasizedSongKeys = null,
 		showClusterOutlines = true,
@@ -800,7 +801,7 @@
 				? view.mapFitTransform(
 						{ width, height },
 						mapFit,
-						focusFrame && focusFrame.height > 0 ? focusFrame.top : 0
+						restingTextBottom
 					)
 				: zoomIdentity;
 			// Same view, same object, so the camera doesn't re-home.
