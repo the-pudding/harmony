@@ -109,6 +109,13 @@ const percent = (value: number) => `${Math.round(value)}%`;
 // A ratio as the text quotes it: "3x".
 const times = (value: number) => `${Math.round(value)}x`;
 
+// The three beliefs about pop that the story tests, one per chapter.
+const BELIEFS = {
+	oneProgression: "built on a single four-chord progression",
+	looped: "looped for the entire song",
+	recycled: "recycled decade after decade"
+};
+
 export type Copy = {
 	meta: { title: string; description: string };
 	sections: CopySection[];
@@ -116,7 +123,7 @@ export type Copy = {
 
 const copy: Copy = {
 	meta: {
-		title: "Mapping every pop hit’s chords",
+		title: "Mapping every pop hit's chords",
 		description: "Tk"
 	},
 	sections: [
@@ -163,7 +170,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"In 2009, the Australian comedy group “Axis of Awesome” performed a viral sketch showing that a surprising number of these pop songs – from Journey’s “Don’t Stop Believin’” to Beyoncé’s “If I Were A Boy” – are built off of the same four chords."
+								"In 2009, the Australian comedy group \"Axis of Awesome\" performed a viral sketch showing that a surprising number of these pop songs - from Journey's \"Don't Stop Believin'\" to Beyoncé's \"If I Were A Boy\" - are built off of the same four chords."
 						}
 					],
 					map: {
@@ -211,9 +218,9 @@ const copy: Copy = {
 							type: "ol",
 							value: {
 								li: [
-									"built on a single four-chord progression <span class=motif>progression-names</span>",
-									"looped for the entire song <span class=motif>loop</span>",
-									"recycled decade after decade <span class=motif>timeline</span>"
+									`${BELIEFS.oneProgression} <span class=motif>progression-names</span>`,
+									`${BELIEFS.looped} <span class=motif>loop</span>`,
+									`${BELIEFS.recycled} <span class=motif>timeline</span>`
 								]
 							}
 						},
@@ -244,7 +251,7 @@ const copy: Copy = {
 					},
 					stage: {
 						component: "Landing",
-						hed: "Mapping every pop hit’s chords",
+						hed: "Mapping every pop hit's chords",
 						byline:
 							"By <a href=https://pudding.cool/author/michelle-pera-mcghee/ target=_blank>Michelle Pera-McGhee</a> and <a href=https://pudding.cool/author/david-mora/ target=_blank>David Mora</a>"
 					}
@@ -277,7 +284,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Underneath the melody is a song’s harmony, a bed of chords (multiple notes played together) that shift in a repeating pattern called a <strong>chord progression</strong>."
+								"Underneath the melody is a song's harmony, a bed of chords (multiple notes played together) that shift in a repeating pattern called a <strong>chord progression</strong>."
 						}
 					],
 					stage: {
@@ -290,12 +297,12 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"But the literal chord names you might be familiar with – like <span class=chord>C</span>, <span class=chord>D</span>, or <span class=chord>E</span> – miss something important."
+								"But the literal chord names you might be familiar with - like <span class=chord>C</span>, <span class=chord>D</span>, or <span class=chord>E</span> - miss something important."
 						},
 						{
 							type: "text",
 							value:
-								"“Let It Be”, “Don’t Stop Believin’”, and “Wagon Wheel” all have different chords on paper."
+								"\"Let It Be\", \"Don't Stop Believin'\", and \"Wagon Wheel\" all have different chords on paper."
 						}
 					],
 					stage: {
@@ -360,12 +367,12 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Basically, you could sing the beginning of “Don’t Stop Believin’” over any of these, and it would sound right."
+								"Basically, you could sing the beginning of \"Don't Stop Believin'\" over any of these, and it would sound right."
 						},
 						{
 							type: "text",
 							value:
-								"This is what we’ll call the <strong class=progression>axis of awesome</strong> progression."
+								"This is what we'll call the <strong class=progression>axis of awesome</strong> progression."
 						}
 					],
 					stage: {
@@ -394,7 +401,7 @@ const copy: Copy = {
 			]
 		},
 		{
-			title: "Lots of journeys <span class=motif>progression</span>",
+			title: "One four-chord progression? <span class=motif>progression</span>",
 			slides: [
 				{
 					text: [
@@ -442,7 +449,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Let’s zoom out. Here are all [7,000] Billboard top-20 hits going back to 1958."
+								"Let's zoom out. Here are all [7,000] Billboard top-20 hits going back to 1958."
 						},
 						{
 							type: "text",
@@ -479,12 +486,12 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: "Let’s take a tour."
+							value: "Let's take a tour."
 						},
 						{
 							type: "text",
 							value:
-								"[Down here], we find the <strong class=progression>imagine</strong> cluster, with lots of songs that use <span class=chords>I-IV-I-IV</span>, like “Imagine” or “Walk On The Wild Side.”"
+								"[Down here], we find the <strong class=progression>imagine</strong> cluster, with lots of songs that use <span class=chords>I-IV-I-IV</span>, like \"Imagine\" or \"Walk On The Wild Side.\""
 						}
 					],
 					map: {
@@ -509,12 +516,12 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: "Here’s <strong class=progression>free fallin.</strong>"
+							value: "Here's <strong class=progression>free fallin.</strong>"
 						},
 						{
 							type: "text",
 							value:
-								"So far, visiting the biggest clusters, we’ve only seen the chords <span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span>."
+								"So far, visiting the biggest clusters, we've only seen the chords <span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span>."
 						}
 					],
 					map: {
@@ -530,7 +537,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: "If you’re gonna learn 3 chords, learn those."
+							value: "If you're gonna learn 3 chords, learn those."
 						},
 						{
 							type: "ChordShares",
@@ -549,7 +556,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"There’s a reason. These are the 3 core building blocks of Western harmony that create a journey of tension and release. This goes way back, like Bach back."
+								"There's a reason. These are the 3 core building blocks of Western harmony that create a journey of tension and release. This goes way back, like Bach back."
 						},
 						{
 							type: "text",
@@ -569,7 +576,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Like in “You’re Still The One” by Shania Twain, where it ends on the <span class=chord>V</span>. My ear, at least, is waiting for it to finally return home to the <span class=chord>I</span>."
+								"Like in \"You're Still The One\" by Shania Twain, where it ends on the <span class=chord>V</span>. My ear, at least, is waiting for it to finally return home to the <span class=chord>I</span>."
 						},
 						{
 							type: "Video",
@@ -595,7 +602,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"These four chords (<i>the</i> “four chords”) show up again and again on this map, just sometimes in a different order."
+								"These four chords (<i>the</i> \"four chords\") show up again and again on this map, just sometimes in a different order."
 						}
 					],
 					map: {
@@ -613,7 +620,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Notice when “Africa” and “If I Were A Boy” enter in the <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>Axis of Awesome medley.</a> They start staggered from the other songs so that they line up properly."
+								"Notice when \"Africa\" and \"If I Were A Boy\" enter in the <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>Axis of Awesome medley.</a> They start staggered from the other songs so that they line up properly."
 						}
 					],
 					map: {
@@ -656,7 +663,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"So, no, pop isn’t all <strong class=progression>axis of awesome</strong>. But there are some dominant patterns that operate in the same way."
+								"So, no, pop isn't all <strong class=progression>axis of awesome</strong>. But there are some dominant patterns that operate in the same way."
 						}
 					],
 					map: {
@@ -671,7 +678,7 @@ const copy: Copy = {
 			]
 		},
 		{
-			title: "Getting loopier <span class=motif>loop</span>",
+			title: "Looped the whole song? <span class=motif>loop</span>",
 			slides: [
 				{
 					text: [
@@ -684,9 +691,9 @@ const copy: Copy = {
 							type: "ol",
 							value: {
 								li: [
-									'<s><span class="sr-only">crossed out: </span>built on a single four-chord progression <span class=motif>progression</span></s>',
-									"looped for the entire song <span class=motif>loop</span>",
-									"recycled decade after decade <span class=motif>timeline</span>"
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression} <span class=motif>progression</span></s>`,
+									`${BELIEFS.looped} <span class=motif>loop</span>`,
+									`${BELIEFS.recycled} <span class=motif>timeline</span>`
 								]
 							}
 						}
@@ -710,7 +717,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"We’ll call that a song’s number of <strong>effective progressions</strong>. That way, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1, while a song that spreads its time across many progressions scores higher."
+								"We'll call that a song's number of <strong>effective progressions</strong>. That way, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1, while a song that spreads its time across many progressions scores higher."
 						}
 					],
 					stage: {
@@ -726,7 +733,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"There’s a pretty even split between songs with few progressions and songs with a lot of progressions."
+								"There's a pretty even split between songs with few progressions and songs with a lot of progressions."
 						}
 					],
 					map: {
@@ -754,7 +761,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"So even though it’s not the case that most songs are just 1 loop, songs are getting loopier. The Axis of Awesome boys had their finger on something real."
+								"So even though it's not the case that most songs are just 1 loop, songs are getting loopier. The Axis of Awesome boys had their finger on something real."
 						}
 					],
 					map: {
@@ -769,7 +776,7 @@ const copy: Copy = {
 			]
 		},
 		{
-			title: "Era definers <span class=motif>timeline</span>",
+			title: "Recycled across decades? <span class=motif>timeline</span>",
 			slides: [
 				{
 					text: [
@@ -782,9 +789,9 @@ const copy: Copy = {
 							type: "ol",
 							value: {
 								li: [
-									'<s><span class="sr-only">crossed out: </span>built on a single four-chord progression <span class=motif>progression</span></s>',
-									'<s><span class="sr-only">crossed out: </span>looped for the entire song <span class=motif>loop</span></s>',
-									"recycled decade after decade <span class=motif>timeline</span>"
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression} <span class=motif>progression</span></s>`,
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.looped} <span class=motif>loop</span></s>`,
+									`${BELIEFS.recycled} <span class=motif>timeline</span>`
 								]
 							}
 						}
@@ -795,11 +802,11 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"The <strong class=progression>axis of awesome</strong> progression hasn’t always been a thing, it surged in the late 2000s."
+								"The <strong class=progression>axis of awesome</strong> progression hasn't always been a thing, it surged in the late 2000s."
 						},
 						{
 							type: "text",
-							value: `This progression is ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades. It’s in ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of the decade’s songs, and a full ${percent(stats.axisOfAwesomeIn2000s.peakYearSharePercent)} in its peak year, ${stats.axisOfAwesomeIn2000s.peakYear}.`
+							value: `This progression is ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades. It's in ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of the decade's songs, and a full ${percent(stats.axisOfAwesomeIn2000s.peakYearSharePercent)} in its peak year, ${stats.axisOfAwesomeIn2000s.peakYear}.`
 						},
 						{
 							type: "text",
@@ -829,7 +836,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Here is every decade’s <strong>signature progression</strong>, which we chose based on a combination of its prevalence and uniqueness to that decade."
+								"Here is every decade's <strong>signature progression</strong>, which we chose based on a combination of its prevalence and uniqueness to that decade."
 						}
 					],
 					stage: {
@@ -847,7 +854,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"The lines are all pretty flat… with one huge exception: the 50s and 60s was dominated by <strong class=progression>doo wop</strong>."
+								"The lines are all pretty flat... with one huge exception: the 50s and 60s was dominated by <strong class=progression>doo wop</strong>."
 						},
 						{
 							type: "text",
@@ -871,7 +878,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"It’s the predecessor to <strong class=progression>axis of awesome</strong> (<span class=chords>I-V-vi-IV</span>), using the same chords in a slightly different order for a slightly different sound."
+								"It's the predecessor to <strong class=progression>axis of awesome</strong> (<span class=chords>I-V-vi-IV</span>), using the same chords in a slightly different order for a slightly different sound."
 						},
 						{
 							type: "text",
@@ -889,7 +896,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"“The four chords” joke works because it’s not true, but it’s also not <i>not</i> true."
+								"\"The four chords\" joke works because it's not true, but it's also not <i>not</i> true."
 						},
 						{
 							type: "text",
@@ -903,15 +910,15 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Curious what the next generation’s <strong class=progression>axis of awesome</strong> progression will be? It’s probably a tiny dot on our map right now, or maybe not even a cluster yet…"
+								"Curious what the next generation's <strong class=progression>axis of awesome</strong> progression will be? It's probably a tiny dot on our map right now, or maybe not even a cluster yet..."
 						},
 						{
 							type: "ol",
 							value: {
 								li: [
-									'<s><span class="sr-only">crossed out: </span>built on a single four-chord progression <span class=motif>progression</span></s>',
-									'<s><span class="sr-only">crossed out: </span>looped for the entire song <span class=motif>loop</span></s>',
-									"<s>recycled decade after decade <span class=motif>timeline</span></s>"
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression} <span class=motif>progression</span></s>`,
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.looped} <span class=motif>loop</span></s>`,
+									`<s>${BELIEFS.recycled} <span class=motif>timeline</span></s>`
 								]
 							}
 						}
