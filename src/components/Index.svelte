@@ -235,16 +235,23 @@
 	let clusterFrameEl = $state();
 	let clusterFrameHeight = $state(0);
 	// Consecutive slides showing the same stage component, the same family
-	// of chart, or the whole map (fit: whole, which fits under the text): the
-	// text box keeps the height of the longest of their texts, so the stage,
-	// chart or map (the room left under the text) stays put while it steps
-	// through them.
+	// of chart, the same focused cluster, or the whole map (fit: whole, which
+	// fits under the text): the text box keeps the height of the longest of
+	// their texts, so the stage, chart or map (the room left under the text)
+	// stays put while it steps through them.
 	const CHART_RUN_LAYOUTS = new Set([
 		"effectiveProgressions",
 		"effectiveProgressionsByDecade"
 	]);
+	// Not for texts with a list, which can fill the page and would leave the
+	// other slides' cluster no room.
+	const clusterRunKey = ({ text, map }) =>
+		map?.focusCluster && !text.some((block) => block.type === "ol")
+			? `cluster: ${map.focusCluster}`
+			: null;
 	const runKey = (slide) =>
 		slide.stage?.component ??
+		clusterRunKey(slide) ??
 		(CHART_RUN_LAYOUTS.has(slide.map?.layout)
 			? "effectiveProgressions"
 			: slide.map?.fit === "whole" && slide.map?.holdView !== "true"
@@ -796,10 +803,18 @@
 		transition: none;
 	}
 
+	/* the player's height plus a small margin, held even when it's empty */
 	.panel {
 		flex: none;
-		height: 30svh;
+		min-height: 9.5rem;
 		pointer-events: auto;
+	}
+
+	/* keeps the chords above the mute button and its sound hint (IntroHints) */
+	@media (max-width: 600px) {
+		.panel {
+			min-height: 30svh;
+		}
 	}
 
 	/* holds the player's room without catching hovers meant for the map */
@@ -809,7 +824,6 @@
 
 	/* the beeswarm below the chords sets the explore panel's height */
 	.panel.explore {
-		height: auto;
 		min-height: 30svh;
 		padding-bottom: 1rem;
 	}
