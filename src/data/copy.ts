@@ -317,7 +317,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"But the literal chord names you might be familiar with - like <span class=chord>C</span>, <span class=chord>D</span>, or <span class=chord>E</span> - miss something important."
+								"But these literal chord names - like <span class=chord>C</span>, <span class=chord>D</span>, or <span class=chord>E</span> - miss something important."
 						}
 					],
 					stage: {
@@ -351,7 +351,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Rotate these circles, and you can see that these progressions all take the same shape, just from different starting points."
+								"Rotate these circles, and you can see that these sets of chords all take the same shape, just from different starting points."
 						}
 					],
 					stage: {
