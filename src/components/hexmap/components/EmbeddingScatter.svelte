@@ -156,6 +156,7 @@
 	const {
 		songs,
 		layout,
+		colorLayout = null,
 		songByKey,
 		loadSong = null,
 		songSummaryByKey = null,
@@ -391,11 +392,12 @@
 	let clusterHits: ClusterHit[] = [];
 
 	// Last hex-binning layout, so hexes keep their region colors while
-	// fading out for another layout.
+	// fading out for another layout. Before any has been shown, colorLayout
+	// stands in, so the colors are right from the first slide.
 	let lastHexLayout: LayoutResult | null = null;
 	const regionLayout = $derived.by(() => {
 		if (layout.aggregate === "hex") lastHexLayout = layout;
-		return lastHexLayout ?? layout;
+		return lastHexLayout ?? colorLayout ?? layout;
 	});
 
 	// Computed once per layout, not per frame.

@@ -208,7 +208,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								'In 2009, the Australian comedy group "Axis of Awesome" performed a viral sketch showing that a surprising number of these pop songs - from Journey\'s "Don\'t Stop Believin\'" to Beyoncé\'s "If I Were A Boy" - are built off of the same four chords.'
+								'In 2009, the Australian comedy group "Axis of Awesome" performed a viral sketch showing that a surprising number of pop songs are built off of the same four chords.'
 						}
 					],
 					map: {
@@ -231,6 +231,11 @@ const copy: Copy = {
 							type: "text",
 							value:
 								"People cite this video as proof that all pop music is formulaic and sounds the same. The sheer volume of songs built on this foundation makes a compelling case."
+						},
+						{
+							type: "text",
+							value:
+								"<span class=small>Note: Not every song in their medley reached the top 20 on the Billboard charts, which is what these dots represent.</span>"
 						}
 					],
 					map: {

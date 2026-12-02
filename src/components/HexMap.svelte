@@ -658,6 +658,7 @@
 				bind:this={mainScatter}
 				{songs}
 				layout={mainResult}
+				colorLayout={umapResult}
 				songByKey={NO_SONGS}
 				{songSummaryByKey}
 				loadSong={loadShardedSong}

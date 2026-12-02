@@ -17,6 +17,9 @@ export type EmbeddingScatterProps = {
 	// Layout positions are 0–1 across the plot, indexed like songs.
 	songs: SongTable;
 	layout: LayoutResult;
+	// The hex layout cluster colors are worked out from, so they're ready
+	// (e.g. for onProgressionColors) before the map has shown its hexes.
+	colorLayout?: LayoutResult | null;
 	songByKey: Map<string, GroupedSong>;
 	// For songs missing from songByKey: loadSong fetches one on hover for
 	// its tooltip, and songSummaryByKey names it while that loads.

@@ -890,7 +890,9 @@
 	}
 
 	.text :global(span.small) {
+		display: block;
 		font-size: var(--12px);
+		line-height: 2;
 		opacity: 0.75;
 	}
 
