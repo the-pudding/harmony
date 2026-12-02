@@ -669,7 +669,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"<strong class=progression>axis of awesome</strong> throws the <span class=chord>vi</span> in there too, which shares two of its three notes with the <span class=chord>I</span>. So when the <span class=chord>V</span> sets you up to go home, you land somewhere that almost feels like home, and the loop continues."
+								"<strong class=progression>axis of awesome</strong> throws the <span class=chord>vi</span> in there too, which has a very similar sound to the <span class=chord>I</span>. (It shares two of its three notes with the <span class=chord>I</span>. So when the <span class=chord>V</span> sets you up to go home, you land somewhere that almost feels like home, and the loop continues.)"
 						},
 						{
 							type: "text",
@@ -910,6 +910,10 @@ const copy: Copy = {
 							type: "text",
 							value:
 								"Here is every decade's <strong>signature progression</strong>, which we chose based on a combination of its prevalence and uniqueness to that decade."
+						},
+						{
+							type: "text",
+							value: "The lines are all pretty flat..."
 						}
 					],
 					stage: {
@@ -927,7 +931,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"The lines are all pretty flat... with one huge exception: the 50s and 60s was dominated by <strong class=progression>doo wop</strong>."
+								"...with one huge exception: the 50s and 60s was dominated by <strong class=progression>doo wop</strong>."
 						},
 						{
 							type: "text",

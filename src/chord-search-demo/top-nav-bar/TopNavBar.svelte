@@ -89,7 +89,7 @@
 			<a
 				href="/demo/review"
 				class="page-link"
-				class:active={page.url.pathname === "/demo/review"}>review</a
+				class:active={page.url.pathname.startsWith("/demo/review")}>review</a
 			>
 			<a
 				href="/demo/design"

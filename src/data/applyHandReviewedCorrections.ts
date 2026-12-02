@@ -9,31 +9,49 @@ import type {
 	CorrectedSongContents,
 	SongKeyAdjustment
 } from "./hand-corrected-songs.js";
-import reviewedCorrections from "./reviewed-corrections.json";
 import { applySongKeyAdjustment } from "./applySongKeyAdjustment.js";
+import { reviewChordCorrections } from "./songReviews.js";
+import type { HandCorrectedSong } from "./hand-corrected-songs.js";
 
-// Corrections captured through the /demo/review tool (see
-// src/routes/demo/review/) — same shape as handCorrectedSongs, but keyed by
-// songKey (the id) instead of an array, and written by the tool rather than
-// hand-typed. Kept as a separate file/source rather than merged into
-// hand-corrected-songs.ts at write time, so the review tool never
-// programmatically edits hand-authored source.
-type ReviewedCorrectionEntry = {
-	correctedSongContents?: CorrectedSongContents;
-	keyAdjustment?: SongKeyAdjustment;
-	technicalNotes?: string;
-};
-const reviewedCorrectionEntries = Object.entries(
-	reviewedCorrections as Record<string, ReviewedCorrectionEntry>
-).map(([id, entry]) => ({ id, ...entry }));
+// Hand-written corrections (hand-corrected-songs.ts) plus chord edits made in
+// the /demo/review tool (src/data/reviews/*.json). Review edits come last, so
+// a `new Map(...)` below keeps them as the winner over a hand-written entry
+// for the same songKey — the more recent decision wins.
+export const applyHandReviewedCorrections = (songs: SongInput[]): SongInput[] =>
+	applyCorrections(songs, [...handCorrectedSongs, ...reviewChordCorrections()]);
 
-export const applyHandReviewedCorrections = (
-	songs: SongInput[]
+// Only the hand-written corrections — the baseline the review tool shows as
+// a song's "before".
+export const applyHandCorrectionsOnly = (songs: SongInput[]): SongInput[] =>
+	applyCorrections(songs, handCorrectedSongs);
+
+// Song-level fields a corrected song keeps from its original rows, so a
+// correction doesn't drop its popularity or chart flags.
+type SongMetadataCarriedOver = Pick<
+	SongInput,
+	"source" | "popularityScore" | "inTop10" | "inTop20" | "inTop40" | "inTop100"
+>;
+
+const CARRIED_FIELDS = [
+	"source",
+	"popularityScore",
+	"inTop10",
+	"inTop20",
+	"inTop40",
+	"inTop100"
+] as const;
+
+const carriedMetadata = (song: SongInput): SongMetadataCarriedOver =>
+	Object.fromEntries(
+		CARRIED_FIELDS.flatMap((field) =>
+			song[field] === undefined ? [] : [[field, song[field]]]
+		)
+	) as SongMetadataCarriedOver;
+
+export const applyCorrections = (
+	songs: SongInput[],
+	allCorrections: HandCorrectedSong[]
 ): SongInput[] => {
-	// Review-tool entries are concatenated last, so a `new Map(...)` below
-	// keeps them as the winner over a hand-corrected-songs.ts entry for the
-	// same songKey — the more recently made decision wins.
-	const allCorrections = [...handCorrectedSongs, ...reviewedCorrectionEntries];
 	const fullCorrections = new Map(
 		allCorrections.flatMap((song) =>
 			song.correctedSongContents
@@ -51,7 +69,12 @@ export const applyHandReviewedCorrections = (
 
 	const metadataByKey = new Map<
 		string,
-		{ baseTitle: string; artists: string[]; year?: number }
+		{
+			baseTitle: string;
+			artists: string[];
+			year?: number;
+			carried: SongMetadataCarriedOver;
+		}
 	>();
 	for (const song of songs) {
 		const key = resolveSongKey(song);
@@ -60,7 +83,8 @@ export const applyHandReviewedCorrections = (
 			metadataByKey.set(key, {
 				baseTitle,
 				artists: song.artists,
-				year: song.year
+				year: song.year,
+				carried: carriedMetadata(song)
 			});
 		}
 	}
@@ -84,7 +108,8 @@ export const applyHandReviewedCorrections = (
 				meta.baseTitle,
 				meta.artists,
 				meta.year,
-				contents
+				contents,
+				meta.carried
 			);
 		}
 	);
@@ -97,10 +122,13 @@ export const correctedSongContentsToSongInputs = (
 	baseTitle: string,
 	artists: string[],
 	year: number | undefined,
-	contents: CorrectedSongContents
+	contents: CorrectedSongContents,
+	carried: SongMetadataCarriedOver = {}
 ): SongInput[] =>
-	contents.sections.map((section) => ({
-		id: `${songId}__${section.name.toLowerCase().replace(/\s+/g, "-")}`,
+	contents.sections.map((section, index) => ({
+		...carried,
+		id: sectionInputId(songId, contents, index),
+		sectionPosition: index,
 		songKey: songId,
 		title: `${baseTitle} (${section.name})`,
 		artists,
@@ -114,5 +142,24 @@ export const correctedSongContentsToSongInputs = (
 		),
 		romanTokens: section.romanTokens
 	}));
+
+const sectionSlug = (name: string): string =>
+	name.toLowerCase().replace(/\s+/g, "-");
+
+// `<songId>__<section-name>`, with `-2`, `-3`… on repeated names so every
+// section row keeps a unique id.
+const sectionInputId = (
+	songId: string,
+	contents: CorrectedSongContents,
+	index: number
+): string => {
+	const slug = sectionSlug(contents.sections[index].name);
+	const earlier = contents.sections
+		.slice(0, index)
+		.filter((section) => sectionSlug(section.name) === slug).length;
+	return earlier === 0
+		? `${songId}__${slug}`
+		: `${songId}__${slug}-${earlier + 1}`;
+};
 
 export type { SongKeyAdjustment };

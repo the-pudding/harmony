@@ -54,7 +54,7 @@ The map on the story pages (`/`, via `HexMap.svelte`) doesn't compute anything f
 
 `npm run songs` runs it for you. Run `npm run hexmap` on its own when the map's inputs change without the songs changing:
 
-- core progressions (`src/data/core-progressions.ts`) or song corrections (`hand-corrected-songs.ts`, `reviewed-corrections.json`)
+- core progressions (`src/data/core-progressions.ts`) or song corrections (`hand-corrected-songs.ts`, review files in `src/data/reviews/`)
 - the matching algorithm (e.g. `matchSongV2` or its weights)
 - the map layout: the vector options and UMAP `minDist` in [`hexMapLayout.ts`](src/components/hexmap/embedding/hexMapLayout.ts), or the vector/UMAP code
 - a fresh clone or new machine, since the files aren't committed
@@ -63,6 +63,26 @@ The map on the story pages (`/`, via `HexMap.svelte`) doesn't compute anything f
 You don't need to rerun it for HexMap props (focus, labels, interaction, clustering and layout settings), the theme, screen size, or drawing code; those all apply in the browser.
 
 `npm run test` catches most stale data: [`hexMapSnapshot.test.ts`](src/data/hexMapSnapshot.test.ts) fails when the baked songs or coverage no longer match what the code computes, and when the core progressions, matching weights, song corrections or `songs.json` differ from what the snapshot was built from (the `inputsHash` written by the build; see [`hexMapInputsHash.ts`](src/data/hexMapInputsHash.ts)). Two people with the same commit, the same harmony-data commit **and the same Node major version** get a byte-identical `hexmap.json`. The layout depends on the Node version (identical inputs gave 76 clusters on Node 20, 79 on 22, 80 on 26), so the build refuses to run on a major other than the one in `.node-version` (also in `.nvmrc`, for nvm: run `nvm use`). If the test fails on one machine and not the other, compare `git -C ../harmony-data rev-parse HEAD` and rebuild `songs.json`. It doesn't check map positions or matching code changes, so rerun `npm run hexmap` after those.
+
+## Song review (`/demo/review`)
+
+`npm run dev`, then open `/demo/review`. It's for checking each song on two counts, its **chords** and its **matching** (which progressions cover which chords), fixing either, and checking off each one. A song counts as approved, in the progress bar and `review-summary.csv`, once both are checked. It works only in dev, since it saves files through a local API.
+
+- **Getting songs:** pick **Next popular** (most popular first) or **Next problematic**. Problematic draws from known issues in `hand-reviewed-songs.ts` first, then songs whose automatic matching looks most likely to be wrong. Each pool is split between Michelle and David by a fixed hash, so you don't review the same song. Search opens any song.
+- **Chords:** edit any section's chords, typed as roman numerals or chord names (`Am F C G` becomes numerals in the section's key). You can also change a section's key or scale, and add, remove or reorder sections. **Save chords** applies the edit to all the data. If the chords are too missing or wrong to fix by hand, tick **Needs a rescrape**: the flag is saved whether or not the song is approved, and keeps the song out of both queues.
+- **Matching:** each section's chords are drawn with boxes over the matched progressions. Drag across chords to add a box, drag a box to shift it, drag its edges to lengthen or shorten it, and select it and press Delete to remove it. A box is always named from the chords inside it, so a box you move is renamed to whatever it now covers. Checking **Matching approved** saves the layout and pins it, so later matcher changes don't move a song a person approved. Changing a song's chords after its matching was saved clears the matching approval, and the old layout is ignored until the matching is saved again.
+- **Notes:** a free-text note per song for what went wrong.
+- **All changes** (`/demo/review/changes`) lists every edited or annotated song with its before and after.
+
+Each song's review is one file, `src/data/reviews/<songKey>.json`. It holds the before/after chords and matching, both approvals, the notes, and a history log. `applyHandReviewedCorrections` applies the chord edits everywhere songs are loaded, after `hand-corrected-songs.ts` (so a review wins), and `matchSongV2` uses a saved layout in place of automatic matching. To keep the page from reloading on every save, the dev server doesn't watch `src/data/reviews/`. Other dev pages pick up review edits the next time `npm run dev` starts.
+
+**Workflow:**
+
+1. Review on your own machine.
+2. Commit only `src/data/reviews/*`, and push.
+3. Every so often, one person pulls and runs `npm run rebuild` (`hexmap`, `charts`, then `reviews:summary`) on the pinned Node version, then commits `hexmap.json`, the chart CSVs and `src/data/review-summary.csv` together.
+
+`hexMapSnapshot.test.ts` failing after a pull is the reminder that a rebuild is due. `src/data/review-summary.csv` has one row per song, reviewed or not, with its approval status; it's the one file to open to see where every song stands.
 
 ## Chart data (`npm run charts`)
 
@@ -77,7 +97,7 @@ Section 3's effective-progression charts aren't among them: they're drawn by the
 
 `npm run songs` runs it for you. Run `npm run charts` on its own when the charts' inputs change without the songs changing:
 
-- core progressions (`src/data/core-progressions.ts`) or song corrections (`hand-corrected-songs.ts`, `reviewed-corrections.json`)
+- core progressions (`src/data/core-progressions.ts`) or song corrections (`hand-corrected-songs.ts`, review files in `src/data/reviews/`)
 - the matching algorithm (e.g. `matchSongV2` or its weights)
 
 To add a chart, write a function in `tasks/build-charts.ts` that returns an array of rows, and add `{ file, build }` to its `charts` array.
@@ -90,6 +110,7 @@ The cache key is a SHA-256 fingerprint of:
 
 - **Core progression matching fields** — each progression's `name`, `chordProgression`, and `scale` (not group names, descriptions, or colors)
 - **Song corpus** — sorted `songKey` + section count + roman-token count per song, so re-running `npm run songs` or editing `hand-corrected-songs.ts` automatically invalidates the cache
+- **Reviewed match layouts** — any saved matching in `src/data/reviews/`
 - **Schema version** — `COVERAGE_CACHE_SCHEMA_VERSION` in `coverageCacheKey.ts`
 
 **When to bump `COVERAGE_CACHE_SCHEMA_VERSION`:** if you change matching algorithm logic (files under `progression-matching-logic/`) in a way that would produce different `SongCoverageEntry` results for the same input data, increment the constant to force all browsers to recompute.

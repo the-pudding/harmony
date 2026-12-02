@@ -98,6 +98,9 @@ export type SongInput = {
 	songKey?: string;
 	key?: string;
 	scale?: string;
+	// Where this section falls in the song (0 = first), for rows whose id
+	// doesn't carry it — e.g. corrected songs. See sectionPositionOf.
+	sectionPosition?: number;
 };
 
 export type ParsedProgressionChord = StructuredChord & { display: string };

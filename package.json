@@ -11,6 +11,8 @@
 		"keys:calibrate-sections": "vite-node tasks/key-review/calibrateSectionKeys.ts",
 		"hexmap": "vite-node tasks/build-hexmap.ts",
 		"charts": "vite-node tasks/build-charts.ts",
+		"reviews:summary": "vite-node tasks/build-review-summary.ts",
+		"rebuild": "npm run hexmap && npm run charts && npm run reviews:summary",
 		"style": "node tasks/style-dictionary.js",
 		"vtt": "node tasks/vtt-timer.js",
 		"clean-mp3": "vite-node tasks/clean-mp3.ts",

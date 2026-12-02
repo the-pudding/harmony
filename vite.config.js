@@ -46,5 +46,14 @@ export default defineConfig({
 	},
 	ssr: {
 		noExternal: ["bits-ui"]
+	},
+	server: {
+		watch: {
+			// Saving in /demo/review writes these; watching them would reload
+			// the page (and recompute every song's coverage) on each save. The
+			// review page reads them through its API instead; other pages pick
+			// up review edits on the next dev server start.
+			ignored: ["**/src/data/reviews/**"]
+		}
 	}
 });

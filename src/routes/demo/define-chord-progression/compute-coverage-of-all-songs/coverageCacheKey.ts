@@ -4,6 +4,7 @@ import {
 } from "$data/core-progressions.js";
 import type { GroupedSong } from "../../../../data/songBrowser.js";
 import { hashString } from "../../../../utils/hashString.js";
+import { matchOverridesFingerprint } from "../../../../data/songReviews.js";
 
 export const COVERAGE_CACHE_SCHEMA_VERSION = 13;
 
@@ -34,7 +35,8 @@ export const buildCoverageCacheKey = async (
 	const input = [
 		String(COVERAGE_CACHE_SCHEMA_VERSION),
 		progressionFingerprint(progressions),
-		songCorpusFingerprint(songs)
+		songCorpusFingerprint(songs),
+		matchOverridesFingerprint()
 	].join("||");
 	return hashString(input);
 };

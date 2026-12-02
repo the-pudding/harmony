@@ -16,6 +16,9 @@ import { progressionGroupNameFor } from "$data/core-progressions.util.js";
 import type { MatchWeights } from "./weights.js";
 import { DEFAULT_WEIGHTS } from "./weights.js";
 import { tileSection, type TileSpan } from "./tileSection.js";
+import { spansFromOverride } from "./overrideSpans.js";
+import { matchOverrideFor } from "../../../../data/songReviews.js";
+import type { MatchLayout } from "../../../../data/songReview.js";
 import type { ChordHighlightPalette } from "../../define-chord-progression/progression-matching-logic/progressionMatchAnalysis.js";
 import type { ScaleName } from "../../../../chord-processing/scales.js";
 
@@ -113,17 +116,25 @@ const paletteForUnified = (
   return highlightPaletteFromColor(colorForNonCoreProgression(gapFillIndex));
 };
 
+// `override`: a reviewer-saved match layout to use in place of automatic
+// tiling. Left out, the song's saved review layout is used when there is one
+// that still fits its chords (src/data/reviews/); `null` forces the automatic
+// result.
 export const matchSongV2 = (
   song: GroupedSong,
   coreProgressions: CoreProgression[],
-  weights: MatchWeights = DEFAULT_WEIGHTS
+  weights: MatchWeights = DEFAULT_WEIGHTS,
+  override?: MatchLayout | null
 ): MatchAlgoV2Result => {
   const coreEntries = buildCoreLookupEntries(coreProgressions);
+  const layout = override === undefined ? matchOverrideFor(song) : override;
 
   // Tile each section independently
-  const allSpans: TileSpan[] = song.sections.flatMap((section, sectionIndex) =>
-		tileSection(section, sectionIndex, coreProgressions, coreEntries, weights)
-	);
+  const allSpans: TileSpan[] = layout
+		? spansFromOverride(song.sections, layout, coreProgressions, coreEntries)
+		: song.sections.flatMap((section, sectionIndex) =>
+				tileSection(section, sectionIndex, coreProgressions, coreEntries, weights)
+			);
 
   // Build per-section coverage info
   const sectionResults: SectionMatchResult[] = song.sections.map(

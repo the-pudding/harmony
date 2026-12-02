@@ -36,6 +36,9 @@ export type GroupedSong = {
 	source?: SongDataSource;
 	inTop10?: boolean;
 	inTop20?: boolean;
+	// Highest across the song's section rows (they normally all carry the
+	// same value).
+	popularityScore?: number;
 	keyLabel: string | null;
 	sections: SongSection[];
 };
@@ -129,8 +132,37 @@ const sectionRank = (label: string | null): number => {
 export const isChorusSectionLabel = (label: string | null): boolean =>
 	label !== null && label.toLowerCase().startsWith("chorus");
 
+// A section's place in its song: set explicitly on corrected rows, else read
+// from an Ultimate Guitar id, which ends with it ("…__ug-chorus-2",
+// "…__ug-verse-2-3"). Hooktheory ids are bare numbers that say nothing
+// about order, so those sections have none.
+const UG_SECTION_POSITION = /__ug-.*-(\d+)$/;
+
+export const sectionPositionOf = (song: SongInput): number | null => {
+	if (song.sectionPosition !== undefined) return song.sectionPosition;
+	const match = song.id?.match(UG_SECTION_POSITION);
+	return match ? Number(match[1]) : null;
+};
+
+// Song order when every section knows its position; otherwise (Hooktheory
+// songs, which list each kind of section once) by section type.
+const orderSections = (
+	sections: SongSection[],
+	positions: (number | null)[]
+): SongSection[] => {
+	const indexes = sections.map((_, index) => index);
+	const allPositioned = positions.every((position) => position !== null);
+	indexes.sort((a, b) =>
+		allPositioned
+			? positions[a]! - positions[b]!
+			: sectionRank(sections[a].label) - sectionRank(sections[b].label)
+	);
+	return indexes.map((index) => sections[index]);
+};
+
 export const groupSongs = (songs: SongInput[]): GroupedSong[] => {
 	const map = new Map<string, GroupedSong>();
+	const positionsBySong = new Map<string, (number | null)[]>();
 	for (const song of songs) {
 		const key = resolveSongKey(song);
 		const { baseTitle, sectionLabel } = parseSongTitleAndSectionLabel(
@@ -145,13 +177,25 @@ export const groupSongs = (songs: SongInput[]): GroupedSong[] => {
 				source: song.source,
 				inTop10: song.inTop10,
 				inTop20: song.inTop20,
+				popularityScore: song.popularityScore,
 				keyLabel: null,
 				sections: []
 			});
 		}
+		const grouped = map.get(key)!;
+		if (
+			song.popularityScore !== undefined &&
+			(grouped.popularityScore === undefined ||
+				song.popularityScore > grouped.popularityScore)
+		) {
+			grouped.popularityScore = song.popularityScore;
+		}
 		const parsedProgression = song.progression.map(parseChord);
 		const romanTokens = song.romanTokens ?? [];
 		const scale = resolveSectionScale(song.scale, romanTokens);
+		const positions = positionsBySong.get(key) ?? [];
+		positions.push(sectionPositionOf(song));
+		positionsBySong.set(key, positions);
 		map.get(key)!.sections.push({
 			label: sectionLabel,
 			chords: parsedProgression.map((c) => c.display),
@@ -167,8 +211,9 @@ export const groupSongs = (songs: SongInput[]): GroupedSong[] => {
 		});
 	}
 	return [...map.values()].map((song) => {
-		const sections = [...song.sections].sort(
-			(a, b) => sectionRank(a.label) - sectionRank(b.label)
+		const sections = orderSections(
+			song.sections,
+			positionsBySong.get(song.songKey) ?? []
 		);
 		const distinctKeyLabels = [
 			...new Set(
@@ -186,4 +231,3 @@ export const groupSongs = (songs: SongInput[]): GroupedSong[] => {
 		return { ...song, sections, keyLabel };
 	});
 };
-

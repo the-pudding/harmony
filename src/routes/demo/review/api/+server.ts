@@ -1,89 +1,91 @@
 import fs from "fs";
 import path from "path";
-import { json } from "@sveltejs/kit";
+import { error, json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types.js";
-import type {
-	ReviewDecisionRequest,
-	ReviewStateResponse,
-	ReviewStatusStore,
-	ReviewedCorrectionsStore
-} from "../reviewTypes.js";
+import {
+	chordsEdited,
+	matchingEdited,
+	REVIEW_SONG_KEY_PATTERN,
+	type SongReview
+} from "../../../../data/songReview.js";
+import {
+	applyReviewAction,
+	reviewActionError,
+	serializeSongReview,
+	type ReviewAction
+} from "../reviewActions.js";
 
-// Dev-only: writes to local files with plain node:fs, which only works when
-// a real Node process is serving requests (`npm run dev`). See ../+page.ts.
+// Dev only: reads and writes src/data/reviews/<songKey>.json with node:fs,
+// which needs the Node process behind `npm run dev`. See ../+page.ts.
+// Files are read fresh on every request (not through the Vite glob in
+// songReviews.ts), so the tool always sees what's on disk.
 export const prerender = false;
 
-const STATUS_PATH = path.join(process.cwd(), "src/data/song-review-status.json");
-const CORRECTIONS_PATH = path.join(
-	process.cwd(),
-	"src/data/reviewed-corrections.json"
-);
-const SPLIT_PATH = path.join(process.cwd(), "src/data/review-split.json");
+const REVIEWS_DIR = path.join(process.cwd(), "src/data/reviews");
 
-type SplitStore = { seed: number };
-
-const readJson = <T>(filePath: string, fallback: T): T => {
-	if (!fs.existsSync(filePath)) return fallback;
-	return JSON.parse(fs.readFileSync(filePath, "utf-8"));
+export type ReviewSummaryEntry = {
+	songKey: string;
+	chordsApproved?: SongReview["chords"]["approved"];
+	matchingApproved?: SongReview["matching"]["approved"];
+	chordsEdited: boolean;
+	matchingEdited: boolean;
+	hasNotes: boolean;
+	needsRescrape: boolean;
 };
 
-const writeJson = (filePath: string, data: unknown): void => {
-	fs.writeFileSync(filePath, `${JSON.stringify(data, null, "\t")}\n`);
+const reviewPath = (songKey: string): string => {
+	if (!REVIEW_SONG_KEY_PATTERN.test(songKey)) error(400, "Bad song key");
+	return path.join(REVIEWS_DIR, `${songKey}.json`);
 };
 
-const loadState = (): ReviewStateResponse => ({
-	reviewStatus: readJson<ReviewStatusStore>(STATUS_PATH, {}),
-	reviewedCorrections: readJson<ReviewedCorrectionsStore>(CORRECTIONS_PATH, {}),
-	splitSeed: readJson<SplitStore>(SPLIT_PATH, { seed: 1 }).seed
+const readReview = (songKey: string): SongReview | null => {
+	const filePath = reviewPath(songKey);
+	return fs.existsSync(filePath)
+		? JSON.parse(fs.readFileSync(filePath, "utf-8"))
+		: null;
+};
+
+const readAllReviews = (): SongReview[] =>
+	fs.existsSync(REVIEWS_DIR)
+		? fs
+				.readdirSync(REVIEWS_DIR)
+				.filter((name) => name.endsWith(".json"))
+				.map((name) =>
+					JSON.parse(fs.readFileSync(path.join(REVIEWS_DIR, name), "utf-8"))
+				)
+		: [];
+
+const summarize = (review: SongReview): ReviewSummaryEntry => ({
+	songKey: review.songKey,
+	chordsApproved: review.chords.approved,
+	matchingApproved: review.matching.approved,
+	chordsEdited: chordsEdited(review),
+	matchingEdited: matchingEdited(review),
+	hasNotes: review.notes.trim().length > 0,
+	needsRescrape: Boolean(review.chords.needsRescrape)
 });
 
-export const GET: RequestHandler = async () => json(loadState());
+// ?song=<key> → that song's review (or null); ?all → every review in full;
+// otherwise → a summary of every review.
+export const GET: RequestHandler = async ({ url }) => {
+	const songKey = url.searchParams.get("song");
+	if (songKey !== null) return json(readReview(songKey));
+	const reviews = readAllReviews();
+	if (url.searchParams.has("all")) return json(reviews);
+	return json(reviews.map(summarize));
+};
 
 export const POST: RequestHandler = async ({ request }) => {
-	const body = (await request.json()) as ReviewDecisionRequest;
-
-	if (body.action === "reshuffle") {
-		const split = readJson<SplitStore>(SPLIT_PATH, { seed: 1 });
-		split.seed += 1;
-		writeJson(SPLIT_PATH, split);
-		return json(loadState());
+	const body: unknown = await request.json();
+	const problem = reviewActionError(body);
+	if (problem) error(400, problem);
+	const action = body as ReviewAction;
+	const filePath = reviewPath(action.songKey);
+	const existing = readReview(action.songKey);
+	const next = applyReviewAction(existing, action, new Date().toISOString());
+	if (next !== existing) {
+		fs.mkdirSync(REVIEWS_DIR, { recursive: true });
+		fs.writeFileSync(filePath, serializeSongReview(next));
 	}
-
-	if (!body.songKey || !body.action || !body.reviewedBy) {
-		return json({ error: "songKey, action, and reviewedBy are required" }, { status: 400 });
-	}
-
-	const reviewStatus = readJson<ReviewStatusStore>(STATUS_PATH, {});
-	const reviewedCorrections = readJson<ReviewedCorrectionsStore>(CORRECTIONS_PATH, {});
-	const reviewedAt = new Date().toISOString();
-
-	if (body.action === "verify") {
-		reviewStatus[body.songKey] = {
-			status: "verified",
-			reviewedBy: body.reviewedBy,
-			reviewedAt
-		};
-	} else if (body.action === "flag") {
-		reviewStatus[body.songKey] = {
-			status: "flagged",
-			reviewedBy: body.reviewedBy,
-			reviewedAt,
-			note: body.note
-		};
-	} else if (body.action === "correct") {
-		reviewStatus[body.songKey] = {
-			status: "flagged",
-			reviewedBy: body.reviewedBy,
-			reviewedAt,
-			...(body.note ? { note: body.note } : {})
-		};
-		reviewedCorrections[body.songKey] = body.correction;
-	} else {
-		return json({ error: "unknown action" }, { status: 400 });
-	}
-
-	writeJson(STATUS_PATH, reviewStatus);
-	if (body.action === "correct") writeJson(CORRECTIONS_PATH, reviewedCorrections);
-
-	return json(loadState());
+	return json({ review: next, summary: summarize(next) });
 };

@@ -103,7 +103,7 @@ export const buildCoreLookupEntries = (
 		)
 	);
 
-const unitMatchesCore = (
+export const unitMatchesCore = (
 	unit: ParsedProgressionChord[],
 	parsedCore: ParsedProgressionChord[]
 ): boolean =>

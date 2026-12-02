@@ -1,0 +1,187 @@
+{
+	"chords": {
+		"before": {
+			"sections": [
+				{
+					"key": "Bb",
+					"name": "Intro",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Verse 1",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V",
+						"bVI",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"ii",
+						"V",
+						"IV",
+						"I"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Chorus",
+					"romanTokens": [
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Verse 2",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V",
+						"bVI",
+						"vi",
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Chorus",
+					"romanTokens": [
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"I",
+						"vi",
+						"V",
+						"IV"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Outro",
+					"romanTokens": [
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				}
+			]
+		}
+	},
+	"history": [
+		{
+			"action": "chords edited",
+			"at": "2026-12-02T21:56:00.567Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-02T21:57:44.617Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-02T21:57:48.396Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords reset to original",
+			"at": "2026-12-02T23:51:44.550Z",
+			"by": "Michelle"
+		}
+	],
+	"matching": {},
+	"notes": "",
+	"songKey": "benson-boone__beautiful-things"
+}

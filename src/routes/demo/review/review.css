@@ -1,0 +1,120 @@
+/* Shared by /demo/review and /demo/review/changes (scoped under .review-page). */
+body > header {
+	display: none;
+}
+
+.review-page {
+	font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+	background: #09090b;
+	color: #f4f4f5;
+	min-height: 100vh;
+	padding-top: var(--top-nav-height);
+	box-sizing: border-box;
+}
+
+.review-page button {
+	font: inherit;
+	font-size: 0.75rem;
+	color: #e4e4e7;
+	background: #18181b;
+	border: 1px solid #3f3f46;
+	border-radius: 0.3rem;
+	padding: 0.3rem 0.65rem;
+	cursor: pointer;
+}
+
+.review-page button:hover:not(:disabled) {
+	border-color: #71717a;
+}
+
+.review-page button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.review-page button.primary {
+	background: #4338ca;
+	border-color: #6366f1;
+	color: #fff;
+}
+
+.review-page button.approve {
+	background: #14532d;
+	border-color: #22c55e;
+	color: #dcfce7;
+}
+
+.review-page input,
+.review-page select,
+.review-page textarea {
+	font: inherit;
+	font-size: 0.75rem;
+	color: #f4f4f5;
+	background: #111114;
+	border: 1px solid #3f3f46;
+	border-radius: 0.3rem;
+	padding: 0.25rem 0.4rem;
+}
+
+.review-page input[type="checkbox"] {
+	appearance: auto;
+	width: 0.85rem;
+	height: 0.85rem;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	accent-color: #818cf8;
+}
+
+.review-page input:focus,
+.review-page select:focus,
+.review-page textarea:focus {
+	outline: none;
+	border-color: #818cf8;
+}
+
+.review-page .segmented {
+	display: inline-flex;
+}
+
+.review-page .segmented button {
+	border-radius: 0;
+}
+
+.review-page .segmented button:first-child {
+	border-radius: 0.3rem 0 0 0.3rem;
+}
+
+.review-page .segmented button:last-child {
+	border-radius: 0 0.3rem 0.3rem 0;
+}
+
+.review-page .segmented button.active {
+	background: #27272a;
+	border-color: #a1a1aa;
+}
+
+.review-page .pill {
+	display: inline-block;
+	font-size: 0.65rem;
+	padding: 0.1rem 0.45rem;
+	border-radius: 9999px;
+	background: #27272a;
+	color: #a1a1aa;
+}
+
+.review-page .pill.approved {
+	background: #14532d;
+	color: #bbf7d0;
+}
+
+.review-page .pill.edited {
+	background: #422006;
+	color: #fde68a;
+}
+
+.review-page .pill.stale {
+	background: #450a0a;
+	color: #fecaca;
+}
