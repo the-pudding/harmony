@@ -264,6 +264,9 @@ export type EmbeddingScatterProps = {
 	onMergedTitleAnchor?:
 		| ((anchor: { x: number; y: number } | null) => void)
 		| null;
+	// Called with true while songs, hexes, labels, outlines, song marks or a
+	// scripted view are moving or fading, and false once they're at rest.
+	onMovingChange?: ((moving: boolean) => void) | null;
 	// A canvas over the page, viewport-sized and click-through, where marks
 	// of songs anchored by a slide (see songDots) are drawn, pinned to
 	// their anchors. Without one, anchors are ignored.

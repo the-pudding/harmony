@@ -38,10 +38,11 @@ export type PinLook = {
 };
 
 // A song's mark on the map: where it's drawn now (null when it isn't),
-// where it's heading, and whether it's there.
+// where it's heading (null when it's leaving the map), and whether it's
+// there.
 export type MapMark = {
 	now: PinPose | null;
-	resting: PinPose;
+	resting: PinPose | null;
 	atRest: boolean;
 };
 

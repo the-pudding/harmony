@@ -7,6 +7,8 @@ import { untrack } from "svelte";
 let videoId = $state<string | null>(null);
 let cueIndex = $state(-1);
 let videoBottomOffset = $state(0);
+// The last video to end, be paused or fail to play.
+let stoppedVideoId = $state<string | null>(null);
 
 export const storyMedia = {
 	get videoId() {
@@ -17,6 +19,12 @@ export const storyMedia = {
 	},
 	get videoBottomOffset() {
 		return videoBottomOffset;
+	},
+	get stoppedVideoId() {
+		return stoppedVideoId;
+	},
+	set stoppedVideoId(next: string | null) {
+		stoppedVideoId = next;
 	},
 	setCue(nextVideoId: string, nextCueIndex: number) {
 		if (videoId !== nextVideoId) videoId = nextVideoId;

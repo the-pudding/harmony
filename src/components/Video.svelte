@@ -83,7 +83,8 @@
 	// has interacted; then it waits behind its play button as usual.
 	$effect(() => {
 		if (!autoplays || !videoEl) return;
-		videoEl.play().catch(() => {});
+		const id = videoId;
+		videoEl.play().catch(() => (storyMedia.stoppedVideoId = id));
 	});
 
 	const positionCues = (track) => {
@@ -109,6 +110,7 @@
 			src="assets/video/{videoId}.mp4"
 			playsinline
 			bind:paused
+			onpause={() => (storyMedia.stoppedVideoId = videoId)}
 			onseeked={() => (currentTime = videoEl.currentTime)}
 			onclick={() => (paused = !paused)}
 		>

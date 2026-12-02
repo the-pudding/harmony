@@ -114,6 +114,9 @@
 		// revealClusters)
 		// plays, and false once its hexes are in.
 		onStagedRevealChange?: (running: boolean) => void;
+		// Called with true while the songs, hexes, labels or view are on
+		// their way to what the scene asks for.
+		onMovingChange?: (moving: boolean) => void;
 		// Called with where the explored cluster's title goes at dot zoom
 		// (its top center, in viewport pixels), or null when it isn't titled
 		// on screen.
@@ -151,6 +154,7 @@
 		spotlitSongKey = null,
 		litSongKeys = [],
 		onStagedRevealChange = undefined,
+		onMovingChange = undefined,
 		onExploredTitleAnchor = undefined,
 		pinCanvas = null,
 		introduceAnchoredSongs = false,
@@ -426,6 +430,10 @@
 	// or song, the view zooms out first, and only then does the rest fade.
 	let shownSceneEmphasis = $state.raw<MapScene["songs"]["emphasized"]>(null);
 	let previousCameraKind: MapScene["camera"]["kind"] | null = null;
+	// True while the scene's emphasis waits for the zoom out.
+	let emphasisPending = $state(false);
+	let scatterMoving = $state(false);
+	$effect(() => onMovingChange?.(scatterMoving || emphasisPending));
 	// What the scene last asked for, so a re-derived scene asking the same
 	// doesn't restart (or skip) the wait.
 	let requestedEmphasisKey: string | null = null;
@@ -439,15 +447,17 @@
 		if (key === requestedEmphasisKey) return;
 		requestedEmphasisKey = key;
 		clearTimeout(emphasisTimer);
+		emphasisPending = false;
 		if (next === null || !cameraWasFocused || untrack(() => instantCamera)) {
 			shownSceneEmphasis = next;
 			return;
 		}
 		shownSceneEmphasis = null;
-		emphasisTimer = setTimeout(
-			() => (shownSceneEmphasis = next),
-			ZOOM_OUT_TRANSITION_MS
-		);
+		emphasisPending = true;
+		emphasisTimer = setTimeout(() => {
+			shownSceneEmphasis = next;
+			emphasisPending = false;
+		}, ZOOM_OUT_TRANSITION_MS);
 	});
 	$effect(() => () => clearTimeout(emphasisTimer));
 
@@ -733,6 +743,7 @@
 				revealOriginSongKey={reveal?.originSongKey ?? null}
 				revealStages={sceneRevealStages}
 				onStagedRevealChange={onStagedRevealChange ?? null}
+				onMovingChange={(moving) => (scatterMoving = moving)}
 				selectedClusterName={explorable ? exploredClusterName : null}
 				zoomSongKey={explorable ? searchZoomSongKey : null}
 				{zoomSongKeys}

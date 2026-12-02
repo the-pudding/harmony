@@ -1,6 +1,8 @@
 <script>
 	import ChordCard from "$components/RomanNumerals.Chord.svelte";
+	import { untrack } from "svelte";
 	import { Tween } from "svelte/motion";
+	import { holdTextFor } from "$runes/textGate.svelte";
 	import { cubicInOut } from "svelte/easing";
 	import { fade } from "svelte/transition";
 	import {
@@ -71,6 +73,11 @@
 				: 0,
 		{ duration: ROTATE_DURATION, easing: cubicInOut }
 	);
+	$effect(() => {
+		if (untrack(() => rotation.current) !== rotation.target) {
+			holdTextFor(ROTATE_DURATION);
+		}
+	});
 
 	const chords = $derived.by(() => {
 		const tonic = noteNameToPitchClass(key);

@@ -109,9 +109,14 @@ export type CopyTextBlock =
 
 export type CopySlide = {
 	text: CopyTextBlock[];
-	// "true" brings the text in last, after the slide's stage (which waits
-	// for its songs to reach it). Not when going back.
-	textLast?: string;
+	// Text comes in once the slide's map and stage have stopped moving.
+	// "true" shows the first block before they start instead, and the rest
+	// after (only when stepping forward from the slide before). "all" shows
+	// all of it right away, without holding anything back.
+	textFirst?: string;
+	// "true" also waits for the stage's autoplaying video to end or be
+	// paused.
+	textAfterVideo?: string;
 	// Without one, the map keeps only the songs its stage anchors.
 	map?: CopyMap;
 	stage?: CopyStage;
@@ -226,7 +231,8 @@ const copy: Copy = {
 						component: "Video",
 						videoId: "dead-simple",
 						autoplay: "true"
-					}
+					},
+					textAfterVideo: "true"
 				},
 				{
 					text: [
@@ -285,7 +291,8 @@ const copy: Copy = {
 						dimmed: "true",
 						movable: "false",
 						tooltip: "label"
-					}
+					},
+					textFirst: "all"
 				}
 			]
 		},
@@ -308,7 +315,8 @@ const copy: Copy = {
 					stage: {
 						component: "UltimateGuitar",
 						songs: "3"
-					}
+					},
+					textFirst: "all"
 				},
 				{
 					text: [
@@ -327,7 +335,8 @@ const copy: Copy = {
 						component: "UltimateGuitar",
 						songs: "3",
 						highlightChords: "true"
-					}
+					},
+					textFirst: "all"
 				},
 				{
 					text: [
@@ -476,8 +485,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value:
-								"Let's zoom out. Here are all [7,000] Billboard top-20 hits going back to 1958."
+							value: `Let's zoom out to all ${stats.songCount.toLocaleString("en-US")} top-20 hits since 1958.`
 						},
 						{
 							type: "text",
@@ -485,6 +493,7 @@ const copy: Copy = {
 								"Each color is a cluster, a concentration of similar songs. Songs in grey don't have enough close neighbors to belong to any cluster; their mix of progressions is too unusual."
 						}
 					],
+					textFirst: "true",
 					map: {
 						visible: "true",
 						fit: "edge",
@@ -772,7 +781,6 @@ const copy: Copy = {
 								"We'll call that a song's number of <strong>effective progressions</strong>. That way, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1, while a song that spreads its time across many progressions scores higher."
 						}
 					],
-					textLast: "true",
 					stage: {
 						component: "EffectiveProgressions",
 						songs: [

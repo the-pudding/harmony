@@ -10,10 +10,12 @@ export const createFade = (input: {
 }) => {
 	let current = untrack(() => input.target);
 	let frame = 0;
+	let settled = $state(true);
 
 	$effect(() => {
 		const target = input.target;
 		cancelAnimationFrame(frame);
+		settled = current === target;
 		if (current === target) return;
 		let last = performance.now();
 		const step = () => {
@@ -24,6 +26,7 @@ export const createFade = (input: {
 			last = now;
 			input.onFrame();
 			if (current !== target) frame = requestAnimationFrame(step);
+			else settled = true;
 		};
 		frame = requestAnimationFrame(step);
 	});
@@ -32,6 +35,10 @@ export const createFade = (input: {
 	return {
 		get current(): number {
 			return current;
+		},
+		// Reactive, unlike current.
+		get settled(): boolean {
+			return settled;
 		}
 	};
 };

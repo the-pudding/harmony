@@ -37,6 +37,7 @@
 	import { spanStyle } from "$routes/demo/record/timelineStyles";
 	import { audio, stopAllAudio } from "$runes/audio.svelte";
 	import { songDots } from "$runes/songDots.svelte";
+	import { createTextGate } from "$runes/textGate.svelte";
 	import { stageMap } from "$runes/stageMap.svelte";
 	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (1/4): see src/utils/slideParam.js. Delete this import.
 	import { readSlideParam, writeSlideParam } from "$utils/slideParam";
@@ -75,9 +76,25 @@
 	// Delete these lines and the `{#key textRemount}` wrapper below.
 	let textRemount = $state(false);
 	onMount(() => {
-		if (slideI !== 0) textRemount = true;
+		if (slideI !== 0) {
+			textRemount = true;
+			gateText();
+		}
 	});
-	let { text, textLast, stage, overlay, map } = $derived(allSlides[slideI]);
+	let { text, textFirst, textAfterVideo, stage, overlay } = $derived(
+		allSlides[slideI]
+	);
+	// A textFirst slide's first block shows over the previous slide's map,
+	// which holds until it's been read.
+	const TEXT_FIRST_HOLD_MS = 1700;
+	let textLeads = $state(false);
+	let mapHeld = $state(false);
+	let mapHoldTimer;
+	$effect(() => () => clearTimeout(mapHoldTimer));
+	let mapSlideI = $derived(
+		mapHeld && previousSlideI !== null ? previousSlideI : slideI
+	);
+	let { map } = $derived(allSlides[mapSlideI]);
 	let { component: stageComponentName, ...stageProps } = $derived(stage ?? {});
 	let { component: overlayComponentName, ...overlayProps } = $derived(
 		overlay ?? {}
@@ -192,8 +209,46 @@
 		(mapRevealRunning && mapRevealStaged) ||
 			(stageArrivesForward && !songDots.arrived)
 	);
-	// textLast: the text waits with the stage, then follows it in.
-	let textWaits = $derived(textLast === "true" && stageWaits);
+	// Text comes in last, once the map, the songs' marks and the stage are at
+	// rest. It stays in if they move again (e.g. the user explores).
+	let mapMoving = $state(false);
+	let litVideoPending = $derived(
+		litVideo !== null && litVideoShown < (videoSongKeys[litVideo] ?? []).length
+	);
+	let stageEl = $state();
+	const textGate = createTextGate({
+		get watching() {
+			return (
+				textAfterVideo === "true" &&
+				storyMedia.stoppedVideoId !== stage?.videoId
+			);
+		},
+		get moving() {
+			return (
+				mapHeld ||
+				stageWaits ||
+				!songDots.arrived ||
+				litVideoPending ||
+				(mapShown && mapMoving)
+			);
+		},
+		get elements() {
+			return [stageEl];
+		}
+	});
+	let textWaits = $derived(!textGate.open);
+	const gateText = () => {
+		if (textFirst === "all") textGate.release();
+		else textGate.restart();
+	};
+	// The waiting text fades in by CSS once it's let in.
+	const arriveText = (node) =>
+		fade(
+			node,
+			textLeads || textFirst === "all"
+				? { delay: 200, duration: 250 }
+				: { duration: 0 }
+		);
 	let focusedCluster = $derived(
 		mapScene?.camera.kind === "cluster" ? mapScene.camera.name : undefined
 	);
@@ -260,10 +315,10 @@
 				? "wholeMap"
 				: null);
 	let stageRun = $derived.by(() => {
-		const name = runKey(allSlides[slideI]);
+		const name = runKey(allSlides[mapSlideI]);
 		if (!name) return [];
-		let first = slideI;
-		let last = slideI;
+		let first = mapSlideI;
+		let last = mapSlideI;
 		while (first > 0 && runKey(allSlides[first - 1]) === name) first--;
 		while (last < allSlides.length - 1 && runKey(allSlides[last + 1]) === name)
 			last++;
@@ -373,10 +428,22 @@
 		if (i === slideI) return;
 		cameraJumps = mapScene === null;
 		layoutJumps = !mapShown;
+		clearTimeout(mapHoldTimer);
+		textLeads = i === slideI + 1 && allSlides[i].textFirst === "true";
+		mapHeld = textLeads;
 		previousSlideI = slideI;
 		slideI = i;
-		textFocusCluster = undefined;
+		if (mapHeld) {
+			mapHoldTimer = setTimeout(() => {
+				textFocusCluster = undefined;
+				mapHeld = false;
+			}, TEXT_FIRST_HOLD_MS);
+		} else {
+			textFocusCluster = undefined;
+		}
 		explore.reset();
+		storyMedia.stoppedVideoId = null;
+		gateText();
 	};
 
 	// The map zooms on wheels and pinches over its canvas. Anything drawn
@@ -518,6 +585,7 @@
 		onSongHover={(songKey) => (hoveredOnMap = songKey)}
 		spotlitSongKey={mediaSpotlitSongKey}
 		{litSongKeys}
+		onMovingChange={(moving) => (mapMoving = moving)}
 		onStagedRevealChange={(running) => (mapRevealRunning = running)}
 		onExploredTitleAnchor={(anchor) => (titleAnchor = anchor)}
 		pinCanvas={pinCanvasEl}
@@ -554,7 +622,7 @@
 		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 		<div
 			class="text frosted"
-			class:awaiting-stage={textWaits}
+			class:empty={textWaits && !textLeads}
 			bind:this={textBoxEl}
 			onclick={onTextClick}
 			style:height={textBoxTarget ? `${textBoxTarget}px` : null}
@@ -570,8 +638,9 @@
 				{#key textRemount}
 					{#key text}
 						<div
-							class:awaiting-stage={textWaits}
-							in:fade={{ delay: 200, duration: 250 }}
+							class:waiting={textWaits}
+							class:leads={textLeads}
+							in:arriveText
 							out:fade={{ duration: 150 }}
 							bind:clientHeight={incomingTextHeight}
 							{@attach chordify}
@@ -603,7 +672,7 @@
 		</div>
 	{/if}
 
-	<div class="stage">
+	<div class="stage" bind:this={stageEl}>
 		<div
 			class="main"
 			bind:this={clusterFrameEl}
@@ -780,24 +849,28 @@
 		grid-area: 1 / 1;
 	}
 
-	/* textLast: in once the stage has faded in */
-	.text-inner > div {
-		transition: opacity 400ms ease 400ms;
+	/* waits for the map and stage to come to rest, then fades in */
+	.text-inner > div,
+	.text-inner > div.leads > :global(*) {
+		transition: opacity 400ms ease;
 	}
 
-	.text-inner > div.awaiting-stage {
+	/* textFirst: the first block doesn't wait */
+	.text-inner > div.waiting:not(.leads),
+	.text-inner > div.waiting.leads > :global(:not(:first-child)) {
 		opacity: 0;
 		visibility: hidden;
 		transition: none;
 	}
 
-	/* no blur over the map while the box is empty */
+	/* no blur over the map while the box is empty for more than a moment */
 	.text.frosted::before {
 		transition: opacity 400ms ease;
 	}
 
-	.text.frosted.awaiting-stage::before {
+	.text.frosted.empty::before {
 		opacity: 0;
+		transition-delay: 300ms;
 	}
 
 	.stage {

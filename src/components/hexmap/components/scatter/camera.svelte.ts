@@ -60,21 +60,33 @@ export const createCamera = (input: CameraInput) => {
 	const constrain = (t: ZoomTransform) =>
 		view.constrainTransform(input.viewSize, t);
 
-	// Under prefers-reduced-motion every move jumps.
+	const isThere = (target: ZoomTransform): boolean => {
+		const { k, x, y } = untrack(() => input.transform);
+		return (
+			Math.abs(target.k / k - 1) < 1e-3 &&
+			Math.abs(target.x - x) < 0.5 &&
+			Math.abs(target.y - y) < 0.5
+		);
+	};
+
+	// Under prefers-reduced-motion every move jumps, and so does one to where
+	// the view already is, or it would count as moving for its whole
+	// duration. Returns whether it animates.
 	const animateTo = (
 		canvas: HTMLCanvasElement,
 		target: ZoomTransform,
 		durationMs: number
-	) => {
-		if (!zoomBehavior) return;
-		if (untrack(() => prefersReducedMotion.current)) {
+	): boolean => {
+		if (!zoomBehavior) return false;
+		if (untrack(() => prefersReducedMotion.current) || isThere(target)) {
 			jumpTo(canvas, target);
-			return;
+			return false;
 		}
 		select(canvas)
 			.transition()
 			.duration(durationMs)
 			.call(zoomBehavior.transform, target);
+		return true;
 	};
 
 	// Moves the view instantly. d3 runs the zoom handlers synchronously here,
@@ -206,14 +218,12 @@ export const createCamera = (input: CameraInput) => {
 			}
 			return;
 		}
-		animateTo(
+		const animates = animateTo(
 			canvas,
 			constrain(target),
 			focus === null ? ZOOM_OUT_TRANSITION_MS : SCRIPTED_FOCUS_TRANSITION_MS
 		);
-		if (!untrack(() => prefersReducedMotion.current)) {
-			input.onScriptedMoveChange(true);
-		}
+		if (animates) input.onScriptedMoveChange(true);
 	});
 
 	// Fits selectedClusterName, again whenever the frame or size changes

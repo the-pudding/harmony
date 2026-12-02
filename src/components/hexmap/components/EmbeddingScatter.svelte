@@ -176,6 +176,7 @@
 		revealOriginSongKey = null,
 		revealStages = null,
 		onStagedRevealChange = null,
+		onMovingChange = null,
 		inYearSongKeys = null,
 		axisLabels = null,
 		method,
@@ -906,6 +907,10 @@
 		{ r: number; label: { labelDx: number; labelDy: number } | null }
 	>();
 
+	// placedMarks from the last frame before the songs went offstage, so a
+	// mark leaving the map for an anchor sets off looking as it did there.
+	let departingMarks: typeof placedMarks = new Map();
+
 	const draw = () => {
 		const perfStart = perfMeter ? performance.now() : 0; // perf meter
 		const pixelRatio =
@@ -1507,7 +1512,9 @@
 	const mapPoseAt = (songKey: string, nx: number, ny: number): PinPose => {
 		const { x, y } = toScreen({ nx, ny });
 		const labelPx = SONG_LABEL_STYLE.title.fontSizePx;
-		const placed = placedMarks.get(songKey);
+		const placed =
+			placedMarks.get(songKey) ??
+			(layout.name === "offstage" ? departingMarks.get(songKey) : undefined);
 		const r = placed?.r ?? drawnRadius;
 		const labeled =
 			(placed?.label ?? null) !== null ||
@@ -1536,11 +1543,31 @@
 		});
 	};
 
+	// The mark of a song still fading out on its way offstage, or null.
+	const departingPoseOf = (songKey: string): PinPose | null => {
+		const index = songs.indexOf.get(songKey);
+		if (
+			layout.name !== "offstage" ||
+			index === undefined ||
+			!(transition.alpha[index] > 0)
+		) {
+			return null;
+		}
+		return {
+			...mapPoseAt(songKey, transition.x[index], transition.y[index]),
+			fill:
+				transition.mix[index] > 0 ? fullZoomSongFill(songKey) : OUTLINE_COLOR
+		};
+	};
+
 	// Closer than this to where it's heading, a song's mark has arrived.
 	const AT_REST_PX = 0.5;
 	const mapMarkOf = (songKey: string): MapMark | null => {
 		const index = songs.indexOf.get(songKey);
-		if (!isDrawnIndex(index)) return null;
+		if (!isDrawnIndex(index)) {
+			const now = departingPoseOf(songKey);
+			return now && { now, resting: null, atRest: false };
+		}
 		const resting = mapPoseAt(
 			songKey,
 			transitionTarget.x[index],
@@ -1565,20 +1592,10 @@
 		},
 		mapMarkOf,
 		introductionOf: (songKey) => {
-			const index = songs.indexOf.get(songKey);
-			if (
-				introduceAtMs === null ||
-				index === undefined ||
-				!(transition.alpha[index] > 0)
-			) {
-				return null;
-			}
+			const dot = introduceAtMs === null ? null : departingPoseOf(songKey);
+			if (introduceAtMs === null || dot === null) return null;
 			return {
-				dot: {
-					...mapPoseAt(songKey, transition.x[index], transition.y[index]),
-					labelAlpha: 0,
-					fill: fullZoomSongFill(songKey)
-				},
+				dot: { ...dot, labelAlpha: 0 },
 				startMs: introduceAtMs,
 				endMs: introduceAtMs + INTRODUCE_FADE_MS + INTRODUCE_LABEL_HOLD_MS
 			};
@@ -1603,6 +1620,12 @@
 			return transitionTarget;
 		},
 		timing: (next, previous) => {
+			if (
+				next.layoutName === "offstage" &&
+				previous?.layoutName !== "offstage"
+			) {
+				departingMarks = placedMarks;
+			}
 			const timing = transitionTiming(next, previous);
 			stagedRevealRunning = timing.stages != null;
 			return timing;
@@ -1650,6 +1673,22 @@
 		fallMs: HEX_FADE_OUT_MS,
 		onFrame: draw
 	});
+
+	// Marks on their way back to the map, with no anchor left.
+	const marksReturning = $derived(
+		[...songPins.pinnedSongKeys].some(
+			(songKey) => !songDots.anchors.has(songKey)
+		)
+	);
+	const moving = $derived(
+		!transition.settled ||
+			cameraMovingByScript ||
+			!hexFade.settled ||
+			!hexLabelFade.settled ||
+			!outlineDraw.settled ||
+			marksReturning
+	);
+	$effect(() => onMovingChange?.(moving));
 
 	const revealSpotlightSongKey = $derived(
 		revealStagger !== null && !transition.settled ? revealOriginSongKey : null
