@@ -753,9 +753,7 @@ const copy: Copy = {
 						fit: "whole",
 						holdView: "true",
 						movable: "false",
-						hoverable: "false",
-						colorClusters: FOUR_CHORDS_FAMILY,
-						showLabels: FOUR_CHORDS_FAMILY
+						hoverable: "false"
 					}
 				},
 				{
