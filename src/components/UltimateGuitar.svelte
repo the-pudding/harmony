@@ -17,7 +17,12 @@
 	import { clipOffsetSeconds } from "$data/syncedSongClips.js";
 	import { songDots } from "$runes/songDots.svelte";
 
-	let { songs = 3, arrivingForward = false } = $props();
+	let {
+		songs = 3,
+		arrivingForward = false,
+		// sweep a highlighter over one run of each card's progression
+		highlightChords = false
+	} = $props();
 
 	const SONG_KEY = "journey__dont-stop-believin";
 	const song = committedSyncedSongs[SONG_KEY];
@@ -255,7 +260,7 @@
 			aspect: IMAGE_W / IMAGE_H,
 			rotate: 5,
 			yOff: 0.05,
-			z: 2
+			z: 4
 		}
 	];
 	const FEATURED = "dont-stop-believin";
@@ -271,6 +276,20 @@
 	let enteredCount = $state(0);
 
 	let single = $derived(+songs === 1);
+
+	// One pass of each card's four-chord progression, in its intro (as
+	// [x, y, w, h] in image pixels): C G Am Fmaj7, E B C#m A, G D Em C.
+	// Each card's highlighter sweeps a beat after the one before.
+	let showProgressionHighlight = $derived(
+		!single && (highlightChords === true || highlightChords === "true")
+	);
+	const PROGRESSION_BLOCKS = {
+		"let-it-be": [16, 252, 155, 16],
+		"dont-stop-believin": [15, 295, 122, 16],
+		"wagon-wheel": [16, 261, 91, 17]
+	};
+	const HIGHLIGHT_PAD = 3;
+	const HIGHLIGHT_CARD_MS = 250;
 
 	let layout = $derived.by(() => {
 		const availW = Math.max(width - PAD_X * 2, 0);
@@ -466,7 +485,30 @@
 				>
 					<img src="{base}/assets/img/ug-{d.id}.png" alt="" />
 
-					{#if d.id === FEATURED}
+					{#if showProgressionHighlight}
+						{@const [x, y, w, h] = PROGRESSION_BLOCKS[d.id]}
+						<svg
+							class="highlights"
+							viewBox="0 0 {IMAGE_W} {IMAGE_H}"
+							preserveAspectRatio="none"
+							aria-hidden="true"
+							out:fade={{ duration: 300 }}
+						>
+							<rect
+								class="progression"
+								x={x - HIGHLIGHT_PAD}
+								y={y - HIGHLIGHT_PAD}
+								width={w + HIGHLIGHT_PAD * 2}
+								height={h + HIGHLIGHT_PAD * 2}
+								rx="3"
+								style:animation-delay="{i * HIGHLIGHT_CARD_MS}ms"
+							/>
+						</svg>
+					{/if}
+
+					<!-- playback overlays only exist on their own: an idle backdrop
+					     blur or blend on a moving card makes the images flicker -->
+					{#if single && d.id === FEATURED}
 						<div
 							class="focus-veil"
 							class:visible={single && !paused}
@@ -607,8 +649,8 @@
 		pointer-events: none;
 	}
 
-	/* multiply keeps the dark text on top readable */
-	.highlights rect {
+	/* multiply keeps the dark text on top readable; one blend per svg */
+	.highlights {
 		mix-blend-mode: multiply;
 	}
 
@@ -622,6 +664,21 @@
 
 	.highlights .lyric {
 		fill: var(--color-melody);
+	}
+
+	/* a highlighter pass over the progression, left to right */
+	.highlights .progression {
+		fill: var(--color-chords);
+		transform-box: fill-box;
+		transform-origin: left center;
+		transform: scaleX(0);
+		animation: sweep 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	}
+
+	@keyframes sweep {
+		to {
+			transform: scaleX(1);
+		}
 	}
 
 	.controls {
@@ -759,6 +816,11 @@
 		.pill,
 		.half {
 			transition: none;
+		}
+
+		.highlights .progression {
+			animation: none;
+			transform: none;
 		}
 	}
 </style>

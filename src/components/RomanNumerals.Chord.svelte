@@ -8,7 +8,9 @@
 		tonality = "major",
 		letter,
 		marker,
-		symbols = "chords"
+		symbols = "chords",
+		// a click shows the other face
+		flippable = true
 	} = $props();
 
 	const slides = getContext("state");
@@ -40,13 +42,19 @@
 	});
 </script>
 
+<!-- always a button, disabled when it can't flip: swapping the element
+     would replace the card and skip the flip into the next slide -->
 <button
 	class="card"
 	class:numeral={showNumeral}
+	class:flippable
 	style:transition-delay={delayFlip && showNumeral
 		? `${FLIP_DELAY + (degree - 1) * FLIP_STAGGER}s`
 		: null}
-	aria-label="{showNumeral ? roman : `${letter}${marker}`}, click to flip"
+	disabled={!flippable}
+	aria-label="{showNumeral ? roman : `${letter}${marker}`}{flippable
+		? ', click to flip'
+		: ''}"
 	onclick={() => {
 		delayFlip = false;
 		flipped = !flipped;
@@ -73,15 +81,24 @@
 		background: none;
 		color: inherit;
 		font: inherit;
-		cursor: pointer;
 		transform-style: preserve-3d;
 		transform: perspective(600px) rotateY(180deg);
 		transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
-	.card:hover {
+	.card.flippable {
+		cursor: pointer;
+	}
+
+	.card:hover,
+	.card:disabled {
 		background: none;
 		color: inherit;
+		opacity: 1;
+	}
+
+	.card:disabled {
+		cursor: default;
 	}
 
 	.card.numeral {

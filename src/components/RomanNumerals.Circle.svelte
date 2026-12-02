@@ -20,6 +20,8 @@
 		sameRotation = false,
 		// draw the arrows in the accent color
 		highlightShape = false,
+		// a click on a chord flips it between its name and numeral
+		flippable = true,
 		scale = "major",
 		progression = ["I", "V", "vi", "IV"],
 		// seconds into the playing audio, null when not playing
@@ -251,7 +253,15 @@
 						><span class="home-tag">home</span></span
 					>
 				{/if}
-				<ChordCard {degree} {roman} {tonality} {letter} {marker} {symbols} />
+				<ChordCard
+					{degree}
+					{roman}
+					{tonality}
+					{letter}
+					{marker}
+					{symbols}
+					{flippable}
+				/>
 			</div>
 		{/each}
 	</div>
@@ -315,7 +325,7 @@
 	.highlight-shape .arrow-line,
 	.highlight-shape .arrow-head {
 		/* the map's "axis of awesome" purple (PINNED_REGION_COLORS) */
-		color: var(--color-accent, #9085e9);
+		color: var(--color-accent-2);
 		opacity: 1;
 		transition: color 0.3s ease;
 	}

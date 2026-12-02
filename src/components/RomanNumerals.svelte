@@ -27,6 +27,8 @@
 		// draw the progression's arrows in the accent color
 		highlightShape = false,
 		progression = ["I", "V", "vi", "IV"],
+		// a click on a chord flips it between its name and numeral
+		flippable = true,
 		arrivingForward = false
 	} = $props();
 
@@ -38,6 +40,7 @@
 	const accentArrows = $derived(
 		highlightShape === true || highlightShape === "true"
 	);
+	const canFlip = $derived(flippable !== false && flippable !== "false");
 
 	const SUFFIX_LABELS = { [MAJOR]: "", [MINOR]: "m" };
 
@@ -87,7 +90,7 @@
 	const MAX_CIRCLE_PX = 300;
 	// Room under the song title, as a share of the circle's size: the home
 	// chord's outline and "home" tag reach about 9% above the circle.
-	const SONG_GAP = 0.1;
+	const SONG_GAP = 0.15;
 	let figureWidth = $state(0);
 	let figureHeight = $state(0);
 	const columns = $derived.by(() => {
@@ -298,6 +301,7 @@
 				labelHome={showHome}
 				sameRotation={rotateTogether}
 				highlightShape={accentArrows}
+				flippable={canFlip}
 				{progression}
 				playTime={playingKey === key || playingKey === songId(key)
 					? playTime

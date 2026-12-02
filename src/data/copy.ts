@@ -145,7 +145,7 @@ const copy: Copy = {
 	},
 	sections: [
 		{
-			title: "Intro",
+			title: '"The four chords"',
 			slides: [
 				{
 					text: [],
@@ -278,13 +278,18 @@ const copy: Copy = {
 						movable: "false",
 						tooltip: "label"
 					}
-				},
+				}
+			]
+		},
+		{
+			title: "The data",
+			slides: [
 				{
 					text: [
 						{
 							type: "text",
 							value:
-								"To find out, we gathered every Billboard top-20 hit since 1958, [7,300] songs, and found their chord progressions on popular online chord sites."
+								"To find out, we gathered every Billboard top-20 hit since 1958, [7,300] songs, and found their chords on popular online chord sites."
 						},
 						{
 							type: "text",
@@ -296,23 +301,24 @@ const copy: Copy = {
 						component: "UltimateGuitar",
 						songs: "3"
 					}
-				}
-			]
-		},
-		{
-			title: "What is a chord progression?",
-			slides: [
+				},
 				{
 					text: [
 						{
 							type: "text",
 							value:
-								"Underneath the melody is a song's harmony, a bed of chords (multiple notes played together) that shift in a repeating pattern called a <strong>chord progression</strong>."
+								'"Let It Be", "Don\'t Stop Believin\'", and "Wagon Wheel" all have different chords on paper.'
+						},
+						{
+							type: "text",
+							value:
+								"But the literal chord names you might be familiar with - like <span class=chord>C</span>, <span class=chord>D</span>, or <span class=chord>E</span> - miss something important."
 						}
 					],
 					stage: {
 						component: "UltimateGuitar",
-						songs: "1"
+						songs: "3",
+						highlightChords: "true"
 					}
 				},
 				{
@@ -320,12 +326,11 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"But the literal chord names you might be familiar with - like <span class=chord>C</span>, <span class=chord>D</span>, or <span class=chord>E</span> - miss something important."
+								"These journeys are different, but to your ear they move in the same way."
 						},
 						{
 							type: "text",
-							value:
-								'"Let It Be", "Don\'t Stop Believin\'", and "Wagon Wheel" all have different chords on paper.'
+							value: "Can you spot the similarity?"
 						}
 					],
 					stage: {
@@ -340,12 +345,8 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: "But to your ear, they move in the same way."
-						},
-						{
-							type: "text",
 							value:
-								"Rotate the circles, and you can see that these progressions all take the same shape, just from different starting places."
+								"Rotate these circles, and you can see that these progressions all take the same shape, just from different starting points."
 						}
 					],
 					stage: {
@@ -361,23 +362,19 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Every song has a key, a home base chord that it keeps returning to. If we name each chord by its distance from home, we can see that these songs actually share a chord progression."
+								"Every song has a home base chord, also known as its key, that it keeps returning to."
 						},
 						{
 							type: "text",
 							value:
-								"Musicians notate this with roman numerals. The <span class=chord>I</span> is the home base chord, <span class=chord>ii</span> is a step away, <span class=chord>iii</span> is another step away, so on and so forth."
-						},
-						{
-							type: "text",
-							value:
-								"<span class=small>Click any chord to flip between its name and numeral.</span>"
+								"Musicians will sometimes use roman numerals instead of chord names, describing each chord by its distance from home. The <span class=chord>I</span> is the home base chord, the <span class=chord>ii</span> is a step away along the circle, the <span class=chord>iii</span> is another step away, so on and so forth."
 						}
 					],
 					stage: {
 						component: "RomanNumerals",
 						keys: ["C", "E", "A"],
-						symbols: "chords"
+						symbols: "chords",
+						flippable: "false"
 					}
 				},
 				{
@@ -385,17 +382,17 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"So, we can describe all of these progressions as <span class=chords>I-V-vi-IV</span>."
+								"Using this notation helps us see the similarity of these chord progressions. They all start at home on <span class=chord>I</span>, then go 5 steps away to <span class=chord>V</span>, up to <span class=chord>vi</span>, then over to <span class=chord>IV</span>."
 						},
 						{
 							type: "text",
 							value:
-								"Basically, you could sing the beginning of \"Don't Stop Believin'\" over any of these, and it would sound right."
+								"Because they share this shape, you could sing any one of these songs over another's chords, and it would sound right."
 						},
 						{
 							type: "text",
 							value:
-								"This is what we'll call the <strong class=progression>axis of awesome</strong> progression."
+								"We'll call this the <strong class=progression>axis of awesome</strong> progression."
 						}
 					],
 					stage: {
@@ -992,12 +989,6 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						fit: "whole"
-					}
-				},
-				{
-					text: [],
-					stage: {
-						component: "Methods"
 					}
 				},
 				{

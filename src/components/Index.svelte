@@ -19,7 +19,7 @@
 	import IntroHints from "$components/IntroHints.svelte";
 	import List from "$components/List.svelte";
 	import Footer from "$components/Footer.svelte";
-	import Methods from "$components/Methods.svelte";
+	import MethodsModal from "$components/MethodsModal.svelte";
 	import CMS from "$components/helpers/CMS.svelte";
 	import { fade } from "svelte/transition";
 	import copy from "$data/copy";
@@ -53,7 +53,6 @@
 		RomanNumerals,
 		EffectiveProgressions,
 		ExploreControls,
-		Methods,
 		Footer
 	};
 
@@ -83,6 +82,8 @@
 	let { component: overlayComponentName, ...overlayProps } = $derived(
 		overlay ?? {}
 	);
+	// the methods, opened over the page from the explore slide
+	let methodsOpen = $state(false);
 	let onExploreSlide = $derived(
 		text?.some((block) => block.type === "ExploreControls") ?? false
 	);
@@ -407,15 +408,22 @@
 	});
 
 	const INTERACTIVE =
-		'a, button, input, label, select, textarea, audio, video, [tabindex]:not([tabindex="-1"]), [data-chords-drawer]';
+		'a, button, input, label, select, textarea, audio, video, [tabindex]:not([tabindex="-1"]), [data-chords-drawer], [role="dialog"]';
 	let articleEl = $state();
 
 	// article is pointer-events: none, so most "blank space" clicks land on
 	// the body or the map beneath it; listen on the window to catch them all
 	const onWindowClick = (event) => {
+		// the copy's <a href=#methods> links open the methods over the page
+		const path = event.composedPath();
+		if (path.some((el) => el.matches?.('a[href="#methods"]'))) {
+			event.preventDefault();
+			methodsOpen = true;
+			return;
+		}
 		// use the dispatch-time path: handlers like the mute toggle can swap
 		// out event.target before the click bubbles here
-		if (event.composedPath().some((el) => el.matches?.(INTERACTIVE))) return;
+		if (path.some((el) => el.matches?.(INTERACTIVE))) return;
 		// the title slide has no arrows: a click anywhere enters the piece
 		if (slideI === 0) {
 			onTap("right");
@@ -443,6 +451,8 @@
 	});
 
 	const onTap = (dir) => {
+		// the arrow keys still call this while the methods are open
+		if (methodsOpen) return;
 		if (dir === "right" && slideI < allSlides.length - 1) {
 			// entering the piece from the title slide turns the sound on
 			if (slideI === 0) audio.muted = false;
@@ -457,7 +467,7 @@
 	ontap={onTap}
 	size="64px"
 	showArrows
-	disable={explore.chordsSongKey || slideI === 0
+	disable={explore.chordsSongKey || methodsOpen || slideI === 0
 		? ["left", "right"]
 		: slideI === allSlides.length - 1
 			? ["right"]
@@ -665,6 +675,8 @@
 {/if}
 
 <IntroHints {slideI} />
+
+<MethodsModal bind:open={methodsOpen} showButton={onExploreSlide} />
 
 <!-- not on the title slide: entering the piece turns the sound on -->
 {#if slideI !== 0}

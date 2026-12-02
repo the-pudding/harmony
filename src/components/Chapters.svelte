@@ -4,10 +4,15 @@
 
 	let { activeSlide, sections, onselect } = $props();
 
-	const NOT_CHAPTERS = ["Landing", "Intro"];
-	let visibleSections = $derived(
-		sections.filter((d) => !NOT_CHAPTERS.includes(d.title))
+	// The title card (slide 0) isn't a chapter slide: the bar is hidden there
+	// and starts at slide 1.
+	let chapters = $derived(
+		sections
+			.map((d) => ({ ...d, slides: d.slides.filter((s) => s.i !== 0) }))
+			.filter((d) => d.slides.length > 0)
 	);
+	let visible = $derived(activeSlide !== 0);
+
 	// "Looped the whole song? <span class=motif>loop</span>" -> text + motif parts
 	const titleParts = (title) =>
 		title
@@ -16,23 +21,23 @@
 				i % 2 ? { motif: isMotifName(part) ? part : null } : { text: part }
 			);
 	const plainTitle = (title) => title.replace(MOTIF_SPAN_RE, "").trim();
-	let visible = $derived(
-		visibleSections.some((d) => d.slides.some((s) => s.i === activeSlide))
-	);
 </script>
 
-<div class="chapters" class:visible>
-	{#each visibleSections as { title, slides }, i}
+<div class="chapters" class:visible inert={!visible}>
+	{#each chapters as { title, slides }, i}
 		{@const chapterActive = slides.some((s) => s.i === activeSlide)}
 		<div class="chapter" class:active={chapterActive}>
 			<button class="text" onclick={() => onselect?.(slides[0].i)}>
-				{i + 1}<span class="title">
-					— {#each titleParts(title) as { text, motif }}{#if motif}{#if chapterActive}<Motif
-									name={motif}
-									compact
-									delay={300}
-								/>{/if}{:else}{text}{/if}{/each}</span
-				>
+				<!-- the last chapter is named, not numbered -->
+				{#if i === chapters.length - 1}{plainTitle(title)}{:else}{i + 1}<span
+						class="title"
+					>
+						— {#each titleParts(title) as { text, motif }}{#if motif}{#if chapterActive}<Motif
+										name={motif}
+										compact
+										delay={300}
+									/>{/if}{:else}{text}{/if}{/each}</span
+					>{/if}
 			</button>
 			{#if chapterActive}
 				{#each slides as slide, j}
