@@ -28,12 +28,15 @@
 	import { revealStages } from "$components/storymap/revealStages.js";
 	import {
 		DEFAULT_FOCUS_SCALE,
+		MAP_BOX_MARGIN,
 		SONG_FOCUS_SCALE,
 		EMPHASIS_DIMMED_SONG_ALPHA,
 		ZOOM_OUT_TRANSITION_MS
 	} from "$components/hexmap/components/scatter/constants.js";
 	import {
 		frameRect,
+		mapBox,
+		mapFitTransform,
 		NO_MAP_FRAME
 	} from "$components/hexmap/components/scatter/viewport.js";
 	import type { MapFrame } from "$components/hexmap/components/scatter/types.js";
@@ -173,8 +176,7 @@
 	});
 	const restingTextBottom = $derived.by(() => {
 		if (settingRest) {
-			lastTextBottom =
-				focusFrame && focusFrame.height > 0 ? focusFrame.top : 0;
+			lastTextBottom = focusFrame && focusFrame.height > 0 ? focusFrame.top : 0;
 		}
 		return lastTextBottom;
 	});
@@ -354,7 +356,11 @@
 	// The inset is a second, unzoomed copy of the map drawn at full size and
 	// scaled down, so its hexes look like the zoomed-out map and its pixels
 	// line up with the main map's unzoomed (base) coordinates.
+	// On a phone it's smaller, and cropped to the map box: the rest of a tall
+	// screen is blank above and below it.
 	const INSET_WIDTH = 120;
+	const PHONE_INSET_WIDTH = 64;
+	const PHONE_MAX_WIDTH = 600;
 	// The inset fades in once the view is zoomed in at least this far.
 	const INSET_MIN_ZOOM = 1.5;
 
@@ -362,15 +368,32 @@
 	let height = $state(0);
 	let viewTransform = $state.raw<ZoomTransform>(zoomIdentity);
 
-	const insetScale = $derived(width > 0 ? INSET_WIDTH / width : 0);
+	const onPhone = $derived(width <= PHONE_MAX_WIDTH);
+	const insetScale = $derived(
+		width > 0 ? (onPhone ? PHONE_INSET_WIDTH : INSET_WIDTH) / width : 0
+	);
+	// The part of the canvas's height the inset shows, in base pixels.
+	const insetCrop = $derived.by(() => {
+		if (!onPhone) return { top: 0, height };
+		const box = mapBox({ width, height });
+		const top = Math.max(0, box.y - MAP_BOX_MARGIN);
+		return { top, height: height - top * 2 };
+	});
 
-	// The main view's corners in base coordinates, scaled into the inset and
+	// How the inset's own map rests (EmbeddingScatter's default fit), which
+	// can be zoomed out a little from base coordinates.
+	const insetTransform = $derived(mapFitTransform({ width, height }, "whole"));
+
+	// The main view's corners where the inset draws them, scaled into the inset and
 	// clamped to it so the outline stays visible when panned past the edge.
 	const viewRect = $derived.by(() => {
-		const [left, top] = viewTransform.invert([0, 0]);
-		const [right, bottom] = viewTransform.invert([width, height]);
+		const [left, top] = insetTransform.apply(viewTransform.invert([0, 0]));
+		const [right, bottom] = insetTransform.apply(
+			viewTransform.invert([width, height])
+		);
 		const clampX = (x: number) => Math.min(Math.max(x, 0), width);
-		const clampY = (y: number) => Math.min(Math.max(y, 0), height);
+		const clampY = (y: number) =>
+			Math.min(Math.max(y - insetCrop.top, 0), insetCrop.height);
 		return {
 			x: clampX(left) * insetScale,
 			y: clampY(top) * insetScale,
@@ -753,13 +776,13 @@
 					class:visible={insetShown}
 					aria-hidden="true"
 					style:width="{width * insetScale}px"
-					style:height="{height * insetScale}px"
+					style:height="{insetCrop.height * insetScale}px"
 				>
 					<div
 						class="inset-map"
 						style:width="{width}px"
 						style:height="{height}px"
-						style:transform="scale({insetScale})"
+						style:transform="scale({insetScale}) translateY({-insetCrop.top}px)"
 					>
 						<!-- Always the UMAP layout, so other layouts never redraw it. -->
 						<EmbeddingScatter
