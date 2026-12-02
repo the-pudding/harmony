@@ -6,6 +6,9 @@ import { createTextGate } from "./textGate.svelte.js";
 
 // How long a leading first block is read over the previous slide's map.
 const FIRST_BLOCK_HOLD_MS = 1700;
+// The longest "afterVideo" text waits for its video, e.g. one stalled on a bad
+// connection: a little over slide 3's 5.7 seconds.
+const MAX_VIDEO_WAIT_MS = 7000;
 
 export const createSlideText = (input: {
 	readonly arrives: CopySlide["textArrives"];
@@ -24,14 +27,19 @@ export const createSlideText = (input: {
 	);
 	let mapHeld = $state(false);
 	let holdTimer: ReturnType<typeof setTimeout> | undefined;
-	$effect(() => () => clearTimeout(holdTimer));
+	let videoOverdue = $state(false);
+	let videoTimer: ReturnType<typeof setTimeout> | undefined;
+	$effect(() => () => {
+		clearTimeout(holdTimer);
+		clearTimeout(videoTimer);
+	});
+	const videoPending = $derived(
+		input.arrives === "afterVideo" && !input.videoStopped && !videoOverdue
+	);
 
 	const gate = createTextGate({
-		get watching() {
-			return input.arrives === "afterVideo" && !input.videoStopped;
-		},
 		get moving() {
-			return mapHeld || input.moving;
+			return mapHeld || videoPending || input.moving;
 		},
 		get stageEl() {
 			return input.stageEl;
@@ -67,6 +75,11 @@ export const createSlideText = (input: {
 				holdTimer = setTimeout(releaseMap, FIRST_BLOCK_HOLD_MS);
 			} else {
 				releaseMap();
+			}
+			clearTimeout(videoTimer);
+			videoOverdue = false;
+			if (input.arrives === "afterVideo") {
+				videoTimer = setTimeout(() => (videoOverdue = true), MAX_VIDEO_WAIT_MS);
 			}
 			if (input.arrives === "atOnce") gate.release();
 			else gate.restart();

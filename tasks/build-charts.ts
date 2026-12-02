@@ -20,6 +20,11 @@ import {
 } from "../src/utils/clusterChartFile.js";
 import { computeSongCoverage } from "../src/routes/demo/define-chord-progression/compute-coverage-of-all-songs/computeSongCoverage.js";
 import { computeDecadeHistory } from "../src/routes/demo/history/decadeSignatures.js";
+import {
+	buildSongHomogeneityRows,
+	computeHomogeneityHistory
+} from "../src/routes/demo/homogeneity/homogeneityAnalysis.js";
+import { AXIS_EXAMPLE_SONG_KEYS } from "../src/data/videoCues.js";
 import { computeTopProgressions } from "../src/routes/demo/history/topProgressions.js";
 
 const ROOT = process.cwd();
@@ -44,6 +49,7 @@ const inputs: SongInput[] = applyHandReviewedCorrections(
 // Same pipeline as the history page (createAllSongsCoverageState).
 const songs = sortAllSongs(groupSongs(inputs));
 const coverages = songs.map(computeSongCoverage);
+const songByKey = new Map(songs.map((song) => [song.songKey, song]));
 
 const buildTopProgressions = () =>
 	// Unlimited, like the history page.
@@ -147,28 +153,64 @@ const decadeShare = (name: string, decadeStart: number) => {
 	};
 };
 
+// A progression in the songs from before endYear vs. the whole dataset.
+const shareBefore = (name: string, endYear: number) => {
+	const early = songs.flatMap((song, i) =>
+		song.year !== undefined && toCalendarYear(song.year) < endYear
+			? [coverages[i]]
+			: []
+	);
+	const matching = early.filter((coverage) =>
+		hasAnyProgression(coverage, [name])
+	).length;
+	const sharePercent = (matching / early.length) * 100;
+	return {
+		sharePercent: round(sharePercent),
+		timesOverall: round(sharePercent / songSharePercent([name]))
+	};
+};
+
+// Each decade's share of songs that are effectively one progression (the
+// "≈1" band of the story's by-decade chart).
+const oneProgressionSharesByDecade = () =>
+	Object.fromEntries(
+		computeHomogeneityHistory(
+			buildSongHomogeneityRows(coverages, songByKey)
+		).map(({ decade, bandSharePercents }) => [
+			`${decade}s`,
+			round(bandSharePercents.single)
+		])
+	);
+
 // The numbers quoted in the story's text (see copy.ts), in one object.
 const buildStoryStats = () => {
 	const chordShares = buildChordShares();
 	const chordPercent = (chord: string) =>
 		chordShares.find((row) => row.chord === chord)?.percent ?? 0;
+	const years = songs.flatMap(({ year }) =>
+		year === undefined ? [] : [toCalendarYear(year)]
+	);
 	return {
 		songCount: songs.length,
+		firstYear: Math.min(...years),
+		lastYear: Math.max(...years),
+		axisExampleCount: AXIS_EXAMPLE_SONG_KEYS.filter((songKey) =>
+			songByKey.has(songKey)
+		).length,
 		axisOfAwesomeSongSharePercent: songSharePercent(["axis of awesome"]),
 		fourChordsFamilySongSharePercent: songSharePercent(FOUR_CHORDS_FAMILY),
 		primaryChordsSharePercent: round(
 			chordPercent("I") + chordPercent("IV") + chordPercent("V")
 		),
-		axisOfAwesomeIn2000s: decadeShare("axis of awesome", 2000)
+		axisOfAwesomeIn2000s: decadeShare("axis of awesome", 2000),
+		dooWopIn50sAnd60s: shareBefore("doo wop", 1970),
+		oneProgressionSharePercentByDecade: oneProgressionSharesByDecade()
 	};
 };
 
 // Each decade's top signature progression (most over-represented vs. the whole
 // corpus), as ranked on the history page.
-const decadeHistory = computeDecadeHistory(
-	coverages,
-	new Map(songs.map((song) => [song.songKey, song]))
-);
+const decadeHistory = computeDecadeHistory(coverages, songByKey);
 const signatureCharts = decadeHistory
 	.filter(({ decade }) => !POOLED_EARLY_DECADES.includes(decade))
 	.flatMap(({ decadeLabel, signatures }) => {
@@ -199,6 +241,11 @@ const charts: { file: string; build: () => object[] }[] = [
 	...signatureCharts
 ];
 
+// Everything is computed before any file is touched, so a failed run leaves
+// the old ones in place.
+const builtCharts = charts.map(({ file, build }) => ({ file, rows: build() }));
+const stats = buildStoryStats();
+
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 // A decade's signature can change between runs, so clear the old decade files
 // rather than leaving a stale one for the chart to pick up.
@@ -206,14 +253,12 @@ for (const file of fs.readdirSync(OUTPUT_DIR)) {
 	if (isDecadeByYearFile(file)) fs.rmSync(path.join(OUTPUT_DIR, file));
 }
 console.log(`${songs.length} songs`);
-charts.forEach(({ file, build }) => {
-	const rows = build();
+builtCharts.forEach(({ file, rows }) => {
 	const outputPath = path.join(OUTPUT_DIR, file);
 	fs.writeFileSync(outputPath, csvFormat(rows) + "\n");
 	console.log(`${rows.length} rows → ${path.relative(ROOT, outputPath)}`);
 });
 
 const statsPath = path.join(OUTPUT_DIR, "story-stats.json");
-const stats = buildStoryStats();
 fs.writeFileSync(statsPath, JSON.stringify(stats, null, "\t") + "\n");
 console.log(stats, `→ ${path.relative(ROOT, statsPath)}`);

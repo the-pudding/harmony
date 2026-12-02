@@ -116,7 +116,8 @@ export type CopySlide = {
 		// The first block before the map moves, and the rest after (stepping
 		// forward from the slide before; otherwise as by default).
 		| "firstBlockFirst"
-		// Also once the stage's autoplaying video ends or is paused.
+		// Also once the stage's autoplaying video ends or is paused, or should
+		// have ended (see slideText.svelte.ts).
 		| "afterVideo";
 	// Without one, the map keeps only the songs its stage anchors.
 	map?: CopyMap;
@@ -128,8 +129,17 @@ export type CopySection = { title?: string; slides: CopySlide[] };
 
 // A percentage as the text quotes it: "3%".
 const percent = (value: number) => `${Math.round(value)}%`;
-// A ratio as the text quotes it: "3x".
-const times = (value: number) => `${Math.round(value)}x`;
+// A percentage rounded up to the next ten, for "less than 10%".
+const upToTen = (value: number) => `${Math.ceil(value / 10) * 10}%`;
+// A ratio as the text quotes it: "3x", or with a decimal, "2.1x".
+const times = (value: number, decimals = 0) => `${value.toFixed(decimals)}x`;
+// A count as the text quotes it: "7,260".
+const count = (value: number) => value.toLocaleString("en-US");
+// A percentage as odds: "1 in 10".
+const oneIn = (sharePercent: number) =>
+	`1 in ${Math.round(100 / sharePercent)}`;
+
+const oneProgression = stats.oneProgressionSharePercentByDecade;
 
 // The three beliefs about pop that the story tests, one per chapter.
 const BELIEFS = {
@@ -200,8 +210,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value:
-								"Here it is alongside all [7,260] Billboard top-20 hits from 1958 to 2026."
+							value: `Here it is alongside all ${count(stats.songCount)} Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
 						}
 					],
 					map: {
@@ -281,8 +290,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value:
-								"Axis of Awesome cited [21] examples. What about the other [7,239]? Do these claims hold up?"
+							value: `Axis of Awesome cited ${count(stats.axisExampleCount)} of these hits. What about the other ${count(stats.songCount - stats.axisExampleCount)}? Do these claims hold up?`
 						}
 					],
 					map: {
@@ -304,8 +312,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value:
-								"To find out, we gathered every Billboard top-20 hit since 1958, [7,300] songs, and found their chords on popular online chord sites."
+							value: `To find out, we gathered ${count(stats.songCount)} Billboard top-20 hits since ${stats.firstYear} and found their chords on popular online chord sites.`
 						},
 						{
 							type: "text",
@@ -486,7 +493,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `Let's zoom out to all ${stats.songCount.toLocaleString("en-US")} top-20 hits since 1958.`
+							value: `Let's zoom out to all ${count(stats.songCount)} top-20 hits since ${stats.firstYear}.`
 						},
 						{
 							type: "text",
@@ -684,11 +691,13 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: "Some of these songs are in the Axis of Awesome medley. How? It's essentially starting \"the four chords\" halfway through, on the <span class=chord>vi</span> instead of <span class=chord>I</span>."
+							value:
+								'Some of these songs are in the Axis of Awesome medley. How? It\'s essentially starting "the four chords" halfway through, on the <span class=chord>vi</span> instead of <span class=chord>I</span>.'
 						},
 						{
 							type: "text",
-							value: "<span class=small>Now that you know this, go back and <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>listen</a> for when \"If I Were A Boy\" or \"Africa\" come in. They start slightly staggered from the other songs so that the loop lines up.</span>"
+							value:
+								'<span class=small>Now that you know this, go back and <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>listen</a> for when "If I Were A Boy" or "Africa" come in. They start slightly staggered from the other songs so that the loop lines up.</span>'
 						}
 					],
 					map: {
@@ -820,8 +829,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value:
-								"From the 1960s through the 1980s, less than 10% of songs were composed of effectively 1 progression. That shot up to a peak of almost 40% of songs in the 2010s."
+							value: `From the 1960s through the 1980s, less than ${upToTen(Math.max(oneProgression["1960s"], oneProgression["1970s"], oneProgression["1980s"]))} of songs were composed of effectively 1 progression. That shot up to a peak of almost ${upToTen(oneProgression["2010s"])} of songs in the 2010s.`
 						},
 						{
 							type: "text",
@@ -923,8 +931,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value:
-								"[1 in 9] songs during that period included a <strong class=progression>doo wop</strong> progression. It was [2.6x] more common then than overall in the dataset."
+							value: `${oneIn(stats.dooWopIn50sAnd60s.sharePercent)} songs during that period included a <strong class=progression>doo wop</strong> progression. It was ${times(stats.dooWopIn50sAnd60s.timesOverall, 1)} more common then than overall in the dataset.`
 						}
 					],
 					stage: {

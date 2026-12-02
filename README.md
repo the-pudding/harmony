@@ -71,6 +71,7 @@ The story's charts read small CSVs from [`src/data/charts/`](src/data/charts) (i
 [`tasks/build-charts.ts`](tasks/build-charts.ts) rebuilds all of them in one go. It computes coverage for every song in `songs.json` once, then writes:
 
 - `top-progressions.csv`: core progressions ranked by average coverage, with song counts and shares
+- `story-stats.json`: the numbers quoted in the story's text (`src/data/copy.ts` reads them, so they update with it)
 
 Section 3's effective-progression charts aren't among them: they're drawn by the map from `hexmap.json` (see [`effectiveProgressions.ts`](src/components/storymap/layouts/effectiveProgressions.ts)), so changing the bucket boundaries in [`progressionHomogeneity.ts`](src/routes/demo/shared/progressionHomogeneity.ts) shows up there without a rebuild.
 

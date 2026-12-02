@@ -4,8 +4,7 @@
 // Nothing may move for this long first, so a chain of animations with small
 // gaps counts as one.
 const QUIET_MS = 150;
-// Shown by now whatever is still moving, so it can't get stuck. Time spent
-// watching a video doesn't count.
+// Shown by now whatever is still moving, so it can't get stuck.
 const MAX_WAIT_MS = 10000;
 
 // When the last animation that only JS knows about (e.g. a Tween) ends.
@@ -25,8 +24,6 @@ const isAnimating = (el: Element): boolean =>
 		);
 
 export const createTextGate = (input: {
-	// Something the reader is watching, however long it takes.
-	readonly watching: boolean;
 	readonly moving: boolean;
 	readonly stageEl: Element | null | undefined;
 }) => {
@@ -38,13 +35,11 @@ export const createTextGate = (input: {
 		cancelAnimationFrame(frame);
 		open = false;
 		heldUntilMs = 0;
-		let startedAt = performance.now();
+		const startedAt = performance.now();
 		let movedAt = startedAt;
 		const check = () => {
 			const now = performance.now();
-			if (input.watching) startedAt = now;
 			if (
-				input.watching ||
 				input.moving ||
 				now < heldUntilMs ||
 				(input.stageEl && isAnimating(input.stageEl))
