@@ -46,6 +46,9 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 
 		// A cluster picked on the map: its hex, its title, or a dot in it.
 		pickCluster(clusterName: string | null, songKey: string | null = null) {
+			// Empty map lets go of a picked artist, even where it otherwise
+			// keeps what's open (the explore slide).
+			if (clusterName === null && songKey === null) state.artist = undefined;
 			const result = resolveClusterPick({
 				clusterName,
 				songKey,
@@ -53,7 +56,6 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 			});
 			if (result.kind === "keep") return;
 			state.searchedSongKey = undefined;
-			if (clusterName === null && songKey === null) state.artist = undefined;
 			// A hex or title click closes the chords; a dot's click opens
 			// its own right after (see clickIntent).
 			if (songKey === null) state.chordsSongKey = undefined;

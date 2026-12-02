@@ -375,6 +375,13 @@
 </div>
 
 <style>
+	/* The text box's width, whatever the results hold: their long
+	   one-line titles would otherwise widen it. */
+	.controls {
+		width: 100%;
+		contain: inline-size;
+	}
+
 	.search {
 		margin: 0;
 	}

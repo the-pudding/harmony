@@ -677,6 +677,16 @@
 	const hexMode = $derived(
 		hexes && layout.aggregate === "hex" && progressionSharesBySongKey !== null
 	);
+	// Clicks pick clusters on a hex layout even while its hexes are turned
+	// off (e.g. under an artist's emphasis), as long as clusters can be
+	// picked; otherwise picking the background or a sample would never
+	// reach onClusterClick.
+	const clicksPickClusters = $derived(
+		hexMode ||
+			(onClusterClick !== null &&
+				layout.aggregate === "hex" &&
+				progressionSharesBySongKey !== null)
+	);
 
 	const regionColorByName = $derived(
 		progressionSharesBySongKey === null || clusterRegionBySongKey === null
@@ -1402,7 +1412,7 @@
 				: clusterRegionBySongKey?.get(songKey);
 		const actions = resolveClick({
 			atHexZoom: hexFrame !== null,
-			hexMode,
+			hexMode: clicksPickClusters,
 			outlinedSongKey,
 			songKey,
 			regionName: region?.name ?? null,
