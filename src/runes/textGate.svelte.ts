@@ -1,11 +1,11 @@
 // Holds a slide's text back until everything else on the page has come to
-// rest: the map (moving) and any CSS or Svelte animations in the given
-// elements.
+// rest: the map (moving) and any CSS or Svelte animations in the stage.
 
 // Nothing may move for this long first, so a chain of animations with small
 // gaps counts as one.
 const QUIET_MS = 150;
-// Shown by now whatever is still moving, so the text can't get stuck.
+// Shown by now whatever is still moving, so it can't get stuck. Time spent
+// watching a video doesn't count.
 const MAX_WAIT_MS = 10000;
 
 // When the last animation that only JS knows about (e.g. a Tween) ends.
@@ -28,7 +28,7 @@ export const createTextGate = (input: {
 	// Something the reader is watching, however long it takes.
 	readonly watching: boolean;
 	readonly moving: boolean;
-	readonly elements: readonly (Element | null | undefined)[];
+	readonly stageEl: Element | null | undefined;
 }) => {
 	let open = $state(true);
 	let frame = 0;
@@ -47,7 +47,7 @@ export const createTextGate = (input: {
 				input.watching ||
 				input.moving ||
 				now < heldUntilMs ||
-				input.elements.some((el) => el && isAnimating(el))
+				(input.stageEl && isAnimating(input.stageEl))
 			) {
 				movedAt = now;
 			}

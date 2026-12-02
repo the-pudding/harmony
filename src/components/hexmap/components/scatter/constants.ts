@@ -141,15 +141,16 @@ export const NOT_PLAYING_ALPHA = 0.3;
 export const PLAYING_TWEEN_MS = 400;
 // How long a pinned song's mark takes to travel to its anchor, or back.
 export const PIN_TRAVEL_MS = 900;
-// Leaving the hex map for a slide that anchors songs (see
-// introduceAnchoredSongs): the hexes give way to dots over HEX_FADE_MS, the
-// dots hold for DOTS_HOLD_MS, then everyone else fades over FADE_MS while
-// the anchored songs' marks grow and get their labels over LABEL_MS. They
-// set off for their anchors LABEL_HOLD_MS after the fade.
+// Introducing anchored songs on the hex map before they leave it (see
+// introduction.ts). First the hexes give way to dots,
 export const INTRODUCE_HEX_FADE_MS = 500;
+// which hold a moment;
 export const INTRODUCE_DOTS_HOLD_MS = 500;
+// then everyone else fades,
 export const INTRODUCE_FADE_MS = 1000;
+// while the anchored songs' marks grow and get their labels.
 export const INTRODUCE_LABEL_MS = 500;
+// Those set off for their anchors this long after the fade.
 export const INTRODUCE_LABEL_HOLD_MS = 300;
 // A pinned mark's dot radius at each size of anchor (see SongAnchor).
 export const SONG_ANCHOR_RADIUS = { tag: 7, title: 10, play: 26 } as const;

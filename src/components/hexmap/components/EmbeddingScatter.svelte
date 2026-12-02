@@ -47,10 +47,7 @@
 		HEX_FADE_OUT_MS,
 		HEX_LABEL_FADE_IN_MS,
 		CLUSTER_OUTLINE_DRAW_MS,
-		INTRODUCE_DOTS_HOLD_MS,
-		INTRODUCE_FADE_MS,
 		INTRODUCE_HEX_FADE_MS,
-		INTRODUCE_LABEL_HOLD_MS,
 		PIN_TRAVEL_MS
 	} from "./scatter/constants.js";
 	import type { EmbeddingScatterProps as Props } from "./scatter/props.js";
@@ -89,6 +86,11 @@
 		type StagePlan
 	} from "./scatter/transitionMath.js";
 	import type { RevealStages } from "$components/storymap/revealStages.js";
+	import {
+		introductionEnd,
+		othersFadeStart,
+		othersFadeTiming
+	} from "./scatter/introduction.js";
 	import { createFade } from "./scatter/fade.svelte.js";
 	import { createSpotlightTween } from "./scatter/spotlightTween.svelte.js";
 	import { createCamera } from "./scatter/camera.svelte.js";
@@ -533,47 +535,7 @@
 	let flightStages: StagePlan | null = null;
 	// When everyone else starts fading around the songs being introduced (see
 	// introduceAnchoredSongs), or null when none are.
-	let introduceAtMs: number | null = null;
-	const introductionTiming = (
-		next: PlacedTarget,
-		previous: PlacedTarget | null
-	): TransitionTiming | null => {
-		const before = introduceAtMs;
-		introduceAtMs = null;
-		if (
-			!introduceAnchoredSongs ||
-			instantLayout ||
-			prefersReducedMotion.current ||
-			next.layoutName !== "offstage" ||
-			next.width !== previous?.width ||
-			next.height !== previous?.height
-		) {
-			return null;
-		}
-		const now = performance.now();
-		if (previous.layoutName === "offstage") {
-			// Retargeted mid-way: keep to the same schedule.
-			if (before === null) return null;
-			introduceAtMs = before;
-		} else if (
-			previous.layoutName === "umap" &&
-			hexZoomLevel(transform.k, HEX_ZOOM).kind === "hex"
-		) {
-			introduceAtMs =
-				now + hexFade.current * INTRODUCE_HEX_FADE_MS + INTRODUCE_DOTS_HOLD_MS;
-		} else {
-			return null;
-		}
-		const delayMs = Math.max(0, introduceAtMs - now);
-		return {
-			durationMs: Math.min(
-				INTRODUCE_FADE_MS,
-				introduceAtMs + INTRODUCE_FADE_MS - now
-			),
-			delayMs,
-			staggered: false
-		};
-	};
+	let othersFadeAtMs: number | null = null;
 
 	const transitionTiming = (
 		next: PlacedTarget,
@@ -583,8 +545,20 @@
 		const stagesInFlight = inFlight ? flightStages : null;
 		layoutFlight = false;
 		flightStages = null;
-		const introducing = introductionTiming(next, previous);
-		if (introducing) return introducing;
+		const nowMs = performance.now();
+		const canIntroduce =
+			introduceAnchoredSongs && !instantLayout && !prefersReducedMotion.current;
+		othersFadeAtMs = canIntroduce
+			? othersFadeStart({
+					from: previous,
+					to: next,
+					atHexZoom: hexZoomLevel(transform.k, HEX_ZOOM).kind === "hex",
+					hexOpacity: hexFade.current,
+					runningStartMs: othersFadeAtMs,
+					nowMs
+				})
+			: null;
+		if (othersFadeAtMs !== null) return othersFadeTiming(othersFadeAtMs, nowMs);
 		if (instantLayout) return { durationMs: 0, instant: true };
 		const delayMs =
 			hexZoomLevel(transform.k, HEX_ZOOM).kind === "hex"
@@ -1592,13 +1566,15 @@
 		},
 		mapMarkOf,
 		introductionOf: (songKey) => {
-			const dot = introduceAtMs === null ? null : departingPoseOf(songKey);
-			if (introduceAtMs === null || dot === null) return null;
-			return {
-				dot: { ...dot, labelAlpha: 0 },
-				startMs: introduceAtMs,
-				endMs: introduceAtMs + INTRODUCE_FADE_MS + INTRODUCE_LABEL_HOLD_MS
-			};
+			if (othersFadeAtMs === null) return null;
+			const dot = departingPoseOf(songKey);
+			return (
+				dot && {
+					dot: { ...dot, labelAlpha: 0 },
+					startMs: othersFadeAtMs,
+					endMs: introductionEnd(othersFadeAtMs)
+				}
+			);
 		},
 		lookOf: (songKey) => {
 			const summary = songSummaryByKey?.get(songKey);
@@ -1647,7 +1623,7 @@
 		},
 		riseMs: HEX_FADE_IN_MS,
 		get fallMs() {
-			return introduceAtMs === null ? HEX_FADE_OUT_MS : INTRODUCE_HEX_FADE_MS;
+			return othersFadeAtMs === null ? HEX_FADE_OUT_MS : INTRODUCE_HEX_FADE_MS;
 		},
 		onFrame: () => {
 			hexesFullyShown = hexFade.current === 1;
@@ -1680,12 +1656,16 @@
 			(songKey) => !songDots.anchors.has(songKey)
 		)
 	);
+	// Outlines only exist on a hex layout; elsewhere their fade runs unseen.
+	const outlinesDrawing = $derived(
+		hexMode && showClusterOutlines && !outlineDraw.settled
+	);
 	const moving = $derived(
 		!transition.settled ||
 			cameraMovingByScript ||
 			!hexFade.settled ||
 			!hexLabelFade.settled ||
-			!outlineDraw.settled ||
+			outlinesDrawing ||
 			marksReturning
 	);
 	$effect(() => onMovingChange?.(moving));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	anchorPose,
+	besideLabelWithin,
 	createPin,
 	idlePlayIconAlpha,
 	labelMetrics,
@@ -123,5 +124,25 @@ describe("poseAt's fill", () => {
 		expect(poseAt(pin, 0, target).fill).toBe("rgb(0, 0, 0)");
 		expect(poseAt(pin, 500, target).fill).toBe("rgb(128, 128, 128)");
 		expect(poseAt(pin, 1000, target).fill).toBe("#ffffff");
+	});
+});
+
+describe("besideLabelWithin", () => {
+	const { gap } = labelMetrics(12);
+	// Where a 50px label right of the dot ends.
+	const labelRight = 100 + 10 + gap + 50;
+
+	it("puts the label right of the dot while it fits, to the pixel", () => {
+		for (const rightEdge of [labelRight + 100, labelRight]) {
+			expect(besideLabelWithin(pose(100, 0), 50, rightEdge).labelDx).toBe(
+				10 + gap
+			);
+		}
+	});
+
+	it("flips it left of the dot past the edge", () => {
+		expect(besideLabelWithin(pose(100, 0), 50, labelRight - 1).labelDx).toBe(
+			-(10 + gap + 50)
+		);
 	});
 });

@@ -109,14 +109,15 @@ export type CopyTextBlock =
 
 export type CopySlide = {
 	text: CopyTextBlock[];
-	// Text comes in once the slide's map and stage have stopped moving.
-	// "true" shows the first block before they start instead, and the rest
-	// after (only when stepping forward from the slide before). "all" shows
-	// all of it right away, without holding anything back.
-	textFirst?: string;
-	// "true" also waits for the stage's autoplaying video to end or be
-	// paused.
-	textAfterVideo?: string;
+	// When the text comes in. By default, once the slide's map and stage have
+	// stopped moving.
+	textArrives?: // All of it right away.
+		| "atOnce"
+		// The first block before the map moves, and the rest after (stepping
+		// forward from the slide before; otherwise as by default).
+		| "firstBlockFirst"
+		// Also once the stage's autoplaying video ends or is paused.
+		| "afterVideo";
 	// Without one, the map keeps only the songs its stage anchors.
 	map?: CopyMap;
 	stage?: CopyStage;
@@ -232,7 +233,7 @@ const copy: Copy = {
 						videoId: "dead-simple",
 						autoplay: "true"
 					},
-					textAfterVideo: "true"
+					textArrives: "afterVideo"
 				},
 				{
 					text: [
@@ -292,7 +293,7 @@ const copy: Copy = {
 						movable: "false",
 						tooltip: "label"
 					},
-					textFirst: "all"
+					textArrives: "atOnce"
 				}
 			]
 		},
@@ -316,7 +317,7 @@ const copy: Copy = {
 						component: "UltimateGuitar",
 						songs: "3"
 					},
-					textFirst: "all"
+					textArrives: "atOnce"
 				},
 				{
 					text: [
@@ -336,7 +337,7 @@ const copy: Copy = {
 						songs: "3",
 						highlightChords: "true"
 					},
-					textFirst: "all"
+					textArrives: "atOnce"
 				},
 				{
 					text: [
@@ -493,7 +494,7 @@ const copy: Copy = {
 								"Each color is a cluster, a concentration of similar songs. Songs in grey don't have enough close neighbors to belong to any cluster; their mix of progressions is too unusual."
 						}
 					],
-					textFirst: "true",
+					textArrives: "firstBlockFirst",
 					map: {
 						visible: "true",
 						fit: "edge",

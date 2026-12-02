@@ -50,16 +50,20 @@ export type MapMark = {
 // startMs its plain dot grows into a labeled mark, which leaves at endMs.
 export type Introduction = { dot: PinPose; startMs: number; endMs: number };
 
+// How a mark is getting where it's going: first introduced, as a labeled mark
+// held on the map until endMs; leaving the map for its anchor, drawn outside
+// the anchor's box and clip until it lands; or neither.
+type Trip =
+	| { kind: "introduced"; pose: PinPose; endMs: number }
+	| { kind: "leavingMap" }
+	| { kind: "direct" };
+
 type PinnedSong = {
 	pin: Pin;
 	// What it's heading to: an anchor, or (null) its place on the map.
 	anchor: DotAnchor | null;
 	settled: boolean;
-	// While it's being introduced: its labeled mark on the map.
-	introduced: { pose: PinPose; endMs: number } | null;
-	// On its way from an introduction, so it's drawn outside its anchor's
-	// clip until it lands.
-	fromIntroduction: boolean;
+	trip: Trip;
 };
 
 type PinFrame = {
@@ -111,6 +115,43 @@ export const createSongPins = ({
 		pinnedSongKeys = new Set(pinned.keys());
 	};
 
+	// Grows the song's plain dot into a labeled mark where it is.
+	const introducePin = (
+		context: CanvasRenderingContext2D,
+		{ dot, endMs }: Introduction,
+		anchor: DotAnchor,
+		look: PinLook,
+		nowMs: number
+	): PinnedSong => ({
+		pin: createPin(dot, nowMs, INTRODUCE_LABEL_MS),
+		anchor,
+		settled: false,
+		trip: {
+			kind: "introduced",
+			pose: besideLabelWithin(
+				{ ...dot, r: OUTLINED_POINT_RADIUS, labelAlpha: 1 },
+				measureSongLabel(context, look.lines, dot.labelPx),
+				(canvas?.clientWidth ?? Infinity) - OUTLINED_LABEL_PADDING
+			),
+			endMs
+		}
+	});
+
+	// Sets off from the mark's place on the map, or with none, starts at target.
+	const startPin = (
+		from: PinPose | null,
+		target: PinPose,
+		anchor: DotAnchor | null,
+		nowMs: number
+	): PinnedSong => ({
+		pin: from
+			? createPin(from, nowMs, travelMs(), travelDelayOf(anchor))
+			: createPin(target, nowMs, 0),
+		anchor,
+		settled: false,
+		trip: { kind: from ? "leavingMap" : "direct" }
+	});
+
 	const frameFor = (
 		context: CanvasRenderingContext2D,
 		songKey: string,
@@ -141,52 +182,31 @@ export const createSongPins = ({
 			!song && anchor && !placeAtOnce ? introductionOf(songKey) : null;
 		// Until then the map draws its dot.
 		if (introduction && nowMs < introduction.startMs) return null;
-		if (introduction) {
-			const { dot, endMs } = introduction;
-			song = {
-				pin: createPin(dot, nowMs, INTRODUCE_LABEL_MS),
-				anchor,
-				settled: false,
-				introduced: {
-					pose: besideLabelWithin(
-						{ ...dot, r: OUTLINED_POINT_RADIUS, labelAlpha: 1 },
-						measureSongLabel(context, look.lines, dot.labelPx),
-						(canvas?.clientWidth ?? Infinity) - OUTLINED_LABEL_PADDING
-					),
-					endMs
-				},
-				fromIntroduction: true
-			};
+		if (introduction && anchor) {
+			song = introducePin(context, introduction, anchor, look, nowMs);
 			pinned.set(songKey, song);
 		} else if (!song) {
 			const from = placeAtOnce ? null : (mapMark?.now ?? null);
-			song = {
-				pin: createPin(
-					from ?? target,
-					nowMs,
-					from ? travelMs() : 0,
-					from ? travelDelayOf(anchor) : 0
-				),
-				anchor,
-				settled: false,
-				introduced: null,
-				fromIntroduction: false
-			};
+			song = startPin(from, target, anchor, nowMs);
 			pinned.set(songKey, song);
 		} else if (song.anchor !== anchor) {
 			song.pin = retarget(song.pin, nowMs, travelMs(), travelDelayOf(anchor));
 			song.anchor = anchor;
 			song.settled = false;
-			song.introduced = null;
-		} else if (song.introduced && nowMs >= song.introduced.endMs) {
+			if (song.trip.kind === "introduced") song.trip = { kind: "leavingMap" };
+		} else if (song.trip.kind === "introduced" && nowMs >= song.trip.endMs) {
 			song.pin = retarget(song.pin, nowMs, travelMs());
-			song.introduced = null;
+			song.trip = { kind: "leavingMap" };
 		}
 
-		const pose = poseAt(song.pin, nowMs, song.introduced?.pose ?? target);
+		const pose = poseAt(
+			song.pin,
+			nowMs,
+			song.trip.kind === "introduced" ? song.trip.pose : target
+		);
 		song.pin.current = pose;
-		if (!song.introduced && landed(song.pin, nowMs)) {
-			song.fromIntroduction = false;
+		if (song.trip.kind !== "introduced" && landed(song.pin, nowMs)) {
+			song.trip = { kind: "direct" };
 			// Back on the map, it's let go once its dot there arrives too.
 			if (!anchor && mapMark?.atRest) {
 				pinned.delete(songKey);
@@ -201,15 +221,16 @@ export const createSongPins = ({
 			pose,
 			anchor,
 			look,
-			// An introduced mark starts outside its anchor's box, so on the way
-			// its label gets the room it will have there.
+			// A mark leaving the map starts outside its anchor's box, so on the
+			// way its label gets the room it will have there.
 			maxWidth:
-				!rect || song.introduced
+				!rect || song.trip.kind === "introduced"
 					? Infinity
-					: labelRoom(rect, song.fromIntroduction ? target : pose),
-			clip: song.fromIntroduction
-				? null
-				: (anchor?.clipEl?.getBoundingClientRect() ?? null)
+					: labelRoom(rect, song.trip.kind === "leavingMap" ? target : pose),
+			clip:
+				song.trip.kind === "direct"
+					? (anchor?.clipEl?.getBoundingClientRect() ?? null)
+					: null
 		};
 	};
 

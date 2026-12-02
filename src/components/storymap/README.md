@@ -62,14 +62,14 @@ Stage components get `arrivingForward`; a forward-arriving new stage waits
 until its dots arrive. When it's reached from the zoomed-out hex map (slide
 28 to 29), its songs are introduced first: the hexes give way to dots, the
 anchored songs are labeled in place while everyone else fades, and then they
-travel (`introduceAnchoredSongs`; timings are `INTRODUCE_*` in
-`scatter/constants.ts`).
+travel (`introduceAnchoredSongs`; the schedule is
+`scatter/introduction.ts`).
 
 ## When text appears
 
-A slide's text waits until the map, song marks and stage stop moving
+By default a slide's text waits until the map, song marks and stage stop moving
 (`src/runes/textGate.svelte.ts`). The map reports through `onMovingChange`, CSS
 and Svelte animations in the stage are found on their own, and anything else
-(e.g. a `Tween`) calls `holdTextFor`. A slide with `textFirst: "true"` shows its
-first block before the map moves, and the rest after; `"all"` doesn't wait at
-all, and `textAfterVideo` also waits for the stage's video to end or be paused.
+(e.g. a `Tween`) calls `holdTextFor`. A slide's `textArrives` (documented in
+`src/data/copy.ts`) changes when; `src/runes/slideText.svelte.ts` carries it out,
+including holding the previous slide's map while a first block is read.

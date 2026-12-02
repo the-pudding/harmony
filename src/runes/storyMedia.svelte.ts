@@ -7,7 +7,8 @@ import { untrack } from "svelte";
 let videoId = $state<string | null>(null);
 let cueIndex = $state(-1);
 let videoBottomOffset = $state(0);
-// The last video to end, be paused or fail to play.
+// The last video to end, be paused or fail to play on this slide (cleared on
+// every slide change).
 let stoppedVideoId = $state<string | null>(null);
 
 export const storyMedia = {
