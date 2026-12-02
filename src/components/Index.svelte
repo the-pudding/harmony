@@ -77,7 +77,7 @@
 	onMount(() => {
 		if (slideI !== 0) textRemount = true;
 	});
-	let { text, stage, overlay, map } = $derived(allSlides[slideI]);
+	let { text, textLast, stage, overlay, map } = $derived(allSlides[slideI]);
 	let { component: stageComponentName, ...stageProps } = $derived(stage ?? {});
 	let { component: overlayComponentName, ...overlayProps } = $derived(
 		overlay ?? {}
@@ -192,6 +192,8 @@
 		(mapRevealRunning && mapRevealStaged) ||
 			(stageArrivesForward && !songDots.arrived)
 	);
+	// textLast: the text waits with the stage, then follows it in.
+	let textWaits = $derived(textLast === "true" && stageWaits);
 	let focusedCluster = $derived(
 		mapScene?.camera.kind === "cluster" ? mapScene.camera.name : undefined
 	);
@@ -519,6 +521,7 @@
 		onStagedRevealChange={(running) => (mapRevealRunning = running)}
 		onExploredTitleAnchor={(anchor) => (titleAnchor = anchor)}
 		pinCanvas={pinCanvasEl}
+		introduceAnchoredSongs={stageArrivesForward}
 	/>
 </div>
 
@@ -551,6 +554,7 @@
 		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 		<div
 			class="text frosted"
+			class:awaiting-stage={textWaits}
 			bind:this={textBoxEl}
 			onclick={onTextClick}
 			style:height={textBoxTarget ? `${textBoxTarget}px` : null}
@@ -566,6 +570,7 @@
 				{#key textRemount}
 					{#key text}
 						<div
+							class:awaiting-stage={textWaits}
 							in:fade={{ delay: 200, duration: 250 }}
 							out:fade={{ duration: 150 }}
 							bind:clientHeight={incomingTextHeight}
@@ -773,6 +778,26 @@
 
 	.text-inner > div {
 		grid-area: 1 / 1;
+	}
+
+	/* textLast: in once the stage has faded in */
+	.text-inner > div {
+		transition: opacity 400ms ease 400ms;
+	}
+
+	.text-inner > div.awaiting-stage {
+		opacity: 0;
+		visibility: hidden;
+		transition: none;
+	}
+
+	/* no blur over the map while the box is empty */
+	.text.frosted::before {
+		transition: opacity 400ms ease;
+	}
+
+	.text.frosted.awaiting-stage::before {
+		opacity: 0;
 	}
 
 	.stage {

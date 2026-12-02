@@ -2,7 +2,13 @@ import { untrack } from "svelte";
 import { prefersReducedMotion } from "svelte/motion";
 import { songDots, type DotAnchor } from "$runes/songDots.svelte.js";
 import type { SongLabelLine } from "../songLabelText.js";
-import { MAX_PIXEL_RATIO, PIN_TRAVEL_MS } from "./constants.js";
+import {
+	INTRODUCE_LABEL_MS,
+	MAX_PIXEL_RATIO,
+	OUTLINED_LABEL_PADDING,
+	OUTLINED_POINT_RADIUS,
+	PIN_TRAVEL_MS
+} from "./constants.js";
 import { markerWidths } from "./paint/markedSongs.js";
 import { prepareCanvas } from "./paint/scene.js";
 import {
@@ -13,6 +19,7 @@ import {
 } from "./paint/songMark.js";
 import {
 	anchorPose,
+	besideLabelWithin,
 	createPin,
 	idlePlayIconAlpha,
 	labelRoom,
@@ -38,11 +45,20 @@ export type MapMark = {
 	atRest: boolean;
 };
 
+// A song shown where it is on the map before it travels to its anchor: from
+// startMs its plain dot grows into a labeled mark, which leaves at endMs.
+export type Introduction = { dot: PinPose; startMs: number; endMs: number };
+
 type PinnedSong = {
 	pin: Pin;
 	// What it's heading to: an anchor, or (null) its place on the map.
 	anchor: DotAnchor | null;
 	settled: boolean;
+	// While it's being introduced: its labeled mark on the map.
+	introduced: { pose: PinPose; endMs: number } | null;
+	// On its way from an introduction, so it's drawn outside its anchor's
+	// clip until it lands.
+	fromIntroduction: boolean;
 };
 
 type PinFrame = {
@@ -61,11 +77,14 @@ type PinFrame = {
 export const createSongPins = ({
 	canvas,
 	mapMarkOf,
+	introductionOf,
 	lookOf
 }: {
 	readonly canvas: HTMLCanvasElement | null;
 	// Null when the map doesn't draw the song.
 	mapMarkOf: (songKey: string) => MapMark | null;
+	// Null when the song goes straight to its anchor.
+	introductionOf: (songKey: string) => Introduction | null;
 	lookOf: (songKey: string) => PinLook;
 }) => {
 	const pinned = new Map<string, PinnedSong>();
@@ -117,7 +136,28 @@ export const createSongPins = ({
 		}
 
 		let song = pinned.get(songKey);
-		if (!song) {
+		const introduction =
+			!song && anchor && !placeAtOnce ? introductionOf(songKey) : null;
+		// Until then the map draws its dot.
+		if (introduction && nowMs < introduction.startMs) return null;
+		if (introduction) {
+			const { dot, endMs } = introduction;
+			song = {
+				pin: createPin(dot, nowMs, INTRODUCE_LABEL_MS),
+				anchor,
+				settled: false,
+				introduced: {
+					pose: besideLabelWithin(
+						{ ...dot, r: OUTLINED_POINT_RADIUS, labelAlpha: 1 },
+						measureSongLabel(context, look.lines, dot.labelPx),
+						(canvas?.clientWidth ?? Infinity) - OUTLINED_LABEL_PADDING
+					),
+					endMs
+				},
+				fromIntroduction: true
+			};
+			pinned.set(songKey, song);
+		} else if (!song) {
 			const from = placeAtOnce ? null : (mapMark?.now ?? null);
 			song = {
 				pin: createPin(
@@ -127,18 +167,25 @@ export const createSongPins = ({
 					from ? travelDelayOf(anchor) : 0
 				),
 				anchor,
-				settled: false
+				settled: false,
+				introduced: null,
+				fromIntroduction: false
 			};
 			pinned.set(songKey, song);
 		} else if (song.anchor !== anchor) {
 			song.pin = retarget(song.pin, nowMs, travelMs(), travelDelayOf(anchor));
 			song.anchor = anchor;
 			song.settled = false;
+			song.introduced = null;
+		} else if (song.introduced && nowMs >= song.introduced.endMs) {
+			song.pin = retarget(song.pin, nowMs, travelMs());
+			song.introduced = null;
 		}
 
-		const pose = poseAt(song.pin, nowMs, target);
+		const pose = poseAt(song.pin, nowMs, song.introduced?.pose ?? target);
 		song.pin.current = pose;
-		if (landed(song.pin, nowMs)) {
+		if (!song.introduced && landed(song.pin, nowMs)) {
+			song.fromIntroduction = false;
 			// Back on the map, it's let go once its dot there arrives too.
 			if (!anchor && mapMark?.atRest) {
 				pinned.delete(songKey);
@@ -153,8 +200,15 @@ export const createSongPins = ({
 			pose,
 			anchor,
 			look,
-			maxWidth: rect ? labelRoom(rect, pose) : Infinity,
-			clip: anchor?.clipEl?.getBoundingClientRect() ?? null
+			// An introduced mark starts outside its anchor's box, so on the way
+			// its label gets the room it will have there.
+			maxWidth:
+				!rect || song.introduced
+					? Infinity
+					: labelRoom(rect, song.fromIntroduction ? target : pose),
+			clip: song.fromIntroduction
+				? null
+				: (anchor?.clipEl?.getBoundingClientRect() ?? null)
 		};
 	};
 

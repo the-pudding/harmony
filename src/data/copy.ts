@@ -109,6 +109,9 @@ export type CopyTextBlock =
 
 export type CopySlide = {
 	text: CopyTextBlock[];
+	// "true" brings the text in last, after the slide's stage (which waits
+	// for its songs to reach it). Not when going back.
+	textLast?: string;
 	// Without one, the map keeps only the songs its stage anchors.
 	map?: CopyMap;
 	stage?: CopyStage;
@@ -769,6 +772,7 @@ const copy: Copy = {
 								"We'll call that a song's number of <strong>effective progressions</strong>. That way, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1, while a song that spreads its time across many progressions scores higher."
 						}
 					],
+					textLast: "true",
 					stage: {
 						component: "EffectiveProgressions",
 						songs: [

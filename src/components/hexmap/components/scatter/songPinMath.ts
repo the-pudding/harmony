@@ -91,6 +91,18 @@ export const labelMetrics = (labelPx: number) => {
 	};
 };
 
+// besideLabel, but left of the dot when the label would pass rightEdge.
+export const besideLabelWithin = (
+	pose: PinPose,
+	textWidth: number,
+	rightEdge: number
+): PinPose => {
+	const beside = besideLabel(pose);
+	return beside.x + beside.labelDx + textWidth <= rightEdge
+		? beside
+		: { ...beside, labelDx: -beside.labelDx - textWidth };
+};
+
 // Where an anchor's box puts the mark: the dot at the box's left edge (or
 // the dot and its label centered in it) and halfway down, the label beside
 // it, centered on the dot.

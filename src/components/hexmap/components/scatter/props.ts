@@ -268,4 +268,8 @@ export type EmbeddingScatterProps = {
 	// of songs anchored by a slide (see songDots) are drawn, pinned to
 	// their anchors. Without one, anchors are ignored.
 	pinCanvas?: HTMLCanvasElement | null;
+	// Going offstage from the zoomed-out hex map, show the songs the slide
+	// anchors before they travel: hexes to dots, then label them where they
+	// are while everyone else fades, then send them to their anchors.
+	introduceAnchoredSongs?: boolean;
 };

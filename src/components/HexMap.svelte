@@ -120,6 +120,8 @@
 		onExploredTitleAnchor?: (anchor: { x: number; y: number } | null) => void;
 		// Where marks of songs anchored by a slide are drawn (see songDots).
 		pinCanvas?: HTMLCanvasElement | null;
+		// Show those songs on the map before they leave it (see the scatter's).
+		introduceAnchoredSongs?: boolean;
 		// (UMAP's minDist and
 		// the cluster settings are baked into the snapshot; see
 		// HEX_MAP_UMAP_MIN_DIST and hexMapClusters.ts.)
@@ -151,6 +153,7 @@
 		onStagedRevealChange = undefined,
 		onExploredTitleAnchor = undefined,
 		pinCanvas = null,
+		introduceAnchoredSongs = false,
 		purityLayout = true,
 		pureThreshold = 0.9
 	}: Props = $props();
@@ -768,6 +771,7 @@
 				beckonSongKey={beckon && !beckonPlayed ? beckon.songKey : null}
 				onMergedTitleAnchor={onExploredTitleAnchor ?? null}
 				{pinCanvas}
+				{introduceAnchoredSongs}
 			/>
 
 			{#if width > 0 && height > 0}

@@ -59,4 +59,8 @@ The `songDots` registry is `src/runes/songDots.svelte.ts`; pins are in
 A slide with no `{.map}` block uses `STAGE_SCENE`: other stars go offstage and
 only anchored songs stay.
 Stage components get `arrivingForward`; a forward-arriving new stage waits
-until its dots arrive.
+until its dots arrive. When it's reached from the zoomed-out hex map (slide
+28 to 29), its songs are introduced first: the hexes give way to dots, the
+anchored songs are labeled in place while everyone else fades, and then they
+travel (`introduceAnchoredSongs`; timings are `INTRODUCE_*` in
+`scatter/constants.ts`). The slide's `textLast` brings its text in after that.

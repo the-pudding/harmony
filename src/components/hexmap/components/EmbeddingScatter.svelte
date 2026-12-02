@@ -47,6 +47,10 @@
 		HEX_FADE_OUT_MS,
 		HEX_LABEL_FADE_IN_MS,
 		CLUSTER_OUTLINE_DRAW_MS,
+		INTRODUCE_DOTS_HOLD_MS,
+		INTRODUCE_FADE_MS,
+		INTRODUCE_HEX_FADE_MS,
+		INTRODUCE_LABEL_HOLD_MS,
 		PIN_TRAVEL_MS
 	} from "./scatter/constants.js";
 	import type { EmbeddingScatterProps as Props } from "./scatter/props.js";
@@ -240,7 +244,8 @@
 		restingOutlineAlpha = 1,
 		beckonSongKey = null,
 		onMergedTitleAnchor = null,
-		pinCanvas = null
+		pinCanvas = null,
+		introduceAnchoredSongs = false
 	}: Props = $props();
 
 	const labelNameSet = $derived(
@@ -525,6 +530,50 @@
 	let layoutFlight = false;
 	// The stages of the layout change in flight, if it's staged.
 	let flightStages: StagePlan | null = null;
+	// When everyone else starts fading around the songs being introduced (see
+	// introduceAnchoredSongs), or null when none are.
+	let introduceAtMs: number | null = null;
+	const introductionTiming = (
+		next: PlacedTarget,
+		previous: PlacedTarget | null
+	): TransitionTiming | null => {
+		const before = introduceAtMs;
+		introduceAtMs = null;
+		if (
+			!introduceAnchoredSongs ||
+			instantLayout ||
+			prefersReducedMotion.current ||
+			next.layoutName !== "offstage" ||
+			next.width !== previous?.width ||
+			next.height !== previous?.height
+		) {
+			return null;
+		}
+		const now = performance.now();
+		if (previous.layoutName === "offstage") {
+			// Retargeted mid-way: keep to the same schedule.
+			if (before === null) return null;
+			introduceAtMs = before;
+		} else if (
+			previous.layoutName === "umap" &&
+			hexZoomLevel(transform.k, HEX_ZOOM).kind === "hex"
+		) {
+			introduceAtMs =
+				now + hexFade.current * INTRODUCE_HEX_FADE_MS + INTRODUCE_DOTS_HOLD_MS;
+		} else {
+			return null;
+		}
+		const delayMs = Math.max(0, introduceAtMs - now);
+		return {
+			durationMs: Math.min(
+				INTRODUCE_FADE_MS,
+				introduceAtMs + INTRODUCE_FADE_MS - now
+			),
+			delayMs,
+			staggered: false
+		};
+	};
+
 	const transitionTiming = (
 		next: PlacedTarget,
 		previous: PlacedTarget | null
@@ -533,6 +582,8 @@
 		const stagesInFlight = inFlight ? flightStages : null;
 		layoutFlight = false;
 		flightStages = null;
+		const introducing = introductionTiming(next, previous);
+		if (introducing) return introducing;
 		if (instantLayout) return { durationMs: 0, instant: true };
 		const delayMs =
 			hexZoomLevel(transform.k, HEX_ZOOM).kind === "hex"
@@ -812,11 +863,7 @@
 	const homeTransform = $derived.by(() => {
 		if (layout.name !== "offstage") {
 			const next = layout.boxed
-				? view.mapFitTransform(
-						{ width, height },
-						mapFit,
-						restingTextBottom
-					)
+				? view.mapFitTransform({ width, height }, mapFit, restingTextBottom)
 				: zoomIdentity;
 			// Same view, same object, so the camera doesn't re-home.
 			const held = heldHomeTransform;
@@ -1517,6 +1564,25 @@
 			return pinCanvas;
 		},
 		mapMarkOf,
+		introductionOf: (songKey) => {
+			const index = songs.indexOf.get(songKey);
+			if (
+				introduceAtMs === null ||
+				index === undefined ||
+				!(transition.alpha[index] > 0)
+			) {
+				return null;
+			}
+			return {
+				dot: {
+					...mapPoseAt(songKey, transition.x[index], transition.y[index]),
+					labelAlpha: 0,
+					fill: fullZoomSongFill(songKey)
+				},
+				startMs: introduceAtMs,
+				endMs: introduceAtMs + INTRODUCE_FADE_MS + INTRODUCE_LABEL_HOLD_MS
+			};
+		},
 		lookOf: (songKey) => {
 			const summary = songSummaryByKey?.get(songKey);
 			return {
@@ -1557,7 +1623,9 @@
 			return hexFadeTarget();
 		},
 		riseMs: HEX_FADE_IN_MS,
-		fallMs: HEX_FADE_OUT_MS,
+		get fallMs() {
+			return introduceAtMs === null ? HEX_FADE_OUT_MS : INTRODUCE_HEX_FADE_MS;
+		},
 		onFrame: () => {
 			hexesFullyShown = hexFade.current === 1;
 			draw();
