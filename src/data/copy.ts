@@ -405,7 +405,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Because they share this shape, you could sing any one of these songs over another's chords, and it would sound right."
+								"Because they share this shape, you could sing any one of these songs over another's chords, the trick Axis of Awesome built their <a href=https://www.youtube.com/watch?v=5pidokakU4I target=_blank>sketch</a> around."
 						},
 						{
 							type: "text",
@@ -469,7 +469,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `They were onto something, lots of songs rely heavily on this progression, but this only makes up about ${percent(stats.axisOfAwesomeSongSharePercent)} of songs in the dataset.`
+							value: `They were onto something, lots of songs rely heavily on this progression, but this cluster contains only ${percent(stats.axisOfAwesomeSongSharePercent)} of songs in this dataset.`
 						},
 						{
 							type: "text",
@@ -510,7 +510,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"To make the clusters easier to see, we'll draw the map as hexagons, each colored by the songs inside it."
+								"To make the clusters easier to see, we’ll merge nearby songs into larger hexagons, colored by the songs inside it."
 						},
 						{
 							type: "text",
@@ -680,12 +680,15 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"For example, <strong class=progression>shivers</strong> takes the four chords (<span class=chords>I-V-vi-IV</span>) and starts halfway through."
+								"For example, <strong class=progression>shivers</strong> uses the same four chords, just shuffled."
 						},
 						{
 							type: "text",
-							value:
-								'Notice when "Africa" and "If I Were A Boy" enter in the <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>Axis of Awesome medley.</a> They start staggered from the other songs so that they line up properly.'
+							value: "Some of these songs are in the Axis of Awesome medley. How? It's essentially starting \"the four chords\" halfway through, on the <span class=chord>vi</span> instead of <span class=chord>I</span>."
+						},
+						{
+							type: "text",
+							value: "<span class=small>Now that you know this, go back and <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>listen</a> for when \"If I Were A Boy\" or \"Africa\" come in. They start slightly staggered from the other songs so that the loop lines up.</span>"
 						}
 					],
 					map: {
@@ -818,7 +821,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"The median song went from 4.4 effective progressions in the 1970s (the most diverse decade) to 1.9 in the 2010s (the most homogenous)."
+								"From the 1960s through the 1980s, less than 10% of songs were composed of effectively 1 progression. That shot up to a peak of almost 40% of songs in the 2010s."
 						},
 						{
 							type: "text",
