@@ -117,19 +117,25 @@ describe("review pools", () => {
 		]);
 	});
 
-	it("serves each reviewer only their half, skipping finished songs", () => {
+	it("walks down the list from the current song, skipping finished songs and the other half", () => {
 		const keys = Array.from({ length: 40 }, (_, i) => `artist__song-${i}`);
 		const pool = keys.map((songKey) => ({ songKey, reason: "" }));
 		const known = new Set(keys);
 		const mine = keys.filter((k) => assignedReviewer(k) === "Michelle");
-		expect(mine.length).toBeGreaterThan(0);
+		expect(mine.length).toBeGreaterThan(3);
 		expect(mine.length).toBeLessThan(keys.length);
-		const next = nextFromPool(pool, {
-			reviewer: "Michelle",
-			fullyApproved: new Set([mine[0]]),
-			skipped: new Set(),
-			known
-		});
-		expect(next?.songKey).toBe(mine[1]);
+		const next = (after: string | null, done: string[] = []) =>
+			nextFromPool(pool, {
+				reviewer: "Michelle",
+				fullyApproved: new Set(done),
+				known,
+				after
+			})?.songKey;
+		expect(next(null)).toBe(mine[0]);
+		expect(next(mine[0])).toBe(mine[1]);
+		expect(next(mine[1])).toBe(mine[2]);
+		expect(next(mine[1], [mine[2]])).toBe(mine[3]);
+		// wraps around at the end
+		expect(next(mine[mine.length - 1])).toBe(mine[0]);
 	});
 });

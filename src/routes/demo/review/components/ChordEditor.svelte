@@ -93,20 +93,45 @@
 		}))
 	});
 
+	// The draft as typed, before unreadable numerals are simplified: what
+	// "unsaved changes" compares against, so simply opening a song whose data
+	// has numerals like "V7(b9)" doesn't count as an edit.
+	const typedContents = $derived<CorrectedSongContents>({
+		sections: draft.map((section, index) => ({
+			name: section.name.trim(),
+			key: section.key,
+			scale: section.scale,
+			romanTokens: parsedBySection[index].map((t) =>
+				t.ok && !t.simplifiedFrom ? t.roman : t.input.trim()
+			)
+		}))
+	});
+
 	$effect(() => {
-		dirty = !chordContentsEqual(draftContents, saved);
+		dirty = !chordContentsEqual(typedContents, saved);
 	});
 
 	const differsFromOriginal = $derived(
-		!chordContentsEqual(draftContents, before)
+		!chordContentsEqual(typedContents, before)
 	);
 
+	// Numerals the data pipeline can't read, and what saving turns them into.
+	const simplifications = $derived([
+		...new Map(
+			parsedBySection
+				.flat()
+				.flatMap((t) =>
+					t.ok && t.simplifiedFrom ? [[t.simplifiedFrom, t.roman] as const] : []
+				)
+		).entries()
+	]);
+
 	// Rewrite typed chord names as roman numerals once the reviewer leaves
-	// the box; unreadable tokens stay as typed so they can be fixed.
+	// the box; unreadable and to-be-simplified tokens stay as typed.
 	const normalize = (index: number) => {
 		const tokens = parsedBySection[index];
 		draft[index].text = tokens
-			.map((t) => (t.ok ? t.roman : t.input.trim()))
+			.map((t) => (t.ok && !t.simplifiedFrom ? t.roman : t.input.trim()))
 			.join(" ");
 	};
 
@@ -114,7 +139,7 @@
 		const section = draft[index];
 		if (keyChangeKeeps === "names") {
 			const names = parsedBySection[index].map((t) =>
-				t.ok
+				t.ok && !t.simplifiedFrom
 					? (chordNameForRoman(t.roman, section.key, section.scale) ?? t.input)
 					: t.input
 			);
@@ -169,7 +194,11 @@
 	};
 
 	const tokenTitle = (token: ParsedChordToken): string =>
-		token.ok ? `${token.roman} = ${token.chordName}` : token.error;
+		!token.ok
+			? token.error
+			: token.simplifiedFrom
+				? `Can't be read as written; saved as ${token.roman} (${token.chordName})`
+				: `${token.roman} = ${token.chordName}`;
 </script>
 
 <div class="chord-editor">
@@ -275,9 +304,24 @@
 				></textarea>
 				<div class="tokens">
 					{#each parsedBySection[index] as token, i (i)}
-						<span class="token" class:bad={!token.ok} title={tokenTitle(token)}>
-							<span class="roman">{token.ok ? token.roman : token.input}</span>
-							<span class="name-label">{token.ok ? token.chordName : "?"}</span>
+						<span
+							class="token"
+							class:bad={!token.ok}
+							class:simplified={token.ok && token.simplifiedFrom}
+							title={tokenTitle(token)}
+						>
+							<span class="roman"
+								>{token.ok && !token.simplifiedFrom
+									? token.roman
+									: token.input}</span
+							>
+							<span class="name-label"
+								>{!token.ok
+									? "?"
+									: token.simplifiedFrom
+										? `→ ${token.roman}`
+										: token.chordName}</span
+							>
 						</span>
 					{/each}
 				</div>
@@ -285,6 +329,15 @@
 		{/each}
 		<button type="button" class="add" onclick={addSection}>+ Add section</button
 		>
+	{/if}
+
+	{#if simplifications.length > 0}
+		<p class="simplify-note">
+			Some numerals in the data can't be read by the rest of the pipeline. If
+			you save, they become the nearest readable chord:
+			{simplifications.map(([from, to]) => `${from} → ${to}`).join(", ")}.
+			Retype any that should be something else.
+		</p>
 	{/if}
 
 	{#if problems.length > 0}
@@ -400,6 +453,21 @@
 		border-radius: 0.25rem;
 		background: #18181b;
 		border: 1px solid #27272a;
+	}
+
+	.token.simplified {
+		border-color: #d97706;
+		background: #2a1d08;
+	}
+
+	.simplified .name-label {
+		color: #fbbf24;
+	}
+
+	.simplify-note {
+		margin: 0;
+		font-size: 0.7rem;
+		color: #fbbf24;
 	}
 
 	.token.bad {

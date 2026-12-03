@@ -113,29 +113,38 @@ const hashSongKey = (songKey: string): number => {
 export const assignedReviewer = (songKey: string): Reviewer =>
 	REVIEWERS[hashSongKey(songKey) % REVIEWERS.length];
 
-// The first song in `pool` that's this reviewer's, not yet approved on both
-// counts, not skipped this session, and actually in the corpus.
+// The song after `after` in `pool` (from the top when `after` isn't in it)
+// that's this reviewer's, not finished, and in the corpus — wrapping around
+// at the end. Clicking "next" repeatedly walks down the list.
 export const nextFromPool = (
 	pool: readonly ReviewPoolSong[],
 	{
 		reviewer,
 		fullyApproved,
-		skipped,
-		known
+		known,
+		after
 	}: {
 		reviewer: Reviewer;
 		fullyApproved: ReadonlySet<string>;
-		skipped: ReadonlySet<string>;
 		known: ReadonlySet<string>;
+		after?: string | null;
 	}
-): ReviewPoolSong | null =>
-	pool.find(
-		(song) =>
+): ReviewPoolSong | null => {
+	const startAt = after
+		? pool.findIndex((song) => song.songKey === after) + 1
+		: 0;
+	for (let offset = 0; offset < pool.length; offset++) {
+		const song = pool[(startAt + offset) % pool.length];
+		if (
+			song.songKey !== after &&
 			known.has(song.songKey) &&
 			!fullyApproved.has(song.songKey) &&
-			!skipped.has(song.songKey) &&
 			assignedReviewer(song.songKey) === reviewer
-	) ?? null;
+		)
+			return song;
+	}
+	return null;
+};
 
 export const remainingInPool = (
 	pool: readonly ReviewPoolSong[],

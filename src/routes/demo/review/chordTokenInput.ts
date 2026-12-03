@@ -18,8 +18,36 @@ import type { ScaleName } from "../../../chord-processing/scale-intervals.js";
 import type { StructuredChord } from "../../../chord-processing/types.js";
 
 export type ParsedChordToken =
-	| { ok: true; input: string; roman: string; chordName: string }
+	| {
+			ok: true;
+			input: string;
+			roman: string;
+			chordName: string;
+			// Set when the input was a roman numeral the data pipeline can't
+			// read (e.g. "V7(b9)", "V11"), and `roman` is the nearest one it can.
+			simplifiedFrom?: string;
+	  }
 	| { ok: false; input: string; error: string };
+
+// The nearest readable roman numeral to one parseRomanToken rejects: drop
+// bracketed alterations ("V7(b9)" → "V7", "i(no3)" → "i"), spell half-
+// diminished the way the parser does ("iiø7" → "iim7b5"), then trim the
+// extension one character at a time ("V11" → "V", "Imaj7sus2" → "Imaj7"),
+// keeping any readable slash bass. Null if nothing readable is left.
+export const simplifyRomanToken = (token: string): string | null => {
+	const unbracketed = token.replace(/\([^)]*\)/g, "").replace(/ø7?/g, "m7b5");
+	if (parseRomanToken(unbracketed)) return unbracketed;
+	const [head, bass] = unbracketed.split("/");
+	const withBass = (base: string) =>
+		bass !== undefined && parseRomanToken(`${base}/${bass}`)
+			? `${base}/${bass}`
+			: base;
+	for (let end = head.length - 1; end > 0; end--) {
+		const base = head.slice(0, end);
+		if (parseRomanToken(base)) return withBass(base);
+	}
+	return null;
+};
 
 // Typed chord-name tails → the suffixes chords are stored with. Longest
 // first, so "maj7" wins over "7" and "m7b5" over "m7".
@@ -137,8 +165,20 @@ export const parseChordToken = (
 			chordName: chordNameForRoman(roman, key, scale) ?? token
 		};
 	}
-	if (!parseRomanToken(token))
-		return { ok: false, input, error: `Can't read roman numeral "${token}"` };
+	if (!parseRomanToken(token)) {
+		const simplified = simplifyRomanToken(token);
+		const simplifiedName =
+			simplified && chordNameForRoman(simplified, key, scale);
+		if (!simplified || !simplifiedName)
+			return { ok: false, input, error: `Can't read roman numeral "${token}"` };
+		return {
+			ok: true,
+			input,
+			roman: simplified,
+			chordName: simplifiedName,
+			simplifiedFrom: token
+		};
+	}
 	const chordName = chordNameForRoman(token, key, scale);
 	if (!chordName)
 		return {
@@ -149,9 +189,14 @@ export const parseChordToken = (
 	return { ok: true, input, roman: token, chordName };
 };
 
+// Splits on whitespace, "|", arrows, and commas and dashes between chords —
+// but not inside brackets, so "ii7/V(b13,b9)" stays one token.
 export const splitChordText = (text: string): string[] =>
 	text
-		.split(/[\s,|]+|→|->|–|—|(?<=\S)-(?=\S)/)
+		.split(/[\s|]+|→|->|–|—/)
+		.flatMap((piece) =>
+			piece.includes("(") ? [piece] : piece.split(/,|(?<=\S)-(?=\S)/)
+		)
 		.map((token) => token.trim())
 		.filter((token) => token.length > 0);
 

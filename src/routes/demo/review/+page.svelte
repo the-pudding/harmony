@@ -63,7 +63,6 @@
 	let reviewLoadedFor = $state<string | null>(null);
 	let busy = $state(false);
 	let actionError = $state("");
-	let skipped = $state.raw<Set<string>>(new Set());
 	let lastPool = $state<ReviewPool | null>(null);
 	let searchQuery = $state("");
 
@@ -268,14 +267,13 @@
 		window.scrollTo({ top: 0 });
 	};
 
-	const nextSong = (pool: ReviewPool, skipCurrent = false) => {
+	const nextSong = (pool: ReviewPool) => {
 		if (!reviewer) return;
-		if (skipCurrent && songKey) skipped = new Set([...skipped, songKey]);
 		const next = nextFromPool(pools[pool], {
 			reviewer,
 			fullyApproved,
-			skipped: songKey ? new Set([...skipped, songKey]) : skipped,
-			known: knownKeys
+			known: knownKeys,
+			after: songKey
 		});
 		lastPool = pool;
 		if (next) openSong(next.songKey);
@@ -535,11 +533,6 @@
 							: "…"}</span
 					>
 				</button>
-				{#if songKey && lastPool}
-					<button type="button" onclick={() => nextSong(lastPool!, true)}
-						>Skip</button
-					>
-				{/if}
 				<div class="search">
 					<SongSelectDropdown
 						songs={coverage.baseList}

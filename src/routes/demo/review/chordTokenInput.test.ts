@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	simplifyRomanToken,
 	chordNameForRoman,
 	parseChordText,
 	splitChordText
@@ -84,5 +85,34 @@ describe("chordNameForRoman", () => {
 		expect(chordNameForRoman("vi", "C", "major")).toBe("Am");
 		expect(chordNameForRoman("V", "A", "minor")).toBe("E");
 		expect(chordNameForRoman("bVII", "D", "major")).toBe("C");
+	});
+});
+
+describe("tokens the data pipeline can't read", () => {
+	it("keeps bracketed alterations in one token", () => {
+		expect(splitChordText("I ii7/V(b13,b9) V7(b9)")).toEqual([
+			"I",
+			"ii7/V(b13,b9)",
+			"V7(b9)"
+		]);
+	});
+
+	it("simplifies them to the nearest readable numeral", () => {
+		expect(simplifyRomanToken("V7(b9)")).toBe("V7");
+		expect(simplifyRomanToken("i(no3,5)")).toBe("i");
+		expect(simplifyRomanToken("V11")).toBe("V");
+		expect(simplifyRomanToken("Imaj7sus2")).toBe("Imaj7");
+		expect(simplifyRomanToken("iiø7")).toBe("iim7b5");
+		expect(simplifyRomanToken("xyz")).toBeNull();
+	});
+
+	it("parses them as readable, noting what they were", () => {
+		const [token] = parseChordText("V7(b9)", "G", "major");
+		expect(token).toMatchObject({
+			ok: true,
+			roman: "V7",
+			simplifiedFrom: "V7(b9)",
+			chordName: "D7"
+		});
 	});
 });

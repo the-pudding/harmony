@@ -1,5 +1,167 @@
 {
 	"chords": {
+		"after": {
+			"sections": [
+				{
+					"key": "Bb",
+					"name": "Intro",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Verse 1",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V",
+						"bVI",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"ii",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Chorus",
+					"romanTokens": [
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"I",
+						"vi",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Verse 2",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V",
+						"vi",
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V",
+						"bVI",
+						"vi",
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Chorus",
+					"romanTokens": [
+						"IV",
+						"I",
+						"vi",
+						"V",
+						"IV",
+						"I",
+						"vi",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"IV",
+						"I",
+						"vi",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "Bb",
+					"name": "Outro",
+					"romanTokens": [
+						"IV",
+						"I",
+						"V",
+						"IV",
+						"I",
+						"V"
+					],
+					"scale": "major"
+				}
+			]
+		},
+		"approved": {
+			"at": "2026-12-03T00:24:57.354Z",
+			"by": "Michelle"
+		},
 		"before": {
 			"sections": [
 				{
@@ -179,9 +341,551 @@
 			"action": "chords reset to original",
 			"at": "2026-12-02T23:51:44.550Z",
 			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T00:24:37.479Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords approved",
+			"at": "2026-12-03T00:24:57.354Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "matching edited",
+			"at": "2026-12-03T00:29:50.758Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "matching approved",
+			"at": "2026-12-03T00:29:55.300Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "notes edited",
+			"at": "2026-12-03T00:30:29.261Z",
+			"by": "Michelle"
 		}
 	],
-	"matching": {},
-	"notes": "",
+	"matching": {
+		"after": {
+			"sections": [
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "never getting back together",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"vi"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 7,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"vi"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 11,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"length": 5,
+							"repeatCount": 1,
+							"start": 14,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"bVI",
+								"vi"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 19,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"length": 5,
+							"repeatCount": 1,
+							"start": 22,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 2,
+							"repeatCount": 1,
+							"start": 27,
+							"unit": [
+								"ii",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "never getting back together",
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"vi"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 8,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "never getting back together",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"vi"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"length": 5,
+							"repeatCount": 1,
+							"start": 7,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"bVI",
+								"vi"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 12,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				}
+			]
+		},
+		"approved": {
+			"at": "2026-12-03T00:29:55.300Z",
+			"by": "Michelle"
+		},
+		"before": {
+			"sections": [
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "never getting back together",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"vi"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 4,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"coreName": "shivers",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 10,
+							"unit": [
+								"vi",
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 14,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"bVI"
+							]
+						},
+						{
+							"coreName": "shivers",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 18,
+							"unit": [
+								"vi",
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"coreName": "whatcha say",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 22,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 26,
+							"unit": [
+								"IV",
+								"ii",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "never getting back together",
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"vi"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "never getting back together",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V",
+								"vi"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 4,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 10,
+							"unit": [
+								"bVI",
+								"vi",
+								"IV",
+								"I"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "whatcha say",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"IV",
+								"I",
+								"V"
+							]
+						}
+					]
+				}
+			]
+		},
+		"chordsFingerprint": "403efca9"
+	},
+	"notes": "chords were at the end of a section that really should have been at the start of the next, which threw off matching.",
 	"songKey": "benson-boone__beautiful-things"
 }
