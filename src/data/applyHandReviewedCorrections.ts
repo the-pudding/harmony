@@ -138,7 +138,8 @@ export const correctedSongContentsToSongInputs = (
 		progression: romanTokensToProgressionInKey(
 			section.romanTokens,
 			section.key,
-			section.scale
+			section.scale,
+			{ withBass: true }
 		),
 		romanTokens: section.romanTokens
 	}));

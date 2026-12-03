@@ -94,30 +94,24 @@ export const songFromContents = (
 export const collapseAdjacent = (tokens: string[]): string[] =>
 	tokens.filter((token, index) => index === 0 || token !== tokens[index - 1]);
 
-// The shortest unit the chords repeat (repeated chords merged first, as the
-// matcher does), and how many whole times it repeats.
+// Exactly what's in a box: the shortest run of chords that, played through
+// a whole number of times (at least twice), is every chord in it — taken
+// literally, with no merging of repeated chords and no partial passes. The
+// whole run, once, when there isn't one. "i v iv i i v iv i" is i-v-iv-i ×2.
 export const detectUnit = (
 	tokens: string[]
 ): { unit: string[]; repeatCount: number } => {
-	const collapsed = collapseAdjacent(tokens);
-	if (collapsed.length === 0) return { unit: [], repeatCount: 0 };
-	for (let period = 1; period <= collapsed.length; period++) {
-		const repeats = collapsed.every(
-			(token, index) => token === collapsed[index % period]
-		);
-		if (repeats)
+	if (tokens.length === 0) return { unit: [], repeatCount: 0 };
+	for (let period = 1; period * 2 <= tokens.length; period++) {
+		if (tokens.length % period !== 0) continue;
+		if (tokens.every((token, index) => token === tokens[index % period]))
 			return {
-				unit: collapsed.slice(0, period),
-				repeatCount: Math.max(1, Math.floor(collapsed.length / period))
+				unit: tokens.slice(0, period),
+				repeatCount: tokens.length / period
 			};
 	}
-	return { unit: collapsed, repeatCount: 1 };
+	return { unit: [...tokens], repeatCount: 1 };
 };
-
-export const repeatCountFor = (tokens: string[], unit: string[]): number =>
-	unit.length === 0
-		? 1
-		: Math.max(1, Math.floor(collapseAdjacent(tokens).length / unit.length));
 
 const bareNumeral = (token: string): string => {
 	const parsed = parseRomanToken(token);
@@ -128,6 +122,12 @@ const bareNumeral = (token: string): string => {
 // Whether the chords under a box are its unit repeated (a trailing partial
 // repeat is fine). Extensions are ignored: a "V7" fits a unit's "V".
 export const unitFits = (tokens: string[], unit: string[]): boolean => {
+	if (
+		unit.length > 0 &&
+		tokens.length % unit.length === 0 &&
+		tokens.every((token, i) => token === unit[i % unit.length])
+	)
+		return true;
 	const collapsed = collapseAdjacent(tokens).map(bareNumeral);
 	const unitBare = unit.map(bareNumeral);
 	if (unitBare.length === 0 || collapsed.length === 0) return false;

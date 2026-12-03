@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectUnit, unitFits, repeatCountFor } from "./reviewSong.js";
+import { detectUnit, unitFits } from "./reviewSong.js";
 import { diffSections, diffTokens } from "./chordDiff.js";
 import {
 	assignedReviewer,
@@ -11,20 +11,31 @@ import type { GroupedSong } from "../../../data/songBrowser.js";
 import type { SongCoverageEntry } from "../define-chord-progression/compute-coverage-of-all-songs/index.js";
 
 describe("detectUnit", () => {
-	it("finds the shortest repeating unit, merging repeated chords", () => {
+	it("names a box by exactly the chords in it, repeated", () => {
 		expect(detectUnit(["I", "V", "vi", "IV", "I", "V", "vi", "IV"])).toEqual({
 			unit: ["I", "V", "vi", "IV"],
 			repeatCount: 2
 		});
-		expect(detectUnit(["I", "I", "V", "V", "I", "V"])).toEqual({
-			unit: ["I", "V"],
+		// the "i i" where the passes meet is not merged
+		expect(detectUnit(["i", "v", "iv", "i", "i", "v", "iv", "i"])).toEqual({
+			unit: ["i", "v", "iv", "i"],
 			repeatCount: 2
 		});
 	});
 
-	it("falls back to the whole run when nothing repeats", () => {
-		expect(detectUnit(["I", "IV", "V"])).toEqual({
-			unit: ["I", "IV", "V"],
+	it("is the whole run, once, for a single pass", () => {
+		expect(detectUnit(["i", "v", "iv", "i"])).toEqual({
+			unit: ["i", "v", "iv", "i"],
+			repeatCount: 1
+		});
+	});
+
+	it("doesn't count partial passes or merge repeated chords", () => {
+		expect(
+			detectUnit(["I", "V", "vi", "IV", "I", "V", "vi", "IV", "I"]).repeatCount
+		).toBe(1);
+		expect(detectUnit(["I", "I", "V", "V", "I", "V"])).toEqual({
+			unit: ["I", "I", "V", "V", "I", "V"],
 			repeatCount: 1
 		});
 	});
@@ -39,12 +50,6 @@ describe("unitFits", () => {
 
 	it("rejects chords that aren't the unit", () => {
 		expect(unitFits(["I", "V", "IV", "V"], ["I", "vi", "IV", "V"])).toBe(false);
-	});
-
-	it("counts whole repeats", () => {
-		expect(
-			repeatCountFor(["I", "vi", "IV", "V", "I", "vi"], ["I", "vi", "IV", "V"])
-		).toBe(1);
 	});
 });
 

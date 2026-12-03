@@ -9,7 +9,7 @@ import {
 import { buildCoreLookupEntries } from "../define-chord-progression/progression-matching-logic/progressionMatchAnalysis.js";
 import { coreNameForUnit } from "../match-algo-v2/match-algo-v2-logic/overrideSpans.js";
 import type { MatchSpan } from "../../../data/songReview.js";
-import { collapseAdjacent, detectUnit } from "./reviewSong.js";
+import { detectUnit } from "./reviewSong.js";
 
 const coreEntries = buildCoreLookupEntries(coreProgressionsData);
 
@@ -30,33 +30,26 @@ const MAX_CORE_UNIT = Math.max(
 	...coreEntries.map((entry) => entry.parsed.length)
 );
 
-// What a box over `tokens` is: the shortest unit the chords repeat — unless
-// a whole-number multiple of it is a core progression (I-V repeated is the
-// core "I-V-I-V"), in which case the core wins. Repeated chords count once,
-// as in the matcher.
+// What a box over `tokens` is: its chords exactly (see detectUnit) — except
+// that when a longer whole-pass unit is a core progression, the core name
+// wins (I-V ×4 is the core "I-V-I-V" ×2). Both describe exactly the chords.
 export const nameBox = (
 	tokens: string[],
 	scale: ScaleName
 ): Pick<MatchSpan, "unit" | "repeatCount"> => {
-	const collapsed = collapseAdjacent(tokens);
-	const { unit: shortest } = detectUnit(tokens);
+	const { unit: shortest, repeatCount } = detectUnit(tokens);
 	if (shortest.length === 0) return { unit: [], repeatCount: 1 };
 	for (
 		let length = shortest.length;
-		length <= Math.min(collapsed.length, MAX_CORE_UNIT);
+		length <= Math.min(tokens.length, MAX_CORE_UNIT);
 		length += shortest.length
 	) {
-		const unit = collapsed.slice(0, length);
+		if (tokens.length % length !== 0) continue;
+		const unit = tokens.slice(0, length);
 		if (coreNameOf(unit, scale))
-			return {
-				unit,
-				repeatCount: Math.max(1, Math.floor(collapsed.length / length))
-			};
+			return { unit, repeatCount: tokens.length / length };
 	}
-	return {
-		unit: shortest,
-		repeatCount: Math.max(1, Math.floor(collapsed.length / shortest.length))
-	};
+	return { unit: shortest, repeatCount };
 };
 
 // A box at a new place or size, renamed from what's now inside it. Any name

@@ -9,7 +9,6 @@
 	} from "../../../../chord-processing/scale-intervals.js";
 	import { humanizeScale } from "../../../../data/songBrowser.js";
 	import {
-		chordNameForRoman,
 		KEY_NAMES,
 		parseChordText,
 		type ParsedChordToken
@@ -54,13 +53,41 @@
 
 	let draft = $state<DraftSection[]>([]);
 	let view = $state<"edit" | "diff">("edit");
-	let keyChangeKeeps = $state<"names" | "numerals">("names");
+	// The whole-song key picker; starts at the first section's key.
+	let songKey = $state("C");
+	let songScale = $state<ScaleName>("major");
 
 	// Start over from the saved chords whenever they change (another song,
 	// or a save landed).
 	$effect(() => {
 		draft = saved.sections.map(toDraft);
 	});
+
+	$effect(() => {
+		const first = saved.sections[0];
+		if (!first) return;
+		songKey = first.key;
+		songScale = (
+			first.scale in SCALE_INTERVALS ? first.scale : "major"
+		) as ScaleName;
+	});
+
+	const sectionKeys = $derived([
+		...new Set(
+			draft.map((section) => `${section.key} ${humanizeScale(section.scale)}`)
+		)
+	]);
+	const allInSongKey = $derived(
+		draft.every(
+			(section) => section.key === songKey && section.scale === songScale
+		)
+	);
+
+	// Every section to the chosen key, each changed exactly as its own key
+	// picker would.
+	const setSongKey = () => {
+		draft.forEach((_, index) => changeKey(index, songKey, songScale));
+	};
 
 	const parsedBySection = $derived(
 		draft.map((section) =>
@@ -135,19 +162,10 @@
 			.join(" ");
 	};
 
+	// Changing a key keeps the numerals and moves the chords to the new key.
 	const changeKey = (index: number, key: string, scale: ScaleName) => {
-		const section = draft[index];
-		if (keyChangeKeeps === "names") {
-			const names = parsedBySection[index].map((t) =>
-				t.ok && !t.simplifiedFrom
-					? (chordNameForRoman(t.roman, section.key, section.scale) ?? t.input)
-					: t.input
-			);
-			const reparsed = parseChordText(names.join(" "), key, scale);
-			section.text = reparsed.map((t) => (t.ok ? t.roman : t.input)).join(" ");
-		}
-		section.key = key;
-		section.scale = scale;
+		draft[index].key = key;
+		draft[index].scale = scale;
 	};
 
 	const move = (index: number, delta: number) => {
@@ -215,16 +233,34 @@
 				onclick={() => (view = "diff")}>Diff vs original</button
 			>
 		</div>
-		{#if view === "edit"}
-			<label class="keeps">
-				Changing a key keeps the
-				<select bind:value={keyChangeKeeps}>
-					<option value="names">chord names (re-spells numerals)</option>
-					<option value="numerals">numerals (transposes chords)</option>
-				</select>
-			</label>
-		{/if}
 	</div>
+
+	{#if view === "edit"}
+		<div class="song-key">
+			<span class="song-key-label">Whole song key</span>
+			<select bind:value={songKey} aria-label="Whole song key">
+				{#each KEY_NAMES as key (key)}
+					<option value={key}>{key}</option>
+				{/each}
+				{#if !KEY_NAMES.includes(songKey)}
+					<option value={songKey}>{songKey}</option>
+				{/if}
+			</select>
+			<select bind:value={songScale} aria-label="Whole song scale">
+				{#each SCALES as scale (scale)}
+					<option value={scale}>{humanizeScale(scale)}</option>
+				{/each}
+			</select>
+			<button type="button" disabled={allInSongKey} onclick={setSongKey}
+				>Set every section to {songKey} {humanizeScale(songScale)}</button
+			>
+			<span class="muted"
+				>{sectionKeys.length === 1
+					? `All sections are in ${sectionKeys[0]}`
+					: `Sections are in ${sectionKeys.join(", ")}`}</span
+			>
+		</div>
+	{/if}
 
 	{#if view === "diff"}
 		<ChordDiffView before={before.sections} after={draftContents.sections} />
@@ -386,12 +422,26 @@
 		justify-content: space-between;
 	}
 
-	.keeps {
-		font-size: 0.7rem;
-		color: #a1a1aa;
+	.song-key {
 		display: flex;
-		gap: 0.375rem;
+		flex-wrap: wrap;
 		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 0.625rem;
+		border: 1px solid #27272a;
+		border-radius: 0.375rem;
+		background: #0f0f12;
+	}
+
+	.song-key-label {
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #e4e4e7;
+	}
+
+	.song-key .muted {
+		font-size: 0.7rem;
+		color: #71717a;
 	}
 
 	.hint {

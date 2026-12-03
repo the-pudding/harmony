@@ -1,0 +1,690 @@
+{
+	"chords": {
+		"approved": {
+			"at": "2026-12-03T20:21:13.299Z",
+			"by": "Michelle"
+		},
+		"before": {
+			"sections": [
+				{
+					"key": "D",
+					"name": "Intro",
+					"romanTokens": [
+						"ii",
+						"I"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "D",
+					"name": "Verse 1",
+					"romanTokens": [
+						"ii",
+						"I",
+						"ii",
+						"I"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "D",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"ii",
+						"I"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "D",
+					"name": "Chorus",
+					"romanTokens": [
+						"ii",
+						"I",
+						"ii",
+						"I",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V",
+						"I",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "D",
+					"name": "Verse 2",
+					"romanTokens": [
+						"ii",
+						"I",
+						"ii",
+						"I",
+						"ii",
+						"I"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "D",
+					"name": "Chorus",
+					"romanTokens": [
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V",
+						"I",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V",
+						"I",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "D",
+					"name": "Bridge",
+					"romanTokens": [
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V",
+						"I",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "D",
+					"name": "Chorus",
+					"romanTokens": [
+						"ii",
+						"I",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V",
+						"ii",
+						"iii",
+						"IV",
+						"V",
+						"vi",
+						"V",
+						"I",
+						"ii",
+						"I",
+						"IV",
+						"V",
+						"vi",
+						"V"
+					],
+					"scale": "major"
+				}
+			]
+		}
+	},
+	"history": [
+		{
+			"action": "chords approved",
+			"at": "2026-12-03T20:21:13.299Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "notes edited",
+			"at": "2026-12-03T20:21:45.405Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "notes edited",
+			"at": "2026-12-03T20:28:12.450Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "matching approved",
+			"at": "2026-12-03T20:28:19.882Z",
+			"by": "Michelle"
+		}
+	],
+	"matching": {
+		"after": {
+			"sections": [
+				{
+					"spans": [
+						{
+							"length": 2,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 2,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 11,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 3,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 7,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 13,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 20,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 7,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 2,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 2,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 6,
+							"repeatCount": 1,
+							"start": 15,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						}
+					]
+				}
+			]
+		},
+		"approved": {
+			"at": "2026-12-03T20:28:19.882Z",
+			"by": "Michelle"
+		},
+		"before": {
+			"sections": [
+				{
+					"spans": []
+				},
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"ii"
+							]
+						}
+					]
+				},
+				{
+					"spans": []
+				},
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"ii"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 3,
+							"unit": [
+								"I",
+								"ii",
+								"I",
+								"IV"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 7,
+							"unit": [
+								"V",
+								"vi",
+								"V",
+								"I"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 11,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"ii"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 3,
+							"unit": [
+								"I",
+								"ii",
+								"I"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"vi",
+								"V",
+								"I",
+								"ii"
+							]
+						},
+						{
+							"coreName": "la bamba",
+							"length": 3,
+							"repeatCount": 1,
+							"start": 8,
+							"unit": [
+								"I",
+								"IV",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 11,
+							"unit": [
+								"vi",
+								"V",
+								"ii",
+								"I"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 15,
+							"unit": [
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 19,
+							"unit": [
+								"I",
+								"ii",
+								"I",
+								"IV"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 23,
+							"unit": [
+								"V",
+								"vi",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"IV",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"vi",
+								"V",
+								"I",
+								"ii"
+							]
+						},
+						{
+							"coreName": "la bamba",
+							"length": 3,
+							"repeatCount": 1,
+							"start": 8,
+							"unit": [
+								"I",
+								"IV",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"ii",
+								"I",
+								"ii"
+							]
+						},
+						{
+							"coreName": "la bamba",
+							"length": 3,
+							"repeatCount": 1,
+							"start": 3,
+							"unit": [
+								"I",
+								"IV",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 6,
+							"unit": [
+								"vi",
+								"V",
+								"ii",
+								"iii"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 10,
+							"unit": [
+								"IV",
+								"V",
+								"vi",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 14,
+							"unit": [
+								"I",
+								"ii",
+								"I",
+								"IV"
+							]
+						},
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 18,
+							"unit": [
+								"V",
+								"vi",
+								"V"
+							]
+						}
+					]
+				}
+			]
+		},
+		"chordsFingerprint": "4b451e29"
+	},
+	"notes": "chords are perfect.\n\nagain, privileging a 3-chord subset over seeing ii-I-ii-I\n\nlong core progression (ii-I-IV-V-vi-V)",
+	"songKey": "alex-warren__ordinary"
+}

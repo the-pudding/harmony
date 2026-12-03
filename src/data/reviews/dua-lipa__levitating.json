@@ -1,0 +1,931 @@
+{
+	"chords": {
+		"after": {
+			"sections": [
+				{
+					"key": "B",
+					"name": "Intro",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Verse 1",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Verse 2",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Bridge",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "B",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				}
+			]
+		},
+		"approved": {
+			"at": "2026-12-03T20:08:33.386Z",
+			"by": "Michelle"
+		},
+		"before": {
+			"sections": [
+				{
+					"key": "A",
+					"name": "Intro",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Verse 1",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Verse 2",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Bridge",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Pre-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Post-Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv"
+					],
+					"scale": "minor"
+				},
+				{
+					"key": "A",
+					"name": "Chorus",
+					"romanTokens": [
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i",
+						"v",
+						"iv",
+						"i"
+					],
+					"scale": "minor"
+				}
+			]
+		}
+	},
+	"history": [
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T19:48:59.415Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T19:57:34.458Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords approved",
+			"at": "2026-12-03T20:08:33.386Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "matching edited",
+			"at": "2026-12-03T20:15:45.402Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "notes edited",
+			"at": "2026-12-03T20:16:42.406Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "matching approved",
+			"at": "2026-12-03T20:16:48.731Z",
+			"by": "Michelle"
+		}
+	],
+	"matching": {
+		"after": {
+			"sections": [
+				{
+					"spans": [
+						{
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 16,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 7,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 20,
+							"repeatCount": 5,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 16,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 16,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 16,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 16,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 8,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 16,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 16,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv",
+								"i"
+							]
+						}
+					]
+				}
+			]
+		},
+		"approved": {
+			"at": "2026-12-03T20:16:48.731Z",
+			"by": "Michelle"
+		},
+		"before": {
+			"sections": [
+				{
+					"spans": [
+						{
+							"length": 7,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 15,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 7,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 19,
+							"repeatCount": 5,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 15,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 7,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 15,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 15,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 15,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 7,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 7,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 15,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 15,
+							"repeatCount": 4,
+							"start": 0,
+							"unit": [
+								"i",
+								"v",
+								"iv"
+							]
+						}
+					]
+				}
+			]
+		},
+		"chordsFingerprint": "c5390513"
+	},
+	"notes": "i is repeated twice, which matters because the core progression here is i v iv i (which then starts again with another i).\n\nfor matching, looks like the algorithm wanted it to be i-v-iv (privileging a shorter progression within a longer one?), so i had to drag to extend them out for it to recognize it as a 4-chord loop",
+	"songKey": "dua-lipa__levitating"
+}

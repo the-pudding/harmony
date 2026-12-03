@@ -89,3 +89,23 @@ describe("parseChordName", () => {
 		expect(parseChordName("H7")).toBeNull();
 	});
 });
+
+describe("romanTokensToProgressionInKey withBass", () => {
+	it("keeps a slash chord's bass note when asked", () => {
+		expect(
+			romanTokensToProgressionInKey(["ii7/bVI", "I", "V/VII"], "G", "major", {
+				withBass: true
+			})
+		).toEqual([
+			{ noteName: "A", suffix: "minor7", bassNoteName: "Eb" },
+			{ noteName: "G", suffix: "major" },
+			{ noteName: "D", suffix: "major", bassNoteName: "F#" }
+		]);
+	});
+
+	it("drops it by default", () => {
+		expect(romanTokensToProgressionInKey(["ii7/bVI"], "G", "major")).toEqual([
+			{ noteName: "A", suffix: "minor7" }
+		]);
+	});
+});

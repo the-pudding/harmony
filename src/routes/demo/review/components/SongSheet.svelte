@@ -2,7 +2,7 @@
 	import type { GroupedSong } from "../../../../data/songBrowser.js";
 	import type { MatchLayout, MatchSpan } from "../../../../data/songReview.js";
 	import { matchLabels } from "../matchLabels.js";
-	import { collapseAdjacent, unitFits } from "../reviewSong.js";
+	import { unitFits } from "../reviewSong.js";
 
 	// The whole song at a glance, read-only, for playing along while
 	// reviewing: every section in order with its chords, and — when a layout
@@ -34,8 +34,20 @@
 
 	// One group per repeat of the unit, counting repeated chords as one (as
 	// the matcher does).
+	// One group per repeat of the unit. Boxes drawn in the review tool are
+	// the unit literally repeated, so they split into equal chunks; boxes from
+	// the automatic matcher count repeated chords once, so they're split by
+	// chord changes instead.
 	const repeatGroups = (tokens: string[], span: MatchSpan): number[][] => {
 		const unitLength = Math.max(1, span.unit.length);
+		const positions = Array.from(
+			{ length: span.length },
+			(_, i) => span.start + i
+		);
+		const literal =
+			span.length % unitLength === 0 &&
+			positions.every((p, i) => tokens[p] === span.unit[i % unitLength]);
+		if (literal) return chunk(positions, unitLength);
 		const groups: number[][] = [];
 		let changes = -1;
 		for (let p = span.start; p < span.start + span.length; p++) {

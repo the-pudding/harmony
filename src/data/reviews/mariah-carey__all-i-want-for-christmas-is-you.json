@@ -1,0 +1,781 @@
+{
+	"chords": {
+		"after": {
+			"sections": [
+				{
+					"key": "G",
+					"name": "Intro",
+					"romanTokens": [
+						"Imaj7",
+						"vi9",
+						"IVsus2",
+						"V",
+						"I",
+						"I/III",
+						"IV",
+						"ii7/bVI",
+						"I/V",
+						"III7",
+						"vi7",
+						"ii7/bVI",
+						"I/V",
+						"VI7",
+						"ii7",
+						"V7",
+						"I",
+						"vi7",
+						"IV",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Verse 1",
+					"romanTokens": [
+						"I",
+						"IV",
+						"bVI",
+						"I",
+						"IV",
+						"bVI"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Pre-Chorus-And-Chorus",
+					"romanTokens": [
+						"I",
+						"III7",
+						"vi",
+						"iv/bVI",
+						"I/V",
+						"VI7",
+						"ii7",
+						"V7",
+						"I",
+						"vi",
+						"ii",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Verse 2",
+					"romanTokens": [
+						"I",
+						"IV",
+						"bVI",
+						"I",
+						"IV",
+						"bVI"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Pre-Chorus-And-Chorus",
+					"romanTokens": [
+						"I",
+						"III7",
+						"vi",
+						"iv/bVI",
+						"I/V",
+						"VI7",
+						"ii7",
+						"V7",
+						"I",
+						"vi",
+						"ii",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Bridge",
+					"romanTokens": [
+						"III7",
+						"vi7",
+						"III7",
+						"vi7",
+						"iv/bVI",
+						"I/V",
+						"VI7",
+						"ii7",
+						"V7"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Verse 3",
+					"romanTokens": [
+						"I",
+						"IV",
+						"bVI"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Chorus",
+					"romanTokens": [
+						"I",
+						"III7",
+						"vi",
+						"iv/bVI",
+						"I/V",
+						"VI7",
+						"ii7",
+						"V7"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Outro",
+					"romanTokens": [
+						"I",
+						"vi",
+						"ii",
+						"V",
+						"I",
+						"vi",
+						"ii",
+						"V",
+						"I",
+						"vi",
+						"ii",
+						"V"
+					],
+					"scale": "major"
+				}
+			]
+		},
+		"before": {
+			"sections": [
+				{
+					"key": "G",
+					"name": "Intro",
+					"romanTokens": [
+						"Imaj7",
+						"vi9",
+						"IVsus2",
+						"V",
+						"I",
+						"I/3",
+						"IV",
+						"ii7/5",
+						"I/5",
+						"vi7/V",
+						"ii7/5",
+						"I/5",
+						"ii9/V",
+						"ii7",
+						"V7(b9)",
+						"I",
+						"vi",
+						"IV",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Verse",
+					"romanTokens": [
+						"I",
+						"IV",
+						"IVmaj7/3",
+						"I",
+						"IV",
+						"IVmaj7/3"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Pre-Chorus-And-Chorus",
+					"romanTokens": [
+						"I",
+						"vi7/V",
+						"vi",
+						"IV(add6)/3",
+						"I/5",
+						"ii7/V(b13,b9)",
+						"V7(b9)",
+						"I",
+						"vi",
+						"ii",
+						"V"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Bridge",
+					"romanTokens": [
+						"vi/V",
+						"IV/3",
+						"I/5",
+						"ii7/V",
+						"V7sus4",
+						"V7"
+					],
+					"scale": "major"
+				},
+				{
+					"key": "G",
+					"name": "Outro",
+					"romanTokens": [
+						"I",
+						"vi",
+						"ii",
+						"V"
+					],
+					"scale": "major"
+				}
+			]
+		}
+	},
+	"history": [
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T00:51:00.128Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T00:57:04.930Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T00:57:33.178Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T00:59:21.009Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T01:00:30.436Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords approved",
+			"at": "2026-12-03T01:00:48.390Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "notes edited",
+			"at": "2026-12-03T01:01:31.764Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords edited",
+			"at": "2026-12-03T19:26:54.601Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "chords approval cleared: chords changed",
+			"at": "2026-12-03T19:26:54.601Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "notes edited",
+			"at": "2026-12-03T19:27:36.298Z",
+			"by": "Michelle"
+		},
+		{
+			"action": "matching edited",
+			"at": "2026-12-03T19:40:50.781Z",
+			"by": "Michelle"
+		}
+	],
+	"matching": {
+		"after": {
+			"sections": [
+				{
+					"spans": [
+						{
+							"coreName": "doo wop",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"Imaj7",
+								"vi9",
+								"IVsus2",
+								"V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 12,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 16,
+							"unit": [
+								"I",
+								"vi7",
+								"IV",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"I",
+								"IV",
+								"bVI"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"III7",
+								"vi",
+								"iv/bVI"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						},
+						{
+							"coreName": "jazz doo wop",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 8,
+							"unit": [
+								"I",
+								"vi",
+								"ii",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"I",
+								"IV",
+								"bVI"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"III7",
+								"vi",
+								"iv/bVI"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						},
+						{
+							"coreName": "jazz doo wop",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 8,
+							"unit": [
+								"I",
+								"vi",
+								"ii",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"III7",
+								"vi7"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 5,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"IV",
+								"bVI"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"III7",
+								"vi",
+								"iv/bVI"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "jazz doo wop",
+							"length": 12,
+							"repeatCount": 3,
+							"start": 0,
+							"unit": [
+								"I",
+								"vi",
+								"ii",
+								"V"
+							]
+						}
+					]
+				}
+			]
+		},
+		"before": {
+			"sections": [
+				{
+					"spans": [
+						{
+							"coreName": "doo wop",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"Imaj7",
+								"vi9",
+								"IVsus2",
+								"V"
+							]
+						},
+						{
+							"length": 5,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"I",
+								"IV",
+								"ii7/bVI",
+								"I/V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 9,
+							"unit": [
+								"III7",
+								"vi7",
+								"ii7/bVI",
+								"I/V"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 13,
+							"unit": [
+								"VI7",
+								"ii7",
+								"V7",
+								"I"
+							]
+						},
+						{
+							"coreName": "go your own way",
+							"length": 3,
+							"repeatCount": 1,
+							"start": 17,
+							"unit": [
+								"vi7",
+								"IV",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"I",
+								"IV",
+								"bVI"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"III7",
+								"vi",
+								"iv/bVI"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						},
+						{
+							"coreName": "jazz doo wop",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 8,
+							"unit": [
+								"I",
+								"vi",
+								"ii",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 6,
+							"repeatCount": 2,
+							"start": 0,
+							"unit": [
+								"I",
+								"IV",
+								"bVI"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"III7",
+								"vi",
+								"iv/bVI"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						},
+						{
+							"coreName": "jazz doo wop",
+							"length": 4,
+							"repeatCount": 1,
+							"start": 8,
+							"unit": [
+								"I",
+								"vi",
+								"ii",
+								"V"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"III7",
+								"vi7",
+								"III7"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 3,
+							"unit": [
+								"vi7",
+								"iv/bVI",
+								"I/V",
+								"VI7"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 3,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"IV",
+								"bVI"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 0,
+							"unit": [
+								"I",
+								"III7",
+								"vi",
+								"iv/bVI"
+							]
+						},
+						{
+							"length": 4,
+							"repeatCount": 1,
+							"start": 4,
+							"unit": [
+								"I/V",
+								"VI7",
+								"ii7",
+								"V7"
+							]
+						}
+					]
+				},
+				{
+					"spans": [
+						{
+							"coreName": "jazz doo wop",
+							"length": 12,
+							"repeatCount": 3,
+							"start": 0,
+							"unit": [
+								"I",
+								"vi",
+								"ii",
+								"V"
+							]
+						}
+					]
+				}
+			]
+		},
+		"chordsFingerprint": "e0292d4b"
+	},
+	"notes": "this was from hooktheory, a lot of the chords got mangled along the way (the ones on the site are right, it missed some accidentals and stuff). maybe we want to just strictly do ug.\n\nduplicated sections to have the proper number of verses/choruses",
+	"songKey": "mariah-carey__all-i-want-for-christmas-is-you"
+}
