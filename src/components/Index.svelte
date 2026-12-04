@@ -29,9 +29,9 @@
 		withStageMap
 	} from "$components/storymap/mapScene";
 	import { chordify } from "$utils/chordify";
-	import { onMount, setContext } from "svelte";
+	import { onMount, setContext, untrack } from "svelte";
 	import { storyMedia } from "$runes/storyMedia.svelte";
-	import { videoCues, videoSongKeys } from "$data/videoCues";
+	import { videoCues, videoSongKeys, videoStaggers } from "$data/videoCues";
 	import { createExplore } from "$runes/explore.svelte";
 	import { sameClusterName } from "$data/clusterName";
 	import { spanStyle } from "$routes/demo/record/timelineStyles";
@@ -173,44 +173,73 @@
 			})
 	);
 	let stagePlays = $derived(stageMap.onSongClick !== null);
-	// While followVideo plays: its current cue's song is spotlit and earlier
-	// cues' songs stay lit.
+	// While followVideo plays: the song playing is spotlit and earlier cues'
+	// songs stay lit. Its stagger (see videoStaggers) then brings in the rest
+	// of its songs one after another, each label flashing as it comes in.
 	let followedCues = $derived(
 		mapScene?.media.followVideo != null &&
 			mapScene.media.followVideo === storyMedia.videoId
 			? (videoCues[storyMedia.videoId] ?? null)
 			: null
 	);
-	let mediaSpotlitSongKey = $derived(
-		followedCues?.[storyMedia.cueIndex]?.songKey ?? null
+	let playingCue = $derived(followedCues?.[storyMedia.cueIndex] ?? null);
+	let mediaSpotlitSongKey = $derived(playingCue?.songKey ?? null);
+	// The song playing, when it isn't in our data: a dotted ring in the sky,
+	// labeled, that fades out when it ends.
+	let ghostSongs = $derived(
+		playingCue && playingCue.songKey === null
+			? [
+					{
+						id: `${playingCue.artist}--${playingCue.song}`,
+						title: playingCue.song,
+						artist: playingCue.artist,
+						year: playingCue.year,
+						current: true
+					}
+				]
+			: []
+	);
+	let followedStagger = $derived(
+		followedCues ? (videoStaggers[storyMedia.videoId] ?? null) : null
+	);
+	let staggerStarted = $derived(
+		followedStagger !== null && storyMedia.cueIndex >= followedStagger.afterCue
+	);
+	let staggerShown = $state(0);
+	$effect(() => {
+		const stagger = followedStagger;
+		if (!stagger || !staggerStarted) {
+			staggerShown = 0;
+			return;
+		}
+		let timer;
+		const step = () => {
+			if (untrack(() => staggerShown) >= stagger.songKeys.length) return;
+			staggerShown = untrack(() => staggerShown) + 1;
+			timer = setTimeout(step, stagger.intervalMs);
+		};
+		timer = setTimeout(
+			step,
+			untrack(() => staggerShown) === 0 ? stagger.delayMs : stagger.intervalMs
+		);
+		return () => clearTimeout(timer);
+	});
+	let flashSongKeys = $derived(
+		followedStagger?.songKeys.slice(0, staggerShown) ?? []
 	);
 	const songKeysOf = (cues) =>
 		cues.flatMap(({ songKey }) => (songKey === null ? [] : [songKey]));
-	// litVideoSongs: every song the video stands for, its own (lit already
-	// as it played) at once, then the rest one after another.
-	const LIT_STAGGER_DELAY_MS = 400;
-	const LIT_STAGGER_MS = 120;
+	// litVideoSongs: every song the video stands for, lit at once (the
+	// video's slide brought them in already). Lighting them one by one would
+	// restart any move the map is making each time, stalling it.
 	let litVideo = $derived(mapScene?.media.litVideoSongs ?? null);
-	let litVideoShown = $state(0);
-	$effect(() => {
-		if (!litVideo) return;
-		const total = (videoSongKeys[litVideo] ?? []).length;
-		litVideoShown = songKeysOf(videoCues[litVideo] ?? []).length;
-		let timer;
-		const step = () => {
-			if (litVideoShown >= total) return;
-			litVideoShown++;
-			timer = setTimeout(step, LIT_STAGGER_MS);
-		};
-		timer = setTimeout(step, LIT_STAGGER_DELAY_MS);
-		return () => clearTimeout(timer);
-	});
 	let litSongKeys = $derived.by(() => {
 		if (litVideo) {
-			return (videoSongKeys[litVideo] ?? []).slice(0, litVideoShown);
+			return videoSongKeys[litVideo] ?? [];
 		}
-		if (!followedCues || storyMedia.cueIndex <= 0) return [];
-		return songKeysOf(followedCues.slice(0, storyMedia.cueIndex));
+		const played =
+			followedCues?.slice(0, Math.max(0, storyMedia.cueIndex)) ?? [];
+		return [...songKeysOf(played), ...flashSongKeys];
 	});
 	// A slide's stage waits for the map's staged reveal (revealSongs,
 	// revealClusters), and one that arrives going forward also for its songs'
@@ -515,6 +544,7 @@
 			: []}
 	arrowStroke="#fff"
 	notch
+	pan={slideI === 1}
 	enableKeyboard={true}
 />
 
@@ -549,6 +579,8 @@
 		linkedSongKey={hoveredInBeeswarm}
 		onSongHover={(songKey) => (hoveredOnMap = songKey)}
 		spotlitSongKey={mediaSpotlitSongKey}
+		{ghostSongs}
+		{flashSongKeys}
 		{litSongKeys}
 		onMovingChange={(moving) => (mapMoving = moving)}
 		onStagedRevealChange={(running) => (mapRevealRunning = running)}
@@ -976,29 +1008,6 @@
 	:global(body.click-anywhere),
 	:global(body.click-anywhere *) {
 		cursor: pointer !important;
-	}
-
-	/* A keyboard arrow key, inline in the copy (copy.ts's arrowKey) */
-	/* centered on the line's capitals: middle sits on the x-height, a
-	   touch low */
-	.text :global(span.key) {
-		position: relative;
-		top: -1px;
-		display: inline-flex;
-		vertical-align: middle;
-		padding: 3px;
-		border-radius: 2px;
-		background: #fff;
-	}
-
-	.text :global(span.key svg) {
-		width: 0.625rem;
-		height: 0.625rem;
-		fill: none;
-		stroke: #222;
-		stroke-width: 5px;
-		stroke-linecap: round;
-		stroke-linejoin: round;
 	}
 
 	/* A playable song's dot on the map, inline in the copy: a white ring

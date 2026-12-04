@@ -8,11 +8,13 @@
 	import FeaturedSongs from "./FeaturedSongs.svelte";
 	import SyncedSongRecorder from "./SyncedSongRecorder.svelte";
 	import SyncedVideoRecorder from "./SyncedVideoRecorder.svelte";
+	import VideoSongMarker from "./VideoSongMarker.svelte";
 	import {
 		RECORD_TAB_AUDIO,
 		RECORD_TAB_IDEAS,
 		RECORD_TAB_LABELS,
 		RECORD_TAB_FEATURED,
+		RECORD_TAB_MARKS,
 		RECORD_TAB_VIDEO,
 		RECORD_TABS,
 		type RecordTab
@@ -78,6 +80,10 @@
 			{:else if tab === RECORD_TAB_VIDEO}
 				<DemoSection title="Record video sync">
 					<SyncedVideoRecorder />
+				</DemoSection>
+			{:else if tab === RECORD_TAB_MARKS}
+				<DemoSection title="Mark songs in a video">
+					<VideoSongMarker />
 				</DemoSection>
 			{:else if tab === RECORD_TAB_FEATURED}
 				<DemoSection title="Featured songs">

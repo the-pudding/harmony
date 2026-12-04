@@ -70,6 +70,9 @@ export type CopyMap = {
 	followVideo?: string;
 	// A video's id whose songs start out already lit.
 	litVideoSongs?: string;
+	// A video's id whose songs gather in a clump below the text, the sky's
+	// other stars making room (sky layout only).
+	gatherVideoSongs?: string;
 	hideLabels?: string;
 	// Only label these clusters (comma-separated names).
 	showLabels?: CopyList;
@@ -153,10 +156,6 @@ export type Copy = {
 	sections: CopySection[];
 };
 
-// A keyboard arrow key, for text that says the arrow keys step through.
-const arrowKey = (direction: "left" | "right") =>
-	`<span class=key role=img aria-label="${direction} arrow key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${direction === "left" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}"/></svg></span>`;
-
 const copy: Copy = {
 	meta: {
 		title: "Mapping every pop hit's chords",
@@ -188,10 +187,6 @@ const copy: Copy = {
 						{
 							type: "text",
 							value: "This is one pop hit, represented with a dot."
-						},
-						{
-							type: "text",
-							value: `<span class=small>Click the arrows to advance, or use the keyboard ${arrowKey("left")} ${arrowKey("right")}</span>`
 						}
 					],
 					map: {
@@ -254,7 +249,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"<span class=small>Note: Not every song in their medley reached the top 20 on the Billboard charts, which is what these dots represent.</span>"
+								"<span class=small>If you haven't seen it, check out the full medley <a href=https://youtu.be/5pidokakU4I?si=T-SO4b4jSc0JWtl_ target=_blank>here.</a></span>"
 						}
 					],
 					map: {
@@ -297,6 +292,7 @@ const copy: Copy = {
 						visible: "true",
 						layout: "sky",
 						litVideoSongs: "examples",
+						gatherVideoSongs: "examples",
 						dimmed: "true",
 						movable: "false",
 						tooltip: "label"

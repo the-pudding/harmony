@@ -17,3 +17,6 @@ functions
 
 # full synced songs, kept local (npm run clean-mp3 cuts the clips the site plays)
 /full-synced-songs/
+
+# full source videos, kept local (the site plays clips cut from them)
+/full-videos/

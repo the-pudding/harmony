@@ -7,6 +7,7 @@ import type { LayoutResult } from "../../../storymap/layouts/types.js";
 import type { SongTable } from "../../../storymap/songTable.js";
 import type { RevealStages } from "../../../storymap/revealStages.js";
 import type { MapFrame } from "./types.js";
+import type { GhostSong } from "./paint/ghostSongs.js";
 import type { MapFit } from "./viewport.js";
 import type {
 	ClusterRegion,
@@ -95,6 +96,11 @@ export type EmbeddingScatterProps = {
 	// A song to spotlight (when nothing above is) without moving the view
 	// or changing what clicks do, e.g. one picked in search.
 	spotlitSongKey?: string | null;
+	// Songs a video plays that aren't in our data, drawn in the sky as dotted
+	// rings anyway (see paint/ghostSongs.ts).
+	ghostSongs?: readonly GhostSong[];
+	// Songs whose labels flash (fade in, hold, fade out) as they come in.
+	flashSongKeys?: readonly string[];
 	// Whether the spotlit song fades the others back, or only grows its own marker.
 	spotlightFadesOthers?: boolean;
 	// How long a spotlit song takes to grow in and to shrink back (default

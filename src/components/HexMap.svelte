@@ -9,6 +9,8 @@
 		type HexMapSnapshot
 	} from "$data/hexMapSnapshot.js";
 	import { namedClustersFromSnapshot } from "$data/hexMapClusters.js";
+	import { videoSongKeys } from "$data/videoCues.js";
+	import type { GhostSong } from "$components/hexmap/components/scatter/paint/ghostSongs.js";
 	import type { ClusterRegion } from "$components/hexmap/embedding/layout/hexBins.js";
 	import type { ProgressionCoverage } from "$routes/demo/shared/progressionHomogeneity.js";
 	import {
@@ -108,6 +110,10 @@
 		emphasizedSongKeys?: readonly string[] | null;
 		// Enlarged and labeled without fading the rest; wins over searchedSongKey.
 		spotlitSongKey?: string | null;
+		// Songs a video plays that aren't in our data: dotted rings in the sky.
+		ghostSongs?: readonly GhostSong[];
+		// Songs whose labels flash briefly as they come in.
+		flashSongKeys?: readonly string[];
 		// Small inert markers with no labels, kept bright on a dimmed scene.
 		litSongKeys?: readonly string[];
 		// Called with true while the scene's staged reveal (revealSongs,
@@ -152,6 +158,8 @@
 		onSongHover = undefined,
 		emphasizedSongKeys = null,
 		spotlitSongKey = null,
+		ghostSongs = [],
+		flashSongKeys = [],
 		litSongKeys = [],
 		onStagedRevealChange = undefined,
 		onMovingChange = undefined,
@@ -640,6 +648,14 @@
 		if (layoutName === "progressionOverTime") {
 			return computeLayout(layoutName, chartParams, context);
 		}
+		if (layoutName === "sky") {
+			const gatherVideo = scene.media.gatherVideoSongs;
+			return computeLayout(
+				layoutName,
+				gatherVideo ? { gather: [...(videoSongKeys[gatherVideo] ?? [])] } : {},
+				context
+			);
+		}
 		return computeLayout(layoutName, {}, context);
 	});
 
@@ -747,6 +763,8 @@
 				selectedClusterName={explorable ? exploredClusterName : null}
 				zoomSongKey={explorable ? searchZoomSongKey : null}
 				{zoomSongKeys}
+				{ghostSongs}
+				{flashSongKeys}
 				spotlitSongKey={spotlitSongKey ??
 					loneSongKey ??
 					cycleSongKey ??

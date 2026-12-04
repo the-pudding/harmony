@@ -3,6 +3,7 @@ import {
 	AXIS_EXAMPLE_SONG_KEYS,
 	cueAt,
 	videoCues,
+	videoStaggers,
 	videoSongKeys
 } from "./videoCues.js";
 
@@ -33,7 +34,7 @@ describe("cueAt", () => {
 });
 
 describe("videoCues", () => {
-	it("cues the examples video's four songs where their captions start", () => {
+	it("cues the four songs the clip plays where their captions start", () => {
 		expect(
 			videoCues.examples.map(({ song, songKey, startSeconds }) => [
 				song,
@@ -46,6 +47,25 @@ describe("videoCues", () => {
 			["Forever Young", null, 16.675],
 			["I'm Yours", "jason-mraz__im-yours", 24.513]
 		]);
+		expect(videoCues.examples[2].year).toBe(1984);
+	});
+
+	it("staggers in the rest of the medley's songs in our data after I'm Yours starts", () => {
+		const stagger = videoStaggers.examples;
+		expect(stagger.afterCue).toBe(2);
+		expect(stagger.songKeys).toHaveLength(18);
+		expect(stagger.songKeys).not.toContain("jason-mraz__im-yours");
+		expect(
+			new Set([...stagger.songKeys, ...videoSongKeys.examples.slice(0, 3)])
+		).toEqual(new Set(AXIS_EXAMPLE_SONG_KEYS));
+	});
+
+	it("brings every staggered song in before the clip ends", () => {
+		const { afterCue, delayMs, intervalMs, songKeys } = videoStaggers.examples;
+		const startSeconds = videoCues.examples[afterCue].startSeconds;
+		const lastSeconds =
+			startSeconds + (delayMs + (songKeys.length - 1) * intervalMs) / 1000;
+		expect(lastSeconds).toBeLessThan(33.218);
 	});
 
 	it("has no cues for dead-simple", () => {

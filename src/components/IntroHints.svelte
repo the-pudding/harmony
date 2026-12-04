@@ -3,12 +3,19 @@
 	import { audio } from "$runes/audio.svelte";
 
 	// Past the title slide (which says itself that there'll be sound), while
-	// the sound is muted, a note by the mute toggle that it matters. How to
-	// step through is in slide 1's own text.
+	// the sound is muted, a note by the mute toggle that it matters. On slide
+	// 1, a note by the right arrow on how to step through.
 	let { slideI }: { slideI: number } = $props();
 
 	const showAudio = $derived(slideI !== 0 && audio.muted);
+	const showNav = $derived(slideI === 1);
 </script>
+
+{#if showNav}
+	<div class="hint nav" transition:fade={{ duration: 400 }}>
+		<div class="bubble">Click the arrows to advance, or use the keyboard</div>
+	</div>
+{/if}
 
 {#if showAudio}
 	<div class="hint audio" transition:fade={{ duration: 400 }}>
@@ -53,6 +60,20 @@
 		background: rgb(24 24 27 / 0.78);
 		backdrop-filter: blur(8px);
 		border: 1px solid var(--color-gray-700);
+		color: var(--color-gray-300);
+		font-size: 0.8125rem;
+	}
+
+	/* left of the right arrow's tab (40px wide, vertically centered) */
+	.nav {
+		right: calc(40px + 0.75rem);
+		top: 50%;
+		translate: 0 -50%;
+		max-width: min(12rem, calc(100vw - 40px - 2rem));
+		text-align: right;
+	}
+
+	.nav .bubble {
 		color: var(--color-gray-300);
 		font-size: 0.8125rem;
 	}

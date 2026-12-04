@@ -79,8 +79,14 @@ export type LayoutResult = {
 	// sizing each bar's dots to fill it).
 	radius?: Float32Array;
 	guides: readonly Guide[];
-	// Per-song transition stagger (0–1).
+	// Per-song transition stagger (0–1), and how much of the move each
+	// song's own takes (0–1; by default, from its start to the end).
 	stagger?: Float32Array;
+	staggerWindow?: number;
+	// Going to this layout from itself with another key (e.g. the sky
+	// gathering songs, or letting them go), the move takes durationMs,
+	// staggered.
+	tween?: { key: string; durationMs: number };
 };
 
 export type Layout<Params> = {

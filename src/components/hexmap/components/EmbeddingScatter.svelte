@@ -130,6 +130,11 @@
 		drawSelectionRings
 	} from "./scatter/paint/dots.js";
 	import { drawMarkedSongs } from "./scatter/paint/markedSongs.js";
+	import {
+		drawGhostSongs,
+		drawLabelBeside
+	} from "./scatter/paint/ghostSongs.js";
+	import { createLabelFlashes } from "./scatter/labelFlashes.svelte.js";
 	import { drawOutlinedSongLabels } from "./scatter/paint/outlinedLabels.js";
 	import {
 		createHexLayoutCache,
@@ -195,6 +200,8 @@
 		zoomSongKeys = null,
 		openSongId = null,
 		spotlitSongKey = null,
+		ghostSongs = [],
+		flashSongKeys = [],
 		spotlightFadesOthers = true,
 		spotlightFadeInMs = undefined,
 		spotlightFadeOutMs = undefined,
@@ -452,6 +459,8 @@
 		layoutName: string;
 		revealing: boolean;
 		revealStages: RevealStages | null;
+		// The layout's own tween, if it has one (see LayoutResult).
+		tween: { key: string; durationMs: number } | null;
 		// Framed layouts only (null otherwise).
 		frame: MapFrame | null;
 		// The canvas size framed and boxed layouts were placed for (0 otherwise).
@@ -483,9 +492,12 @@
 			alpha: targetAlpha,
 			mix: targetMix,
 			stagger: revealStagger ?? layout.stagger ?? null,
-			staggerWindow: revealStagger ? REVEAL_STAGGER_WINDOW : null,
+			staggerWindow: revealStagger
+				? REVEAL_STAGGER_WINDOW
+				: (layout.staggerWindow ?? null),
 			revealing: revealStagger !== null,
 			revealStages,
+			tween: layout.tween ?? null,
 			layoutName: layout.name
 		};
 		if (layout.boxed) {
@@ -593,6 +605,14 @@
 		// where songs are, rather than flying everyone at once.
 		if (stagesInFlight && next.layoutName === previous?.layoutName) {
 			return stagedFlight(stagesInFlight, delayMs);
+		}
+		// The layout's own tween, when what it's showing changes in place.
+		if (
+			next.tween &&
+			previous?.layoutName === next.layoutName &&
+			previous.tween?.key !== next.tween.key
+		) {
+			return { durationMs: next.tween.durationMs, delayMs };
 		}
 		if ((previous && next.layoutName !== previous.layoutName) || inFlight) {
 			layoutFlight = true;
@@ -1164,6 +1184,18 @@
 				: outgoing[index];
 	};
 
+	// Ghosts' rings and labels, and flashed songs' labels, fading as they
+	// come and go.
+	const labelFlashes = createLabelFlashes({
+		get ghosts() {
+			return ghostSongs;
+		},
+		get flashSongKeys() {
+			return flashSongKeys;
+		},
+		onFrame: () => draw()
+	});
+
 	const NO_SPOTLIGHT = { emphasis: new Map<string, number>(), fade: 0 };
 
 	// In hexMode, songs' region colors at the zoom's gradient (null otherwise):
@@ -1278,6 +1310,22 @@
 				r: style.restingRadiusFor(songKey),
 				label: labelOffsets?.get(songKey) ?? null
 			});
+		}
+
+		if (markers) {
+			drawGhostSongs(scene, labelFlashes.ghostFrames(), toScreen, width);
+			for (const { songKey, alpha } of labelFlashes.songFlashFrames()) {
+				const at = songScreen(songKey);
+				const summary = songSummaryByKey?.get(songKey);
+				if (!at || !summary) continue;
+				drawLabelBeside(
+					scene,
+					{ ...at, r: style.restingRadiusFor(songKey) },
+					songLabelLines(summary),
+					alpha,
+					width
+				);
+			}
 		}
 
 		drawSelectionRings(

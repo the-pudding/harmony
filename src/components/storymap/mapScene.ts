@@ -62,7 +62,12 @@ export type MapScene = {
 		beckon: { songKey: string } | null;
 	};
 	// Video ids.
-	media: { followVideo: string | null; litVideoSongs: string | null };
+	media: {
+		followVideo: string | null;
+		litVideoSongs: string | null;
+		// A video's songs, gathered in a clump on the sky (see sky.ts).
+		gatherVideoSongs: string | null;
+	};
 	labels: {
 		hidden: boolean;
 		// Only label these clusters, by name; null = any, as space allows.
@@ -102,7 +107,7 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 		cycle: false,
 		beckon: null
 	},
-	media: { followVideo: null, litVideoSongs: null },
+	media: { followVideo: null, litVideoSongs: null, gatherVideoSongs: null },
 	labels: { hidden: false, only: null, rotate: false },
 	interaction: { movable: true, hoverable: true, tooltip: "full" },
 	player: { hidden: false },
@@ -127,7 +132,7 @@ export const STAGE_SCENE: MapScene = {
 		cycle: false,
 		beckon: null
 	},
-	media: { followVideo: null, litVideoSongs: null },
+	media: { followVideo: null, litVideoSongs: null, gatherVideoSongs: null },
 	labels: { hidden: true, only: null, rotate: false },
 	interaction: { movable: false, hoverable: false, tooltip: "full" },
 	player: { hidden: true },
@@ -156,6 +161,7 @@ const KNOWN_KEYS = new Set<string>([
 	"beckonSong",
 	"followVideo",
 	"litVideoSongs",
+	"gatherVideoSongs",
 	"hideLabels",
 	"showLabels",
 	"rotateLabels",
@@ -278,7 +284,8 @@ export const parseMapScene = (
 		},
 		media: {
 			followVideo: parseText(copyMap.followVideo) ?? null,
-			litVideoSongs: parseText(copyMap.litVideoSongs) ?? null
+			litVideoSongs: parseText(copyMap.litVideoSongs) ?? null,
+			gatherVideoSongs: parseText(copyMap.gatherVideoSongs) ?? null
 		},
 		labels: {
 			hidden: parseBoolean(copyMap.hideLabels) ?? false,

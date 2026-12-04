@@ -5,12 +5,14 @@ export type VideoCue = {
 	song: string;
 	// Null for songs not in the dataset.
 	songKey: string | null;
+	// Release year, for songs not in the dataset (ours come from the data).
+	year?: number;
 	startSeconds: number;
 };
 
 // The songs Axis of Awesome's four-chord medley names, in order (artist,
 // title, and its key in our data, or null when it isn't in it).
-const AXIS_MEDLEY = (
+export const AXIS_MEDLEY = (
 	[
 		["Journey", "Don't Stop Believing", "journey__dont-stop-believin"],
 		["James Blunt", "You're Beautiful", "james-blunt__youre-beautiful"],
@@ -69,6 +71,12 @@ const AXIS_MEDLEY = (
 	] as const
 ).map(([artist, song, songKey]) => ({ artist, song, songKey }));
 
+// Release years of the songs the clip plays that aren't in our data, for
+// their labels on the map.
+const OUTSIDE_DATA_YEARS: Record<string, number> = {
+	"Forever Young": 1984
+};
+
 // The medley's songs that are in our data: Axis of Awesome's "examples".
 export const AXIS_EXAMPLE_SONG_KEYS: readonly string[] = AXIS_MEDLEY.flatMap(
 	({ songKey }) => (songKey === null ? [] : [songKey])
@@ -80,30 +88,66 @@ const medleySong = (keyOrTitle: string) => {
 		({ songKey, song }) => songKey === keyOrTitle || song === keyOrTitle
 	);
 	if (!song) throw new Error(`not in the medley: ${keyOrTitle}`);
-	return song;
+	return { ...song, ...yearOf(song) };
 };
+
+// A year only for songs outside our data (ours come from the data).
+const yearOf = ({ song, songKey }: { song: string; songKey: string | null }) =>
+	songKey === null && OUTSIDE_DATA_YEARS[song]
+		? { year: OUTSIDE_DATA_YEARS[song] }
+		: {};
 
 // The "examples" clip plays four of the medley's songs; each starts where its
 // first caption does (static/assets/video/examples.vtt).
-const examples: VideoCue[] = [
+const examplesPlayed: VideoCue[] = [
 	{ ...medleySong("journey__dont-stop-believin"), startSeconds: 0.298 },
 	{ ...medleySong("james-blunt__youre-beautiful"), startSeconds: 8.529 },
-	// Alphaville's, not in our data: nothing on the map lights up for it.
+	// Alphaville's, not in our data: a dotted ring in the sky instead.
 	{ ...medleySong("Forever Young"), startSeconds: 16.675 },
 	{ ...medleySong("jason-mraz__im-yours"), startSeconds: 24.513 }
 ];
 
+const examples: VideoCue[] = examplesPlayed;
+
+// A video's other songs in our data, brought onto the map one after another
+// (not played) once one of its cues starts: from delayMs after it, one every
+// intervalMs. Timed by the clock, not the video, so they can run past its
+// end.
+export type VideoStagger = {
+	afterCue: number;
+	delayMs: number;
+	intervalMs: number;
+	songKeys: readonly string[];
+};
+
+// From a moment into "Forever Young", the rest of the medley's songs in our
+// data come in, the last just before the clip ends on "I'm Yours" (at 33.2s).
+const examplesStagger: VideoStagger = {
+	afterCue: examplesPlayed.findIndex((cue) => cue.song === "Forever Young"),
+	delayMs: 1500,
+	intervalMs: 850,
+	songKeys: AXIS_EXAMPLE_SONG_KEYS.filter(
+		(songKey) => !examplesPlayed.some((cue) => cue.songKey === songKey)
+	)
+};
+
+export const videoStaggers: Record<string, VideoStagger> = {
+	examples: examplesStagger
+};
+
 // Keyed by the stage's `videoId`.
-export const videoCues: Record<string, VideoCue[]> = { examples };
+export const videoCues: Record<string, VideoCue[]> = {
+	examples
+};
 
 // Every song a video stands for, by its `videoId`, which a later slide can
-// light (litVideoSongs): the examples clip plays four of Axis of Awesome's
-// examples but stands for all of them, its own four first.
+// light (litVideoSongs): the examples clip shows all of Axis of Awesome's
+// examples, in the medley's order.
 export const videoSongKeys: Record<string, readonly string[]> = {
 	examples: [
 		...new Set([
 			...examples.flatMap(({ songKey }) => (songKey === null ? [] : [songKey])),
-			...AXIS_EXAMPLE_SONG_KEYS
+			...examplesStagger.songKeys
 		])
 	]
 };

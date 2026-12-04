@@ -19,7 +19,7 @@
 		// Edge tabs (as in the Kevin Bacon story) instead of bare chevrons; a
 		// disabled tab is hidden, keeping its box.
 		notch?: boolean;
-		// Pans the right tab to ask for a press.
+		// Nudges the right tab to ask for a press.
 		pan?: boolean;
 		ontap?: (dir: Direction) => void;
 	}
@@ -134,7 +134,7 @@
 	   border with a see-through fill, so on small screens the chart's labels
 	   under it still show. */
 	button.notch {
-		--bleed: 3px;
+		--bleed: 8px;
 		width: calc(40px + var(--bleed)) !important;
 		height: 3.5rem !important;
 		align-items: center;
@@ -175,22 +175,26 @@
 		opacity: 1;
 	}
 
+	/* the right tab nudges in twice, then rests; its bleed past the screen
+	   edge is wider than the nudge, so its open side never shows */
 	@media (prefers-reduced-motion: no-preference) {
 		button.notch.pan {
-			animation: notch-pan 2.6s ease-in-out infinite;
+			animation: notch-nudge 2.4s ease-in-out infinite;
 		}
 	}
 
-	@keyframes notch-pan {
+	@keyframes notch-nudge {
 		0%,
+		40%,
 		100% {
 			translate: 0 0;
 		}
-		25% {
-			translate: calc(-1 * var(--bleed)) 0;
+		10%,
+		30% {
+			translate: -6px 0;
 		}
-		75% {
-			translate: var(--bleed) 0;
+		20% {
+			translate: 1px 0;
 		}
 	}
 

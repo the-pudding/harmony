@@ -15,7 +15,10 @@ import {
 } from "./timeline.js";
 import type { Layout, LayoutFrame } from "./types.js";
 
-export type SkyParams = Record<string, never>;
+export type SkyParams = {
+	// Songs gathered in a clump below the text, the other stars making room.
+	gather?: readonly string[];
+};
 
 // Stars run this far past the frame on every side, so zooming out from the
 // opening song never shows where they end.
@@ -51,6 +54,65 @@ const TAB_CLEARANCE = { left: 64, right: 200, halfHeight: 60 };
 const CORNER_CLEARANCE = { width: 240, height: 108 };
 // Tries at a spot clear of them before keeping the last.
 const SPOT_TRIES = 16;
+
+// The clump of gathered songs: centered across, low (y up), below the
+// story text, its dots this far apart (px) in a sunflower spiral.
+const GATHER_CENTER: [number, number] = [0.5, 0.22];
+const GATHER_SPACING = 16;
+// Other stars are squeezed out of a disk this much wider than the clump
+// into a band this wide around it, the nearest moved most.
+const GATHER_CLEARANCE = 14;
+const GATHER_FALLOFF = 70;
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+// Going to (or from) the clump, over about two seconds: the others make
+// room at once, and the gathered songs set off slightly staggered, in order,
+// each moving over this share of it.
+export const GATHER_TWEEN_MS = 2000;
+const GATHER_STAGGER_WINDOW = 0.6;
+
+// The clump's spots, 0–1 across the frame (y up), in the order given, and
+// the radius (px) around its center it clears.
+export const gatherSpots = (
+	count: number,
+	frame: LayoutFrame
+): { spots: [number, number][]; clearRadius: number } => {
+	// Vogel's spiral: neighbors about GATHER_SPACING apart.
+	const scale = GATHER_SPACING / Math.sqrt(Math.PI);
+	const spots = Array.from({ length: count }, (_, i): [number, number] => {
+		const radius = scale * Math.sqrt(i + 0.5);
+		const angle = i * GOLDEN_ANGLE;
+		return [
+			GATHER_CENTER[0] + (radius * Math.cos(angle)) / Math.max(frame.width, 1),
+			GATHER_CENTER[1] + (radius * Math.sin(angle)) / Math.max(frame.height, 1)
+		];
+	});
+	return {
+		spots,
+		clearRadius: scale * Math.sqrt(count) + GATHER_CLEARANCE
+	};
+};
+
+// Moves a star out of the clump's disk (radius clearRadius, px): one inside
+// it, or in the band past it, is squeezed into that band, keeping its
+// direction, so the sky stays continuous outside.
+export const makeRoom = (
+	[x, y]: [number, number],
+	clearRadius: number,
+	frame: LayoutFrame
+): [number, number] => {
+	const dx = (x - GATHER_CENTER[0]) * frame.width;
+	const dy = (y - GATHER_CENTER[1]) * frame.height;
+	const distance = Math.hypot(dx, dy);
+	const reach = clearRadius + GATHER_FALLOFF;
+	if (distance >= reach) return [x, y];
+	// A star dead center has no direction; send it straight up.
+	const [ux, uy] = distance > 0 ? [dx / distance, dy / distance] : [0, 1];
+	const moved = clearRadius + (distance * GATHER_FALLOFF) / reach;
+	return [
+		GATHER_CENTER[0] + (ux * moved) / Math.max(frame.width, 1),
+		GATHER_CENTER[1] + (uy * moved) / Math.max(frame.height, 1)
+	];
+};
 
 type Band = { x0: number; x1: number; y0: number; y1: number };
 
@@ -126,8 +188,14 @@ const bandSpot = (
 export const skyLayout: Layout<SkyParams> = {
 	name: "sky",
 	framed: true,
-	compute: ({ songs, frame }) => {
+	compute: ({ songs, frame }, { gather = [] }) => {
 		const bands = namedSongBands(frame);
+		const gathered = gather.filter((songKey) => songs.indexOf.has(songKey));
+		const clump = gatherSpots(gathered.length, frame);
+		const gatherIndex = new Map(gathered.map((songKey, i) => [songKey, i]));
+		// The others first (0), then the gathered songs in order.
+		const stagger =
+			gathered.length > 0 ? new Float32Array(songs.count) : undefined;
 		const x = new Float32Array(songs.count);
 		const y = new Float32Array(songs.count);
 		const fill: (string | null)[] = new Array(songs.count).fill(null);
@@ -152,6 +220,21 @@ export const skyLayout: Layout<SkyParams> = {
 					Math.floor(hashUnit(songKey, "sky-glow") * STAR_FILLS.length)
 				];
 		}
+		if (gathered.length > 0) {
+			for (let index = 0; index < songs.count; index++) {
+				const spot = gatherIndex.get(songs.keys[index]);
+				if (spot === undefined) {
+					[x[index], y[index]] = makeRoom(
+						[x[index], y[index]],
+						clump.clearRadius,
+						frame
+					);
+					continue;
+				}
+				[x[index], y[index]] = clump.spots[spot];
+				stagger![index] = (spot + 1) / gathered.length;
+			}
+		}
 		return {
 			name: "sky",
 			x,
@@ -162,7 +245,9 @@ export const skyLayout: Layout<SkyParams> = {
 			fill,
 			pointRadius:
 				frame.width < PHONE_MAX_FRAME_WIDTH ? PHONE_STAR_RADIUS : STAR_RADIUS,
-			guides: []
+			guides: [],
+			...(stagger && { stagger, staggerWindow: GATHER_STAGGER_WINDOW }),
+			tween: { key: gathered.join(","), durationMs: GATHER_TWEEN_MS }
 		};
 	}
 };

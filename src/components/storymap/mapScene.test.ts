@@ -78,6 +78,7 @@ const NEW_KEYS = [
 	"dimmed",
 	"followVideo",
 	"litVideoSongs",
+	"gatherVideoSongs",
 	"revealClusters",
 	"revealSongs"
 ];
@@ -106,7 +107,11 @@ describe("parseMapScene on the real copy", () => {
 				playable: [],
 				dimmed: false
 			});
-			expect(scene!.media).toEqual({ followVideo: null, litVideoSongs: null });
+			expect(scene!.media).toEqual({
+				followVideo: null,
+				litVideoSongs: null,
+				gatherVideoSongs: null
+			});
 		}
 	);
 
@@ -161,9 +166,14 @@ describe("parseMapScene on the real copy", () => {
 		expect(dimmed.songs.dimmed).toBe(true);
 		expect(follow.media).toEqual({
 			followVideo: "examples",
-			litVideoSongs: null
+			litVideoSongs: null,
+			gatherVideoSongs: null
 		});
-		expect(lit.media).toEqual({ followVideo: null, litVideoSongs: "examples" });
+		expect(lit.media).toEqual({
+			followVideo: null,
+			litVideoSongs: "examples",
+			gatherVideoSongs: "examples"
+		});
 	});
 
 	it("shows no map for slides without a visible block", () => {
@@ -259,7 +269,11 @@ describe("parseMapScene", () => {
 		expect(parse({ dimmed: "false" }).songs.dimmed).toBe(false);
 		expect(
 			parse({ followVideo: " examples ", litVideoSongs: "examples" }).media
-		).toEqual({ followVideo: "examples", litVideoSongs: "examples" });
+		).toEqual({
+			followVideo: "examples",
+			litVideoSongs: "examples",
+			gatherVideoSongs: null
+		});
 	});
 
 	it("reads the tooltip, defaulting to full", () => {
