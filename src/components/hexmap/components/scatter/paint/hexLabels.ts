@@ -1,13 +1,15 @@
 import {
 	HEX_LABEL_EXTRA_PADDING_UNTIL_ZOOM,
 	HEX_LABEL_EXTRA_PADDING_ZOOMED_OUT,
+	HEX_LABEL_CHORDS_GAP_PX,
 	HEX_LABEL_FONT,
+	HEX_LABEL_NAME_ABOVE_CHORDS_PX,
 	HEX_LABEL_PADDING_X,
 	HEX_LABEL_PADDING_Y,
 	HEX_LABEL_REPEAT_DISTANCE_PX,
 	MIN_ZOOM
 } from "../constants.js";
-import { placeCenteredLabels } from "../labelPlacement.js";
+import { placeCenteredLabels, placeNearestBlocks } from "../labelPlacement.js";
 import type { LabelSpot } from "../types.js";
 import { fromBasePixel } from "../viewport.js";
 import type { HexLayout } from "./hexLayout.js";
@@ -33,11 +35,28 @@ export const drawHexRegionLabels = (
 	{
 		layout,
 		draw,
-		isAllowed
+		isAllowed,
+		keepAll = false,
+		extraBottom = 0,
+		textAlphaOf = null,
+		chordBlockOf = null
 	}: {
 		layout: HexLayout;
 		draw: boolean;
 		isAllowed: (name: string) => boolean;
+		// Place every allowed label, nudging any that would collide (see
+		// placeCenteredLabels), with extraBottom px kept free under each.
+		keepAll?: boolean;
+		extraBottom?: number;
+		// Each label's text drawn at this share of the current alpha (0
+		// places it without drawing it); null draws every one in full.
+		textAlphaOf?: ((name: string) => number) | null;
+		// With labelChords: each label's chords block (px), drawn over the
+		// canvas at the returned spot. Every label is then placed as its
+		// block, as near its region's middle as it fits clear of the others
+		// (the name, drawn above the block, may overlap a neighbor's, as
+		// only one name shows at a time); null places names as usual.
+		chordBlockOf?: ((name: string) => { width: number; height: number }) | null;
 	}
 ): LabelSpot[] => {
 	const { context, viewport, themeColors } = scene;
@@ -64,29 +83,59 @@ export const drawHexRegionLabels = (
 	});
 
 	const extraPadding = extraLabelPadding(transform.k);
-	const placed = placeCenteredLabels(requests, {
-		measure: (text) => context.measureText(text).width,
-		width: viewport.width,
-		height: viewport.height,
-		paddingX: HEX_LABEL_PADDING_X + extraPadding,
-		paddingY: HEX_LABEL_PADDING_Y + extraPadding,
-		repeatDistance: HEX_LABEL_REPEAT_DISTANCE_PX
-	});
+	const placed: { text: string; x: number; y: number; nameY: number }[] =
+		chordBlockOf
+			? placeNearestBlocks(
+					requests.map((request) => ({
+						...request,
+						...chordBlockOf(request.text)
+					})),
+					{
+						width: viewport.width,
+						height: viewport.height,
+						gap: HEX_LABEL_CHORDS_GAP_PX
+					}
+				).map(({ item, x, y, height }) => ({
+					text: requests.find((request) => request.item === item)!.text,
+					x,
+					y,
+					nameY: y - height / 2 - HEX_LABEL_NAME_ABOVE_CHORDS_PX
+				}))
+			: placeCenteredLabels(requests, {
+					measure: (text) => context.measureText(text).width,
+					width: viewport.width,
+					height: viewport.height,
+					paddingX: HEX_LABEL_PADDING_X + extraPadding,
+					paddingY: HEX_LABEL_PADDING_Y + extraPadding,
+					repeatDistance: HEX_LABEL_REPEAT_DISTANCE_PX,
+					keepAll,
+					extraBottom
+				}).map(({ text, x, y }) => ({ text, x, y, nameY: y }));
 
 	if (draw) {
-		for (const { text, x, y } of placed) {
+		const baseAlpha = context.globalAlpha;
+		for (const { text, x, nameY } of placed) {
+			const share = textAlphaOf?.(text) ?? 1;
+			if (share <= 0) continue;
+			context.globalAlpha = baseAlpha * share;
 			context.strokeStyle = themeColors.labelHalo;
 			context.lineWidth = 3;
-			context.strokeText(text, x, y);
+			context.strokeText(text, x, nameY);
 			context.fillStyle = themeColors.labelText;
-			context.fillText(text, x, y);
+			context.fillText(text, x, nameY);
 		}
+		context.globalAlpha = baseAlpha;
 	}
 
 	// Stored like song positions (0–1 across the plot), so a label already
 	// showing stays put on the map when the plot resizes.
-	return placed.map(({ text, item }) => ({
+	// Where each was drawn, which keepAll may have nudged off its region
+	// (with chordBlockOf, its block's middle).
+	return placed.map(({ text, x, y }) => ({
 		text,
-		...fromBasePixel(viewport, item)
+		...fromBasePixel(viewport, {
+			x: transform.invertX(x),
+			y: transform.invertY(y)
+		})
 	}));
 };

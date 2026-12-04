@@ -8,14 +8,23 @@ import {
 	FLY_TO_ZOOM_OUT_FACTOR,
 	FOCUS_TRANSITION_MS,
 	HEX_FOCUS_SCALE,
+	HOME_REFIT_TRANSITION_MS,
 	MAX_ZOOM,
 	MIN_ZOOM,
 	SCRIPTED_FOCUS_TRANSITION_MS,
+	ZOOM_OUT_MIN_SCALE_RATIO,
 	ZOOM_OUT_TRANSITION_MS,
 	ZOOM_SONG_HEX_FACTOR
 } from "./constants.js";
 import type { FocusFrame, Point2D, ViewSize } from "./types.js";
 import * as view from "./viewport.js";
+
+// How long a scripted move to the full map takes: a slow zoom out from a
+// cluster or song, or a quick refit from one zoomed-out view to another.
+export const homeMoveMs = (fromScale: number, toScale: number): number =>
+	fromScale >= toScale * ZOOM_OUT_MIN_SCALE_RATIO
+		? ZOOM_OUT_TRANSITION_MS
+		: HOME_REFIT_TRANSITION_MS;
 
 export type CameraInput = {
 	readonly canvas: HTMLCanvasElement | null;
@@ -218,10 +227,13 @@ export const createCamera = (input: CameraInput) => {
 			}
 			return;
 		}
+		const constrained = constrain(target);
 		const animates = animateTo(
 			canvas,
-			constrain(target),
-			focus === null ? ZOOM_OUT_TRANSITION_MS : SCRIPTED_FOCUS_TRANSITION_MS
+			constrained,
+			focus === null
+				? homeMoveMs(untrack(() => input.transform).k, constrained.k)
+				: SCRIPTED_FOCUS_TRANSITION_MS
 		);
 		if (animates) input.onScriptedMoveChange(true);
 	});

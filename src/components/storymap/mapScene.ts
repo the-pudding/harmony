@@ -73,10 +73,14 @@ export type MapScene = {
 		// Only label these clusters, by name; null = any, as space allows.
 		only: readonly string[] | null;
 		rotate: boolean;
+		// Each cluster's label shows its progression's chords underneath.
+		chords: boolean;
 	};
 	interaction: {
 		movable: boolean;
 		hoverable: boolean;
+		// Clicking a cluster focuses it; anything else lets go (pickClusters).
+		pickClusters: boolean;
 		// "basic" is title, year, artist and the bar of progressions;
 		// "label" just the title, year and artist.
 		tooltip: "full" | "basic" | "label";
@@ -108,8 +112,13 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 		beckon: null
 	},
 	media: { followVideo: null, litVideoSongs: null, gatherVideoSongs: null },
-	labels: { hidden: false, only: null, rotate: false },
-	interaction: { movable: true, hoverable: true, tooltip: "full" },
+	labels: { hidden: false, only: null, rotate: false, chords: false },
+	interaction: {
+		movable: true,
+		hoverable: true,
+		pickClusters: false,
+		tooltip: "full"
+	},
 	player: { hidden: false },
 	reveal: { songs: [], clusters: [] }
 };
@@ -133,8 +142,13 @@ export const STAGE_SCENE: MapScene = {
 		beckon: null
 	},
 	media: { followVideo: null, litVideoSongs: null, gatherVideoSongs: null },
-	labels: { hidden: true, only: null, rotate: false },
-	interaction: { movable: false, hoverable: false, tooltip: "full" },
+	labels: { hidden: true, only: null, rotate: false, chords: false },
+	interaction: {
+		movable: false,
+		hoverable: false,
+		pickClusters: false,
+		tooltip: "full"
+	},
 	player: { hidden: true },
 	reveal: { songs: [], clusters: [] }
 };
@@ -165,8 +179,10 @@ const KNOWN_KEYS = new Set<string>([
 	"hideLabels",
 	"showLabels",
 	"rotateLabels",
+	"labelChords",
 	"movable",
 	"hoverable",
+	"pickClusters",
 	"tooltip",
 	"hidePlayer",
 	"revealSongs",
@@ -290,11 +306,13 @@ export const parseMapScene = (
 		labels: {
 			hidden: parseBoolean(copyMap.hideLabels) ?? false,
 			only: parseList(copyMap.showLabels),
-			rotate: parseBoolean(copyMap.rotateLabels) ?? false
+			rotate: parseBoolean(copyMap.rotateLabels) ?? false,
+			chords: parseBoolean(copyMap.labelChords) ?? false
 		},
 		interaction: {
 			movable: parseBoolean(copyMap.movable) ?? true,
 			hoverable: parseBoolean(copyMap.hoverable) ?? true,
+			pickClusters: parseBoolean(copyMap.pickClusters) ?? false,
 			tooltip
 		},
 		player: { hidden: parseBoolean(copyMap.hidePlayer) ?? false },

@@ -94,6 +94,10 @@
 		) => void;
 		// Called whenever the user pans or zooms.
 		onUserMove?: () => void;
+		// On a scene that picks clusters (pickClusters): called with a
+		// clicked cluster (one of colorClusters, when set), or null for any
+		// other click.
+		onClusterFocus?: (clusterName: string | null) => void;
 		// Called with a plain song's key when it's clicked at dot zoom, to
 		// open or close its full chords.
 		onSongChordsToggle?: (songKey: string) => void;
@@ -151,6 +155,7 @@
 		exploredClusterName = null,
 		searchedSongKey = null,
 		onClusterPick = undefined,
+		onClusterFocus = undefined,
 		onUserMove = undefined,
 		onSongChordsToggle = undefined,
 		chordsSongKey = null,
@@ -222,6 +227,16 @@
 		}
 		return focusCluster ?? (hasEverFocused ? null : undefined);
 	});
+
+	// A scene that picks clusters, when the user hasn't focused one.
+	const pickingClusters = $derived(
+		scene.interaction.pickClusters && focusCluster === undefined
+	);
+
+	// pickClusters: only the colored clusters (all, if none are singled out).
+	const isPickableCluster = (name: string) =>
+		scene.colorClusters === null ||
+		scene.colorClusters.some((colored) => sameClusterName(colored, name));
 
 	// A focused cluster locks the view. Derived rather than a prop default,
 	// since defaults are only evaluated once and focusCluster changes over
@@ -550,6 +565,17 @@
 	// While a cluster is focused, only its songs (in every cluster by that
 	// name) can be hovered; under an emphasis, only its songs.
 	const hoverableSongKeys = $derived.by(() => {
+		// Picking clusters, only the colored clusters' songs.
+		if (pickingClusters && scene.colorClusters !== null) {
+			const colored = scene.colorClusters;
+			return new Set(
+				clusters
+					.filter(({ name }) =>
+						colored.some((pick) => sameClusterName(pick, name))
+					)
+					.flatMap(({ cluster }) => cluster.songKeys)
+			);
+		}
 		if (focusCluster === undefined) return emphasis;
 		const members = clusters
 			.filter(({ name }) => sameClusterName(name, focusCluster))
@@ -726,6 +752,8 @@
 				{inertOutlinedSongKeys}
 				smallOutlinedSongKeys={litSongKeySet}
 				{hoverableSongKeys}
+				hoverableClusterNames={pickingClusters ? scene.colorClusters : null}
+				labelNamesOnHover={pickingClusters}
 				{playingSongKey}
 				{playingClipProgressFraction}
 				movable={explorable}
@@ -735,6 +763,7 @@
 				showLabels={labelsVisible && !rotateLabels}
 				showRotatingLabels={labelsVisible && rotateLabels}
 				labelNames={showLabels ?? null}
+				labelChords={scene.labels.chords}
 				showClusterNames={labelsVisible}
 				{focusClusterName}
 				{focusSongKey}
@@ -789,7 +818,14 @@
 				onSelect={() => {}}
 				onTransformChange={(transform) => (viewTransform = transform)}
 				onOutlinedSongClick={onSampleClick}
-				onClusterClick={explorable ? onClusterPick : null}
+				onClusterClick={explorable
+					? onClusterPick
+					: scene.interaction.pickClusters && onClusterFocus
+						? (name) =>
+								onClusterFocus(
+									name !== null && isPickableCluster(name) ? name : null
+								)
+						: null}
 				onUserMove={explorable ? onUserMove : null}
 				onProgressionColors={(colors) => (mapColors.byProgression = colors)}
 				onSongColors={(colorOf) => (mapColors.bySong = colorOf)}

@@ -150,7 +150,8 @@
 	let stageArrivesForward = $derived(movedForward && stageIsNew);
 
 	// a <button><strong class=progression> in the text refocuses the map on
-	// that cluster; the slide's own focusCluster comes back on the next visit
+	// that cluster, and clicking it again lets go; the slide's own
+	// focusCluster comes back then, and on the next visit
 	let textFocusCluster = $state();
 	// Going back, the map moves in one go, without the staged reveal.
 	let copyScene = $derived.by(() => {
@@ -285,7 +286,13 @@
 		const cluster = strong?.textContent.trim();
 		if (!cluster) return;
 		cameraJumps = false;
-		textFocusCluster = cluster;
+		// Clicking the selected one again lets go of it: the map goes back
+		// to the slide's own view.
+		textFocusCluster =
+			textFocusCluster !== undefined &&
+			sameClusterName(textFocusCluster, cluster)
+				? undefined
+				: cluster;
 	};
 
 	let textHeight = $state();
@@ -570,6 +577,10 @@
 			: audio.clipProgressFraction}
 		onSampleClick={stageMap.onSongClick ?? explore.playSong}
 		exploredClusterName={explore.clusterName ?? null}
+		onClusterFocus={(cluster) => {
+			cameraJumps = false;
+			textFocusCluster = cluster ?? undefined;
+		}}
 		searchedSongKey={explore.searchedSongKey ?? null}
 		emphasizedSongKeys={explore.artist?.songKeys ?? null}
 		onClusterPick={explore.pickCluster}

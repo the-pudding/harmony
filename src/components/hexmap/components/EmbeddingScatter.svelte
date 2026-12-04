@@ -17,6 +17,8 @@
 	import {
 		HEX_ZOOM,
 		HEX_LABEL_FONT,
+		HOVER_LABEL_FADE_MS,
+		SMALL_TITLE_ZOOM,
 		HEX_MIN_SHARE_FADE,
 		DEFAULT_FOCUS_SCALE,
 		HEX_FOCUS_SCALE,
@@ -76,6 +78,9 @@
 	} from "./scatter/clusterTitles.js";
 	import ScatterSongTooltip from "./scatter/ScatterSongTooltip.svelte";
 	import { normalizeName } from "./scatter/clusterNames.js";
+	import { progressionFor } from "$data/clusterProgression.js";
+	import { CHORD_SIZE } from "$routes/demo/design/chord-viz/watercolor.js";
+	import SyncedChords from "$components/SyncedChords.svelte";
 	import {
 		createTransition,
 		type TransitionTarget,
@@ -232,9 +237,12 @@
 		hoverable = true,
 		clickable = true,
 		hoverableSongKeys = null,
+		hoverableClusterNames = null,
+		labelNamesOnHover = false,
 		showLabels = true,
 		showRotatingLabels = false,
 		labelNames = null,
+		labelChords = false,
 		theme = "dark",
 		onTransformChange = null,
 		onOutlinedSongClick = null,
@@ -877,6 +885,34 @@
 
 	const hexLayoutFor = createHexLayoutCache();
 
+	// Under each labeled region's name (labelChords), its progression's chords
+	// as the player draws them: HTML over the canvas, where the name was
+	// painted this frame.
+	type ChordLabel = { name: string; x: number; y: number; opacity: number };
+	let chordLabels = $state.raw<ChordLabel[]>([]);
+	// A label's chords block, in px: its swatches side by side, scaled.
+	const chordBlockSize = (name: string) => {
+		const count = progressionFor(name)?.chordProgression.split("-").length ?? 0;
+		const side = CHORD_SIZE * SMALL_TITLE_ZOOM;
+		return { width: Math.max(count, 1) * side, height: side };
+	};
+	const setChordLabels = (next: ChordLabel[]) => {
+		const current = untrack(() => chordLabels);
+		if (
+			next.length === current.length &&
+			next.every(
+				(label, i) =>
+					label.name === current[i].name &&
+					label.x === current[i].x &&
+					label.y === current[i].y &&
+					label.opacity === current[i].opacity
+			)
+		) {
+			return;
+		}
+		chordLabels = next;
+	};
+
 	// Drawing runs inside an effect, so this skips needless writes.
 	const setLabelSpots = (spots: LabelSpot[]) => {
 		if (spots.length === 0 && untrack(() => labelSpots.length) === 0) return;
@@ -1052,14 +1088,39 @@
 			mainScene.context.drawImage(hexFadeCanvas, 0, 0, width, height);
 		}
 		mainScene.context.globalAlpha = hexLabelFade.current;
-		setLabelSpots(
+		const spots =
 			showLabels || showRotatingLabels
 				? drawHexRegionLabels(mainScene, {
 						layout,
 						draw: showLabels && hexLabelFade.current > 0,
 						isAllowed: (name) =>
-							labelNameSet === null || labelNameSet.has(normalizeName(name))
+							labelNameSet === null || labelNameSet.has(normalizeName(name)),
+						// Named labels are all shown, since the slide names them.
+						keepAll: labelNameSet !== null,
+						chordBlockOf: labelChords ? chordBlockSize : null,
+						textAlphaOf: labelNamesOnHover
+							? (name) =>
+									hoverLabelName !== null &&
+									sameClusterName(name, hoverLabelName)
+										? hoverLabelFade.current
+										: 0
+							: null
 					})
+				: [];
+		setLabelSpots(spots);
+		setChordLabels(
+			labelChords && showLabels && hexLabelFade.current > 0
+				? spots.flatMap((spot) =>
+						progressionFor(spot.text)
+							? [
+									{
+										name: spot.text,
+										...toScreen(spot),
+										opacity: hexLabelFade.current
+									}
+								]
+							: []
+					)
 				: []
 		);
 	};
@@ -1193,6 +1254,21 @@
 		get flashSongKeys() {
 			return flashSongKeys;
 		},
+		onFrame: () => draw()
+	});
+
+	// labelNamesOnHover: the hovered cluster's name, kept while it fades out.
+	let hoverLabelName = $state<string | null>(null);
+	$effect(() => {
+		if (labelNamesOnHover && hoveredHex)
+			hoverLabelName = hoveredHex.region.name;
+	});
+	const hoverLabelFade = createFade({
+		get target() {
+			return labelNamesOnHover && hoveredHex ? 1 : 0;
+		},
+		riseMs: HOVER_LABEL_FADE_MS,
+		fallMs: HOVER_LABEL_FADE_MS,
 		onFrame: () => draw()
 	});
 
@@ -1417,8 +1493,16 @@
 			const key = hexKeyAt(anchor, transform, hexFrame);
 			const region =
 				key === null ? null : (hexFrame.regionByKey.get(key) ?? null);
+			const regionHoverable =
+				region !== null &&
+				(hoverableClusterNames === null ||
+					hoverableClusterNames.some((name) =>
+						sameClusterName(name, region.name)
+					));
 			hoveredHex =
-				key === null || region === null ? null : { key, anchor, region };
+				key === null || region === null || !regionHoverable
+					? null
+					: { key, anchor, region };
 			setPointerHover(null);
 			delayedTooltip.clearHover();
 			hoveredClusterHit = null;
@@ -1915,7 +1999,7 @@
 		style:height="{height}px"
 	></canvas>
 
-	{#if hoveredHex}
+	{#if hoveredHex && !labelNamesOnHover}
 		{@const { region } = hoveredHex}
 		<HexRegionTooltip
 			{region}
@@ -1930,6 +2014,20 @@
 				: null}
 		/>
 	{/if}
+
+	{#each chordLabels as label (label.name)}
+		<div
+			class="label-chords"
+			style:left="{label.x}px"
+			style:top="{label.y}px"
+			style:opacity={label.opacity}
+			aria-hidden="true"
+		>
+			<div style:zoom={SMALL_TITLE_ZOOM}>
+				<SyncedChords cluster={label.name} chords={undefined} currentTime={0} />
+			</div>
+		</div>
+	{/each}
 
 	<ClusterTitles
 		titles={placedTitles.titles}
@@ -2065,5 +2163,13 @@
 	canvas.inert {
 		cursor: default;
 		pointer-events: none;
+	}
+
+	/* labelChords: centered on its placed spot, scaled like the small titles */
+	.label-chords {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+		white-space: nowrap;
 	}
 </style>

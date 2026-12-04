@@ -208,6 +208,14 @@ export type EmbeddingScatterProps = {
 	// Only label regions with these names (case-insensitive), for either
 	// kind of label. Omit (or null) to label any region that fits.
 	labelNames?: readonly string[] | null;
+	// Zoomed out, each region label's progression chords on a line under it.
+	labelChords?: boolean;
+	// Zoomed out, only these clusters' hexes can be hovered (null: any).
+	hoverableClusterNames?: readonly string[] | null;
+	// Zoomed out, region labels' names show only on hover, fading in over
+	// their cluster, with no hex tooltip (their chords, with labelChords,
+	// stay).
+	labelNamesOnHover?: boolean;
 	// Hex-mode colors for the surface the map sits on. "light" uses
 	// lighter grays and dark label text; the canvas itself is always
 	// transparent, so the page provides the background.

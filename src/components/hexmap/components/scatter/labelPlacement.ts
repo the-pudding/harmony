@@ -83,7 +83,10 @@ export type CenteredLabelRequest<T> = {
 
 // Places centered labels in order, skipping any that would fall off the
 // canvas, overlap a label already placed, or repeat the text of a placed
-// label within repeatDistance pixels.
+// label within repeatDistance pixels. With keepAll, none is skipped: one
+// that overlaps is nudged down or up until it's clear (or as clear as a few
+// tries get it), and one off the canvas is pulled onto it. extraBottom
+// reserves room under each label (e.g. for its chords).
 export const placeCenteredLabels = <T>(
 	requests: readonly CenteredLabelRequest<T>[],
 	{
@@ -92,7 +95,9 @@ export const placeCenteredLabels = <T>(
 		height,
 		paddingX,
 		paddingY,
-		repeatDistance
+		repeatDistance,
+		keepAll = false,
+		extraBottom = 0
 	}: {
 		measure: (text: string) => number;
 		width: number;
@@ -100,6 +105,8 @@ export const placeCenteredLabels = <T>(
 		paddingX: number;
 		paddingY: number;
 		repeatDistance: number;
+		keepAll?: boolean;
+		extraBottom?: number;
 	}
 ): (CenteredLabelRequest<T> & { box: Box })[] => {
 	const placed: (CenteredLabelRequest<T> & { box: Box })[] = [];
@@ -115,15 +122,104 @@ export const placeCenteredLabels = <T>(
 			continue;
 		}
 		const textWidth = measure(text);
-		const box = {
-			left: x - textWidth / 2 - paddingX,
-			right: x + textWidth / 2 + paddingX,
-			top: y - paddingY,
-			bottom: y + paddingY
-		};
-		if (!boxFitsWithin(box, width, height)) continue;
-		if (placed.some((other) => boxesOverlap(box, other.box))) continue;
-		placed.push({ ...request, box });
+		const boxAt = (cx: number, cy: number): Box => ({
+			left: cx - textWidth / 2 - paddingX,
+			right: cx + textWidth / 2 + paddingX,
+			top: cy - paddingY,
+			bottom: cy + paddingY + extraBottom
+		});
+		const overlaps = (box: Box) =>
+			placed.some((other) => boxesOverlap(box, other.box));
+		const box = boxAt(x, y);
+		if (!keepAll) {
+			if (!boxFitsWithin(box, width, height)) continue;
+			if (overlaps(box)) continue;
+			placed.push({ ...request, box });
+			continue;
+		}
+		// Onto the canvas, then clear of the others.
+		const halfWidth = textWidth / 2 + paddingX;
+		const cx = Math.min(
+			Math.max(x, halfWidth),
+			Math.max(halfWidth, width - halfWidth)
+		);
+		const clampY = (cy: number) =>
+			Math.min(
+				Math.max(cy, paddingY),
+				Math.max(paddingY, height - paddingY - extraBottom)
+			);
+		const step = box.bottom - box.top;
+		const tries = [0, 1, -1, 2, -2, 3, -3].map((n) => clampY(y + n * step));
+		const cy = tries.find((ty) => !overlaps(boxAt(cx, ty))) ?? tries[0];
+		placed.push({ ...request, x: cx, y: cy, box: boxAt(cx, cy) });
+	}
+	return placed;
+};
+
+export type BlockRequest<T> = {
+	item: T;
+	// Where the block would ideally be centered, in screen pixels.
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+};
+
+// Offsets (px) out to NEAREST_REACH, nearest first, NEAREST_STEP apart.
+const NEAREST_STEP = 4;
+const NEAREST_REACH = 240;
+const nearestOffsets: [number, number][] = (() => {
+	const steps = Math.floor(NEAREST_REACH / NEAREST_STEP);
+	const offsets: [number, number][] = [];
+	for (let i = -steps; i <= steps; i++) {
+		for (let j = -steps; j <= steps; j++) {
+			const dx = i * NEAREST_STEP;
+			const dy = j * NEAREST_STEP;
+			if (Math.hypot(dx, dy) <= NEAREST_REACH) offsets.push([dx, dy]);
+		}
+	}
+	return offsets.sort(
+		(a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1])
+	);
+})();
+
+// Places every block (none is dropped) centered as near its spot as it
+// can be while on the canvas and clear of the blocks placed before it,
+// gap px apart: the nearest free spot within NEAREST_REACH, else its own.
+export const placeNearestBlocks = <T>(
+	requests: readonly BlockRequest<T>[],
+	{ width, height, gap }: { width: number; height: number; gap: number }
+): (BlockRequest<T> & { box: Box })[] => {
+	const placed: (BlockRequest<T> & { box: Box })[] = [];
+	for (const request of requests) {
+		const halfWidth = request.width / 2 + gap / 2;
+		const halfHeight = request.height / 2 + gap / 2;
+		const clamp = (value: number, half: number, size: number) =>
+			Math.min(Math.max(value, half), Math.max(half, size - half));
+		const boxAt = (cx: number, cy: number): Box => ({
+			left: cx - halfWidth,
+			right: cx + halfWidth,
+			top: cy - halfHeight,
+			bottom: cy + halfHeight
+		});
+		const x0 = clamp(request.x, halfWidth, width);
+		const y0 = clamp(request.y, halfHeight, height);
+		let spot: [number, number] = [x0, y0];
+		for (const [dx, dy] of nearestOffsets) {
+			const cx = clamp(request.x + dx, halfWidth, width);
+			const cy = clamp(request.y + dy, halfHeight, height);
+			const box = boxAt(cx, cy);
+			if (!placed.some((other) => boxesOverlap(box, other.box))) {
+				spot = [cx, cy];
+				break;
+			}
+		}
+		placed.push({
+			...request,
+			x: spot[0],
+			y: spot[1],
+			box: boxAt(spot[0], spot[1])
+		});
 	}
 	return placed;
 };

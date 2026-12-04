@@ -124,7 +124,12 @@ describe("parseMapScene on the real copy", () => {
 			layout: { name: "sky" },
 			frame: "full",
 			songs: { ...DEFAULT_MAP_SCENE.songs, cycle: true },
-			interaction: { movable: false, hoverable: false, tooltip: "label" }
+			interaction: {
+				movable: false,
+				hoverable: false,
+				pickClusters: false,
+				tooltip: "label"
+			}
 		});
 		const focused = mapBlocks.find((map) => map.focusCluster);
 		expect(parseMapScene(focused)!.camera).toEqual({
@@ -309,19 +314,23 @@ describe("parseMapScene", () => {
 			hideLabels: "true",
 			showLabels: "a, b",
 			rotateLabels: "true",
+			labelChords: "true",
 			movable: "false",
 			hoverable: "false",
+			pickClusters: "true",
 			fit: "whole",
 			hidePlayer: "true"
 		});
 		expect(scene.labels).toEqual({
 			hidden: true,
 			only: ["a", "b"],
-			rotate: true
+			rotate: true,
+			chords: true
 		});
 		expect(scene.interaction).toEqual({
 			movable: false,
 			hoverable: false,
+			pickClusters: true,
 			tooltip: "full"
 		});
 		expect(scene.camera).toEqual({ kind: "home", fit: "whole", hold: false });

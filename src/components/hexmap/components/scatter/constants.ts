@@ -57,6 +57,12 @@ export const FOCUS_TRANSITION_MS = 900;
 export const SCRIPTED_FOCUS_TRANSITION_MS = 2000;
 // Scripted zoom out to the full map: slow enough to read as dots, then hexes.
 export const ZOOM_OUT_TRANSITION_MS = 3200;
+// Going from one zoomed-out view to another (e.g. a slide's "edge" fit to
+// the next one's "whole"): a refit, not a zoom out, so quick.
+export const HOME_REFIT_TRANSITION_MS = 900;
+// A scripted move to the full map counts as a zoom out (not a refit) when
+// the view is zoomed in at least this many times as far as it.
+export const ZOOM_OUT_MIN_SCALE_RATIO = 1.5;
 // How much of the screen a focused cluster fills. Its bounding box is
 // scaled to fit within this fraction of both the viewport's width and
 // height, leaving breathing room around the edge.
@@ -293,6 +299,14 @@ export const HOVERED_CLUSTER_STROKE_WIDTH = 2;
 
 // ── Hex mode: region labels ───────────────────────────────────────────
 export const HEX_LABEL_FONT = CLUSTER_NAME_FONT;
+// A region label's chords (labelChords): the player's watercolor chords,
+// scaled down like the cluster titles, each block centered as near its
+// region's middle as it fits, at least this far (px) from the others, with
+// the name (on hover) this far above the block's top edge to its middle.
+export const HEX_LABEL_CHORDS_GAP_PX = 6;
+export const HEX_LABEL_NAME_ABOVE_CHORDS_PX = 9;
+// labelNamesOnHover: how long a hovered cluster's name takes to fade in/out.
+export const HOVER_LABEL_FADE_MS = 200;
 // Any colored region this many hexes or larger can be labeled.
 export const HEX_LABEL_MIN_HEXES = 1;
 // Empty space kept around each label so neighboring labels don't touch.

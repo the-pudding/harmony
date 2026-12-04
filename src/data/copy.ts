@@ -77,8 +77,15 @@ export type CopyMap = {
 	// Only label these clusters (comma-separated names).
 	showLabels?: CopyList;
 	rotateLabels?: string;
+	// "true" shows each labeled cluster's chords (e.g. I-V-vi-IV) under its
+	// name on the zoomed-out map.
+	labelChords?: string;
 	movable?: string;
 	hoverable?: string;
+	// "true" on a map that isn't explorable: clicking a cluster (one of
+	// colorClusters, when set) focuses the map on it, its player open, as
+	// the text's cluster buttons do; clicking anything else goes back.
+	pickClusters?: string;
 	// "full" (default), "basic" (title, year, artist, the bar of
 	// progressions and the song's effective progressions, without the rest
 	// of the summary or the click hint), or "label"
@@ -665,17 +672,27 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"<strong class=progression>axis of awesome</strong> throws the <span class=chord>vi</span> in there too, which has a very similar sound to the <span class=chord>I</span>. (It shares two of its three notes with the <span class=chord>I</span>. So when the <span class=chord>V</span> sets you up to go home, you land somewhere that almost feels like home, and the loop continues.)"
+								"<strong class=progression>axis of awesome</strong> throws the <span class=chord>vi</span> in there too, which has a very similar sound to the <span class=chord>I</span>."
 						},
 						{
 							type: "text",
 							value:
-								'These four chords (<i>the</i> "four chords") show up again and again on this map, just sometimes in a different order.'
+								"<span class=small>(They have 2/3 notes in common, and serve a similar harmonic function. When the <span class=chord>V</span> sets us up to go home, we land somewhere that feels <i>almost</i> like home, and that near miss propels us forward as the loop continues.)</span>"
+						},
+						{
+							type: "text",
+							value:
+								'These four chords (the "four chords") show up again and again on this map, just sometimes in a different order.'
 						}
 					],
 					map: {
 						visible: "true",
-						focusCluster: "axis of awesome"
+						fit: "whole",
+						movable: "false",
+						hoverable: "false",
+						colorClusters: "axis of awesome",
+						showLabels: "axis of awesome",
+						labelChords: "true"
 					}
 				},
 				{
@@ -706,12 +723,19 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"<button><strong class=progression>whatcha say</strong></button>, <button><strong class=progression>viva la vida</strong></button>, <button><strong class=progression>mr. brightside</strong></button>, <button><strong class=progression>never getting back together</strong></button>, and <button><strong class=progression>doo wop</strong></button> all use the same four chords (<span class=chords>I-V-vi-IV</span>), just rearranged."
+								"<button><strong class=progression>whatcha say</strong></button>, <button><strong class=progression>viva la vida</strong></button>, <button><strong class=progression>mr. brightside</strong></button>, <button><strong class=progression>never getting back together</strong></button>, <button><strong class=progression>doo wop</strong></button>, and <button><strong class=progression>shivers</strong></button> all use the same four chords as <button><strong class=progression>axis of awesome</strong></button>, just rearranged."
 						}
 					],
 					map: {
 						visible: "true",
-						focusCluster: "whatcha say"
+						fit: "whole",
+						movable: "false",
+						colorClusters:
+							"whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
+						showLabels:
+							"whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
+						labelChords: "true",
+						pickClusters: "true"
 					}
 				},
 				{
