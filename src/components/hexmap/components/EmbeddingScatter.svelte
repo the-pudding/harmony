@@ -126,6 +126,7 @@
 		STAR_FILL
 	} from "./scatter/colorMix.js";
 	import {
+		clusterEllipseHits,
 		clusterSpotlightAlpha,
 		drawClusterOutlines
 	} from "./scatter/paint/clusters.js";
@@ -147,6 +148,7 @@
 	} from "./scatter/paint/hexLayout.js";
 	import { drawHexes } from "./scatter/paint/hexes.js";
 	import { drawHexRegionLabels } from "./scatter/paint/hexLabels.js";
+	import { drawConstellation } from "./scatter/paint/constellation.js";
 	import * as view from "./scatter/viewport.js";
 	import { songLinks } from "$data/songLinks.js";
 	import {
@@ -217,6 +219,8 @@
 		emphasizedSongKeys = null,
 		showClusterOutlines = true,
 		showClusterNames = true,
+		constellationSongKeys = null,
+		hoverOutlineSongKeys = null,
 		familyEmphasisSongKeys = null,
 		emphasisFillColor = null,
 		filledSongKeys = null,
@@ -850,6 +854,31 @@
 		)
 	);
 
+	// The clusters holding any of hoverOutlineSongKeys, with their songs by
+	// index.
+	const hoverOutlineClusters = $derived.by(() => {
+		const kept = clusters.flatMap((cluster, i) =>
+			hoverOutlineSongKeys !== null &&
+			cluster.songKeys.some((songKey) => hoverOutlineSongKeys.has(songKey))
+				? [i]
+				: []
+		);
+		return {
+			clusters: kept.map((i) => clusters[i]),
+			memberIndexes: kept.map((i) => clusterMemberIndexes[i])
+		};
+	});
+
+	// constellationSongKeys by index, for drawing.
+	const constellationIndexes = $derived(
+		constellationSongKeys === null
+			? []
+			: [...constellationSongKeys].flatMap((songKey) => {
+					const index = songs.indexOf.get(songKey);
+					return index === undefined ? [] : [index];
+				})
+	);
+
 	const clustersAvailable = $derived(CLUSTERABLE_METHODS.has(method));
 
 	const viewSize = $derived({ width, height, offsetY: 0 });
@@ -1287,6 +1316,35 @@
 
 	// Outlines, dots, overDots (e.g. chart boxes), markers and labels, then
 	// selection rings, so song marks and labels are drawn over everything.
+	// hoverOutlineSongKeys: the regions of the clusters holding any of them,
+	// for hovering, with only the hovered one's outline and name drawn.
+	// Returns those regions.
+	const drawHoveredClusterOutline = (scene: Scene): ClusterHit[] => {
+		const hits = clusterEllipseHits(
+			scene,
+			hoverOutlineClusters.clusters,
+			hoverOutlineClusters.memberIndexes
+		);
+		const hash = hoveredClusterHit?.cluster.hash;
+		const hovered = hits.find(({ cluster }) => cluster.hash === hash);
+		if (hovered) {
+			drawClusterOutlines(scene, {
+				clusters: [hovered.cluster],
+				memberIndexes: [
+					clusterMemberIndexes[clusters.indexOf(hovered.cluster)]
+				],
+				names: resolvedClusterNames,
+				emphasizedClusterHashes: null,
+				familyEmphasisSongKeys: null,
+				showNames: showClusterNames,
+				countClusterHash: null,
+				drawnFraction: 1,
+				spotlight: spotlight.current
+			});
+		}
+		return hits;
+	};
+
 	// Markers are left out of dots flying in or fading under hexes; outlines
 	// and titles also while songs move. Returns how many plain dots it drew.
 	const drawDotFrame = (
@@ -1312,25 +1370,33 @@
 			pinnedSongKeys: songPins.pinnedSongKeys
 		});
 
-		clusterHits = outlined
-			? drawClusterOutlines(scene, {
-					clusters,
-					memberIndexes: clusterMemberIndexes,
-					names: resolvedClusterNames,
-					emphasizedClusterHashes,
-					familyEmphasisSongKeys,
-					// Hex maps title clusters in HTML instead (see titleSpots).
-					showNames: showClusterNames && !hexMode,
-					// Hex maps already show the count in the hex tooltip.
-					countClusterHash: hexMode
-						? null
-						: (hoveredClusterHit?.cluster.hash ?? null),
-					drawnFraction: outlineDraw.current,
-					spotlight: markers ? spotlight.current : NO_SPOTLIGHT,
-					restingOutlineAlpha,
-					activeClusterHashes: activeOutlineHashes
-				})
-			: [];
+		const outlinedOnHover =
+			hoverOutlineSongKeys !== null &&
+			!hexMode &&
+			alone &&
+			markers &&
+			transition.settled;
+		clusterHits = outlinedOnHover
+			? drawHoveredClusterOutline(scene)
+			: outlined
+				? drawClusterOutlines(scene, {
+						clusters,
+						memberIndexes: clusterMemberIndexes,
+						names: resolvedClusterNames,
+						emphasizedClusterHashes,
+						familyEmphasisSongKeys,
+						// Hex maps title clusters in HTML instead (see titleSpots).
+						showNames: showClusterNames && !hexMode,
+						// Hex maps already show the count in the hex tooltip.
+						countClusterHash: hexMode
+							? null
+							: (hoveredClusterHit?.cluster.hash ?? null),
+						drawnFraction: outlineDraw.current,
+						spotlight: markers ? spotlight.current : NO_SPOTLIGHT,
+						restingOutlineAlpha,
+						activeClusterHashes: activeOutlineHashes
+					})
+				: [];
 		setTitleSpots(
 			hexMode && showClusterNames && outlined
 				? clusterTitleSpots(clusterHits, resolvedClusterNames, ({ cluster }) =>
@@ -1341,6 +1407,11 @@
 					)
 				: []
 		);
+
+		// under the dots, so each line meets its stars at their edges
+		if (markers && constellationIndexes.length > 1) {
+			drawConstellation(scene, constellationIndexes);
+		}
 
 		const drawnDotCount = drawDots(scene, {
 			layers: dotLayers,
@@ -1513,7 +1584,9 @@
 		setPointerHover(songKey);
 		delayedTooltip.setHover(songKey, songKey === null ? null : anchor);
 		hoveredClusterHit =
-			songKey === null ? clusterAt(anchor, clusterHits) : null;
+			songKey === null || hoverOutlineSongKeys !== null
+				? clusterAt(anchor, clusterHits)
+				: null;
 	};
 
 	// The song under the pointer, reported out only when it changes (a

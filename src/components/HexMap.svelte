@@ -587,7 +587,10 @@
 		);
 	});
 
-	// The user's group of songs, fit to the view while exploring.
+	// The user's group of songs, fit to the view while exploring, with lines
+	// joining them like a
+	// constellation, and each of their clusters outlined and named only
+	// while hovered.
 	const zoomSongKeys = $derived(
 		explorable && emphasizedSongKeys !== null && emphasizedSongKeys.length > 0
 			? new Set(emphasizedSongKeys)
@@ -792,6 +795,8 @@
 				selectedClusterName={explorable ? exploredClusterName : null}
 				zoomSongKey={explorable ? searchZoomSongKey : null}
 				{zoomSongKeys}
+				constellationSongKeys={zoomSongKeys}
+				hoverOutlineSongKeys={zoomSongKeys}
 				{ghostSongs}
 				{flashSongKeys}
 				spotlitSongKey={spotlitSongKey ??

@@ -172,11 +172,7 @@ export const mapFitTransform = (
 		const bottom = size.height - margin;
 		const roomWidth = Math.max(1, size.width - margin * 2);
 		const roomHeight = Math.max(1, bottom - top);
-		const scale = Math.min(
-			1,
-			roomWidth / box.width,
-			roomHeight / box.height
-		);
+		const scale = Math.min(1, roomWidth / box.width, roomHeight / box.height);
 		return zoomIdentity
 			.translate(
 				size.width / 2 - (box.x + box.width / 2) * scale,
@@ -300,7 +296,17 @@ export const constrainTransform = (
 export const clusterFocusTransform = (
 	size: ViewSize,
 	basePoints: readonly Point2D[],
-	{ hexMode, focusFrame }: { hexMode: boolean; focusFrame: FocusFrame | null }
+	{
+		hexMode,
+		focusFrame,
+		fitInFrame = false
+	}: {
+		hexMode: boolean;
+		focusFrame: FocusFrame | null;
+		// Off hexes, fit the points in focusFrame (e.g. above a panel)
+		// rather than the whole view, zooming out past MIN_ZOOM if need be.
+		fitInFrame?: boolean;
+	}
 ): ZoomTransform | null => {
 	if (basePoints.length === 0) return null;
 	const minX = Math.min(...basePoints.map((point) => point.x));
@@ -326,6 +332,16 @@ export const clusterFocusTransform = (
 			MAX_ZOOM
 		);
 		return transformCenteredInFrame(size.width, focusFrame, center, frameScale);
+	}
+	if (!hexMode && fitInFrame && focusFrame && focusFrame.height > 0) {
+		// Out past MIN_ZOOM if that's what it takes (the camera lets
+		// gestures reach as far out meanwhile).
+		const scale = Math.min(
+			(size.width * CLUSTER_FOCUS_PADDING) / boxWidth,
+			(focusFrame.height * CLUSTER_FOCUS_PADDING) / boxHeight,
+			MAX_CLUSTER_FOCUS_SCALE
+		);
+		return transformCenteredInFrame(size.width, focusFrame, center, scale);
 	}
 	const fitScale = Math.min(
 		(size.width * CLUSTER_FOCUS_PADDING) / boxWidth,

@@ -224,6 +224,13 @@
 		return [...clusterNameResults(q), ...artistResults(q), ...songResults(q)];
 	});
 
+	// The map holds its frame while the list is open (see Index).
+	const listShown = $derived(open && results.length > 0);
+	$effect(() => {
+		explore.setResultsOpen?.(listShown);
+	});
+	$effect(() => () => explore.setResultsOpen?.(false));
+
 	$effect(() => {
 		results;
 		activeIndex = 0;

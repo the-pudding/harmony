@@ -13,6 +13,11 @@
 		// Overrides cluster's songs (only those with clips), each with its own
 		// featured cluster's tonality; cluster is then only the title's.
 		songKeys = undefined,
+		// The header's name instead of cluster's (e.g. an artist's); its
+		// chords are then the playing song's cluster's, or chordsCluster's
+		// while none plays.
+		title = undefined,
+		chordsCluster = undefined,
 		// Audio elements only, played once; the playing dot's progress ring is the UI.
 		headless = false,
 		playingSongKey = $bindable(),
@@ -155,7 +160,10 @@
 		bind:clientHeight={height}
 	>
 		<ClusterTitle
-			{cluster}
+			cluster={title === undefined
+				? cluster
+				: (currentSong?.songCluster ?? chordsCluster)}
+			title={title ?? cluster}
 			chords={currentTimeData}
 			{currentTime}
 			playing={currentSong !== undefined}

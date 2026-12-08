@@ -31,6 +31,7 @@
 	} from "$components/storymap/mapScene";
 	import { chordify } from "$utils/chordify";
 	import { onMount, setContext, untrack } from "svelte";
+	import { loadHexMapSnapshot } from "$data/hexMapSnapshot.js";
 	import { storyMedia } from "$runes/storyMedia.svelte";
 	import { videoCues, videoSongKeys, videoStaggers } from "$data/videoCues";
 	import { createExplore } from "$runes/explore.svelte";
@@ -356,10 +357,16 @@
 	// Where the cluster frame ends once the text box finishes resizing, so the
 	// map frames once instead of chasing the animation. Unrounded rects are read
 	// together, then rounded, to avoid a pixel of wobble.
+	// While the explore slide's search results are open they grow the text
+	// box, and the map would shrink and re-fit under them; it keeps its frame
+	// instead, the list drawn over the map.
+	let searchResultsOpen = $state(false);
+	let lastFocusFrame = null;
 	let focusFrame = $derived.by(() => {
 		void textBoxHeight;
 		void clusterFrameHeight;
 		if (!clusterFrameEl) return null;
+		if (searchResultsOpen && lastFocusFrame) return lastFocusFrame;
 		const frameRect = clusterFrameEl.getBoundingClientRect();
 		const growth =
 			text.length && incomingTextHeight && textBoxEl
@@ -368,7 +375,8 @@
 				: 0;
 		const top = Math.round(frameRect.top + growth);
 		const height = Math.round(frameRect.bottom) - top;
-		return height > 0 ? { top, height } : null;
+		lastFocusFrame = height > 0 ? { top, height } : null;
+		return lastFocusFrame;
 	});
 	// Insets for rect-framed layouts: margin on the sides and bottom, gap below
 	// the text box (or the stage video, which sits under it). "full" fills the screen.
@@ -396,6 +404,35 @@
 	});
 	let activeCluster = $derived(focusedCluster ?? explore.clusterName);
 	let showClusterPanel = $derived(activeCluster !== undefined);
+	// An artist picked in search on the explore slide gets a panel of its
+	// own: their name over the playing song's chords, and their songs with
+	// samples to step through.
+	let pickedArtist = $derived(
+		onExploreSlide && activeCluster === undefined ? explore.artist : undefined
+	);
+	// Each song's map cluster (the biggest it's in), so a picked artist's
+	// song without a sample still shows its progression's chords while its
+	// chords are open.
+	let clusterBySongKey = $state.raw(new Map());
+	onMount(() => {
+		let active = true;
+		void loadHexMapSnapshot().then((snapshot) => {
+			if (!active) return;
+			const names = new Map();
+			for (const cluster of snapshot.clusters) {
+				for (const i of cluster.songIndexes) {
+					const songKey = snapshot.songKeys[i];
+					if (!names.has(songKey)) {
+						names.set(songKey, { name: cluster.name });
+					}
+				}
+			}
+			clusterBySongKey = names;
+		});
+		return () => {
+			active = false;
+		};
+	});
 	// hidePlayer drops the focused cluster's player (its name, arrows and
 	// chords) along with its featured songs on the map. The panel stays, empty,
 	// so the map frames the cluster the same as when the player shows, and
@@ -423,6 +460,7 @@
 		pickCluster: (clusterName) => explore.pickCluster(clusterName),
 		pickArtist: (name, songKeys) => explore.pickArtist(name, songKeys),
 		clearArtist: () => explore.clearArtist(),
+		setResultsOpen: (shown) => (searchResultsOpen = shown),
 		get artistName() {
 			return explore.artist?.name;
 		},
@@ -606,7 +644,7 @@
 <svelte:window onclick={onWindowClick} />
 
 <!-- Played by clicking their dots; the progress ring is the only UI -->
-{#if copyScene && copyScene.songs.playable.length > 0 && !showClusterPanel}
+{#if copyScene && copyScene.songs.playable.length > 0 && !showClusterPanel && !pickedArtist}
 	<Player
 		songKeys={copyScene.songs.playable}
 		headless
@@ -747,6 +785,27 @@
 						}}
 					/>
 				{/if}
+			</div>
+		{:else if pickedArtist}
+			<!-- just the player, so only its own room (not the explore
+			     panel's, which a beeswarm fills) -->
+			<div class="panel artist" data-wheel-to-map in:fade={{ duration: 300 }}>
+				<div class="player-slot">
+					{#key pickedArtist.name}
+						<Player
+							songKeys={pickedArtist.songKeys}
+							title={pickedArtist.name}
+							chordsCluster={explore.chordsSongKey
+								? clusterBySongKey.get(explore.chordsSongKey)?.name
+								: undefined}
+							bind:playingSongKey={explore.playingSongKey}
+							bind:height={playerHeight}
+							chordsOpen={explore.chordsSongKey !== undefined &&
+								explore.chordsSongKey === explore.playingSongKey}
+							onToggleChords={explore.toggleChords}
+						/>
+					{/key}
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -934,6 +993,11 @@
 	.panel.explore {
 		min-height: 30svh;
 		padding-bottom: 1rem;
+	}
+
+	/* the artist player, clear of the screen's bottom edge */
+	.panel.artist {
+		padding-bottom: 2.5rem;
 	}
 
 	.song-pins {

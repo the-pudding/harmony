@@ -132,6 +132,12 @@ export type EmbeddingScatterProps = {
 	showClusterOutlines?: boolean;
 	// Name each outlined cluster above its outline. Defaults to true.
 	showClusterNames?: boolean;
+	// Songs joined by lines like a constellation (e.g. an artist's).
+	constellationSongKeys?: Set<string> | null;
+	// Off hexes, no outlines show until the pointer is in the region of a
+	// cluster holding any of these songs (anywhere its songs would be, not
+	// only on a dot): then that cluster's outline and name do.
+	hoverOutlineSongKeys?: Set<string> | null;
 	// Optional song set used to judge, per cluster, whether it "heavily
 	// involves" a highlighted family (used by /story alongside
 	// highlightFamily + showClusterOutlines) — a cluster whose members

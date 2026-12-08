@@ -58,6 +58,28 @@ export const clusterSpotlightAlpha = (
 	return lerp(1, NOT_PLAYING_ALPHA, spotlight.fade * (1 - spotlitEmphasis));
 };
 
+// Each cluster's ellipse, fit to its shown songs' current screen
+// positions, for hit-testing without drawing (see drawClusterOutlines).
+export const clusterEllipseHits = (
+	scene: Scene,
+	clusters: readonly DensityCluster[],
+	memberIndexes: readonly (readonly number[])[]
+): ClusterHit[] =>
+	clusters.flatMap((cluster, clusterIndex) => {
+		const screenPositions: Point2D[] = [];
+		for (const index of memberIndexes[clusterIndex]) {
+			if (scene.alpha[index] > 0) {
+				screenPositions.push(screenOfIndex(scene, index));
+			}
+		}
+		if (screenPositions.length === 0) return [];
+		const ellipse = fitClusterEllipse2D(
+			screenPositions,
+			CLUSTER_RADIUS_PADDING
+		);
+		return ellipse ? [{ cluster, geometry: ellipse }] : [];
+	});
+
 // Dashed ellipses around each cluster, fit to its songs' current screen
 // positions so they animate along with their dots, with each name above.
 // Returns each drawn cluster's ellipse for hit-testing.

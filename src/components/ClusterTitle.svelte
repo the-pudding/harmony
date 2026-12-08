@@ -10,6 +10,9 @@
 	// title on the map (inside its own button) shows the speaker alone.
 	let {
 		cluster,
+		// shown instead of the cluster's name (e.g. an artist's), over the
+		// cluster's chords
+		title = undefined,
 		// [{ seconds, roman }] for the playing song, lighting up its chord
 		chords = undefined,
 		currentTime = 0,
@@ -40,7 +43,7 @@
 			{/if}
 		</div>
 		<div class="name">
-			{cluster}
+			{title ?? cluster}
 			{#if showPlay}
 				<button class="play" aria-label="Play examples" onclick={onPlay}>
 					<span class="speaker" aria-hidden="true">🔊</span>
@@ -61,7 +64,11 @@
 			{/if}
 		</div>
 	</div>
-	<SyncedChords {cluster} {chords} {currentTime} />
+	<!-- under a title, the chords come and go with the song, so their row
+	     keeps its room and nothing below shifts -->
+	<div class="chords-row" class:reserve={title !== undefined}>
+		<SyncedChords {cluster} {chords} {currentTime} />
+	</div>
 </div>
 
 <style>
@@ -74,6 +81,12 @@
 	/* Scaled down whole (by SMALL_TITLE_ZOOM) via the zoom style. It inherits
 	   pointer-events from its wrapper (ClusterTitles), so the chords take
 	   clicks along with the name when the wrapper is a button. */
+
+	/* SyncedChords' row: 40px swatches, 56px tall */
+	.chords-row.reserve {
+		font-size: var(--40px);
+		min-height: 1.4em;
+	}
 
 	/* Equal sides keep the name centered whether a control sits on one
 	   side, both or neither. */

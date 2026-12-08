@@ -129,12 +129,14 @@ export const createCamera = (input: CameraInput) => {
 	};
 
 	// The resting view can zoom out past MIN_ZOOM (a "whole" map that has to
-	// fit under tall text), so gestures may go as far out as it does.
+	// fit under tall text), and so can a fit group (zoomSongKeys), so
+	// gestures may go as far out as they do.
+	let groupFitScale = $state<number | null>(null);
 	$effect(() => {
 		void input.canvas;
 		void input.movable;
 		zoomBehavior?.scaleExtent([
-			Math.min(MIN_ZOOM, input.homeTransform.k),
+			Math.min(MIN_ZOOM, input.homeTransform.k, groupFitScale ?? Infinity),
 			MAX_ZOOM
 		]);
 	});
@@ -255,14 +257,31 @@ export const createCamera = (input: CameraInput) => {
 	});
 
 	// Fits zoomSongKeys, again whenever the frame or size changes, unless a
-	// picked cluster or song takes the view.
+	// picked cluster or song takes the view. Let go of (with nothing else
+	// taking the view), it goes back to the home view, since the fit may
+	// have gone out past where gestures reach.
+	let groupFitted = false;
 	$effect(() => {
 		const songKeys = input.zoomSongKeys;
 		const canvas = input.canvas;
 		void input.focusFrame;
-		if (input.zoomSongKey || input.selectedClusterName) return;
-		if (!songKeys || songKeys.size === 0 || !canvas || !zoomBehavior) return;
+		if (input.zoomSongKey || input.selectedClusterName) {
+			groupFitted = false;
+			return;
+		}
+		if (!canvas || !zoomBehavior) return;
 		if (input.width === 0 || input.height === 0) return;
+		if (!songKeys || songKeys.size === 0) {
+			if (!groupFitted) return;
+			groupFitted = false;
+			groupFitScale = null;
+			untrack(() => {
+				const home = constrain(input.homeTransform);
+				animateTo(canvas, home, homeMoveMs(input.transform.k, home.k));
+			});
+			return;
+		}
+		groupFitted = true;
 		untrack(() => {
 			const target = view.clusterFocusTransform(
 				input.viewSize,
@@ -270,9 +289,15 @@ export const createCamera = (input: CameraInput) => {
 					const base = input.basePixelOf(songKey);
 					return base ? [base] : [];
 				}),
-				{ hexMode: input.hexMode, focusFrame: input.focusFrame }
+				{
+					hexMode: input.hexMode,
+					focusFrame: input.focusFrame,
+					fitInFrame: true
+				}
 			);
-			if (target) animateTo(canvas, constrain(target), FOCUS_TRANSITION_MS);
+			if (!target) return;
+			groupFitScale = target.k;
+			animateTo(canvas, constrain(target), FOCUS_TRANSITION_MS);
 		});
 	});
 

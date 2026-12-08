@@ -16,8 +16,10 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 		// A song picked in search, which the map spotlights, until a pick
 		// on the map, playing another song or opening other chords.
 		searchedSongKey: undefined as string | undefined,
-		// An artist picked in search, whose songs the map emphasizes, until
-		// another pick in search or a click on empty map.
+		// An artist picked in search, whose songs the map emphasizes and
+		// frames, until another pick in search or a click on empty map. Their
+		// songs play in an artist player meanwhile, and picking one doesn't
+		// open its cluster.
 		artist: undefined as
 			| { name: string; songKeys: readonly string[] }
 			| undefined
@@ -49,6 +51,10 @@ export const createExplore = (options: { readonly exploreSlide: boolean }) => {
 			// Empty map lets go of a picked artist, even where it otherwise
 			// keeps what's open (the explore slide).
 			if (clusterName === null && songKey === null) state.artist = undefined;
+			// With an artist picked, the view stays on their songs: their dots
+			// play (playSong) or open their chords (toggleChords) without
+			// opening a cluster.
+			else if (state.artist !== undefined) return;
 			const result = resolveClusterPick({
 				clusterName,
 				songKey,
