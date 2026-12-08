@@ -16,6 +16,24 @@
 	} from "$runes/audio.svelte";
 	import { clipOffsetSeconds } from "$data/syncedSongClips.js";
 	import { songDots } from "$runes/songDots.svelte";
+	import dontStopBelievinSvg from "$svg/ug/dont-stop-believin.svg";
+	import letItBeSvg from "$svg/ug/let-it-be.svg";
+	import wagonWheelSvg from "$svg/ug/wagon-wheel.svg";
+
+	// Sized to the card. The sheets' own highlight rects (id "highlight",
+	// "highlight-1"…) are dropped: CHORD_BOXES mark the chords instead.
+	const prepareSheet = (svg) =>
+		svg
+			.replace(
+				/<svg([^>]*?) width="[\d.]+" height="[\d.]+"/,
+				'<svg$1 width="100%" height="100%"'
+			)
+			.replace(/<rect id="highlight(?:-\d+)?"[^>]*\/>\s*/g, "");
+	const SHEETS = {
+		"dont-stop-believin": prepareSheet(dontStopBelievinSvg),
+		"let-it-be": prepareSheet(letItBeSvg),
+		"wagon-wheel": prepareSheet(wagonWheelSvg)
+	};
 
 	let {
 		songs = 3,
@@ -26,33 +44,33 @@
 
 	const SONG_KEY = "journey__dont-stop-believin";
 	const song = committedSyncedSongs[SONG_KEY];
-	const IMAGE_W = 573;
-	const IMAGE_H = 791;
+	const IMAGE_W = 537;
+	const IMAGE_H = 638;
 	// the first two lines of [Verse 1], one box per chord in song.chords
 	const chordBoxes = [
-		{ x: 15, y: 367, w: 14, h: 16 },
-		{ x: 92, y: 367, w: 14, h: 16 },
-		{ x: 215, y: 367, w: 30, h: 16 },
-		{ x: 338, y: 367, w: 14, h: 16 },
-		{ x: 15, y: 403, w: 14, h: 16 },
-		{ x: 138, y: 403, w: 14, h: 16 },
-		{ x: 300, y: 403, w: 30, h: 16 },
-		{ x: 338, y: 403, w: 14, h: 16 }
+		{ x: 26, y: 217, w: 13, h: 16 },
+		{ x: 95, y: 217, w: 13, h: 16 },
+		{ x: 211, y: 217, w: 35, h: 16 },
+		{ x: 321, y: 217, w: 15, h: 16 },
+		{ x: 26, y: 254, w: 13, h: 16 },
+		{ x: 136, y: 254, w: 14, h: 16 },
+		{ x: 287, y: 254, w: 35, h: 16 },
+		{ x: 324, y: 254, w: 15, h: 16 }
 	];
 
 	// each phrase fills left to right while it's sung (start/end in clip time)
-	const LYRIC_Y = [384, 420];
-	const LYRIC_H = 18;
+	const LYRIC_Y = [235, 272];
+	const LYRIC_H = 16;
 	const lyrics = [
-		{ line: 0, x: 39, w: 179, start: 1.2, end: 3.6 }, // Just a small town girl,
-		{ line: 0, x: 247, w: 189, start: 5.0, end: 7.7 }, // livin' in a lonely world
-		{ line: 1, x: 39, w: 212, start: 9.3, end: 10.8 }, // She took the midnight train
-		{ line: 1, x: 255, w: 112, start: 10.8, end: 14.3 } // going anywhere
+		{ line: 0, x: 46, w: 161, start: 1.2, end: 3.6 }, // Just a small town girl,
+		{ line: 0, x: 232, w: 169, start: 5.0, end: 7.7 }, // livin' in a lonely world
+		{ line: 1, x: 46, w: 190, start: 9.3, end: 10.8 }, // She took the midnight train
+		{ line: 1, x: 239, w: 100, start: 10.8, end: 14.3 } // going anywhere
 	];
 
 	// While playing, everything outside the lines we hear is dimmed and
 	// blurred. A mask cuts a soft-edged hole for both chord rows + lyrics.
-	const FOCUS = { x: 6, y: 336, w: 438, h: 127 };
+	const FOCUS = { x: 16, y: 209, w: 394, h: 86 };
 	const FOCUS_FEATHER = 6;
 	const focusMask = `url("data:image/svg+xml,${encodeURIComponent(
 		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${IMAGE_W} ${IMAGE_H}" preserveAspectRatio="none">` +
@@ -150,6 +168,8 @@
 	// RomanNumerals); clicking the playing one stops it.
 	let playingSongKey = $state(null);
 	let songProgress = $state(0);
+	// where the playing card's song is, in seconds into the full song
+	let songSeconds = $state(0);
 	const songAudio = new Map();
 	const audioFor = (songKey) => {
 		let el = songAudio.get(songKey);
@@ -165,13 +185,19 @@
 		}
 		return el;
 	};
+	// Cards whose song has played: their chord boxes stay as they ended,
+	// lit, rather than leaving or sweeping in again.
+	let playedSongKeys = $state([]);
 	function stopCardSong() {
+		if (playingSongKey && !playedSongKeys.includes(playingSongKey))
+			playedSongKeys = [...playedSongKeys, playingSongKey];
 		songAudio.forEach((el) => {
 			el.pause();
 			el.currentTime = 0;
 		});
 		playingSongKey = null;
 		songProgress = 0;
+		songSeconds = 0;
 	}
 	const toggleCardSong = (songKey) => {
 		const wasPlaying = playingSongKey === songKey;
@@ -208,6 +234,7 @@
 				return;
 			}
 			songProgress = (seconds - startSeconds) / (endSeconds - startSeconds);
+			songSeconds = seconds;
 			frame = requestAnimationFrame(tick);
 		};
 		tick();
@@ -277,19 +304,47 @@
 
 	let single = $derived(+songs === 1);
 
-	// One pass of each card's four-chord progression, in its intro (as
-	// [x, y, w, h] in image pixels): C G Am Fmaj7, E B C#m A, G D Em C.
-	// Each card's highlighter sweeps a beat after the one before.
+	// Sweeps each sheet's chord boxes in (see CHORD_BOXES), each card a beat
+	// after the one before, each box a little after the one before.
 	let showProgressionHighlight = $derived(
 		!single && (highlightChords === true || highlightChords === "true")
 	);
-	const PROGRESSION_BLOCKS = {
-		"let-it-be": [16, 252, 155, 16],
-		"dont-stop-believin": [15, 295, 122, 16],
-		"wagon-wheel": [16, 261, 91, 17]
-	};
-	const HIGHLIGHT_PAD = 3;
 	const HIGHLIGHT_CARD_MS = 250;
+
+	// A box around each of the four chords in each sheet's progression, in
+	// the song's synced order (I V vi IV), as [x, y, w, h] in image pixels
+	// (Let It Be's are around C G Am Fmaj7, not Am/G or F6). With
+	// highlightChords they're all shown; while a card's song plays its are
+	// faint, each lighting up in full when the music gets to its chord, and
+	// staying lit.
+	const CHORD_BOXES = {
+		"dont-stop-believin": [
+			[25, 214, 15, 21],
+			[93, 214, 16, 21],
+			[210, 214, 37, 21],
+			[320, 214, 17, 21]
+		],
+		"let-it-be": [
+			[72, 215, 17, 21],
+			[176, 215, 16, 21],
+			[300, 215, 27, 21],
+			[396, 215, 56, 21]
+		],
+		"wagon-wheel": [
+			[51, 495, 17, 21],
+			[204, 495, 16, 21],
+			[25, 532, 26, 21],
+			[155, 532, 16, 21]
+		]
+	};
+	// How many of the playing card's chords its song has reached.
+	let playingChordsReached = $derived.by(() => {
+		if (!playingSongKey) return 0;
+		return committedSyncedSongs[playingSongKey].chords.filter(
+			(chord) => chord.seconds <= songSeconds
+		).length;
+	});
+	const HIGHLIGHT_BOX_MS = 120;
 
 	let layout = $derived.by(() => {
 		const availW = Math.max(width - PAD_X * 2, 0);
@@ -481,28 +536,35 @@
 					style:height="{pos.h}px"
 					style:transform={transformFor(pos, i)}
 					style:opacity={i < enteredCount ? pos.opacity : 0}
-					style:z-index={d.z}
+					style:z-index={playingSongKey === d.songKey ? 10 : d.z}
 				>
-					<img src="{base}/assets/img/ug-{d.id}.png" alt="" />
+					<div class="sheet">
+						{@html SHEETS[d.id]}
+					</div>
 
-					{#if showProgressionHighlight}
-						{@const [x, y, w, h] = PROGRESSION_BLOCKS[d.id]}
+					{#if !single && (showProgressionHighlight || playingSongKey === d.songKey || playedSongKeys.includes(d.songKey))}
 						<svg
 							class="highlights"
 							viewBox="0 0 {IMAGE_W} {IMAGE_H}"
 							preserveAspectRatio="none"
 							aria-hidden="true"
-							out:fade={{ duration: 300 }}
+							transition:fade={{ duration: 200 }}
 						>
-							<rect
-								class="progression"
-								x={x - HIGHLIGHT_PAD}
-								y={y - HIGHLIGHT_PAD}
-								width={w + HIGHLIGHT_PAD * 2}
-								height={h + HIGHLIGHT_PAD * 2}
-								rx="3"
-								style:animation-delay="{i * HIGHLIGHT_CARD_MS}ms"
-							/>
+							{#each CHORD_BOXES[d.id] as [x, y, w, h], j}
+								<rect
+									class="chord-box"
+									class:playing={playingSongKey === d.songKey}
+									class:played={playedSongKeys.includes(d.songKey)}
+									class:reached={j < playingChordsReached}
+									style:animation-delay="{i * HIGHLIGHT_CARD_MS +
+										j * HIGHLIGHT_BOX_MS}ms"
+									{x}
+									{y}
+									width={w}
+									height={h}
+									rx="2"
+								/>
+							{/each}
 						</svg>
 					{/if}
 
@@ -583,9 +645,17 @@
 		position: absolute;
 		top: 0;
 		left: 0;
-		box-sizing: border-box;
+		/* the border goes around the sheet, not over it, so the sheet keeps
+		   the card's shape and fills it edge to edge */
+		box-sizing: content-box;
 		transform-origin: center;
 		border: 3px solid var(--color-gray-200);
+		/* paper lifted off the page: a tight contact shadow plus a soft,
+		   lower one */
+		box-shadow:
+			0 1px 2px rgba(0, 0, 0, 0.3),
+			0 4px 8px rgba(0, 0, 0, 0.25),
+			0 12px 28px rgba(0, 0, 0, 0.35);
 		will-change: transform;
 		transition:
 			transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -617,11 +687,11 @@
 		pointer-events: auto;
 	}
 
-	img {
+	.sheet,
+	.sheet :global(svg) {
 		display: block;
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
 	}
 
 	.focus-veil {
@@ -666,19 +736,33 @@
 		fill: var(--color-melody);
 	}
 
-	/* a highlighter pass over the progression, left to right */
-	.highlights .progression {
+	/* swept in, left to right, one after another */
+	.highlights .chord-box {
 		fill: var(--color-chords);
 		transform-box: fill-box;
 		transform-origin: left center;
-		transform: scaleX(0);
-		animation: sweep 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+		transition: opacity 200ms ease;
+		animation: sweep 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	@keyframes sweep {
-		to {
-			transform: scaleX(1);
+		from {
+			transform: scaleX(0);
 		}
+	}
+
+	/* the playing card's: faint until the music gets to each */
+	.highlights .chord-box.played {
+		animation: none;
+	}
+
+	.highlights .chord-box.playing {
+		opacity: 0.35;
+		animation: none;
+	}
+
+	.highlights .chord-box.playing.reached {
+		opacity: 1;
 	}
 
 	.controls {
@@ -818,9 +902,8 @@
 			transition: none;
 		}
 
-		.highlights .progression {
+		.highlights .chord-box {
 			animation: none;
-			transform: none;
 		}
 	}
 </style>

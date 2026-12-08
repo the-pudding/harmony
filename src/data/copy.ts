@@ -110,6 +110,8 @@ export type CopyStage = {
 	hed?: string;
 	byline?: string;
 	videoId?: string;
+	// Video: HTML faded in under the video once it has played to the end.
+	afterEnd?: string;
 	[prop: string]: string | string[] | undefined;
 };
 
@@ -252,11 +254,6 @@ const copy: Copy = {
 							type: "text",
 							value:
 								"People cite this video as proof that all pop music is formulaic and sounds the same. The sheer volume of songs built on this foundation makes a compelling case."
-						},
-						{
-							type: "text",
-							value:
-								"<span class=small>If you haven't seen it, check out the full medley <a href=https://youtu.be/5pidokakU4I?si=T-SO4b4jSc0JWtl_ target=_blank>here.</a></span>"
 						}
 					],
 					map: {
@@ -270,7 +267,9 @@ const copy: Copy = {
 					stage: {
 						component: "Video",
 						videoId: "examples",
-						autoplay: "true"
+						autoplay: "true",
+						afterEnd:
+							"<span class=small>Watch the rest of the medley <a href=https://youtu.be/5pidokakU4I?si=T-SO4b4jSc0JWtl_ target=_blank>here.</a></span>"
 					}
 				},
 				{

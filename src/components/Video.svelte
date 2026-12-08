@@ -1,6 +1,7 @@
 <script>
 	import PlayButton from "$components/PlayButton.svelte";
 	import { getContext } from "svelte";
+	import { fade } from "svelte/transition";
 	import { attachAudio, onStopAll } from "$runes/audio.svelte";
 	import SyncedChords from "$components/SyncedChords.svelte";
 	import { committedSyncedVideos, syncedVideos } from "$data/syncedSongs";
@@ -10,7 +11,16 @@
 	// onStage: centered under the story text, leaving a band of map below it;
 	// its bottom edge is published for the map's frame. autoplay (true, or
 	// "true" from the copy) starts it playing as soon as it's shown.
-	let { videoId, caption, onStage = false, autoplay = false } = $props();
+	// afterEnd: HTML faded in under the video once it has played through.
+	let {
+		videoId,
+		caption,
+		onStage = false,
+		autoplay = false,
+		afterEnd = null
+	} = $props();
+
+	let ended = $state(false);
 
 	const autoplays = $derived(autoplay === true || autoplay === "true");
 
@@ -29,9 +39,15 @@
 		syncedVideos.find((d) => d.videoId === videoId)?.cluster
 	);
 
-	// timeupdate only fires ~4x/sec, too coarse for chord changes
+	let duration = $state(0);
+	const progress = $derived(
+		duration > 0 ? Math.min(1, currentTime / duration) : 0
+	);
+
+	// timeupdate only fires ~4x/sec, too coarse for chord changes and a
+	// smooth progress bar
 	$effect(() => {
-		if (!(sync || cues) || !videoEl || paused) return;
+		if (!videoEl || paused) return;
 		let frame;
 		const tick = () => {
 			currentTime = videoEl.currentTime;
@@ -110,7 +126,12 @@
 			src="assets/video/{videoId}.mp4"
 			playsinline
 			bind:paused
+			bind:duration
 			onpause={() => (storyMedia.stoppedVideoId = videoId)}
+			onended={() => {
+				ended = true;
+				currentTime = videoEl.currentTime;
+			}}
 			onseeked={() => (currentTime = videoEl.currentTime)}
 			onclick={() => (paused = !paused)}
 		>
@@ -124,6 +145,10 @@
 			/>
 		</video>
 
+		<div class="progress" aria-hidden="true">
+			<div class="progress-fill" style:transform="scaleX({progress})"></div>
+		</div>
+
 		<!-- hidden while playing, back (dimmed) on hover so you can pause -->
 		<div class="play" class:hidden={!paused}>
 			<PlayButton {paused} label="video" onclick={() => (paused = !paused)} />
@@ -135,6 +160,10 @@
 			</div>
 		{/if}
 	</div>
+
+	{#if afterEnd && ended}
+		<p class="after-end" in:fade={{ duration: 400 }}>{@html afterEnd}</p>
+	{/if}
 </figure>
 
 <style>
@@ -228,6 +257,27 @@
 		max-width: min(480px, 90vw);
 		max-height: 30svh;
 		margin: 0 auto;
+	}
+
+	.progress {
+		height: 10px;
+		background: rgba(255, 255, 255, 0.2);
+		overflow: hidden;
+	}
+
+	.progress-fill {
+		height: 100%;
+		background: #fff;
+		transform-origin: left;
+	}
+
+	/* like the story text's span.small */
+	.after-end {
+		margin: 0.5rem auto 0;
+		text-align: center;
+		font-size: var(--12px);
+		line-height: 2;
+		opacity: 0.75;
 	}
 
 	.shania-player {
