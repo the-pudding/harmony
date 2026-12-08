@@ -1,7 +1,11 @@
 import { UMAP } from "umap-js";
 import { cosineSimilarity } from "../vectors/nearestNeighbors.js";
 import { preReduce } from "./preReduce.js";
-import { EMPTY_REDUCTION_RESULT, type ReductionResult, type UmapOptions } from "./types.js";
+import {
+	EMPTY_REDUCTION_RESULT,
+	type ReductionResult,
+	type UmapOptions
+} from "./types.js";
 
 export const UMAP_RANDOM_SEED = 42;
 export const UMAP_NEIGHBOR_COUNT = 15;
@@ -27,6 +31,39 @@ const seededRandom = (seed: number): (() => number) => {
 
 const cosineDistance = (first: number[], second: number[]): number =>
 	1 - cosineSimilarity(first, second);
+
+type UmapInternals = { knnIndices: number[][] };
+
+// Puts pinned rows at their positions and free rows at the mean of their
+// pinned neighbors, in place (UMAP's optimizer holds the same arrays).
+// Returns a function that puts the pinned rows back, for after each epoch.
+const pinRows = (
+	umap: UMAP,
+	pinnedCoords: ReadonlyArray<readonly number[] | null>
+): (() => void) => {
+	const embedding = umap.getEmbedding();
+	const neighbors = (umap as unknown as UmapInternals).knnIndices;
+	const place = (row: number[], starts: (readonly number[])[]) => {
+		for (let d = 0; d < row.length; d++) {
+			row[d] = starts.reduce((sum, s) => sum + (s[d] ?? 0), 0) / starts.length;
+		}
+	};
+	embedding.forEach((row, index) => {
+		if (pinnedCoords[index] !== null) return;
+		const starts = neighbors[index].flatMap((neighbor) => {
+			const pinned = pinnedCoords[neighbor];
+			return pinned === null || neighbor === index ? [] : [pinned];
+		});
+		if (starts.length > 0) place(row, starts);
+	});
+	const repin = () =>
+		embedding.forEach((row, index) => {
+			const pinned = pinnedCoords[index];
+			if (pinned !== null) place(row, [pinned]);
+		});
+	repin();
+	return repin;
+};
 
 export const runUmap = (
 	matrix: number[][],
@@ -66,12 +103,24 @@ export const runUmap = (
 		});
 	}
 
+	const epochCount = umap.initializeFit(inputMatrix);
+	const repin =
+		options.pinnedCoords?.length === inputMatrix.length
+			? pinRows(umap, options.pinnedCoords)
+			: null;
+	for (let epoch = 0; epoch < epochCount; epoch++) {
+		umap.step();
+		repin?.();
+	}
+
 	return {
-		coords: umap.fit(inputMatrix).map(([x, y, z]) =>
-			componentCount >= UMAP_COMPONENT_COUNT_3D
-				? { x, y: y ?? 0, z: z ?? 0 }
-				: { x, y: y ?? 0 }
-		),
+		coords: umap
+			.getEmbedding()
+			.map(([x, y, z]) =>
+				componentCount >= UMAP_COMPONENT_COUNT_3D
+					? { x, y: y ?? 0, z: z ?? 0 }
+					: { x, y: y ?? 0 }
+			),
 		componentLoadings: null,
 		explainedVariance: null
 	};

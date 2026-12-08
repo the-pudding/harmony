@@ -8,8 +8,11 @@
 //    top progression, the songs mix the two and no one progression leads.
 // 2. Nearby clusters with the same name merge. DBSCAN often splits one
 //    region into touching pieces; they're one thing on the map.
-// 3. Far-apart clusters with the same name keep it, but only the largest is
-//    labeled; the others are still colored.
+// 3. Far-apart clusters with the same name: only the largest is drawn. A
+//    smaller repeat is usually a mix of that progression and another one.
+// 4. Optionally (see Concentration), a cluster needs enough songs that are
+//    mostly its progression, so a patch of songs that each have a bit of
+//    it (and a bit of something else) isn't drawn as one of its hubs.
 
 import { hashSongKeys, type DensityCluster } from "./densityClusters.js";
 
@@ -19,8 +22,8 @@ export type NamedProgressionCluster = {
 	name: string;
 	// Just that progression (a list so shading and search can sum shares).
 	progressionNames: string[];
-	// False for a far-away repeat of a larger cluster's name: it's still
-	// colored, just not labeled.
+	// Always true now that repeats of a name are dropped (rule 3); kept
+	// because the snapshot and the map's regions still carry it.
 	showLabel: boolean;
 };
 
@@ -38,6 +41,38 @@ export const NEAR_TIE_RATIO = 1.5;
 export const SAME_NAME_MERGE_GAP = 0.06;
 
 type Position = { x: number; y: number };
+
+// Rule 4: at least minSongShare of a cluster's songs must have at least
+// minCoveragePercent of its progression.
+export type Concentration = {
+	coverageBySongKey: ReadonlyMap<string, ReadonlyMap<string, number>>;
+	minCoveragePercent: number;
+	minSongShare: number;
+};
+
+const concentratedShare = (
+	songKeys: readonly string[],
+	progressionName: string,
+	{ coverageBySongKey, minCoveragePercent }: Concentration
+): number =>
+	songKeys.filter(
+		(songKey) =>
+			(coverageBySongKey.get(songKey)?.get(progressionName) ?? 0) >=
+			minCoveragePercent
+	).length / songKeys.length;
+
+const keepConcentrated = (
+	drafts: readonly Draft[],
+	concentration: Concentration
+): Draft[] =>
+	drafts.filter(
+		(draft) =>
+			concentratedShare(
+				draft.cluster.songKeys,
+				nameOf(draft.progressionNames),
+				concentration
+			) >= concentration.minSongShare
+	);
 
 type Draft = {
 	cluster: DensityCluster;
@@ -148,8 +183,8 @@ const mergeNearbySameName = (
 	});
 };
 
-// Only the largest cluster with each name is labeled.
-const labelLargestOfEachName = (drafts: readonly Draft[]): Draft[] => {
+// Only the largest cluster with each name is kept.
+const keepLargestOfEachName = (drafts: readonly Draft[]): Draft[] => {
 	const largestByName = new Map<string, Draft>();
 	for (const draft of [...drafts].sort(
 		(a, b) => b.cluster.songKeys.length - a.cluster.songKeys.length
@@ -157,10 +192,8 @@ const labelLargestOfEachName = (drafts: readonly Draft[]): Draft[] => {
 		const name = nameOf(draft.progressionNames);
 		if (!largestByName.has(name)) largestByName.set(name, draft);
 	}
-	return drafts.map((draft) =>
-		largestByName.get(nameOf(draft.progressionNames)) === draft
-			? draft
-			: { ...draft, showLabel: false }
+	return drafts.filter(
+		(draft) => largestByName.get(nameOf(draft.progressionNames)) === draft
 	);
 };
 
@@ -174,7 +207,9 @@ export const nameProgressionClusters = (
 	// When given (each song's share, 0–1, of each progression), a cluster's
 	// progressions are ranked by their average share across its songs
 	// instead of by how many songs have each as their main one.
-	songShares?: ReadonlyMap<string, ReadonlyMap<string, number>>
+	songShares?: ReadonlyMap<string, ReadonlyMap<string, number>>,
+	// Rule 4, off when absent.
+	concentration?: Concentration
 ): NamedProgressionCluster[] => {
 	const drafts = clusters.flatMap((cluster): Draft[] => {
 		const [top, runnerUp] = songShares
@@ -192,7 +227,10 @@ export const nameProgressionClusters = (
 		return [{ cluster, progressionNames: [top[0]], showLabel: true }];
 	});
 
-	return labelLargestOfEachName(mergeNearbySameName(drafts, positionBySongKey))
+	const merged = mergeNearbySameName(drafts, positionBySongKey);
+	return keepLargestOfEachName(
+		concentration ? keepConcentrated(merged, concentration) : merged
+	)
 		.map(({ cluster, progressionNames, showLabel }) => ({
 			cluster,
 			name: nameOf(progressionNames),

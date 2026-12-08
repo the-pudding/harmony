@@ -80,12 +80,20 @@ export type HexMapClusterOptions = {
 	// within this many clustering radii of one of its songs (repeating, so
 	// a trail of such songs can join). 0 turns this off.
 	attachRadiusEps: number;
+	// A cluster is drawn only when at least minSongShare of its songs have
+	// at least minCoveragePercent of its progression (see Concentration in
+	// progressionClusterNames.ts); null turns this off.
+	concentration: {
+		minCoveragePercent: number;
+		minSongShare: number;
+	} | null;
 };
 
 export const HEX_MAP_CLUSTER_OPTIONS: HexMapClusterOptions = {
 	purity: "vote",
 	minProgressionShareFor,
-	attachRadiusEps: 2
+	attachRadiusEps: 2,
+	concentration: null
 };
 
 // Gray songs join the nearest same-name cluster within `radius`, over and
@@ -182,7 +190,22 @@ export const computeHexMapClusters = (
 		mainProgressionBySongKey,
 		positionBySongKey,
 		options.minProgressionShareFor,
-		songShares
+		songShares,
+		options.concentration === null
+			? undefined
+			: {
+					...options.concentration,
+					coverageBySongKey: new Map(
+						snapshot.songKeys.map((songKey, index) => [
+							songKey,
+							new Map(
+								decodeSnapshotCoverage(snapshot, index).map(
+									({ name, coveragePercent }) => [name, coveragePercent]
+								)
+							)
+						])
+					)
+				}
 	).map((entry) => ({ ...entry, songKeys: [...entry.cluster.songKeys] }));
 	if (options.attachRadiusEps > 0) {
 		attachGraySongs(

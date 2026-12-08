@@ -52,6 +52,10 @@ The map on the story pages (`/`, via `HexMap.svelte`) doesn't compute anything f
 
 **Never edit `hexmap.json` by hand**, not even to rename a cluster. Cluster names come from `core-progressions.ts`, so change them there and rebuild. A hand-patched file looks fine until someone rebuilds; then it no longer matches the code, and the rebuilt map can come out completely different. This matters most when a "rename" actually adds a progression: that changes which songs match, and UMAP is sensitive enough that a handful of changed songs moves every point and reshapes the clusters. Commit the rebuilt `hexmap.json` in the same commit as the change that caused it.
 
+**Rebuilds keep the current layout.** UMAP on its own is so sensitive that a handful of changed songs moves every point and reshapes the clusters. So the build reads the current `hexmap.json` and pins every song whose coverage hasn't changed to its position there. Only changed and new songs are laid out, starting next to their nearest neighbors. Run `npm run hexmap -- --fresh` to lay out every song from scratch: the slides' framing will need checking afterwards.
+
+**Review edits are off.** Chord edits and match layouts saved by `/demo/review` (`src/data/reviews/`) don't feed songs, the map or the charts while `APPLY_SONG_REVIEWS` in [`songReviews.ts`](src/data/songReviews.ts) is `false`. The review tool still shows them. Turning it on changes the map's inputs, so rebuild afterwards.
+
 `npm run songs` runs it for you. Run `npm run hexmap` on its own when the map's inputs change without the songs changing:
 
 - core progressions (`src/data/core-progressions.ts`) or song corrections (`hand-corrected-songs.ts`, review files in `src/data/reviews/`)

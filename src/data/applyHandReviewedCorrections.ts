@@ -16,7 +16,8 @@ import type { HandCorrectedSong } from "./hand-corrected-songs.js";
 // Hand-written corrections (hand-corrected-songs.ts) plus chord edits made in
 // the /demo/review tool (src/data/reviews/*.json). Review edits come last, so
 // a `new Map(...)` below keeps them as the winner over a hand-written entry
-// for the same songKey — the more recent decision wins.
+// for the same songKey — the more recent decision wins. Review edits apply
+// only while APPLY_SONG_REVIEWS (songReviews.ts) is on.
 export const applyHandReviewedCorrections = (songs: SongInput[]): SongInput[] =>
 	applyCorrections(songs, [...handCorrectedSongs, ...reviewChordCorrections()]);
 
@@ -123,7 +124,10 @@ export const correctedSongContentsToSongInputs = (
 	artists: string[],
 	year: number | undefined,
 	contents: CorrectedSongContents,
-	carried: SongMetadataCarriedOver = {}
+	carried: SongMetadataCarriedOver = {},
+	// Give slash chords their bass note. The review tool shows them; the
+	// data pipeline leaves them off, as the published map was built.
+	{ withBass = false }: { withBass?: boolean } = {}
 ): SongInput[] =>
 	contents.sections.map((section, index) => ({
 		...carried,
@@ -139,7 +143,7 @@ export const correctedSongContentsToSongInputs = (
 			section.romanTokens,
 			section.key,
 			section.scale,
-			{ withBass: true }
+			{ withBass }
 		),
 		romanTokens: section.romanTokens
 	}));

@@ -83,7 +83,8 @@ export const songFromContents = (
 			meta.artists,
 			meta.year,
 			contents,
-			{ popularityScore: meta.popularityScore, inTop10: meta.inTop10 }
+			{ popularityScore: meta.popularityScore, inTop10: meta.inTop10 },
+			{ withBass: true }
 		);
 		return groupSongs(inputs)[0] ?? null;
 	} catch {

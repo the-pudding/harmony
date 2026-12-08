@@ -47,6 +47,11 @@ export type UmapOptions = {
 	// -1 means "unknown" and does not pull toward any group.
 	supervisedLabels?: number[];
 	supervisedWeight?: number;
+	// Pinned rows: a fixed position per row, or null for a free row. Pinned
+	// rows stay put; free rows start at the mean of their pinned neighbors
+	// (else UMAP's random start) and are optimized around them. Lets a
+	// rebuild keep an earlier layout, moving only songs whose data changed.
+	pinnedCoords?: ReadonlyArray<readonly number[] | null>;
 };
 
 export const isEmbeddingMethod = (value: string): value is EmbeddingMethod =>

@@ -2,6 +2,11 @@
 // writes static/data/hexmap.json and static/data/song-shards/*.json.
 // Run with `npm run hexmap` after songs.json, the progressions or the
 // matching algorithm change.
+//
+// Songs whose coverage is unchanged keep their position from the current
+// hexmap.json; only changed and new songs are laid out (around them), so a
+// rebuild doesn't reshuffle the map. `npm run hexmap -- --fresh` lays out
+// every song from scratch instead.
 import fs from "fs";
 import path from "path";
 import type { SongInput } from "../src/chord-processing/types.js";
@@ -15,7 +20,10 @@ import {
 	songShardFor,
 	type HexMapSnapshot
 } from "../src/data/hexMapSnapshot.js";
-import { computeHexMapClusters } from "../src/data/hexMapClusters.js";
+import {
+	computeHexMapClusters,
+	decodeSnapshotCoverage
+} from "../src/data/hexMapClusters.js";
 import { hexMapInputsHash } from "../src/data/hexMapInputsHash.js";
 import { computeSongCoverage } from "../src/routes/demo/define-chord-progression/compute-coverage-of-all-songs/computeSongCoverage.js";
 import { computeHexMapLayout } from "../src/components/hexmap/embedding/hexMapLayout.js";
@@ -67,7 +75,54 @@ const inputs: SongInput[] = applyHandReviewedCorrections(
 // since UMAP's output depends on row order.
 const songs = time("group", () => sortAllSongs(groupSongs(inputs)));
 const coverages = time("coverage", () => songs.map(computeSongCoverage));
-const coordsByKey = time("umap", () => computeHexMapLayout(coverages));
+// The current map's positions for songs whose coverage hasn't changed.
+const coverageSignature = (
+	counts: readonly { name: string; coveragePercent: number }[]
+): string =>
+	JSON.stringify(
+		counts.map(({ name, coveragePercent }) => [
+			name,
+			round(coveragePercent, COVERAGE_DECIMALS)
+		])
+	);
+const pinnedPositions = ():
+	| Map<string, { x: number; y: number }>
+	| undefined => {
+	if (process.argv.includes("--fresh") || !fs.existsSync(SNAPSHOT_PATH)) {
+		return undefined;
+	}
+	const previous: HexMapSnapshot = JSON.parse(
+		fs.readFileSync(SNAPSHOT_PATH, "utf8")
+	);
+	const previousSignature = new Map(
+		previous.songKeys.map((songKey, index) => [
+			songKey,
+			coverageSignature(decodeSnapshotCoverage(previous, index))
+		])
+	);
+	const indexBySongKey = new Map(
+		previous.songKeys.map((songKey, index) => [songKey, index])
+	);
+	const pinned = new Map<string, { x: number; y: number }>();
+	for (const entry of coverages) {
+		const index = indexBySongKey.get(entry.songKey);
+		if (
+			index !== undefined &&
+			previousSignature.get(entry.songKey) ===
+				coverageSignature(entry.progressionCounts)
+		) {
+			pinned.set(entry.songKey, { x: previous.x[index], y: previous.y[index] });
+		}
+	}
+	return pinned;
+};
+const pinned = pinnedPositions();
+console.log(
+	pinned
+		? `kept ${pinned.size} of ${coverages.length} songs in place; laying out ${coverages.length - pinned.size}`
+		: "laying out every song from scratch"
+);
+const coordsByKey = time("umap", () => computeHexMapLayout(coverages, pinned));
 
 const progressionNames: string[] = [];
 const progressionIndex = new Map<string, number>();

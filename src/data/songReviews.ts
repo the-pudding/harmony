@@ -23,8 +23,18 @@ export const songReviewsByKey: ReadonlyMap<string, SongReview> = new Map(
 	Object.values(reviewModules).map((review) => [review.songKey, review])
 );
 
+// Off: reviews are kept (and the review tool still shows them), but their
+// chord edits and match layouts don't feed songs, the map or the charts, so
+// the data matches what the published map was built from. Turning this on
+// changes the map's inputs: rebuild with `npm run hexmap && npm run charts`.
+export const APPLY_SONG_REVIEWS = false;
+
+const appliedReviewsByKey: ReadonlyMap<string, SongReview> = APPLY_SONG_REVIEWS
+	? songReviewsByKey
+	: new Map();
+
 export const reviewChordCorrections = (
-	reviews: Iterable<SongReview> = songReviewsByKey.values()
+	reviews: Iterable<SongReview> = appliedReviewsByKey.values()
 ): HandCorrectedSong[] =>
 	[...reviews].flatMap((review) =>
 		review.chords.after
@@ -46,13 +56,13 @@ export const usableMatchLayout = (
 };
 
 export const matchOverrideFor = (song: GroupedSong): MatchLayout | null =>
-	usableMatchLayout(songReviewsByKey.get(song.songKey), song);
+	usableMatchLayout(appliedReviewsByKey.get(song.songKey), song);
 
 // Changes whenever any saved match layout changes; part of the hexmap inputs
 // hash and the browser coverage cache key. Empty when there are none, so
 // adding this didn't change hashes computed before reviews existed.
 export const matchOverridesFingerprint = (): string => {
-	const layouts = [...songReviewsByKey.values()]
+	const layouts = [...appliedReviewsByKey.values()]
 		.filter((review) => review.matching.after)
 		.sort((a, b) => a.songKey.localeCompare(b.songKey))
 		.map((review) => [

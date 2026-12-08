@@ -24,8 +24,12 @@ export const HEX_MAP_VECTOR_OPTIONS: SongVectorOptions = {
 
 export const HEX_MAP_UMAP_MIN_DIST = 0.05;
 
+// `pinned`: positions to keep, by song key (an earlier layout's, for songs
+// whose data hasn't changed). Those songs stay put and the rest are placed
+// around them; without it, UMAP lays everything out from a random start.
 export const computeHexMapLayout = (
-	coverages: readonly SongCoverageEntry[]
+	coverages: readonly SongCoverageEntry[],
+	pinned?: ReadonlyMap<string, Coords>
 ): Map<string, Coords> => {
 	const vectorSet = buildSongVectors(
 		coverages,
@@ -35,7 +39,15 @@ export const computeHexMapLayout = (
 	const reduction = runUmap(
 		toMatrix(vectorSet.vectors),
 		UMAP_COMPONENT_COUNT_2D,
-		{ minDist: HEX_MAP_UMAP_MIN_DIST }
+		{
+			minDist: HEX_MAP_UMAP_MIN_DIST,
+			pinnedCoords: pinned
+				? vectorSet.vectors.map((vector) => {
+						const coords = pinned.get(vector.songKey);
+						return coords ? [coords.x, coords.y] : null;
+					})
+				: undefined
+		}
 	);
 	return new Map(
 		vectorSet.vectors.map((vector, index) => [

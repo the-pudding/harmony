@@ -107,14 +107,59 @@ describe("nameProgressionClusters", () => {
 		).toHaveLength(2);
 	});
 
-	it("leaves a far-away repeat unlabeled, under the same name", () => {
+	it("drops a far-away repeat of a larger cluster's name", () => {
 		const named = name([
 			{ id: 0, at: [0.1, 0.1], mains: { "doo wop": 40 } },
 			{ id: 1, at: [0.9, 0.9], mains: { "doo wop": 20, axis: 8 } }
 		]);
-		expect(named.map((n) => [n.name, n.showLabel])).toEqual([
-			["doo wop", true],
-			["doo wop", false]
+		expect(named.map((n) => [n.name, n.cluster.songKeys.length])).toEqual([
+			["doo wop", 40]
 		]);
+	});
+});
+
+describe("nameProgressionClusters with a concentration rule", () => {
+	// Two far-apart clusters: the first's songs are mostly la bamba, the
+	// second's only have a little happy walk down each.
+	const specs: Spec[] = [
+		{ id: 0, at: [0.1, 0.1], mains: { "la bamba": 20 } },
+		{ id: 1, at: [0.8, 0.8], mains: { "happy walk down": 10 } }
+	];
+	const coverageFor = ({ clusters }: ReturnType<typeof build>) =>
+		new Map(
+			clusters.flatMap((cluster) =>
+				cluster.songKeys.map((songKey) => [
+					songKey,
+					cluster.id === 0
+						? new Map([["la bamba", 80]])
+						: new Map([["happy walk down", 30]])
+				])
+			)
+		);
+	const nameWith = (minSongShare: number) => {
+		const built = build(specs);
+		return nameProgressionClusters(
+			built.clusters,
+			built.main,
+			built.position,
+			0.25,
+			undefined,
+			{
+				coverageBySongKey: coverageFor(built),
+				minCoveragePercent: 50,
+				minSongShare
+			}
+		);
+	};
+
+	it("drops a cluster without enough songs mostly of its progression", () => {
+		const named = nameWith(0.3);
+		expect(named).toHaveLength(1);
+		expect(named[0].cluster.songKeys).toHaveLength(20);
+		expect(named[0].showLabel).toBe(true);
+	});
+
+	it("keeps every cluster when off", () => {
+		expect(name(specs)).toHaveLength(2);
 	});
 });
