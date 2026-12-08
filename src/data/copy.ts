@@ -115,6 +115,9 @@ export type CopyStage = {
 	[prop: string]: string | string[] | undefined;
 };
 
+// A block of slide text: a paragraph of HTML ("text"), or a component's
+// props, e.g. { type: "NerdNote", value: { summary, content } } for a
+// "🤓 {summary}" aside that opens to show content (HTML, small).
 export type CopyTextBlock =
 	| { type: "text"; value: string }
 	| { type: string; value: Record<string, unknown> };
@@ -671,12 +674,15 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"<strong class=progression>axis of awesome</strong> throws the <span class=chord>vi</span> in there too, which has a very similar sound to the <span class=chord>I</span>."
+								"<strong class=progression>axis of awesome</strong> uses these 3 most common chords, and throws the <span class=chord>vi</span> in there too, which has a very similar sound to the <span class=chord>I</span>."
 						},
 						{
-							type: "text",
-							value:
-								"<span class=small>(They have 2/3 notes in common, and serve a similar harmonic function. When the <span class=chord>V</span> sets us up to go home, we land somewhere that feels <i>almost</i> like home, and that near miss propels us forward as the loop continues.)</span>"
+							type: "NerdNote",
+							value: {
+								summary: "Why are they similar?",
+								content:
+									"They have 2/3 notes in common, and serve a similar harmonic function. When the <span class=chord>V</span> sets us up to go home, we land somewhere that feels <i>almost</i> like home, and that near miss propels us forward as the loop continues."
+							}
 						},
 						{
 							type: "text",
@@ -702,14 +708,21 @@ const copy: Copy = {
 								"For example, <strong class=progression>shivers</strong> uses the same four chords, just shuffled."
 						},
 						{
-							type: "text",
-							value:
-								'Some of these songs are in the Axis of Awesome medley. How? It\'s essentially starting "the four chords" halfway through, on the <span class=chord>vi</span> instead of <span class=chord>I</span>.'
-						},
-						{
-							type: "text",
-							value:
-								'<span class=small>Now that you know this, go back and <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>listen</a> for when "If I Were A Boy" or "Africa" come in. They start slightly staggered from the other songs so that the loop lines up.</span>'
+							type: "NerdNote",
+							value: {
+								summary:
+									"Some of these songs are in the Axis of Awesome medley. How?",
+								content: [
+									{
+										value:
+											"This progression is essentially <span class=chords>I-V-vi-IV</span>, but starting halfway through and looping back around, so <span class=chords>vi-IV-I-V</span>."
+									},
+									{
+										value:
+											'Now that you know this, go back and <a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&t=200 target=_blank>listen</a> for when "If I Were A Boy" or "Africa" come in. They start slightly staggered from the other songs so that the loops line up.'
+									}
+								]
+							}
 						}
 					],
 					map: {

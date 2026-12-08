@@ -7,6 +7,7 @@
 	import Slider from "$components/helpers/Slider.svelte";
 	import Slide from "$components/helpers/Slider.Slide.svelte";
 	import Video from "$components/Video.svelte";
+	import NerdNote from "$components/NerdNote.svelte";
 	import Player from "$components/Player.svelte";
 	import ClusterBeeswarm from "$components/ClusterBeeswarm.svelte";
 	import SongChordsDrawer from "$components/song-chords-drawer/SongChordsDrawer.svelte";
@@ -47,6 +48,7 @@
 	const components = {
 		Landing,
 		Video,
+		NerdNote,
 		List,
 		ChordShares,
 		Signatures,
@@ -338,7 +340,7 @@
 	});
 	// Measured off screen; only plain text and lists, so components in the
 	// text aren't mounted twice.
-	const MEASURED_BLOCK_TYPES = ["text", "ol"];
+	const MEASURED_BLOCK_TYPES = ["text", "ol", "NerdNote"];
 	let runTextHeights = $state([]);
 	let reservedTextHeight = $derived(
 		stageRun.length
