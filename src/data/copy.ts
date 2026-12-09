@@ -1033,7 +1033,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						focusCluster: "doo wop"
+						fit: "edge"
 					}
 				}
 			]
