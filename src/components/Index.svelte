@@ -36,6 +36,7 @@
 	import { videoCues, videoSongKeys, videoStaggers } from "$data/videoCues";
 	import { createExplore } from "$runes/explore.svelte";
 	import { sameClusterName } from "$data/clusterName";
+	import { featuredSongsOf } from "$data/featuredClusters";
 	import { spanStyle } from "$routes/demo/record/timelineStyles";
 	import { audio, stopAllAudio } from "$runes/audio.svelte";
 	import { songDots } from "$runes/songDots.svelte";
@@ -296,6 +297,13 @@
 			sameClusterName(textFocusCluster, cluster)
 				? undefined
 				: cluster;
+		// A new cluster starts its first song, replacing whatever was playing
+		// (or selected) in the last one; letting go stops it.
+		const firstSong =
+			textFocusCluster === undefined
+				? undefined
+				: featuredSongsOf(textFocusCluster)[0]?.songKey;
+		if (firstSong !== explore.playingSongKey) explore.playSong(firstSong ?? null);
 	};
 
 	let textHeight = $state();
