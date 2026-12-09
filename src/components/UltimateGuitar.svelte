@@ -20,13 +20,23 @@
 	import letItBeSvg from "$svg/ug/let-it-be.svg";
 	import wagonWheelSvg from "$svg/ug/wagon-wheel.svg";
 
+	// The sheets (537×638) have 46px of white above the title but 27px at the
+	// sides: crop the top so it matches. Overlays keep the sheet's own
+	// coordinates and share its cropped viewBox.
+	const SHEET_W = 537;
+	const SHEET_H = 638;
+	const CROP_TOP = 20;
+	const IMAGE_W = SHEET_W;
+	const IMAGE_H = SHEET_H - CROP_TOP;
+	const VIEW_BOX = `0 ${CROP_TOP} ${IMAGE_W} ${IMAGE_H}`;
+
 	// Sized to the card. The sheets' own highlight rects (id "highlight",
 	// "highlight-1"…) are dropped: CHORD_BOXES mark the chords instead.
 	const prepareSheet = (svg) =>
 		svg
 			.replace(
-				/<svg([^>]*?) width="[\d.]+" height="[\d.]+"/,
-				'<svg$1 width="100%" height="100%"'
+				/<svg([^>]*?) width="[\d.]+" height="[\d.]+" viewBox="[^"]*"/,
+				`<svg$1 width="100%" height="100%" viewBox="${VIEW_BOX}" preserveAspectRatio="none"`
 			)
 			.replace(/<rect id="highlight(?:-\d+)?"[^>]*\/>\s*/g, "");
 	const SHEETS = {
@@ -44,8 +54,6 @@
 
 	const SONG_KEY = "journey__dont-stop-believin";
 	const song = committedSyncedSongs[SONG_KEY];
-	const IMAGE_W = 537;
-	const IMAGE_H = 638;
 	// the first two lines of [Verse 1], one box per chord in song.chords
 	const chordBoxes = [
 		{ x: 26, y: 217, w: 13, h: 16 },
@@ -73,11 +81,11 @@
 	const FOCUS = { x: 16, y: 209, w: 394, h: 86 };
 	const FOCUS_FEATHER = 6;
 	const focusMask = `url("data:image/svg+xml,${encodeURIComponent(
-		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${IMAGE_W} ${IMAGE_H}" preserveAspectRatio="none">` +
+		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW_BOX}" preserveAspectRatio="none">` +
 			`<defs><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${FOCUS_FEATHER}"/></filter>` +
-			`<mask id="m"><rect width="${IMAGE_W}" height="${IMAGE_H}" fill="white"/>` +
+			`<mask id="m"><rect y="${CROP_TOP}" width="${IMAGE_W}" height="${IMAGE_H}" fill="white"/>` +
 			`<rect x="${FOCUS.x}" y="${FOCUS.y}" width="${FOCUS.w}" height="${FOCUS.h}" rx="4" fill="black" filter="url(#f)"/></mask></defs>` +
-			`<rect width="${IMAGE_W}" height="${IMAGE_H}" mask="url(#m)"/></svg>`
+			`<rect y="${CROP_TOP}" width="${IMAGE_W}" height="${IMAGE_H}" mask="url(#m)"/></svg>`
 	)}")`;
 
 	// the stems are a clip of the full song starting here (found by
@@ -333,7 +341,7 @@
 		"wagon-wheel": [
 			[51, 495, 17, 21],
 			[204, 495, 16, 21],
-			[25, 532, 26, 21],
+			[25, 532, 36, 21],
 			[155, 532, 16, 21]
 		]
 	};
@@ -545,7 +553,7 @@
 					{#if !single && (showProgressionHighlight || playingSongKey === d.songKey || playedSongKeys.includes(d.songKey))}
 						<svg
 							class="highlights"
-							viewBox="0 0 {IMAGE_W} {IMAGE_H}"
+							viewBox={VIEW_BOX}
 							preserveAspectRatio="none"
 							aria-hidden="true"
 							transition:fade={{ duration: 200 }}
@@ -580,7 +588,7 @@
 
 						<svg
 							class="highlights"
-							viewBox="0 0 {IMAGE_W} {IMAGE_H}"
+							viewBox={VIEW_BOX}
 							preserveAspectRatio="none"
 							aria-hidden="true"
 						>
@@ -640,16 +648,11 @@
 		flex: 1;
 		min-height: 0;
 	}
-
 	.card {
 		position: absolute;
 		top: 0;
 		left: 0;
-		/* the border goes around the sheet, not over it, so the sheet keeps
-		   the card's shape and fills it edge to edge */
-		box-sizing: content-box;
 		transform-origin: center;
-		border: 3px solid var(--color-gray-200);
 		/* paper lifted off the page: a tight contact shadow plus a soft,
 		   lower one */
 		box-shadow:
