@@ -213,7 +213,6 @@
 	.full-chords {
 		margin-top: 1.5rem;
 		padding: 0.25rem 0.625rem;
-		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 		color: rgba(255, 255, 255, 0.4);
 		background: rgba(9, 9, 11, 0.6);

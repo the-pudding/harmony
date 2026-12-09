@@ -29,9 +29,12 @@
 		// Called when a link in the drawer is clicked; the drawer then shows
 		// that song.
 		onPickSong: (songId: string) => void;
+		// Shows these artists' songs (this one included) on the map, as
+		// picking an artist in search does. No "view" button without it.
+		onViewArtist?: (name: string, songKeys: string[]) => void;
 	};
 
-	const { songId, onClose, onPickSong }: Props = $props();
+	const { songId, onClose, onPickSong, onViewArtist }: Props = $props();
 
 	const FEATURED_EMOJI = "🔊";
 	// At most this many songs, each at least this similar (cosine, 0 to 1).
@@ -122,10 +125,16 @@
 		song?.year === undefined ? undefined : toCalendarYear(song.year)
 	);
 
-	// Other songs featuring any of the song's artists, oldest first.
-	const otherSongs = $derived(
-		snapshot ? songsFeaturingAny(snapshot, artists, currentSongId) : []
-	);
+	// Other songs featuring any of the song's artists: the ones with audio
+	// first, then the rest, each oldest first.
+	const otherSongs = $derived.by(() => {
+		if (!snapshot) return [];
+		const ids = songsFeaturingAny(snapshot, artists, currentSongId);
+		return [
+			...ids.filter((id) => featuredSongIds.has(id)),
+			...ids.filter((id) => !featuredSongIds.has(id))
+		];
+	});
 
 	const similar = $derived(
 		snapshot
@@ -152,11 +161,14 @@
 	{#if summary}
 		<li>
 			<button type="button" onclick={() => pick(id)}>
-				{#if featuredSongIds.has(id)}<span aria-label="has audio"
-						>{FEATURED_EMOJI}</span
-					>{/if}
-				<span class="row-title">{summary.title}</span>
-				<span class="muted">— {summary.artists.join(", ")}</span>
+				<!-- one run of text, so a long line wraps like a sentence -->
+				<span class="row-text">
+					{#if featuredSongIds.has(id)}<span aria-label="has audio"
+							>{FEATURED_EMOJI}</span
+						>{/if}
+					<span class="row-title">{summary.title}</span>
+					<span class="muted">— {summary.artists.join(", ")}</span>
+				</span>
 				{#if showYear}
 					<span class="year muted">{summary.year ?? ""}</span>
 				{/if}
@@ -241,7 +253,21 @@
 
 		<section>
 			{#if otherSongs.length > 0}
-				<h3>All {otherSongs.length} {artists.join(" & ")} songs in Top 20</h3>
+				<h3>
+					All {otherSongs.length}
+					{artists.join(" & ")} songs in Top 20
+					{#if onViewArtist && snapshot}
+						<button
+							type="button"
+							class="view-artist"
+							onclick={() =>
+								onViewArtist(
+									artists.join(" & "),
+									songsFeaturingAny(snapshot!, artists)
+								)}>view</button
+						>
+					{/if}
+				</h3>
 				<ul>
 					{#each otherSongs as id (id)}
 						{@render songRow(id, true)}
@@ -303,6 +329,27 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: #a1a1aa;
+	}
+
+	/* subtle: reads as part of the heading until hovered */
+	.view-artist {
+		margin-left: 0.375rem;
+		padding: 0.1rem 0.3rem;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 0.5rem;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-size: 0.7rem;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		cursor: pointer;
+	}
+
+	.view-artist:hover,
+	.view-artist:focus-visible {
+		border-color: rgba(255, 255, 255, 0.5);
+		color: #f4f4f5;
 	}
 
 	.muted {
@@ -381,6 +428,11 @@
 		flex: none;
 		padding-left: 0.5rem;
 		font-variant-numeric: tabular-nums;
+	}
+
+	.row-text {
+		flex: 1;
+		min-width: 0;
 	}
 
 	.row-title {

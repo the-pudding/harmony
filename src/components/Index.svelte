@@ -821,6 +821,7 @@
 			explore.openChords(songId);
 			explore.searchSong(songId);
 		}}
+		onViewArtist={(name, songKeys) => explore.pickArtist(name, songKeys)}
 	/>
 {/if}
 

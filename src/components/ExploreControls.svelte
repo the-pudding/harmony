@@ -251,13 +251,21 @@
 	});
 
 	// Likewise the artist last picked here: once the map drops their songs
-	// (a click on empty map, another pick), the box clears.
+	// (a click on empty map, another pick), the box clears. An artist picked
+	// elsewhere (the chords drawer's "view") shows in the box the same way.
 	let pickedArtistName = $state(null);
 	$effect(() => {
-		if (pickedArtistName === null) return;
-		if (explore.artistName === pickedArtistName) return;
-		pickedArtistName = null;
-		query = "";
+		const name = explore.artistName ?? null;
+		if (name === pickedArtistName) return;
+		if (name === null) {
+			pickedArtistName = null;
+			query = "";
+			return;
+		}
+		pickedSongKey = null;
+		pickedArtistName = name;
+		query = name;
+		committed = true;
 	});
 
 	const choose = (result) => {

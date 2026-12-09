@@ -91,6 +91,11 @@
 		text-decoration-color: var(--color-accent-2);
 	}
 
+	:global(.byline a:hover) {
+		color: var(--color-accent-1);
+		text-decoration-color: var(--color-accent-1);
+	}
+
 	.cue {
 		display: flex;
 		flex-direction: column;
@@ -101,7 +106,7 @@
 
 	.continue {
 		text-transform: uppercase;
-		font-weight: 700;
+		margin-top: 4rem;
 		font-size: clamp(1rem, 2.75cqh, 0.875rem);
 	}
 
