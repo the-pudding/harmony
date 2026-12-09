@@ -13,7 +13,7 @@ import {
 const namedCore = coreProgressions[0];
 const coreMatch = {
 	name: namedCore.name,
-	chordProgression: "V-I-V-I",
+	chordProgression: [namedCore.chordProgression].flat()[0],
 	scale: "minor" as const,
 	isCore: true
 };
@@ -50,8 +50,9 @@ describe("rankProgressions", () => {
 	it("labels core progressions by name with their authored spelling", () => {
 		const [top] = rankProgressions(songs);
 		expect(top.label).toBe(namedCore.name);
+		// the songs above only use its first spelling
 		expect(top.variants.map(({ spelling }) => spelling)).toEqual([
-			namedCore.chordProgression
+			[namedCore.chordProgression].flat()[0]
 		]);
 		expect(top.variants[0].songCount).toBe(3);
 	});

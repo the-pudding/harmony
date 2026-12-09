@@ -16,7 +16,8 @@ const happyMajoryProgressions: ProgressionGroup = {
 	progressions: [
 		{
 			name: "imagine",
-			chordProgression: "I-IV-I-IV",
+			// either chord can start the back-and-forth
+			chordProgression: ["I-IV-I-IV", "IV-I-IV-I"],
 			scale: "major",
 			description: ""
 		},
@@ -25,14 +26,16 @@ const happyMajoryProgressions: ProgressionGroup = {
 		// collapse. Coverage moved to "I-V vamp" / "imagine" instead.
 		{
 			name: "I-V vamp",
-			chordProgression: "I-V-I-V",
+			// either chord can start the back-and-forth
+			chordProgression: ["I-V-I-V", "V-I-V-I"],
 			scale: "major",
 			description: ""
 		},
 		{
 			// @michelle: this feels darker, more minor-y to me
 			name: "hey there delilah (chorus)",
-			chordProgression: "I-vi-I-vi",
+			// either chord can start the back-and-forth
+			chordProgression: ["I-vi-I-vi", "vi-I-vi-I"],
 			scale: "major",
 			description: ""
 		},
@@ -99,18 +102,14 @@ const happyMajoryProgressions: ProgressionGroup = {
 				"the mixolydian walk down, but resolved by a V that pulls it back home"
 		},
 		{
-			name: "V-IV vamp",
-			chordProgression: "V-IV-V-IV",
-			scale: "major",
-			description: "",
-			technicalNotes: "feels to me even fresher and edgier than the IV-V vamp"
-		},
-		{
 			name: "IV-V vamp",
-			chordProgression: "IV-V-IV-V",
+			// either chord can start the back-and-forth (V-IV-V-IV was its own
+			// "V-IV vamp" until 2026-12-09)
+			chordProgression: ["IV-V-IV-V", "V-IV-V-IV"],
 			scale: "major",
 			description: "",
-			technicalNotes: "a hungry energy that never settles back to the I"
+			technicalNotes:
+				"a hungry energy that never settles back to the I. Starting on the V (once its own V-IV vamp) feels to me even fresher and edgier"
 		},
 
 		{
@@ -299,21 +298,18 @@ const minoryProgressions: ProgressionGroup = {
 		},
 		{
 			name: "i VI vamp",
-			chordProgression: "i-VI-i-VI",
+			// either chord can start the back-and-forth (VI-i-VI-i was its own
+			// "scars to your beautiful (vamp)" until 2026-12-09)
+			chordProgression: ["i-VI-i-VI", "VI-i-VI-i"],
 			scale: "minor",
 			description: ""
 		},
 		{
 			name: "V i vamp",
-			chordProgression: "V-i-V-i",
+			// either chord can start the back-and-forth
+			chordProgression: ["V-i-V-i", "i-V-i-V"],
 			scale: "minor",
 			// this can also be in a major key: 'III-vi-III-vi'
-			description: ""
-		},
-		{
-			name: "scars to your beautiful (vamp)",
-			chordProgression: "VI-i-VI-i",
-			scale: "minor",
 			description: ""
 		},
 		{
@@ -337,6 +333,8 @@ const minoryProgressions: ProgressionGroup = {
 		},
 		{
 			name: "hey there delilah (verse)",
+			// Only this way round: iii-I-iii-I is the same two chords as the
+			// i VI vamp (i-VI-i-VI) heard from the relative major.
 			chordProgression: "I-iii-I-iii",
 			scale: "major",
 			description: ""
@@ -459,7 +457,8 @@ const minoryProgressions: ProgressionGroup = {
 		},
 		{
 			name: "i iv vamp",
-			chordProgression: "i-iv-i-iv",
+			// either chord can start the back-and-forth
+			chordProgression: ["i-iv-i-iv", "iv-i-iv-i"],
 			scale: "minor",
 			description: ""
 		},
@@ -538,7 +537,8 @@ const jazzyProgressions: ProgressionGroup = {
 		},
 		{
 			name: "ii-V vamp",
-			chordProgression: "ii-V-ii-V",
+			// either chord can start the back-and-forth
+			chordProgression: ["ii-V-ii-V", "V-ii-V-ii"],
 			scale: "major",
 			description: ""
 		}
