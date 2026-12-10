@@ -311,8 +311,8 @@ export const HOVERED_CLUSTER_STROKE_WIDTH = 2;
 // HEX_LABEL_MAX_PX for the biggest, along that count's share of the
 // biggest's raised to HEX_LABEL_SIZE_POWER; names under
 // HEX_LABEL_BOLD_FROM_PX are regular weight, the rest bold.
-export const HEX_LABEL_MIN_PX = 7;
-export const HEX_LABEL_MAX_PX = 24;
+export const HEX_LABEL_MIN_PX = 12;
+export const HEX_LABEL_MAX_PX = 28;
 export const HEX_LABEL_SIZE_POWER = 0.75;
 export const HEX_LABEL_BOLD_FROM_PX = 12;
 export const clusterLabelPx = (songCount: number, mostSongs: number): number =>
@@ -341,10 +341,10 @@ export const HEX_LABEL_NAME_ABOVE_CHORDS_PX = 9;
 export const HOVER_LABEL_FADE_MS = 200;
 // Any colored region this many hexes or larger can be labeled.
 export const HEX_LABEL_MIN_HEXES = 1;
-// Empty space kept around each label so neighboring labels don't touch;
-// vertically, measured from its middle, so it covers the biggest label.
+// Empty space kept around each label so neighboring labels don't touch
+// (vertically, beyond its own half height).
 export const HEX_LABEL_PADDING_X = 6;
-export const HEX_LABEL_PADDING_Y = 11;
+export const HEX_LABEL_PADDING_Y = 1;
 // Extra space around labels when fully zoomed out, where they'd otherwise
 // crowd; it eases away by HEX_LABEL_EXTRA_PADDING_UNTIL_ZOOM.
 export const HEX_LABEL_EXTRA_PADDING_ZOOMED_OUT = 4;

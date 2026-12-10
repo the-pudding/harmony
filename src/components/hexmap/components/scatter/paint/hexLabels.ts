@@ -27,10 +27,10 @@ const extraLabelPadding = (zoom: number): number =>
 		1 - (zoom - MIN_ZOOM) / (HEX_LABEL_EXTRA_PADDING_UNTIL_ZOOM - MIN_ZOOM)
 	);
 
-// One label per cluster, at its biggest patch (regions come largest first;
-// if that one doesn't fit, the cluster goes unlabeled rather than
-// labeling a stray patch), skipping any that would collide with a label
-// already placed, fall off screen, or that allowedNames leaves out. Draws
+// One label per cluster with a colored patch, at its centroid (see
+// centroidByRegionId), placed biggest cluster first, skipping any
+// that would collide with a (bigger cluster's) label already placed, fall
+// off screen, or that allowedNames leaves out. Draws
 // them when draw is set. Returns every label that fit, placed like song
 // positions, so rotating labels can pick from them.
 export const drawHexRegionLabels = (
@@ -87,15 +87,20 @@ export const drawHexRegionLabels = (
 		consideredRegionIds.add(region.name);
 		const text = layout.nameByRegionId.get(region.name);
 		if (text === undefined || !isAllowed(text)) return [];
+		const anchor = layout.centroidByRegionId.get(region.name) ?? region;
 		return [
 			{
 				item: region,
 				text,
-				x: transform.applyX(region.x),
-				y: transform.applyY(region.y)
+				x: transform.applyX(anchor.x),
+				y: transform.applyY(anchor.y),
+				songCount: layout.songCountByRegionId.get(region.name) ?? 0
 			}
 		];
 	});
+	// Bigger clusters claim their spots first, so a collision drops the
+	// smaller cluster's label.
+	requests.sort((a, b) => b.songCount - a.songCount);
 
 	const extraPadding = extraLabelPadding(transform.k);
 	const placed: { text: string; x: number; y: number; nameY: number }[] =
@@ -125,6 +130,7 @@ export const drawHexRegionLabels = (
 					height: viewport.height,
 					paddingX: HEX_LABEL_PADDING_X + extraPadding,
 					paddingY: HEX_LABEL_PADDING_Y + extraPadding,
+					halfHeightOf: (text) => pxOf(text) / 2,
 					repeatDistance: HEX_LABEL_REPEAT_DISTANCE_PX,
 					keepAll,
 					extraBottom

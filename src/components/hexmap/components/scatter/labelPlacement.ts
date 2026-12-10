@@ -97,7 +97,8 @@ export const placeCenteredLabels = <T>(
 		paddingY,
 		repeatDistance,
 		keepAll = false,
-		extraBottom = 0
+		extraBottom = 0,
+		halfHeightOf = () => 0
 	}: {
 		measure: (text: string) => number;
 		width: number;
@@ -107,6 +108,8 @@ export const placeCenteredLabels = <T>(
 		repeatDistance: number;
 		keepAll?: boolean;
 		extraBottom?: number;
+		// Each label's half height, added to paddingY above and below it.
+		halfHeightOf?: (text: string) => number;
 	}
 ): (CenteredLabelRequest<T> & { box: Box })[] => {
 	const placed: (CenteredLabelRequest<T> & { box: Box })[] = [];
@@ -122,11 +125,12 @@ export const placeCenteredLabels = <T>(
 			continue;
 		}
 		const textWidth = measure(text);
+		const padY = paddingY + halfHeightOf(text);
 		const boxAt = (cx: number, cy: number): Box => ({
 			left: cx - textWidth / 2 - paddingX,
 			right: cx + textWidth / 2 + paddingX,
-			top: cy - paddingY,
-			bottom: cy + paddingY + extraBottom
+			top: cy - padY,
+			bottom: cy + padY + extraBottom
 		});
 		const overlaps = (box: Box) =>
 			placed.some((other) => boxesOverlap(box, other.box));
@@ -144,10 +148,7 @@ export const placeCenteredLabels = <T>(
 			Math.max(halfWidth, width - halfWidth)
 		);
 		const clampY = (cy: number) =>
-			Math.min(
-				Math.max(cy, paddingY),
-				Math.max(paddingY, height - paddingY - extraBottom)
-			);
+			Math.min(Math.max(cy, padY), Math.max(padY, height - padY - extraBottom));
 		const step = box.bottom - box.top;
 		const tries = [0, 1, -1, 2, -2, 3, -3].map((n) => clampY(y + n * step));
 		const cy = tries.find((ty) => !overlaps(boxAt(cx, ty))) ?? tries[0];

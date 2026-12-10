@@ -34,6 +34,10 @@ export type HexLayout = {
 	// Each cluster's song count, which sizes its label, and the biggest's.
 	songCountByRegionId: Map<string, number>;
 	mostSongs: number;
+	// Each cluster's centroid (the mean of its shown songs, in base
+	// pixels), where its label goes: the middle of its outline at dot zoom,
+	// so its name only moves up or down between the two.
+	centroidByRegionId: Map<string, { x: number; y: number }>;
 };
 
 export type HexLayoutInput = {
@@ -131,6 +135,22 @@ export const buildHexLayout = ({
 		);
 	}
 	const mostSongs = Math.max(1, ...songCountByRegionId.values());
+	const sums = new Map<string, { x: number; y: number; count: number }>();
+	for (const point of basePoints) {
+		const region = regionBySongKey?.get(point.songKey);
+		if (!region) continue;
+		const sum = sums.get(region.id) ?? { x: 0, y: 0, count: 0 };
+		sum.x += point.x;
+		sum.y += point.y;
+		sum.count++;
+		sums.set(region.id, sum);
+	}
+	const centroidByRegionId = new Map(
+		[...sums].map(([id, { x, y, count }]) => [
+			id,
+			{ x: x / count, y: y / count }
+		])
+	);
 	return {
 		radius,
 		bins,
@@ -139,7 +159,8 @@ export const buildHexLayout = ({
 		labelRegions,
 		nameByRegionId,
 		songCountByRegionId,
-		mostSongs
+		mostSongs,
+		centroidByRegionId
 	};
 };
 
