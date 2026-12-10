@@ -17,7 +17,7 @@
 
 <span class="motif {name}" class:compact aria-hidden="true">
 	{#if name === "progression" || name === "progression-names"}
-		<MotifLeadSheet {delay} />
+		<MotifLeadSheet {compact} {delay} />
 	{:else if name === "loop"}
 		<MotifLoop {compact} {delay} />
 	{:else if name === "timeline"}

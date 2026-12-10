@@ -4,11 +4,12 @@
 	import { cubicOut, linear } from "svelte/easing";
 	import { reducedMotion } from "./motifs";
 
-	let { delay = 400 } = $props();
+	// compact (chapter titles) renders tiny, so the chord names get bigger
+	let { compact = false, delay = 400 } = $props();
 
 	const NAMES = ["C", "G", "Am", "F"];
 	const MEASURE = 31.5;
-	const BARS = [1, 32.5, 64, 95.5, 124];
+	const BARS = [1, 32.5, 64, 95.5, 127];
 
 	// bar lines appear first, then the chords are written in, left to right
 	const bars = new Tween(0, { duration: 450, easing: cubicOut });
@@ -33,7 +34,7 @@
 	});
 </script>
 
-<!-- a one-line lead sheet: four measures, one chord each, final double bar -->
+<!-- a one-line lead sheet: four measures, one chord each -->
 <svg viewBox="0 0 128 30" overflow="visible">
 	<g
 		stroke="currentColor"
@@ -45,15 +46,9 @@
 			<path d="M{x},6 V26" />
 		{/each}
 	</g>
-	<path
-		d="M127,6 V26"
-		stroke="currentColor"
-		stroke-width="2.5"
-		opacity={bars.current}
-	/>
-	<g class="label" fill="currentColor" text-anchor="middle">
+	<g class="label" class:compact fill="currentColor" text-anchor="middle">
 		{#each NAMES as name, i}
-			<text x={16.75 + i * MEASURE} y="20.5" opacity={chordOpacity(i)}>{name}</text>
+			<text x={16.75 + i * MEASURE} y={compact ? 22 : 20.5} opacity={chordOpacity(i)}>{name}</text>
 		{/each}
 	</g>
 </svg>
@@ -68,5 +63,8 @@
 	.label {
 		font-family: var(--font-mono);
 		font-size: 12px;
+	}
+	.label.compact {
+		font-size: 17px;
 	}
 </style>
