@@ -7,8 +7,7 @@ export const isMotifName = (name: string): name is MotifName =>
 	(MOTIF_NAMES as readonly string[]).includes(name);
 
 // In copy.ts, a motif is written <span class=motif>loop</span>.
-// "progression-names" is the progression w/ letter names (C G Am F) instead
-// of roman numerals, for before numerals are introduced.
+// "progression" and "progression-names" both draw the C G Am F lead sheet.
 export const MOTIF_SPAN_RE =
 	/<span class=["']?motif["']?>\s*([\w-]+)\s*<\/span>/g;
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Chord from "$components/Chord.svelte";
+	import MotifLeadSheet from "./MotifLeadSheet.svelte";
 	import MotifLoop from "./MotifLoop.svelte";
 	import MotifTimeline from "./MotifTimeline.svelte";
 	import type { MotifName } from "./motifs";
@@ -12,20 +12,12 @@
 		delay?: number;
 	};
 
-	const ROMANS = ["I", "V", "vi", "IV"];
-	const NAMES = ["C", "G", "Am", "F"];
-
 	let { name, compact = false, delay = 400 }: Props = $props();
 </script>
 
 <span class="motif {name}" class:compact aria-hidden="true">
 	{#if name === "progression" || name === "progression-names"}
-		<!-- styled by span.chords[data-chords] in app.css, like inline chords -->
-		<span class="chords" data-chords="I-V-vi-IV">
-			{#each ROMANS as roman, i}
-				<Chord chord={roman} label={name === "progression-names" ? NAMES[i] : undefined} />
-			{/each}
-		</span>
+		<MotifLeadSheet {delay} />
 	{:else if name === "loop"}
 		<MotifLoop {compact} {delay} />
 	{:else if name === "timeline"}
@@ -42,10 +34,6 @@
 	}
 	.motif.compact {
 		font-size: 0.85em;
-	}
-	.motif.progression.compact,
-	.motif.progression-names.compact {
-		font-size: 0.6em;
 	}
 	/* struck-through (already debunked) points */
 	:global(s) .motif {
