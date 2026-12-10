@@ -31,8 +31,9 @@ export type HexLayout = {
 	labelRegions: HexRegion[];
 	// Only regions that may be labeled.
 	nameByRegionId: Map<string, string>;
-	// Songs in the hexes each cluster holds, which sizes its label.
+	// Each cluster's song count, which sizes its label, and the biggest's.
 	songCountByRegionId: Map<string, number>;
+	mostSongs: number;
 };
 
 export type HexLayoutInput = {
@@ -123,13 +124,13 @@ export const buildHexLayout = ({
 		)
 	);
 	const songCountByRegionId = new Map<string, number>();
-	for (const [key, region] of regionByKey) {
-		if (region === null) continue;
+	for (const region of regionBySongKey?.values() ?? []) {
 		songCountByRegionId.set(
 			region.id,
-			(songCountByRegionId.get(region.id) ?? 0) + bins.get(key)!.songKeys.length
+			(songCountByRegionId.get(region.id) ?? 0) + 1
 		);
 	}
+	const mostSongs = Math.max(1, ...songCountByRegionId.values());
 	return {
 		radius,
 		bins,
@@ -137,7 +138,8 @@ export const buildHexLayout = ({
 		orderedBins,
 		labelRegions,
 		nameByRegionId,
-		songCountByRegionId
+		songCountByRegionId,
+		mostSongs
 	};
 };
 

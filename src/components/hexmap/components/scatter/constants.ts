@@ -306,19 +306,31 @@ export const HOVERED_CLUSTER_STROKE_COLOR = "#ffffff";
 export const HOVERED_CLUSTER_STROKE_WIDTH = 2;
 
 // ── Hex mode: region labels ───────────────────────────────────────────
-// Each label is sized by its cluster's song count, from HEX_LABEL_MIN_PX
-// for the smallest to HEX_LABEL_MAX_PX for the biggest, along that count's
-// share of the biggest's raised to HEX_LABEL_SIZE_POWER; labels under
+// Each cluster's name (its hex label, and its title at dot zoom) is sized
+// by its song count, from HEX_LABEL_MIN_PX for the smallest to
+// HEX_LABEL_MAX_PX for the biggest, along that count's share of the
+// biggest's raised to HEX_LABEL_SIZE_POWER; names under
 // HEX_LABEL_BOLD_FROM_PX are regular weight, the rest bold.
 export const HEX_LABEL_MIN_PX = 7;
 export const HEX_LABEL_MAX_PX = 24;
 export const HEX_LABEL_SIZE_POWER = 0.75;
 export const HEX_LABEL_BOLD_FROM_PX = 12;
+export const clusterLabelPx = (songCount: number, mostSongs: number): number =>
+	HEX_LABEL_MIN_PX +
+	(HEX_LABEL_MAX_PX - HEX_LABEL_MIN_PX) *
+		(Math.min(songCount, mostSongs) / Math.max(1, mostSongs)) **
+			HEX_LABEL_SIZE_POWER;
+export const clusterLabelWeight = (px: number): number =>
+	px < HEX_LABEL_BOLD_FROM_PX ? 400 : 700;
+// Crossing into or out of dot zoom, each cluster's name glides between its
+// hex label and its title over this long; the names left behind take over
+// over the last LABEL_MORPH_HANDOFF of it.
+export const LABEL_MORPH_MS = 450;
+export const LABEL_MORPH_HANDOFF = 0.3;
 export const hexLabelFont = (
 	px: number,
 	family: string = clusterFontFamily()
-): string =>
-	`${px < HEX_LABEL_BOLD_FROM_PX ? 400 : 700} ${px.toFixed(1)}px ${family}`;
+): string => `${clusterLabelWeight(px)} ${px.toFixed(1)}px ${family}`;
 // A region label's chords (labelChords): the player's watercolor chords,
 // scaled down like the cluster titles, each block centered as near its
 // region's middle as it fits, at least this far (px) from the others, with

@@ -17,7 +17,10 @@
 	import {
 		HEX_ZOOM,
 		hexLabelFont,
+		clusterFontFamily,
 		HEX_LABEL_BOLD_FROM_PX,
+		LABEL_MORPH_MS,
+		LABEL_MORPH_HANDOFF,
 		HOVER_LABEL_FADE_MS,
 		SMALL_TITLE_ZOOM,
 		HEX_MIN_SHARE_FADE,
@@ -75,6 +78,7 @@
 	import {
 		clusterTitleSpots,
 		placeClusterTitles,
+		titleNameCenterY,
 		type ClusterTitleSpot
 	} from "./scatter/clusterTitles.js";
 	import ScatterSongTooltip from "./scatter/ScatterSongTooltip.svelte";
@@ -338,6 +342,11 @@
 	// like song positions (0–1 across the plot). Rotating labels are picked
 	// from these.
 	let labelSpots = $state<LabelSpot[]>([]);
+
+	// The biggest cluster's song count, which sizes names (see clusterLabelPx).
+	const mostClusterSongs = $derived(
+		Math.max(1, ...clusters.map(({ songKeys }) => songKeys.length))
+	);
 
 	// In hex mode at dot zoom, each named cluster's title spot from the last
 	// frame; titles are HTML (ClusterTitles), not painted.
@@ -952,6 +961,147 @@
 		labelSpots = spots;
 	};
 
+	// Crossing into or out of dot zoom, each cluster's name glides from where
+	// it was shown (its hex label, or its title) to where it goes next, and
+	// grows or shrinks to its size there, painted here until the names
+	// waiting there take over (see LABEL_MORPH_HANDOFF). Names with nowhere
+	// to go fade out; names with nowhere to come from fade in.
+	type ShownLabel = {
+		name: string;
+		// The name's middle, in base (unzoomed) pixels, so it rides along
+		// with the camera.
+		x: number;
+		y: number;
+		px: number;
+		alpha: number;
+	};
+	// The hex labels the last hex frame placed (screen pixels).
+	let hexLabelTargets: ShownLabel[] = [];
+	// Names as the last frame showed them.
+	let shownLabels: ShownLabel[] = [];
+	let labelMode: "hex" | "dots" | null = null;
+	let labelMorph: {
+		from: ShownLabel[];
+		fromNames: Set<string>;
+		start: number;
+	} | null = null;
+	let labelMorphFrame = 0;
+	// The glide's eased progress, 0 to 1 (1 when none runs), and the names
+	// it brings, which take over at the end; reactive for the titles' fades.
+	let labelMorphEase = $state(1);
+	let labelMorphNames = $state.raw<Set<string>>(new Set());
+	const easeInOut = (t: number) =>
+		t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+	const handoffAlpha = (ease: number) =>
+		Math.min(
+			1,
+			Math.max(0, (ease - (1 - LABEL_MORPH_HANDOFF)) / LABEL_MORPH_HANDOFF)
+		);
+	// How much of a name's new label shows while a glide runs.
+	const morphTargetAlpha = (name: string): number =>
+		labelMorphEase >= 1
+			? 1
+			: labelMorphNames.has(normalizeName(name))
+				? handoffAlpha(labelMorphEase)
+				: labelMorphEase;
+	const startLabelMorph = (from: ShownLabel[]) => {
+		cancelAnimationFrame(labelMorphFrame);
+		const start = performance.now();
+		labelMorph = {
+			from,
+			fromNames: new Set(from.map(({ name }) => normalizeName(name))),
+			start
+		};
+		labelMorphNames = labelMorph.fromNames;
+		labelMorphEase = 0;
+		const step = () => {
+			const t = Math.min(1, (performance.now() - start) / LABEL_MORPH_MS);
+			labelMorphEase = easeInOut(t);
+			if (t >= 1) labelMorph = null;
+			draw();
+			if (t < 1) labelMorphFrame = requestAnimationFrame(step);
+		};
+		labelMorphFrame = requestAnimationFrame(step);
+	};
+	$effect(() => () => cancelAnimationFrame(labelMorphFrame));
+
+	// This frame's names where they rest (screen pixels), from the hex
+	// labels or the titles; paints the glide over them while one runs, and
+	// notes what was shown for the next frame.
+	const paintLabelMorph = (
+		context: CanvasRenderingContext2D,
+		mode: "hex" | "dots" | null
+	) => {
+		const targets: ShownLabel[] =
+			mode === "hex"
+				? hexLabelTargets
+				: mode === "dots"
+					? placedTitles.titles.map((title) => ({
+							name: title.name,
+							x: title.x,
+							y: titleNameCenterY(title),
+							px: title.px,
+							alpha: title.opacity
+						}))
+					: [];
+		const toBase = (label: ShownLabel): ShownLabel => {
+			const [x, y] = transform.invert([label.x, label.y]);
+			return { ...label, x, y };
+		};
+		if (!labelMorph) {
+			shownLabels = targets.map(toBase);
+			return;
+		}
+		const ease = labelMorphEase;
+		const targetByName = new Map(
+			targets.map((target) => [normalizeName(target.name), target])
+		);
+		const family = clusterFontFamily();
+		const drawn: ShownLabel[] = labelMorph.from.flatMap((from) => {
+			const [fromX, fromY] = transform.apply([from.x, from.y]);
+			const target = targetByName.get(normalizeName(from.name));
+			if (!target) {
+				return [
+					{ ...from, x: fromX, y: fromY, alpha: from.alpha * (1 - ease) }
+				];
+			}
+			return [
+				{
+					name: from.name,
+					x: fromX + (target.x - fromX) * ease,
+					y: fromY + (target.y - fromY) * ease,
+					px: from.px + (target.px - from.px) * ease,
+					alpha:
+						(from.alpha + (target.alpha - from.alpha) * ease) *
+						(1 - handoffAlpha(ease))
+				}
+			];
+		});
+		context.save();
+		context.textAlign = "center";
+		context.textBaseline = "middle";
+		context.lineJoin = "round";
+		context.lineWidth = 3;
+		context.strokeStyle = hexColors.labelHalo;
+		context.fillStyle = hexColors.labelText;
+		for (const { name, x, y, px, alpha } of drawn) {
+			if (alpha <= 0) continue;
+			context.globalAlpha = alpha;
+			context.font = hexLabelFont(px, family);
+			context.strokeText(name, x, y);
+			context.fillText(name, x, y);
+		}
+		context.restore();
+		shownLabels = [
+			...drawn,
+			...targets
+				.filter(({ name }) => !labelMorph!.fromNames.has(normalizeName(name)))
+				.map((target) => ({ ...target, alpha: target.alpha * ease }))
+		]
+			.filter(({ alpha }) => alpha > 0.01)
+			.map(toBase);
+	};
+
 	// Repaints the whole canvas; also run on each transition and tween frame.
 	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (perf meter): the main map only, not the inset.
 	const perfMeter = $derived(
@@ -1005,6 +1155,34 @@
 			hexFrame = null;
 			setLabelSpots([]);
 		}
+		// Plain names only: not chords, hover names or rotating labels.
+		const nextLabelMode =
+			hexMode &&
+			zoomLevel &&
+			showLabels &&
+			showClusterNames &&
+			!labelChords &&
+			!labelNamesOnHover &&
+			!showRotatingLabels
+				? zoomLevel.kind
+				: null;
+		if (nextLabelMode !== labelMode) {
+			const from = shownLabels.filter(({ alpha }) => alpha > 0.01);
+			labelMode = nextLabelMode;
+			shownLabels = [];
+			if (
+				nextLabelMode !== null &&
+				from.length > 0 &&
+				!prefersReducedMotion.current
+			) {
+				startLabelMorph(from);
+			} else {
+				cancelAnimationFrame(labelMorphFrame);
+				labelMorph = null;
+				labelMorphEase = 1;
+			}
+		}
+		hexLabelTargets = [];
 		drawnDots = // perf meter
 			hexOpacity < 1
 				? drawDotFrame(
@@ -1022,6 +1200,7 @@
 		}
 		if (hexOpacity >= 1) drawGuides(scene, guides, frame, "over");
 		context.globalAlpha = 1;
+		paintLabelMorph(context, labelMode);
 		if (beckonEl) {
 			const mark = beckonSongKey ? mapMarkOf(beckonSongKey)?.now : null;
 			beckonEl.style.visibility = mark ? "visible" : "hidden";
@@ -1137,10 +1316,21 @@
 									sameClusterName(name, hoverLabelName)
 										? hoverLabelFade.current
 										: 0
-							: null
+							: labelMorph
+								? morphTargetAlpha
+								: null
 					})
 				: [];
 		setLabelSpots(spots);
+		hexLabelTargets =
+			showLabels && hexLabelFade.current > 0
+				? spots.map((spot) => ({
+						name: spot.text,
+						...toScreen(spot),
+						px: spot.px,
+						alpha: hexLabelFade.current
+					}))
+				: [];
 		setChordLabels(
 			labelChords && showLabels && hexLabelFade.current > 0
 				? spots.flatMap((spot) =>
@@ -1403,11 +1593,15 @@
 				: [];
 		setTitleSpots(
 			hexMode && showClusterNames && outlined
-				? clusterTitleSpots(clusterHits, resolvedClusterNames, ({ cluster }) =>
-						clusterSpotlightAlpha(
-							cluster,
-							markers ? spotlight.current : NO_SPOTLIGHT
-						)
+				? clusterTitleSpots(
+						clusterHits,
+						resolvedClusterNames,
+						({ cluster }) =>
+							clusterSpotlightAlpha(
+								cluster,
+								markers ? spotlight.current : NO_SPOTLIGHT
+							),
+						mostClusterSongs
 					)
 				: []
 		);
@@ -2108,6 +2302,8 @@
 
 	<ClusterTitles
 		titles={placedTitles.titles}
+		nameFadeOf={labelMorphEase < 1 ? morphTargetAlpha : null}
+		chordsFade={labelMorphEase}
 		isPlayable={hexHasPlayableSongs}
 		onHover={(name) => (hoveredTitleName = name)}
 		onSelect={onClusterClick

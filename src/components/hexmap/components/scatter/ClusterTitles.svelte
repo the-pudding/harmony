@@ -10,9 +10,15 @@
 		titles,
 		onSelect = null,
 		isPlayable = null,
-		onHover = null
+		onHover = null,
+		nameFadeOf = null,
+		chordsFade = 1
 	}: {
 		titles: readonly ClusterTitleSpot[];
+		// Each title's name's opacity (on top of its own) and every title's
+		// chords', while map labels glide into their places; null shows them.
+		nameFadeOf?: ((name: string) => number) | null;
+		chordsFade?: number;
 		onSelect?: ((name: string) => void) | null;
 		isPlayable?: ((name: string) => boolean) | null;
 		// The title under the pointer (null when it leaves).
@@ -27,7 +33,10 @@
 
 	// A title removed under the pointer never sees it leave.
 	$effect(() => {
-		if (hoveredName !== null && !titles.some(({ name }) => name === hoveredName)) {
+		if (
+			hoveredName !== null &&
+			!titles.some(({ name }) => name === hoveredName)
+		) {
 			hover(null);
 		}
 	});
@@ -40,6 +49,8 @@
 			style:left="{title.x}px"
 			style:top="{title.y}px"
 			style:--fade={title.opacity}
+			style:--name-fade={nameFadeOf?.(title.name) ?? 1}
+			style:--chords-fade={chordsFade}
 			aria-label="Explore {title.name}"
 			onpointerenter={() => hover(title.name)}
 			onpointerleave={() => hover(null)}
@@ -53,6 +64,7 @@
 				cluster={title.name}
 				size="small"
 				playable={isPlayable?.(title.name) ?? false}
+				namePx={title.px}
 			/>
 		</button>
 	{:else}
@@ -61,8 +73,10 @@
 			style:left="{title.x}px"
 			style:top="{title.y}px"
 			style:--fade={title.opacity}
+			style:--name-fade={nameFadeOf?.(title.name) ?? 1}
+			style:--chords-fade={chordsFade}
 		>
-			<ClusterTitle cluster={title.name} size="small" />
+			<ClusterTitle cluster={title.name} size="small" namePx={title.px} />
 		</div>
 	{/if}
 {/each}

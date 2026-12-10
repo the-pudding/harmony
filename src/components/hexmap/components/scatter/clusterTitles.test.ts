@@ -43,6 +43,7 @@ describe("placeClusterTitles", () => {
 		x,
 		y,
 		songCount,
+		px: 14,
 		opacity: 1
 	});
 	const view = { width: 1000, height: 800 };

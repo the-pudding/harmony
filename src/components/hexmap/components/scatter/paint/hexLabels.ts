@@ -2,10 +2,9 @@ import {
 	HEX_LABEL_EXTRA_PADDING_UNTIL_ZOOM,
 	HEX_LABEL_EXTRA_PADDING_ZOOMED_OUT,
 	HEX_LABEL_CHORDS_GAP_PX,
-	HEX_LABEL_MAX_PX,
 	HEX_LABEL_MIN_PX,
-	HEX_LABEL_SIZE_POWER,
 	clusterFontFamily,
+	clusterLabelPx,
 	hexLabelFont,
 	HEX_LABEL_NAME_ABOVE_CHORDS_PX,
 	HEX_LABEL_PADDING_X,
@@ -62,27 +61,22 @@ export const drawHexRegionLabels = (
 		// only one name shows at a time); null places names as usual.
 		chordBlockOf?: ((name: string) => { width: number; height: number }) | null;
 	}
-): LabelSpot[] => {
+): (LabelSpot & { px: number })[] => {
 	const { context, viewport, themeColors } = scene;
 	const { transform } = viewport;
 	// Each name's font, sized by its cluster's songs.
 	const family = clusterFontFamily();
-	const mostSongs = Math.max(1, ...layout.songCountByRegionId.values());
-	const fontByName = new Map<string, string>();
+	const pxByName = new Map<string, number>();
 	for (const [id, count] of layout.songCountByRegionId) {
 		const name = layout.nameByRegionId.get(id);
 		if (name === undefined) continue;
-		const share = (count / mostSongs) ** HEX_LABEL_SIZE_POWER;
-		fontByName.set(
+		pxByName.set(
 			name,
-			hexLabelFont(
-				HEX_LABEL_MIN_PX + (HEX_LABEL_MAX_PX - HEX_LABEL_MIN_PX) * share,
-				family
-			)
+			Math.max(pxByName.get(name) ?? 0, clusterLabelPx(count, layout.mostSongs))
 		);
 	}
-	const fontOf = (name: string) =>
-		fontByName.get(name) ?? hexLabelFont(HEX_LABEL_MIN_PX, family);
+	const pxOf = (name: string) => pxByName.get(name) ?? HEX_LABEL_MIN_PX;
+	const fontOf = (name: string) => hexLabelFont(pxOf(name), family);
 	context.textAlign = "center";
 	context.textBaseline = "middle";
 	context.lineJoin = "round";
@@ -158,6 +152,7 @@ export const drawHexRegionLabels = (
 	// (with chordBlockOf, its block's middle).
 	return placed.map(({ text, x, y }) => ({
 		text,
+		px: pxOf(text),
 		...fromBasePixel(viewport, {
 			x: transform.invertX(x),
 			y: transform.invertY(y)

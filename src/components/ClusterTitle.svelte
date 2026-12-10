@@ -1,6 +1,10 @@
 <script>
 	import SyncedChords from "$components/SyncedChords.svelte";
-	import { SMALL_TITLE_ZOOM } from "$components/hexmap/components/scatter/constants.js";
+	import {
+		SMALL_TITLE_ZOOM,
+		clusterLabelWeight
+	} from "$components/hexmap/components/scatter/constants.js";
+	import { TITLE_NAME_LINE_HEIGHT } from "$components/hexmap/components/scatter/clusterTitles.js";
 
 	// A cluster's name over its progression's chords: the player's header
 	// at full size, and every cluster's label on the map at dot zoom at
@@ -21,7 +25,11 @@
 		onPlay = null,
 		onPrev = null,
 		onNext = null,
-		playable = false
+		playable = false,
+		// At small size: the name's size in px on screen, like its cluster's
+		// hex label (sized and weighted by its song count), at
+		// TITLE_NAME_LINE_HEIGHT; null keeps the usual size.
+		namePx = null
 	} = $props();
 
 	const showPlay = $derived(onPlay !== null && !playing);
@@ -42,7 +50,18 @@
 				</div>
 			{/if}
 		</div>
-		<div class="name">
+		<div
+			class="name"
+			style:font-size={size === "small" && namePx !== null
+				? `${namePx / SMALL_TITLE_ZOOM}px`
+				: null}
+			style:font-weight={size === "small" && namePx !== null
+				? clusterLabelWeight(namePx)
+				: null}
+			style:line-height={size === "small" && namePx !== null
+				? TITLE_NAME_LINE_HEIGHT
+				: null}
+		>
 			{title ?? cluster}
 			{#if showPlay}
 				<button class="play" aria-label="Play examples" onclick={onPlay}>
@@ -83,6 +102,10 @@
 	   clicks along with the name when the wrapper is a button. */
 
 	/* SyncedChords' row: 40px swatches, 56px tall */
+	.chords-row {
+		opacity: var(--chords-fade, 1);
+	}
+
 	.chords-row.reserve {
 		font-size: var(--40px);
 		min-height: 1.4em;
@@ -138,6 +161,8 @@
 		font-weight: var(--font-cluster-weight);
 		font-size: var(--32px);
 		white-space: nowrap;
+		/* Faded by ClusterTitles while a map label glides into place. */
+		opacity: var(--name-fade, 1);
 		text-shadow:
 			0 0 6px #09090b,
 			0 0 12px #09090b;
