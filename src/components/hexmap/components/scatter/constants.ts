@@ -298,7 +298,18 @@ export const HOVERED_CLUSTER_STROKE_COLOR = "#ffffff";
 export const HOVERED_CLUSTER_STROKE_WIDTH = 2;
 
 // ── Hex mode: region labels ───────────────────────────────────────────
-export const HEX_LABEL_FONT = CLUSTER_NAME_FONT;
+// Each label is sized by its cluster's song count, from HEX_LABEL_MIN_PX
+// for the smallest to HEX_LABEL_MAX_PX for the biggest, along that count's
+// share of the biggest's raised to HEX_LABEL_SIZE_POWER; labels under
+// HEX_LABEL_BOLD_FROM_PX are regular weight, the rest bold.
+export const HEX_LABEL_FONT_FAMILY =
+	'"Atlas Grotesk", -apple-system, Helvetica, Arial, sans-serif';
+export const HEX_LABEL_MIN_PX = 7;
+export const HEX_LABEL_MAX_PX = 24;
+export const HEX_LABEL_SIZE_POWER = 0.75;
+export const HEX_LABEL_BOLD_FROM_PX = 12;
+export const hexLabelFont = (px: number): string =>
+	`${px < HEX_LABEL_BOLD_FROM_PX ? 400 : 700} ${px.toFixed(1)}px ${HEX_LABEL_FONT_FAMILY}`;
 // A region label's chords (labelChords): the player's watercolor chords,
 // scaled down like the cluster titles, each block centered as near its
 // region's middle as it fits, at least this far (px) from the others, with
@@ -309,9 +320,10 @@ export const HEX_LABEL_NAME_ABOVE_CHORDS_PX = 9;
 export const HOVER_LABEL_FADE_MS = 200;
 // Any colored region this many hexes or larger can be labeled.
 export const HEX_LABEL_MIN_HEXES = 1;
-// Empty space kept around each label so neighboring labels don't touch.
+// Empty space kept around each label so neighboring labels don't touch;
+// vertically, measured from its middle, so it covers the biggest label.
 export const HEX_LABEL_PADDING_X = 6;
-export const HEX_LABEL_PADDING_Y = 6;
+export const HEX_LABEL_PADDING_Y = 11;
 // Extra space around labels when fully zoomed out, where they'd otherwise
 // crowd; it eases away by HEX_LABEL_EXTRA_PADDING_UNTIL_ZOOM.
 export const HEX_LABEL_EXTRA_PADDING_ZOOMED_OUT = 4;

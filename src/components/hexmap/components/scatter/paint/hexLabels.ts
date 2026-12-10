@@ -2,7 +2,10 @@ import {
 	HEX_LABEL_EXTRA_PADDING_UNTIL_ZOOM,
 	HEX_LABEL_EXTRA_PADDING_ZOOMED_OUT,
 	HEX_LABEL_CHORDS_GAP_PX,
-	HEX_LABEL_FONT,
+	HEX_LABEL_MAX_PX,
+	HEX_LABEL_MIN_PX,
+	HEX_LABEL_SIZE_POWER,
+	hexLabelFont,
 	HEX_LABEL_NAME_ABOVE_CHORDS_PX,
 	HEX_LABEL_PADDING_X,
 	HEX_LABEL_PADDING_Y,
@@ -61,7 +64,22 @@ export const drawHexRegionLabels = (
 ): LabelSpot[] => {
 	const { context, viewport, themeColors } = scene;
 	const { transform } = viewport;
-	context.font = HEX_LABEL_FONT;
+	// Each name's font, sized by its cluster's songs.
+	const mostSongs = Math.max(1, ...layout.songCountByRegionId.values());
+	const fontByName = new Map<string, string>();
+	for (const [id, count] of layout.songCountByRegionId) {
+		const name = layout.nameByRegionId.get(id);
+		if (name === undefined) continue;
+		const share = (count / mostSongs) ** HEX_LABEL_SIZE_POWER;
+		fontByName.set(
+			name,
+			hexLabelFont(
+				HEX_LABEL_MIN_PX + (HEX_LABEL_MAX_PX - HEX_LABEL_MIN_PX) * share
+			)
+		);
+	}
+	const fontOf = (name: string) =>
+		fontByName.get(name) ?? hexLabelFont(HEX_LABEL_MIN_PX);
 	context.textAlign = "center";
 	context.textBaseline = "middle";
 	context.lineJoin = "round";
@@ -102,7 +120,10 @@ export const drawHexRegionLabels = (
 					nameY: y - height / 2 - HEX_LABEL_NAME_ABOVE_CHORDS_PX
 				}))
 			: placeCenteredLabels(requests, {
-					measure: (text) => context.measureText(text).width,
+					measure: (text) => {
+						context.font = fontOf(text);
+						return context.measureText(text).width;
+					},
 					width: viewport.width,
 					height: viewport.height,
 					paddingX: HEX_LABEL_PADDING_X + extraPadding,
@@ -118,6 +139,7 @@ export const drawHexRegionLabels = (
 			const share = textAlphaOf?.(text) ?? 1;
 			if (share <= 0) continue;
 			context.globalAlpha = baseAlpha * share;
+			context.font = fontOf(text);
 			context.strokeStyle = themeColors.labelHalo;
 			context.lineWidth = 3;
 			context.strokeText(text, x, nameY);

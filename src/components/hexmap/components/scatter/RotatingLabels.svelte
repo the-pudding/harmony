@@ -33,16 +33,18 @@
 {/each}
 
 <style>
-	/* Matches HEX_LABEL_FONT and the canvas labels' halo. */
+	/* Matches the canvas labels' font (at a mid size) and halo. */
 	.rotating-label {
 		position: absolute;
 		transform: translate(-50%, -50%);
 		pointer-events: none;
 		white-space: nowrap;
 		font:
-			700 14px "Gooper SemiCondensed",
-			Georgia,
-			serif;
+			700 14px "Atlas Grotesk",
+			-apple-system,
+			Helvetica,
+			Arial,
+			sans-serif;
 		color: var(--label-text);
 		text-shadow:
 			-1.5px 0 var(--label-halo),

@@ -16,7 +16,8 @@
 	} from "../embedding/layout/hexBins.js";
 	import {
 		HEX_ZOOM,
-		HEX_LABEL_FONT,
+		hexLabelFont,
+		HEX_LABEL_BOLD_FROM_PX,
 		HOVER_LABEL_FADE_MS,
 		SMALL_TITLE_ZOOM,
 		HEX_MIN_SHARE_FADE,
@@ -378,9 +379,12 @@
 	let fontsLoaded = $state(0);
 	onMount(() => {
 		void Promise.all(
-			[HEX_LABEL_FONT, canvasFontFor("title"), canvasFontFor("detail")].map(
-				(font) => document.fonts.load(font)
-			)
+			[
+				hexLabelFont(HEX_LABEL_BOLD_FROM_PX - 1),
+				hexLabelFont(HEX_LABEL_BOLD_FROM_PX),
+				canvasFontFor("title"),
+				canvasFontFor("detail")
+			].map((font) => document.fonts.load(font))
 		).then(() => fontsLoaded++);
 	});
 
