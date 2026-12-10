@@ -215,9 +215,17 @@ export const CLUSTER_DEEMPHASIZED_STROKE_ALPHA = 0.15;
 export const CLUSTER_LABEL_COLOR = "#dcdcde";
 export const CLUSTER_LABEL_FONT =
 	'10px "JetBrains Mono", ui-monospace, monospace';
-// Cluster names use the story's serif (Gooper), like the player's title.
-export const CLUSTER_NAME_FONT =
-	'700 14px "Gooper SemiCondensed", Georgia, serif';
+// Cluster names, on canvas, in the page's --font-cluster (see app.css),
+// read when drawn so the canvas always matches the rest of the page.
+const FALLBACK_CLUSTER_FONT_FAMILY =
+	'"Atlas Grotesk", -apple-system, Helvetica, Arial, sans-serif';
+export const clusterFontFamily = (): string =>
+	(typeof document === "undefined"
+		? ""
+		: getComputedStyle(document.documentElement)
+				.getPropertyValue("--font-cluster")
+				.trim()) || FALLBACK_CLUSTER_FONT_FAMILY;
+export const clusterNameFont = (): string => `700 14px ${clusterFontFamily()}`;
 export const CLUSTER_NAME_COLOR = "#f4f4f5";
 // At dot zoom, each cluster's title is the player's title (ClusterTitle)
 // scaled down by this much.
@@ -302,14 +310,15 @@ export const HOVERED_CLUSTER_STROKE_WIDTH = 2;
 // for the smallest to HEX_LABEL_MAX_PX for the biggest, along that count's
 // share of the biggest's raised to HEX_LABEL_SIZE_POWER; labels under
 // HEX_LABEL_BOLD_FROM_PX are regular weight, the rest bold.
-export const HEX_LABEL_FONT_FAMILY =
-	'"Atlas Grotesk", -apple-system, Helvetica, Arial, sans-serif';
 export const HEX_LABEL_MIN_PX = 7;
 export const HEX_LABEL_MAX_PX = 24;
 export const HEX_LABEL_SIZE_POWER = 0.75;
 export const HEX_LABEL_BOLD_FROM_PX = 12;
-export const hexLabelFont = (px: number): string =>
-	`${px < HEX_LABEL_BOLD_FROM_PX ? 400 : 700} ${px.toFixed(1)}px ${HEX_LABEL_FONT_FAMILY}`;
+export const hexLabelFont = (
+	px: number,
+	family: string = clusterFontFamily()
+): string =>
+	`${px < HEX_LABEL_BOLD_FROM_PX ? 400 : 700} ${px.toFixed(1)}px ${family}`;
 // A region label's chords (labelChords): the player's watercolor chords,
 // scaled down like the cluster titles, each block centered as near its
 // region's middle as it fits, at least this far (px) from the others, with

@@ -39,12 +39,9 @@
 		transform: translate(-50%, -50%);
 		pointer-events: none;
 		white-space: nowrap;
-		font:
-			700 14px "Atlas Grotesk",
-			-apple-system,
-			Helvetica,
-			Arial,
-			sans-serif;
+		font-family: var(--font-cluster);
+		font-weight: var(--font-cluster-weight);
+		font-size: 14px;
 		color: var(--label-text);
 		text-shadow:
 			-1.5px 0 var(--label-halo),

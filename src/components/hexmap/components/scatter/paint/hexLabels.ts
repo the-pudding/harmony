@@ -5,6 +5,7 @@ import {
 	HEX_LABEL_MAX_PX,
 	HEX_LABEL_MIN_PX,
 	HEX_LABEL_SIZE_POWER,
+	clusterFontFamily,
 	hexLabelFont,
 	HEX_LABEL_NAME_ABOVE_CHORDS_PX,
 	HEX_LABEL_PADDING_X,
@@ -65,6 +66,7 @@ export const drawHexRegionLabels = (
 	const { context, viewport, themeColors } = scene;
 	const { transform } = viewport;
 	// Each name's font, sized by its cluster's songs.
+	const family = clusterFontFamily();
 	const mostSongs = Math.max(1, ...layout.songCountByRegionId.values());
 	const fontByName = new Map<string, string>();
 	for (const [id, count] of layout.songCountByRegionId) {
@@ -74,12 +76,13 @@ export const drawHexRegionLabels = (
 		fontByName.set(
 			name,
 			hexLabelFont(
-				HEX_LABEL_MIN_PX + (HEX_LABEL_MAX_PX - HEX_LABEL_MIN_PX) * share
+				HEX_LABEL_MIN_PX + (HEX_LABEL_MAX_PX - HEX_LABEL_MIN_PX) * share,
+				family
 			)
 		);
 	}
 	const fontOf = (name: string) =>
-		fontByName.get(name) ?? hexLabelFont(HEX_LABEL_MIN_PX);
+		fontByName.get(name) ?? hexLabelFont(HEX_LABEL_MIN_PX, family);
 	context.textAlign = "center";
 	context.textBaseline = "middle";
 	context.lineJoin = "round";

@@ -134,7 +134,8 @@
 
 	.name {
 		position: relative;
-		font-family: var(--font-serif);
+		font-family: var(--font-cluster);
+		font-weight: var(--font-cluster-weight);
 		font-size: var(--32px);
 		white-space: nowrap;
 		text-shadow:

@@ -10,8 +10,13 @@
 	--font-sans:
 		"Atlas Grotesk", -apple-system, BlinkMacSystemFont, Helvetica, Arial,
 		sans-serif;
-	--font-serif: "Gooper SemiCondensed", Iowan Old Style, Times New Roman, Times, serif;
+	--font-serif:
+		"Gooper SemiCondensed", Iowan Old Style, Times New Roman, Times, serif;
 	--font-mono: "Atlas Typewriter", Menlo, Consolas, Monaco, monospace;
+	/* Cluster and progression names, everywhere they appear: map labels,
+	   cluster titles, names in the text. Canvas labels read these too. */
+	--font-cluster: var(--font-sans);
+	--font-cluster-weight: 700;
 
 	/* z-index */
 	--z-bottom: -1;
@@ -122,14 +127,17 @@ button:focus-visible {
 }
 
 strong.progression {
-	font-family: var(--font-serif);
+	font-family: var(--font-cluster);
+	font-weight: var(--font-cluster-weight);
 }
 
-span.chord, span.chords {
+span.chord,
+span.chords {
 	font-family: var(--font-mono);
 }
 
-span.chords, span.chord-glue {
+span.chords,
+span.chord-glue {
 	white-space: nowrap;
 }
 

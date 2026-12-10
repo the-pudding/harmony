@@ -11,7 +11,7 @@ import {
 	CLUSTER_LABEL_FONT,
 	CLUSTER_LABEL_GAP,
 	CLUSTER_NAME_COLOR,
-	CLUSTER_NAME_FONT,
+	clusterNameFont,
 	CLUSTER_RADIUS_PADDING,
 	CLUSTER_STROKE_COLOR,
 	CLUSTER_STROKE_WIDTH,
@@ -160,7 +160,7 @@ export const drawClusterOutlines = (
 		if (name && showNames) {
 			context.globalAlpha = strokeAlpha;
 			context.fillStyle = CLUSTER_NAME_COLOR;
-			context.font = CLUSTER_NAME_FONT;
+			context.font = clusterNameFont();
 			context.textAlign = "center";
 			context.textBaseline = "alphabetic";
 			context.fillText(
