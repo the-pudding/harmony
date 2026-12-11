@@ -299,9 +299,9 @@ const copy: Copy = {
 							type: "ol",
 							value: {
 								li: [
-									`${BELIEFS.oneProgression} <span class=motif>progression-names</span>`,
-									`${BELIEFS.looped} <span class=motif>loop</span>`,
-									`${BELIEFS.recycled} <span class=motif>timeline</span>`
+									`${BELIEFS.oneProgression}`,
+									`${BELIEFS.looped}`,
+									`${BELIEFS.recycled}`
 								]
 							}
 						},
@@ -817,9 +817,9 @@ const copy: Copy = {
 							type: "ol",
 							value: {
 								li: [
-									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression} <span class=motif>progression</span></s>`,
-									`${BELIEFS.looped} <span class=motif>loop</span>`,
-									`<span class=dim>${BELIEFS.recycled} <span class=motif>timeline</span></span>`
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression}</s>`,
+									`${BELIEFS.looped}`,
+									`<span class=dim>${BELIEFS.recycled}</span>`
 								]
 							}
 						}
@@ -921,9 +921,9 @@ const copy: Copy = {
 							type: "ol",
 							value: {
 								li: [
-									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression} <span class=motif>progression</span></s>`,
-									`<s><span class="sr-only">crossed out: </span>${BELIEFS.looped} <span class=motif>loop</span></s>`,
-									`${BELIEFS.recycled} <span class=motif>timeline</span>`
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression}</s>`,
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.looped}</s>`,
+									`${BELIEFS.recycled}`
 								]
 							}
 						}
@@ -1064,9 +1064,9 @@ const copy: Copy = {
 							type: "ol",
 							value: {
 								li: [
-									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression} <span class=motif>progression</span></s>`,
-									`<s><span class="sr-only">crossed out: </span>${BELIEFS.looped} <span class=motif>loop</span></s>`,
-									`<s>${BELIEFS.recycled} <span class=motif>timeline</span></s>`
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression}</s>`,
+									`<s><span class="sr-only">crossed out: </span>${BELIEFS.looped}</s>`,
+									`<s>${BELIEFS.recycled}</s>`
 								]
 							}
 						}
