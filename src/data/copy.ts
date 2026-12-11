@@ -22,6 +22,9 @@ export type CopyMap = {
 	// songs; the Signatures stage picks the progression and the decade it
 	// highlights).
 	layout?: string;
+	// progressionOverTime: years marked with a rule and a note, faded in
+	// once the chart settles, each "YYYY: note".
+	chartAnnotations?: CopyList;
 	// "text" (default) sits below the story text; "full" fills the screen.
 	frame?: string;
 	// Zoom in on this cluster (by name), or on this one song (by key).
@@ -961,6 +964,7 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						layout: "progressionOverTime",
+						chartAnnotations: "2009: Axis of Awesome's “4 Chords” video",
 						movable: "false",
 						tooltip: "basic"
 					}

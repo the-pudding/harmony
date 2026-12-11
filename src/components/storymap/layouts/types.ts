@@ -33,6 +33,8 @@ export type Guide =
 			weight?: "regular" | "bold";
 			size?: "regular" | "medium" | "large" | "xlarge";
 			layer?: GuideLayer;
+			// Fades in once the layout's songs have settled (see guideSets).
+			late?: boolean;
 	  }
 	// An outline (the default) or a faint shade; (x, y) is its bottom-left
 	// corner. Like a label, it moves to the next layout's box with its id.
@@ -55,6 +57,8 @@ export type Guide =
 			points: readonly { x: number; y: number }[];
 			color: string;
 			layer?: GuideLayer;
+			late?: boolean;
+			dashed?: boolean;
 	  };
 
 export type LayoutResult = {

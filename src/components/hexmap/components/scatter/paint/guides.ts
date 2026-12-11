@@ -11,6 +11,7 @@ import {
 	CHART_LABEL_HALO,
 	CHART_LABEL_HALO_WIDTH,
 	CHART_LABEL_SIZE_PX,
+	CHART_LINE_DASH,
 	CHART_LINE_HALO_WIDTH,
 	CHART_LINE_WIDTH,
 	CHART_SHADE_FILL,
@@ -227,13 +228,15 @@ export const drawGuides = (
 						.curve(curveMonotoneX)
 						.context(context)(guide.points);
 					context.lineJoin = "round";
-					context.lineCap = "round";
+					context.lineCap = guide.dashed ? "butt" : "round";
+					if (guide.dashed) context.setLineDash(CHART_LINE_DASH);
 					context.strokeStyle = CHART_LABEL_HALO;
 					context.lineWidth = CHART_LINE_HALO_WIDTH;
 					context.stroke();
 					context.strokeStyle = guide.color;
 					context.lineWidth = CHART_LINE_WIDTH;
 					context.stroke();
+					context.setLineDash([]);
 					break;
 				}
 			}

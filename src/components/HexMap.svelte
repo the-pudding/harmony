@@ -666,7 +666,9 @@
 				mapColors.byProgression.get(scene.chart.progression)) ||
 			DEFAULT_PROGRESSION_OVER_TIME_PARAMS.color,
 		highlight: scene.chart.highlight,
-		axisProgressions: signatureProgressionNames
+		axisProgressions: signatureProgressionNames,
+		featured: scene.songs.playable,
+		annotations: scene.annotations
 	});
 
 	// UMAP and offstage (which leaves from UMAP) take the purity settings,

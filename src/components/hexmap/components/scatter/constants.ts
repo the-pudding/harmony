@@ -176,6 +176,8 @@ export const GUIDE_LABEL_GAP = 24;
 export const GUIDE_BOTTOM_RIGHT_CLEARANCE = 56;
 // Chart labels, in the story's sans.
 export const CHART_LABEL_COLOR = "#a9a9ad";
+// A dashed chart line's dash and gap, in px.
+export const CHART_LINE_DASH = [5, 4];
 export const CHART_LABEL_SIZE_PX = {
 	regular: 12,
 	medium: 14,

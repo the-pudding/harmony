@@ -1,7 +1,10 @@
 // A slide's map, typed. parseMapScene turns the flat `{.map}` keys from the
 // copy (all strings) into a MapScene.
 import type { CopyMap } from "$data/copy";
-import type { YearSpan } from "./layouts/progressionOverTime.js";
+import type {
+	ChartAnnotation,
+	YearSpan
+} from "./layouts/progressionOverTime.js";
 import type { MapFit } from "$components/hexmap/components/scatter/viewport.js";
 
 export type MapScene = {
@@ -19,6 +22,8 @@ export type MapScene = {
 	// What a chart layout features: its progression's songs, and the years
 	// it highlights. Set by the slide's stage (see withStageMap).
 	chart: { progression: string | null; highlight: YearSpan | null };
+	// Years a chart layout marks with a note, once it has settled.
+	annotations: readonly ChartAnnotation[];
 	// Where framed layouts sit: below the story text, or the whole screen.
 	frame: "text" | "full";
 	// False keeps a hex layout (UMAP) as dots, even zoomed out.
@@ -98,6 +103,7 @@ const NO_CHART: MapScene["chart"] = { progression: null, highlight: null };
 export const DEFAULT_MAP_SCENE: MapScene = {
 	layout: { name: "umap" },
 	chart: NO_CHART,
+	annotations: [],
 	frame: "text",
 	hexes: true,
 	colorClusters: null,
@@ -128,6 +134,7 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 export const STAGE_SCENE: MapScene = {
 	layout: { name: "offstage" },
 	chart: NO_CHART,
+	annotations: [],
 	frame: "text",
 	hexes: true,
 	colorClusters: null,
@@ -156,6 +163,7 @@ export const STAGE_SCENE: MapScene = {
 const KNOWN_KEYS = new Set<string>([
 	"visible",
 	"layout",
+	"chartAnnotations",
 	"frame",
 	"dots",
 	"colorClusters",
@@ -226,6 +234,17 @@ export const warn = (message: string) => {
 	if (import.meta.env.DEV) console.warn(`[map] ${message}`);
 };
 
+// "2009: The Axis of Awesome's 4 Chords video, …": a year, then its note.
+const parseAnnotations = (value: unknown): ChartAnnotation[] =>
+	[value ?? []].flat().flatMap((item) => {
+		const match = String(item).match(/^\s*(\d{4})\s*:\s*(.+?)\s*$/);
+		if (!match) {
+			warn(`chartAnnotations: "${item}" isn't "YYYY: note"`);
+			return [];
+		}
+		return [{ year: +match[1], text: match[2] }];
+	});
+
 // Null when the slide shows no map. Unknown keys and values warn in dev.
 export const parseMapScene = (
 	copyMap: CopyMap | null | undefined
@@ -279,6 +298,7 @@ export const parseMapScene = (
 	return {
 		layout,
 		chart: NO_CHART,
+		annotations: parseAnnotations(copyMap.chartAnnotations),
 		frame,
 		hexes: parseBoolean(copyMap.dots) !== true,
 		colorClusters: parseList(copyMap.colorClusters),

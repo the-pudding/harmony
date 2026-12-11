@@ -1225,6 +1225,8 @@
 	// Current and previous layouts' guides, moved or crossfaded by
 	// transitionGuides until the songs arrive.
 	const NO_GUIDES: readonly Guide[] = [];
+	const LATE_GUIDE_FADE_IN_MS = 600;
+	const LATE_GUIDE_FADE_OUT_MS = 200;
 	// Any new layout result counts, so a chart's guides also move when only
 	// its params change (e.g. the progression it features).
 	let guideLayout: LayoutResult | null = null;
@@ -1237,8 +1239,35 @@
 		}
 		guidesBefore = layout.guides;
 		if (transition.progress >= 1) outgoingGuides = NO_GUIDES;
-		return transitionGuides(outgoingGuides, layout.guides, transition.progress);
+		const onTime = (guides: readonly Guide[]) =>
+			guides.some(isLate) ? guides.filter((guide) => !isLate(guide)) : guides;
+		return [
+			...transitionGuides(
+				onTime(outgoingGuides),
+				onTime(layout.guides),
+				transition.progress
+			),
+			{ guides: lateGuides, opacity: lateGuideFade.current }
+		];
 	};
+
+	// Late guides (e.g. a chart's annotation) wait for the songs to settle,
+	// then fade in; leaving, they fade out from where they were.
+	const isLate = (guide: Guide) =>
+		(guide.kind === "label" || guide.kind === "line") && guide.late === true;
+	let lateGuides = $state.raw<readonly Guide[]>(NO_GUIDES);
+	const layoutLateGuides = $derived(layout.guides.filter(isLate));
+	$effect(() => {
+		if (layoutLateGuides.length > 0) lateGuides = layoutLateGuides;
+	});
+	const lateGuideFade = createFade({
+		get target() {
+			return layoutLateGuides.length > 0 && transition.settled ? 1 : 0;
+		},
+		riseMs: LATE_GUIDE_FADE_IN_MS,
+		fallMs: LATE_GUIDE_FADE_OUT_MS,
+		onFrame: () => draw()
+	});
 
 	// Reuses one alpha buffer across frames.
 	let fadedAlpha = new Float32Array(0);

@@ -35,6 +35,8 @@ const params = (
 	color: COLOR,
 	highlight: null,
 	axisProgressions: [],
+	featured: [],
+	annotations: [],
 	...overrides
 });
 
@@ -65,7 +67,7 @@ describe("progressionOverTime layout", () => {
 						expect(value).toBeGreaterThanOrEqual(0);
 						expect(value).toBeLessThanOrEqual(1);
 					}
-					expect(layout.fill![index]).toBe(COLOR);
+					expect(layout.fill![index]).toMatch(/^rgb\(/);
 				} else {
 					expect(layout.x[index]).toBeNaN();
 					expect(layout.y[index]).toBeNaN();
@@ -259,5 +261,37 @@ describe("progressionOverTime layout", () => {
 				true
 			);
 		});
+	});
+
+	it("puts a featured song atop its year's stack", () => {
+		const songs = buildSongTable(crowdedSnapshot());
+		const year = 1980;
+		const column = [...Array(songs.count).keys()].filter(
+			(index) =>
+				songs.year[index] === year &&
+				containsProgression(songs, index, PROGRESSION)
+		);
+		expect(column.length).toBeGreaterThan(1);
+		for (const featuredIndex of [column[0], column[column.length - 1]]) {
+			const { layout } = run(crowdedSnapshot(), {
+				featured: [songs.keys[featuredIndex]]
+			});
+			const top = Math.max(...column.map((index) => layout.y[index]));
+			expect(layout.y[featuredIndex]).toBe(top);
+		}
+	});
+
+	it("marks an annotation's year with late guides", () => {
+		const { layout } = run(crowdedSnapshot(), {
+			annotations: [{ year: 1985, text: "a note" }]
+		});
+		const notes = layout.guides!.filter((g) =>
+			("id" in g ? g.id : undefined)?.startsWith(
+				"progressionOverTime:annotation:1985"
+			)
+		);
+		expect(notes).toHaveLength(2);
+		for (const note of notes)
+			expect((note as { late?: boolean }).late).toBe(true);
 	});
 });
