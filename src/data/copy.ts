@@ -924,7 +924,17 @@ const copy: Copy = {
 								]
 							}
 						}
-					]
+					],
+					map: {
+						visible: "true",
+						frame: "full",
+						backdrop: "true",
+						dots: "true",
+						hideLabels: "true",
+						hidePlayer: "true",
+						movable: "false",
+						hoverable: "false"
+					}
 				},
 				{
 					text: [
