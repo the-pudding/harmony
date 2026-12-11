@@ -604,10 +604,10 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"So far, visiting the biggest clusters, we've only seen the chords <span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span>."
+								"Noticing a pattern in chord choice across all these biggest clusters?"
 						}
 					],
-					textArrives: "atOnce",
+					textArrives: "firstBlockNow",
 					map: {
 						visible: "true",
 						focusCluster: "free fallin"
@@ -617,11 +617,11 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `<span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span> are the most common in these hits, making up ${percent(stats.primaryChordsSharePercent)} of all chords across all songs.`
+							value: `<span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span> dominate the major clusters -- and the dataset as whole.`
 						},
 						{
 							type: "text",
-							value: "If you're gonna learn 3 chords, learn those."
+							value: `Together, they make up ${percent(stats.primaryChordsSharePercent)} of all chords. If you're gonna learn 3 chords, learn those.`
 						},
 						{
 							type: "ChordShares",

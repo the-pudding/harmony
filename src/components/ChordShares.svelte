@@ -5,6 +5,7 @@
 		styleOf
 	} from "$routes/demo/design/chord-viz/chordPalettes.js";
 	import ProgressionShareBar from "$components/hexmap/components/ProgressionShareBar.svelte";
+	import Chord from "$components/Chord.svelte";
 
 	const FEATURED = ["I", "IV", "V"];
 	// How many of the biggest other chords get their name on the bar (each
@@ -53,7 +54,7 @@
 
 <figure id="chord-shares">
 	<div class="chart-title">
-		{Math.round(featuredPercent)}% of all chords used are I, IV or V
+		{Math.round(featuredPercent)}% of all chords used are <span class="title-chord"><Chord chord="I" /></span>, <span class="title-chord"><Chord chord="IV" /></span> or <span class="title-chord"><Chord chord="V" /></span>
 	</div>
 
 	<div class="bar">
@@ -69,6 +70,24 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+
+	/* the chord drawings sit inline in the title's text */
+	.title-chord {
+		font-family: var(--font-mono);
+		white-space: nowrap;
+	}
+
+	/* same sizing as the inline chords in the slide text (app.css) */
+	.title-chord :global(svg) {
+		display: inline-block;
+		width: 2.5em;
+		height: 2.5em;
+		margin: -0.75em -0.5em;
+		vertical-align: middle;
+		/* the slide text's dark glow (.frosted) smudges the chord labels */
+		mix-blend-mode: normal;
+		text-shadow: none;
 	}
 
 	.bar {
