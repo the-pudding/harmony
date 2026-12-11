@@ -22,8 +22,12 @@ export const createSlideText = (input: {
 	// The map may show this slide's scene: at once, or after the hold.
 	onMapReleased: () => void;
 }) => {
-	const firstBlockLeads = $derived(
+	// The first block is read over the previous slide's map.
+	const holdsMap = $derived(
 		input.arrives === "firstBlockFirst" && input.steppedForward
+	);
+	const firstBlockLeads = $derived(
+		holdsMap || input.arrives === "firstBlockNow"
 	);
 	let mapHeld = $state(false);
 	let holdTimer: ReturnType<typeof setTimeout> | undefined;
@@ -70,7 +74,7 @@ export const createSlideText = (input: {
 		// Call on arriving at a slide.
 		arrive() {
 			clearTimeout(holdTimer);
-			if (firstBlockLeads) {
+			if (holdsMap) {
 				mapHeld = true;
 				holdTimer = setTimeout(releaseMap, FIRST_BLOCK_HOLD_MS);
 			} else {

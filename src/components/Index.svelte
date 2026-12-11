@@ -158,8 +158,27 @@
 	// focusCluster comes back then, and on the next visit
 	let textFocusCluster = $state();
 	// Going back, the map moves in one go, without the staged reveal.
+	// zoomAfterMove: the camera stays zoomed out while the songs move to their
+	// places (from the map's first move to its rest), then zooms in.
+	let zoomHeld = $state(false);
+	let zoomHeldMoved = false;
+	let zoomHeldTimer;
+	const releaseZoom = () => {
+		clearTimeout(zoomHeldTimer);
+		zoomHeld = false;
+	};
+	$effect(() => {
+		if (!zoomHeld) return;
+		if (mapMoving) zoomHeldMoved = true;
+		else if (zoomHeldMoved) releaseZoom();
+	});
+	$effect(() => () => clearTimeout(zoomHeldTimer));
 	let copyScene = $derived.by(() => {
-		const scene = parseMapScene(map);
+		const scene = parseMapScene(
+			zoomHeld && map?.zoomAfterMove === "true"
+				? { ...map, focusCluster: undefined, focusSong: undefined }
+				: map
+		);
 		if (scene === null) return null;
 		const staged = movedForward
 			? scene
@@ -303,7 +322,8 @@
 			textFocusCluster === undefined
 				? undefined
 				: featuredSongsOf(textFocusCluster)[0]?.songKey;
-		if (firstSong !== explore.playingSongKey) explore.playSong(firstSong ?? null);
+		if (firstSong !== explore.playingSongKey)
+			explore.playSong(firstSong ?? null);
 	};
 
 	let textHeight = $state();
@@ -488,8 +508,15 @@
 		if (i === slideI) return;
 		cameraJumps = mapScene === null;
 		layoutJumps = !mapShown;
+		const zoomsAfterMove =
+			i > slideI && allSlides[i].map?.zoomAfterMove === "true";
 		previousSlideI = slideI;
 		slideI = i;
+		zoomHeldMoved = false;
+		clearTimeout(zoomHeldTimer);
+		zoomHeld = zoomsAfterMove;
+		// never stuck zoomed out
+		if (zoomsAfterMove) zoomHeldTimer = setTimeout(releaseZoom, 5000);
 		explore.reset();
 		storyMedia.stoppedVideoId = null;
 		slideText.arrive();

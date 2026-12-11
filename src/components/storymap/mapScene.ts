@@ -186,7 +186,8 @@ const KNOWN_KEYS = new Set<string>([
 	"tooltip",
 	"hidePlayer",
 	"revealSongs",
-	"revealClusters"
+	"revealClusters",
+	"zoomAfterMove"
 ] satisfies (keyof CopyMap)[]);
 
 const LAYOUT_NAMES = [

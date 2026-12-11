@@ -50,6 +50,10 @@ export const createTransition = <Target extends TransitionTarget>(input: {
 	let windows = createWindows(0);
 	let frame = 0;
 	let settled = $state(true);
+	// Settled, or staged and on its last stage, whose songs are everyone else
+	// (e.g. out of view behind a focused cluster): what was being revealed has
+	// arrived.
+	let revealArrived = $state(true);
 	// Bumped when songs come to rest at new positions, never mid-flight.
 	let positionsVersion = 0;
 	let previousTarget: Target | null = null;
@@ -60,6 +64,7 @@ export const createTransition = <Target extends TransitionTarget>(input: {
 	const finish = () => {
 		positionsVersion++;
 		settled = true;
+		revealArrived = true;
 	};
 
 	const resize = (count: number) => {
@@ -111,6 +116,7 @@ export const createTransition = <Target extends TransitionTarget>(input: {
 		}
 		const progressStart = stages ? lastMoveStart(stages) : 0;
 		settled = false;
+		revealArrived = false;
 		progress = 0;
 		const durationMs = Math.max(1, timing.durationMs);
 		const startedAt = performance.now() + Math.max(0, timing.delayMs ?? 0);
@@ -125,6 +131,7 @@ export const createTransition = <Target extends TransitionTarget>(input: {
 				t >= 1 ? 1 : Math.max(0, (t - progressStart) / (1 - progressStart));
 			if (crossfade) stepCrossfade(from, to, current, t);
 			else stepTransition(from, to, current, windows, t, easeCubicInOut);
+			if (stages && t >= progressStart) revealArrived = true;
 			if (t >= 1) finish();
 			input.onFrame();
 			if (t < 1) frame = requestAnimationFrame(step);
@@ -157,6 +164,10 @@ export const createTransition = <Target extends TransitionTarget>(input: {
 		},
 		get settled(): boolean {
 			return settled;
+		},
+		// Reactive.
+		get revealArrived(): boolean {
+			return revealArrived;
 		},
 		// Not reactive: read it while drawing.
 		get progress(): number {

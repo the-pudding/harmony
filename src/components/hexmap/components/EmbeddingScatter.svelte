@@ -1548,7 +1548,11 @@
 		overDots: () => void
 	): number => {
 		const outlined =
-			showClusterOutlines && hexMode && alone && markers && transition.settled;
+			showClusterOutlines &&
+			hexMode &&
+			alone &&
+			markers &&
+			transition.revealArrived;
 		const songRegionFill = markFill();
 		const style = createPointStyle({
 			pointRadius: dotRadius(),
@@ -2036,7 +2040,7 @@
 	});
 	const outlineDraw = createFade({
 		get target() {
-			return transition.settled ? 1 : 0;
+			return transition.revealArrived ? 1 : 0;
 		},
 		get riseMs() {
 			return prefersReducedMotion.current ? 0 : CLUSTER_OUTLINE_DRAW_MS;
@@ -2064,7 +2068,7 @@
 		hexMode && showClusterOutlines && !outlineDraw.settled
 	);
 	const moving = $derived(
-		!transition.settled ||
+		!transition.revealArrived ||
 			cameraMovingByScript ||
 			!hexFade.settled ||
 			!hexLabelFade.settled ||

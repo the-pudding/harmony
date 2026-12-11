@@ -101,6 +101,9 @@ export type CopyMap = {
 	// order, then everyone else; the slide's stage waits until they're in.
 	// Not when going back.
 	revealClusters?: CopyList;
+	// "true" arriving from another layout: the map first moves the songs to
+	// their places zoomed out, then zooms in on focusCluster / focusSong.
+	zoomAfterMove?: string;
 };
 
 // A slide's `{.stage}` block: a component and its props, all text or
@@ -131,6 +134,9 @@ export type CopySlide = {
 		// The first block before the map moves, and the rest after (stepping
 		// forward from the slide before; otherwise as by default).
 		| "firstBlockFirst"
+		// The first block now, with the map already moving, and the rest once
+		// the map has come to rest.
+		| "firstBlockNow"
 		// Also once the stage's autoplaying video ends or is paused, or should
 		// have ended (see slideText.svelte.ts).
 		| "afterVideo";
@@ -481,7 +487,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `They were onto something, lots of songs rely heavily on this progression, but this cluster contains only ${percent(stats.axisOfAwesomeSongSharePercent)} of songs in this dataset.`
+							value: `They were onto something: lots of songs rely heavily on this progression. That said, this cluster contains just ${percent(stats.axisOfAwesomeSongSharePercent)} of songs in this dataset.`
 						},
 						{
 							type: "text",
@@ -569,6 +575,7 @@ const copy: Copy = {
 								'[Down here], we find the <strong class=progression>imagine</strong> cluster, with lots of songs that use <span class=chords>I-IV-I-IV</span>, like "Imagine" or "Walk On The Wild Side."'
 						}
 					],
+					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						focusCluster: "imagine"
@@ -579,9 +586,10 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Over here is another large cluster, <strong class=progression>la bamba</strong>."
+								"Over here is another large cluster: <strong class=progression>la bamba</strong>."
 						}
 					],
+					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						focusCluster: "la bamba"
@@ -599,6 +607,7 @@ const copy: Copy = {
 								"So far, visiting the biggest clusters, we've only seen the chords <span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span>."
 						}
 					],
+					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						focusCluster: "free fallin"
@@ -690,6 +699,7 @@ const copy: Copy = {
 								'These four chords (the "four chords") show up again and again on this map, just sometimes in a different order.'
 						}
 					],
+					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						fit: "whole",
@@ -725,6 +735,7 @@ const copy: Copy = {
 							}
 						}
 					],
+					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						focusCluster: "shivers"
@@ -775,6 +786,7 @@ const copy: Copy = {
 								"So, no, pop isn't all <strong class=progression>axis of awesome</strong>. But there are some dominant patterns that operate in the same way."
 						}
 					],
+					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						fit: "whole",
@@ -835,7 +847,13 @@ const copy: Copy = {
 					}
 				},
 				{
+					textArrives: "firstBlockNow",
 					text: [
+						{
+							type: "text",
+							value:
+								"Let's sort all songs by how many effective progressions they contain."
+						},
 						{
 							type: "text",
 							value:
@@ -854,6 +872,7 @@ const copy: Copy = {
 					}
 				},
 				{
+					textArrives: "firstBlockNow",
 					text: [
 						{
 							type: "text",
@@ -996,7 +1015,9 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						focusCluster: "doo wop"
+						focusCluster: "doo wop",
+						hideLabels: "true",
+						zoomAfterMove: "true"
 					}
 				},
 				{
