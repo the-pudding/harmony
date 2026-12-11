@@ -1260,14 +1260,6 @@
 	$effect(() => {
 		if (layoutLateGuides.length > 0) lateGuides = layoutLateGuides;
 	});
-	const lateGuideFade = createFade({
-		get target() {
-			return layoutLateGuides.length > 0 && transition.settled ? 1 : 0;
-		},
-		riseMs: LATE_GUIDE_FADE_IN_MS,
-		fallMs: LATE_GUIDE_FADE_OUT_MS,
-		onFrame: () => draw()
-	});
 
 	// Reuses one alpha buffer across frames.
 	let fadedAlpha = new Float32Array(0);
@@ -2047,6 +2039,16 @@
 			draw();
 			endStagedRevealOnceShown();
 		}
+	});
+
+	// Declared after transition, which its target reads at creation.
+	const lateGuideFade = createFade({
+		get target() {
+			return layoutLateGuides.length > 0 && transition.settled ? 1 : 0;
+		},
+		riseMs: LATE_GUIDE_FADE_IN_MS,
+		fallMs: LATE_GUIDE_FADE_OUT_MS,
+		onFrame: () => draw()
 	});
 
 	let cameraMovingByScript = $state(false);
