@@ -10,7 +10,13 @@
 
 	const { rows, bandLabel }: Props = $props();
 
-	const headers = $derived(["#", "Progression", "Songs", `% of ${bandLabel} songs`, "Examples"]);
+	const headers = $derived([
+		"#",
+		"Progression",
+		"Songs",
+		`% of ${bandLabel} songs`,
+		"Examples"
+	]);
 	const MIN_TABLE_WIDTH = "40rem";
 	const SHARE_DECIMAL_PLACES = 1;
 </script>
@@ -25,7 +31,11 @@
 			<td>
 				{#each row.exampleSongs as song, songIndex (song.songKey)}
 					{#if songIndex > 0}<span class="muted"> · </span>{/if}
-					<SongLink songKey={song.songKey} title={song.title} artists={song.artists} />
+					<SongLink
+						songKey={song.songKey}
+						title={song.title}
+						artists={song.artists}
+					/>
 				{/each}
 			</td>
 		</tr>

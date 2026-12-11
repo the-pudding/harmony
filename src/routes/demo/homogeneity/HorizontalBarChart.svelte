@@ -21,10 +21,14 @@
 	const PERCENT_DECIMAL_PLACES = 1;
 	const FULL_WIDTH_PERCENT = 100;
 
-	const maxSharePercent = $derived(Math.max(...bars.map((bar) => bar.sharePercent), 0));
+	const maxSharePercent = $derived(
+		Math.max(...bars.map((bar) => bar.sharePercent), 0)
+	);
 
 	const widthPercentFor = (sharePercent: number): number =>
-		maxSharePercent === 0 ? 0 : (sharePercent / maxSharePercent) * FULL_WIDTH_PERCENT;
+		maxSharePercent === 0
+			? 0
+			: (sharePercent / maxSharePercent) * FULL_WIDTH_PERCENT;
 </script>
 
 <div class="chart-block">
@@ -42,7 +46,9 @@
 					></div>
 				</div>
 				<span class="bar-value">
-					<span class="bar-percent">{bar.sharePercent.toFixed(PERCENT_DECIMAL_PLACES)}%</span>
+					<span class="bar-percent"
+						>{bar.sharePercent.toFixed(PERCENT_DECIMAL_PLACES)}%</span
+					>
 					· {bar.songCount.toLocaleString()}
 				</span>
 			</div>

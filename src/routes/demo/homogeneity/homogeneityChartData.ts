@@ -7,14 +7,19 @@ import {
 import { formatEffectiveCount, formatPercent } from "./homogeneityFormat.js";
 import type { DecadeStack } from "./DecadeStackedBarChart.svelte";
 import type { HorizontalBar } from "./HorizontalBarChart.svelte";
-import type { DecadeHomogeneityRow, HistogramBin } from "./homogeneityAnalysis.js";
+import type {
+	DecadeHomogeneityRow,
+	HistogramBin
+} from "./homogeneityAnalysis.js";
 
 export const MEDIAN_EFFECTIVE_COLOR = "#fde047";
 export const MEAN_EFFECTIVE_COLOR = "#60a5fa";
 export const DISTINCT_COUNT_COLOR = "#71717a";
 export const DOMINANT_SHARE_COLOR = "#f472b6";
 
-export const toBandBars = (bandShares: readonly HomogeneityBandShare[]): HorizontalBar[] =>
+export const toBandBars = (
+	bandShares: readonly HomogeneityBandShare[]
+): HorizontalBar[] =>
 	bandShares.map(({ band, songCount, sharePercent }) => ({
 		label: band.label,
 		color: band.color,
@@ -22,10 +27,14 @@ export const toBandBars = (bandShares: readonly HomogeneityBandShare[]): Horizon
 		sharePercent
 	}));
 
-export const toDominantShareBars = (bins: readonly HistogramBin[]): HorizontalBar[] =>
+export const toDominantShareBars = (
+	bins: readonly HistogramBin[]
+): HorizontalBar[] =>
 	bins.map((bin) => ({ ...bin, color: DOMINANT_SHARE_COLOR }));
 
-export const toDecadeStacks = (history: readonly DecadeHomogeneityRow[]): DecadeStack[] =>
+export const toDecadeStacks = (
+	history: readonly DecadeHomogeneityRow[]
+): DecadeStack[] =>
 	history.map((row) => ({
 		decade: row.decade,
 		songCount: row.songCount,
@@ -94,7 +103,9 @@ const findMedianExtremes = (history: readonly DecadeHomogeneityRow[]) =>
 				)
 			};
 
-export const describeMedianTrend = (history: readonly DecadeHomogeneityRow[]): string => {
+export const describeMedianTrend = (
+	history: readonly DecadeHomogeneityRow[]
+): string => {
 	const extremes = findMedianExtremes(history);
 	if (!extremes) return "";
 	const { mostDiverse, mostHomogeneous } = extremes;

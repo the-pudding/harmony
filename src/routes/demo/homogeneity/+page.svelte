@@ -44,11 +44,16 @@
 
 	const coverage = createAllSongsCoverageState();
 
-	const songByKey = $derived(new Map(coverage.baseList.map((song) => [song.songKey, song])));
+	const songByKey = $derived(
+		new Map(coverage.baseList.map((song) => [song.songKey, song]))
+	);
 
 	const rows = $derived(
 		coverage.allSongsCoverageResult
-			? buildSongHomogeneityRows(coverage.allSongsCoverageResult.songCoverages, songByKey)
+			? buildSongHomogeneityRows(
+					coverage.allSongsCoverageResult.songCoverages,
+					songByKey
+				)
 			: []
 	);
 
@@ -60,7 +65,9 @@
 		bandShares.find((share) => share.band.id === bandId)?.sharePercent ?? 0;
 
 	const bandBars = $derived(toBandBars(bandShares));
-	const dominantShareBars = $derived(toDominantShareBars(buildDominantShareHistogram(rows)));
+	const dominantShareBars = $derived(
+		toDominantShareBars(buildDominantShareHistogram(rows))
+	);
 	const bandExamples = $derived(pickBandExamples(rows, EXAMPLES_PER_BAND));
 	const recipeRows = $derived(
 		buildRecipeProgressionRows(
@@ -70,7 +77,9 @@
 			RECIPE_EXAMPLES_PER_PROGRESSION
 		)
 	);
-	const mostDiverseSongs = $derived(pickMostDiverseSongs(rows, MOST_DIVERSE_SONG_COUNT));
+	const mostDiverseSongs = $derived(
+		pickMostDiverseSongs(rows, MOST_DIVERSE_SONG_COUNT)
+	);
 
 	const history = $derived(computeHomogeneityHistory(rows));
 	const decadeStacks = $derived(toDecadeStacks(history));
@@ -100,8 +109,12 @@
 	<div class="content">
 		<div class="page-header">
 			<h1 class="page-title">Homogeneity</h1>
-			<p class="page-subtitle">Is a song one chord progression on repeat, or a recipe of many?</p>
-			<span class="status-text" class:error={Boolean(coverage.loadError)}>{statusText}</span>
+			<p class="page-subtitle">
+				Is a song one chord progression on repeat, or a recipe of many?
+			</p>
+			<span class="status-text" class:error={Boolean(coverage.loadError)}
+				>{statusText}</span
+			>
 		</div>
 
 		{#if rows.length > 0}
@@ -172,7 +185,10 @@
 				title="Single-loop songs: which loop?"
 				description="Among songs in the {MOST_HOMOGENEOUS_BAND.label} band, the progression that makes up (nearly) the whole song. Even the most common loop accounts for only a small slice of single-loop songs — they're harmonically homogeneous internally, but spread across many different progressions, so on the harmony map they form many tight islands rather than one big blob."
 			>
-				<RecipeProgressionTable rows={recipeRows} bandLabel={MOST_HOMOGENEOUS_BAND.label} />
+				<RecipeProgressionTable
+					rows={recipeRows}
+					bandLabel={MOST_HOMOGENEOUS_BAND.label}
+				/>
 			</PageSection>
 
 			<PageSection

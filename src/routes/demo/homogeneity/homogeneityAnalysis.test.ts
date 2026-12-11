@@ -15,7 +15,10 @@ import {
 	pickMostDiverseSongs
 } from "./homogeneityAnalysis.js";
 
-const makeCount = (name: string, coveragePercent: number): SongProgressionCount => ({
+const makeCount = (
+	name: string,
+	coveragePercent: number
+): SongProgressionCount => ({
 	chordProgression: name,
 	name,
 	scale: "major",
@@ -32,13 +35,22 @@ const makeEntry = (
 	songKey,
 	title: songKey,
 	artists: ["Someone"],
-	coveragePercent: coverages.reduce((total, [, coverage]) => total + coverage, 0),
+	coveragePercent: coverages.reduce(
+		(total, [, coverage]) => total + coverage,
+		0
+	),
 	matchingProgressions: coverages.map(([name]) => name),
-	progressionCounts: coverages.map(([name, coverage]) => makeCount(name, coverage)),
+	progressionCounts: coverages.map(([name, coverage]) =>
+		makeCount(name, coverage)
+	),
 	biasOverrides: []
 });
 
-const makeSong = (songKey: string, year: number, inTop10 = false): GroupedSong => ({
+const makeSong = (
+	songKey: string,
+	year: number,
+	inTop10 = false
+): GroupedSong => ({
 	songKey,
 	title: songKey,
 	artists: ["Someone"],
@@ -59,7 +71,11 @@ const fourWay = (songKey: string): SongCoverageEntry =>
 		["d", 25]
 	]);
 
-const buildRows = (entries: SongCoverageEntry[], year: number, top10Keys: string[] = []) =>
+const buildRows = (
+	entries: SongCoverageEntry[],
+	year: number,
+	top10Keys: string[] = []
+) =>
 	buildSongHomogeneityRows(
 		entries,
 		new Map(
@@ -89,7 +105,9 @@ describe("buildSongHomogeneityRows", () => {
 
 describe("buildDominantShareHistogram", () => {
 	it("puts a 100% dominant share in the last bin", () => {
-		const bins = buildDominantShareHistogram(buildRows([singleLoop("one"), fourWay("four")], 2010));
+		const bins = buildDominantShareHistogram(
+			buildRows([singleLoop("one"), fourWay("four")], 2010)
+		);
 		expect(bins).toHaveLength(DOMINANT_SHARE_BIN_COUNT);
 		expect(bins[DOMINANT_SHARE_BIN_COUNT - 1].songCount).toBe(1);
 		expect(bins[2].songCount).toBe(1);
@@ -98,11 +116,18 @@ describe("buildDominantShareHistogram", () => {
 
 describe("examples", () => {
 	it("prefers top-10 hits within a band and ranks diverse songs by effective count", () => {
-		const rows = buildRows([singleLoop("obscure"), singleLoop("hit"), fourWay("four")], 2010, [
-			"hit"
+		const rows = buildRows(
+			[singleLoop("obscure"), singleLoop("hit"), fourWay("four")],
+			2010,
+			["hit"]
+		);
+		const single = pickBandExamples(rows, 2).find(
+			({ band }) => band.id === "single"
+		);
+		expect(single?.songs.map((song) => song.songKey)).toEqual([
+			"hit",
+			"obscure"
 		]);
-		const single = pickBandExamples(rows, 2).find(({ band }) => band.id === "single");
-		expect(single?.songs.map((song) => song.songKey)).toEqual(["hit", "obscure"]);
 		expect(pickMostDiverseSongs(rows, 1)[0].songKey).toBe("four");
 	});
 });
@@ -110,7 +135,12 @@ describe("examples", () => {
 describe("buildRecipeProgressionRows", () => {
 	it("counts which progression single-loop songs are built on", () => {
 		const rows = buildRows(
-			[singleLoop("a1", "axis"), singleLoop("a2", "axis"), singleLoop("d1", "doo wop"), fourWay("four")],
+			[
+				singleLoop("a1", "axis"),
+				singleLoop("a2", "axis"),
+				singleLoop("d1", "doo wop"),
+				fourWay("four")
+			],
 			2010
 		);
 		const recipes = buildRecipeProgressionRows(rows, "single", 10, 1);
@@ -132,7 +162,10 @@ describe("computeHomogeneityHistory", () => {
 			Array.from({ length: 20 }, (_, i) => fourWay(`old-${i}`)),
 			1975
 		);
-		const history = computeHomogeneityHistory([...homogeneousDecade, ...diverseDecade]);
+		const history = computeHomogeneityHistory([
+			...homogeneousDecade,
+			...diverseDecade
+		]);
 		expect(history.map((row) => row.decade)).toEqual([1970, 2010]);
 		expect(history[0].medianEffectiveCount).toBeCloseTo(4);
 		expect(history[0].bandSharePercents.several).toBeCloseTo(100);
@@ -142,6 +175,8 @@ describe("computeHomogeneityHistory", () => {
 	});
 
 	it("drops decades below the minimum song count", () => {
-		expect(computeHomogeneityHistory(buildRows([singleLoop("only")], 1965))).toHaveLength(0);
+		expect(
+			computeHomogeneityHistory(buildRows([singleLoop("only")], 1965))
+		).toHaveLength(0);
 	});
 });

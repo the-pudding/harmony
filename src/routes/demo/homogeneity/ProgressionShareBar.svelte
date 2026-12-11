@@ -8,7 +8,13 @@
 
 	const { shares }: Props = $props();
 
-	const SEGMENT_COLORS = ["#e4e4e7", "#a1a1aa", "#71717a", "#52525b", "#3f3f46"];
+	const SEGMENT_COLORS = [
+		"#e4e4e7",
+		"#a1a1aa",
+		"#71717a",
+		"#52525b",
+		"#3f3f46"
+	];
 
 	const colorForIndex = (index: number): string =>
 		SEGMENT_COLORS[Math.min(index, SEGMENT_COLORS.length - 1)];

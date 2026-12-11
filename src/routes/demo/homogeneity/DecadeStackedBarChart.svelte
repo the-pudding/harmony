@@ -29,7 +29,10 @@
 
 	const legendSegments = $derived(stacks[0]?.segments ?? []);
 
-	const segmentTooltip = (stack: DecadeStack, segment: StackedSegment): string =>
+	const segmentTooltip = (
+		stack: DecadeStack,
+		segment: StackedSegment
+	): string =>
 		`${stack.decade}s · ${segment.label}: ${segment.sharePercent.toFixed(TOOLTIP_DECIMAL_PLACES)}% of ${stack.songCount.toLocaleString()} songs`;
 </script>
 
