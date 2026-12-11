@@ -1,6 +1,7 @@
 // The schedule for introducing anchored songs on the map before they leave
-// it (see introduceAnchoredSongs): hexes fade to dots, the dots hold, then
-// everyone else fades while the songs are labeled. Times are performance.now's.
+// it (see introduceAnchoredSongs): hexes fade to dots while the songs' marks
+// grow and get their labels, the dots hold, then everyone else fades. Times
+// are performance.now's.
 import {
 	INTRODUCE_DOTS_HOLD_MS,
 	INTRODUCE_FADE_MS,
@@ -50,6 +51,11 @@ export const othersFadeTiming = (
 	),
 	staggered: false
 });
+
+// When the introduced songs' marks start to grow: as the hexes start fading
+// (already past, when there were no hexes to fade).
+export const introductionStart = (othersFadeAtMs: number): number =>
+	othersFadeAtMs - INTRODUCE_DOTS_HOLD_MS - INTRODUCE_HEX_FADE_MS;
 
 // When the introduced songs leave for their anchors.
 export const introductionEnd = (startMs: number): number =>

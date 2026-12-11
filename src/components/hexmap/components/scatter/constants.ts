@@ -150,12 +150,12 @@ export const PIN_TRAVEL_MS = 900;
 // Introducing anchored songs on the hex map before they leave it (see
 // introduction.ts). First the hexes give way to dots,
 export const INTRODUCE_HEX_FADE_MS = 500;
-// which hold a moment;
-export const INTRODUCE_DOTS_HOLD_MS = 500;
-// then everyone else fades,
-export const INTRODUCE_FADE_MS = 1000;
 // while the anchored songs' marks grow and get their labels.
 export const INTRODUCE_LABEL_MS = 500;
+// The dots hold a moment;
+export const INTRODUCE_DOTS_HOLD_MS = 500;
+// then everyone else fades.
+export const INTRODUCE_FADE_MS = 1000;
 // Those set off for their anchors this long after the fade.
 export const INTRODUCE_LABEL_HOLD_MS = 300;
 // A pinned mark's dot radius at each size of anchor (see SongAnchor).

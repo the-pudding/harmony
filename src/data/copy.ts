@@ -39,6 +39,10 @@ export type CopyMap = {
 	// Consecutive "whole" slides otherwise keep the text box at their
 	// tallest text's height, so the map doesn't move between them.
 	holdView?: string;
+	// "true" when the map is just a backdrop to a lot of text: the whole map
+	// fades to 20% before the text shows, and back up before the slide is
+	// left.
+	backdrop?: string;
 	// Everyone else fades out.
 	onlySongs?: CopyList;
 	// Drawn enlarged and labeled, but not playable.
@@ -812,7 +816,7 @@ const copy: Copy = {
 								li: [
 									`<s><span class="sr-only">crossed out: </span>${BELIEFS.oneProgression} <span class=motif>progression</span></s>`,
 									`${BELIEFS.looped} <span class=motif>loop</span>`,
-									`${BELIEFS.recycled} <span class=motif>timeline</span>`
+									`<span class=dim>${BELIEFS.recycled} <span class=motif>timeline</span></span>`
 								]
 							}
 						}
@@ -821,6 +825,7 @@ const copy: Copy = {
 						visible: "true",
 						fit: "whole",
 						holdView: "true",
+						backdrop: "true",
 						movable: "false",
 						hoverable: "false"
 					}

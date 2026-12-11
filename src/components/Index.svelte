@@ -41,6 +41,7 @@
 	import { audio, stopAllAudio } from "$runes/audio.svelte";
 	import { songDots } from "$runes/songDots.svelte";
 	import { createSlideText } from "$runes/slideText.svelte";
+	import { holdTextFor } from "$runes/textGate.svelte";
 	import { stageMap } from "$runes/stageMap.svelte";
 	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (1/4): see src/utils/slideParam.js. Delete this import.
 	import { readSlideParam, writeSlideParam } from "$utils/slideParam";
@@ -504,8 +505,32 @@
 	// songs move there too, unless the map wasn't showing at all.
 	let cameraJumps = $state(false);
 	let layoutJumps = $state(false);
+	// backdrop: the map sits at 20% behind the slide's text. It fades down
+	// before the text shows. Leaving the slide, the text fades out first,
+	// then the map fades back up, then the slide changes (another tap
+	// meanwhile leaves at once).
+	const MAP_BACKDROP_FADE_MS = 400;
+	const TEXT_LEAVE_MS = 150;
+	let textLeaving = $state(false);
+	let backdropLifted = $state(false);
+	let backdropTimer;
+	let mapBackdrop = $derived(
+		allSlides[slideI].map?.backdrop === "true" && !backdropLifted
+	);
+	$effect(() => () => clearTimeout(backdropTimer));
 	const goToSlide = (i) => {
 		if (i === slideI) return;
+		clearTimeout(backdropTimer);
+		if (mapBackdrop && !textLeaving) {
+			textLeaving = true;
+			backdropTimer = setTimeout(() => {
+				backdropLifted = true;
+				backdropTimer = setTimeout(() => goToSlide(i), MAP_BACKDROP_FADE_MS);
+			}, TEXT_LEAVE_MS);
+			return;
+		}
+		textLeaving = false;
+		backdropLifted = false;
 		cameraJumps = mapScene === null;
 		layoutJumps = !mapShown;
 		const zoomsAfterMove =
@@ -520,6 +545,10 @@
 		explore.reset();
 		storyMedia.stoppedVideoId = null;
 		slideText.arrive();
+		// after arrive(), which restarts the text's wait
+		if (allSlides[i].map?.backdrop === "true") {
+			holdTextFor(MAP_BACKDROP_FADE_MS);
+		}
 	};
 
 	// The map zooms on wheels and pinches over its canvas. Anything drawn
@@ -634,6 +663,7 @@
 	class="map-layer"
 	bind:this={mapLayerEl}
 	class:visible={mapShown}
+	class:backdrop={mapBackdrop}
 	class:faded={overlay}
 	aria-hidden={!mapShown}
 >
@@ -722,6 +752,7 @@
 					{#key text}
 						<div
 							class:waiting={slideText.waiting}
+							class:leaving={textLeaving}
 							class:first-block-leads={slideText.firstBlockLeads}
 							in:arriveText
 							out:fade={{ duration: 150 }}
@@ -893,6 +924,11 @@
 		transition: opacity 400ms ease;
 	}
 
+	/* MAP_BACKDROP_FADE_MS is this fade's duration */
+	.map-layer.backdrop {
+		opacity: 0.2;
+	}
+
 	.map-layer.faded {
 		opacity: 0.3;
 	}
@@ -958,6 +994,12 @@
 	.text-inner > div,
 	.text-inner > div.first-block-leads > :global(*) {
 		transition: opacity 400ms ease;
+	}
+
+	/* TEXT_LEAVE_MS: gone before a backdrop map fades back up */
+	.text-inner > div.leaving {
+		opacity: 0;
+		transition: opacity 150ms ease;
 	}
 
 	/* a leading first block doesn't wait */
@@ -1109,6 +1151,15 @@
 
 	.text :global(li:has(s))::marker {
 		color: var(--color-fg-light);
+	}
+
+	.text :global(span.dim) {
+		opacity: 0.6;
+	}
+
+	/* ::marker can't take opacity, so fade its color to match span.dim */
+	.text :global(li:has(span.dim))::marker {
+		color: color-mix(in srgb, currentColor 60%, transparent);
 	}
 
 	.text :global(span.small) {

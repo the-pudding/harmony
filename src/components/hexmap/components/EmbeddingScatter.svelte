@@ -98,6 +98,7 @@
 	import type { RevealStages } from "$components/storymap/revealStages.js";
 	import {
 		introductionEnd,
+		introductionStart,
 		othersFadeStart,
 		othersFadeTiming
 	} from "./scatter/introduction.js";
@@ -1978,7 +1979,7 @@
 			return (
 				dot && {
 					dot: { ...dot, labelAlpha: 0 },
-					startMs: othersFadeAtMs,
+					startMs: introductionStart(othersFadeAtMs),
 					endMs: introductionEnd(othersFadeAtMs)
 				}
 			);

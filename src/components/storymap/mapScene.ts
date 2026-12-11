@@ -163,6 +163,7 @@ const KNOWN_KEYS = new Set<string>([
 	"focusSong",
 	"fit",
 	"holdView",
+	"backdrop",
 	"onlySongs",
 	"highlightSongs",
 	"playableSongs",
