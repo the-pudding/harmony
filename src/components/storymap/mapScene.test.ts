@@ -344,7 +344,8 @@ describe("parseMapScene", () => {
 			only: ["a", "b"],
 			rotate: true,
 			chords: true,
-			stack: ["c", "d"]
+			stack: ["c", "d"],
+			chordNames: false
 		});
 		expect(scene.interaction).toEqual({
 			movable: false,

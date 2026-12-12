@@ -186,7 +186,7 @@ describe("placeStackedBlocks", () => {
 		for (const { box, leader, own } of placed) {
 			expect(box.right).toBeLessThanOrEqual(281 - 30 + 3);
 			expect(leader.from.x).toBe(box.right - 3);
-			expect(leader.to.x).toBe(own[0].left);
+			expect(leader.to.x).toBe(own![0].left);
 		}
 	});
 });

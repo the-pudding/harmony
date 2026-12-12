@@ -357,6 +357,8 @@ export const placeStackedBlocks = <T>(
 		height,
 		gap,
 		sideGap,
+		entryGap = gap,
+		shiftY = 0,
 		obstacles = [],
 		taken = []
 	}: {
@@ -364,6 +366,10 @@ export const placeStackedBlocks = <T>(
 		height: number;
 		gap: number;
 		sideGap: number;
+		// Space between the column's blocks, and how far below the clusters'
+		// middle the column is centered (before sliding to fit).
+		entryGap?: number;
+		shiftY?: number;
 		obstacles?: readonly Box[];
 		taken?: readonly Box[];
 	}
@@ -381,11 +387,12 @@ export const placeStackedBlocks = <T>(
 	const clusterLeft = Math.min(...hexes.map((hex) => hex.left));
 	const clusterRight = Math.max(...hexes.map((hex) => hex.right));
 	const clusterMiddle =
-		sorted.reduce((sum, request) => sum + middleY(request), 0) / sorted.length;
+		sorted.reduce((sum, request) => sum + middleY(request), 0) / sorted.length +
+		shiftY;
 	const columnWidth = Math.max(...sorted.map((request) => request.width));
 	const columnHeight =
 		sorted.reduce((sum, request) => sum + request.height, 0) +
-		gap * (sorted.length - 1);
+		entryGap * (sorted.length - 1);
 
 	const columnAt = (left: number, top: number): Box => ({
 		left: left - gap / 2,
@@ -429,7 +436,7 @@ export const placeStackedBlocks = <T>(
 	return sorted.map((request) => {
 		const x = spot.left + request.width / 2;
 		const y = top + request.height / 2;
-		top += request.height + gap;
+		top += request.height + entryGap;
 		const from = {
 			x: spot.side === 0 ? spot.left + request.width : spot.left,
 			y

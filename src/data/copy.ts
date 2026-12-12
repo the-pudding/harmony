@@ -100,6 +100,10 @@ export type CopyMap = {
 	// each with a dashed line to its cluster (for clusters too close
 	// together to label one by one).
 	stackLabels?: string;
+	// With labelChords: "true" always shows each label's name above its
+	// chords, even where names would otherwise only show on hover
+	// (pickClusters).
+	labelChordNames?: string;
 	movable?: string;
 	hoverable?: string;
 	// "true" on a map that isn't explorable: clicking a cluster (one of
@@ -769,7 +773,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"A full seven clusters simply rearrange the four chords from <strong class=progression>axis of awesome</strong>: <strong class=progression>whatcha say</strong>, <strong class=progression>viva la vida</strong>, <strong class=progression>mr. brightside</strong>, <strong class=progression>never getting back together</strong>, <strong class=progression>doo wop</strong>, and <strong class=progression>shivers</strong>."
+								"A full six clusters simply rearrange the four chords from <strong class=progression>axis of awesome</strong>: <strong class=progression>whatcha say</strong>, <strong class=progression>viva la vida</strong>, <strong class=progression>mr. brightside</strong>, <strong class=progression>never getting back together</strong>, <strong class=progression>doo wop</strong>, and <strong class=progression>shivers</strong>."
 						}
 					],
 					map: {
@@ -783,6 +787,7 @@ const copy: Copy = {
 							"whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
 						labelChords: "true",
 						stackLabels: "whatcha say, mr. brightside, shivers",
+						labelChordNames: "true",
 						pickClusters: "true"
 					}
 				},

@@ -352,6 +352,10 @@ export const HEX_LABEL_NAME_ABOVE_CHORDS_PX = 9;
 // Stacked chord labels (stackLabels): the column keeps this far (px) from
 // the clusters, with a dashed leader from each block to its cluster.
 export const HEX_LABEL_STACK_SIDE_GAP_PX = 36;
+// Space between the stack's labels, and how far below its clusters'
+// middle the stack is centered.
+export const HEX_LABEL_STACK_ENTRY_GAP_PX = 20;
+export const HEX_LABEL_STACK_SHIFT_DOWN_PX = 40;
 export const HEX_LABEL_LEADER_DASH = [3, 3];
 export const HEX_LABEL_LEADER_WIDTH = 0.9;
 export const HEX_LABEL_LEADER_ALPHA = 0.7;

@@ -432,6 +432,7 @@
 		labelNames: showLabels ?? null,
 		labelChords: scene.labels.chords,
 		stackedLabelNames: scene.labels.stack,
+		labelChordNames: scene.labels.chordNames,
 		showClusterNames: labelsVisible
 	});
 	// The clusters colored under the density: the last scene's, so it
@@ -873,6 +874,7 @@
 				labelNames={labelProps.labelNames}
 				labelChords={labelProps.labelChords}
 				stackedLabelNames={labelProps.stackedLabelNames}
+				labelChordNames={labelProps.labelChordNames}
 				showClusterNames={labelProps.showClusterNames}
 				{focusClusterName}
 				{focusSongKey}

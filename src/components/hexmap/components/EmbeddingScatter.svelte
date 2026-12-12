@@ -264,6 +264,7 @@
 		labelNames = null,
 		labelChords = false,
 		stackedLabelNames = [],
+		labelChordNames = false,
 		theme = "dark",
 		onTransformChange = null,
 		onOutlinedSongClick = null,
@@ -1489,17 +1490,18 @@
 						// Named labels are all shown, since the slide names them.
 						keepAll: labelNameSet !== null,
 						chordBlockOf: labelChords ? chordBlockSize : null,
-						namesOnHover: labelNamesOnHover,
+						namesOnHover: labelNamesOnHover && !labelChordNames,
 						isStacked: (name) => stackedLabelNameSet.has(normalizeName(name)),
-						textAlphaOf: labelNamesOnHover
-							? (name) =>
-									hoverLabelName !== null &&
-									sameClusterName(name, hoverLabelName)
-										? hoverLabelFade.current
-										: 0
-							: labelMorph
-								? morphTargetAlpha
-								: null
+						textAlphaOf:
+							labelNamesOnHover && !labelChordNames
+								? (name) =>
+										hoverLabelName !== null &&
+										sameClusterName(name, hoverLabelName)
+											? hoverLabelFade.current
+											: 0
+								: labelMorph
+									? morphTargetAlpha
+									: null
 					})
 				: [];
 		setLabelSpots(spots);

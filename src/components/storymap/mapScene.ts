@@ -85,6 +85,8 @@ export type MapScene = {
 		chords: boolean;
 		// These clusters' chords go in one column, with leaders (stackLabels).
 		stack: readonly string[];
+		// Names always show above the chords, even when picking clusters.
+		chordNames: boolean;
 	};
 	interaction: {
 		movable: boolean;
@@ -130,7 +132,8 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 		only: null,
 		rotate: false,
 		chords: false,
-		stack: []
+		stack: [],
+		chordNames: false
 	},
 	interaction: {
 		movable: true,
@@ -164,7 +167,14 @@ export const STAGE_SCENE: MapScene = {
 		beckon: null
 	},
 	media: { followVideo: null, litVideoSongs: null, gatherVideoSongs: null },
-	labels: { hidden: true, only: null, rotate: false, chords: false, stack: [] },
+	labels: {
+		hidden: true,
+		only: null,
+		rotate: false,
+		chords: false,
+		stack: [],
+		chordNames: false
+	},
 	interaction: {
 		movable: false,
 		hoverable: false,
@@ -207,6 +217,7 @@ const KNOWN_KEYS = new Set<string>([
 	"rotateLabels",
 	"labelChords",
 	"stackLabels",
+	"labelChordNames",
 	"movable",
 	"hoverable",
 	"pickClusters",
@@ -357,7 +368,8 @@ export const parseMapScene = (
 			only: parseList(copyMap.showLabels),
 			rotate: parseBoolean(copyMap.rotateLabels) ?? false,
 			chords: parseBoolean(copyMap.labelChords) ?? false,
-			stack: parseList(copyMap.stackLabels) ?? []
+			stack: parseList(copyMap.stackLabels) ?? [],
+			chordNames: parseBoolean(copyMap.labelChordNames) ?? false
 		},
 		interaction: {
 			movable: parseBoolean(copyMap.movable) ?? true,

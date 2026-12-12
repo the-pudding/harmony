@@ -5,6 +5,8 @@ import {
 	HEX_LABEL_LEADER_ALPHA,
 	HEX_LABEL_LEADER_DASH,
 	HEX_LABEL_LEADER_WIDTH,
+	HEX_LABEL_STACK_ENTRY_GAP_PX,
+	HEX_LABEL_STACK_SHIFT_DOWN_PX,
 	HEX_LABEL_STACK_SIDE_GAP_PX,
 	HEX_LABEL_MIN_PX,
 	clusterFontFamily,
@@ -73,7 +75,8 @@ export const drawHexRegionLabels = (
 		// as usual.
 		chordBlockOf?: ((name: string) => { width: number; height: number }) | null;
 		// Names show only on hover: a block then needn't keep room for its
-		// name off its cluster, so it sits right against it.
+		// name, so it sits right against its cluster (the name, on hover,
+		// may cover it). Otherwise each name is placed with its block.
 		namesOnHover?: boolean;
 		// With chordBlockOf, these labels' blocks go in one column beside
 		// their clusters, each with a dashed leader to its own (see
@@ -153,16 +156,30 @@ export const drawHexRegionLabels = (
 		leader?: { from: Point2D; to: Point2D };
 	};
 	const placeBlocks = (blockOf: NonNullable<typeof chordBlockOf>): Placed[] => {
+		// Each block's chords, and (unless names only show on hover) its
+		// name above them: placed as one, so the name keeps clear of the
+		// clusters and the other labels too.
+		const chordsOf = new Map(
+			requests.map((request) => [request.text, blockOf(request.text)])
+		);
+		const nameHeightOf = (text: string) =>
+			namesOnHover ? 0 : HEX_LABEL_NAME_ABOVE_CHORDS_PX + pxOf(text) / 2;
+		const nameWidthOf = (text: string) => {
+			if (namesOnHover) return 0;
+			context.font = fontOf(text);
+			return context.measureText(text).width;
+		};
 		// Keyed by name, which each placed block comes back with.
-		const blocks = requests.map((request) => ({
-			...request,
-			item: request.text,
-			...blockOf(request.text),
-			own: hexBoxesByRegionId.get(request.regionId) ?? [],
-			reach: namesOnHover
-				? 0
-				: HEX_LABEL_NAME_ABOVE_CHORDS_PX + pxOf(request.text) / 2
-		}));
+		const blocks = requests.map((request) => {
+			const chords = chordsOf.get(request.text)!;
+			return {
+				...request,
+				item: request.text,
+				width: Math.max(chords.width, nameWidthOf(request.text)),
+				height: chords.height + nameHeightOf(request.text),
+				own: hexBoxesByRegionId.get(request.regionId) ?? []
+			};
+		});
 		const options = {
 			width: viewport.width,
 			height: viewport.height,
@@ -171,7 +188,12 @@ export const drawHexRegionLabels = (
 		};
 		const stacked = placeStackedBlocks(
 			blocks.filter((block) => isStacked(block.item)),
-			{ ...options, sideGap: HEX_LABEL_STACK_SIDE_GAP_PX }
+			{
+				...options,
+				sideGap: HEX_LABEL_STACK_SIDE_GAP_PX,
+				entryGap: HEX_LABEL_STACK_ENTRY_GAP_PX,
+				shiftY: HEX_LABEL_STACK_SHIFT_DOWN_PX
+			}
 		);
 		const stackedTexts = new Set(stacked.map((block) => block.item));
 		const rest = placeNearestBlocks(
@@ -184,13 +206,18 @@ export const drawHexRegionLabels = (
 			y: number;
 			height: number;
 			leader?: Placed["leader"];
-		}): Placed => ({
-			text: block.item,
-			x: block.x,
-			y: block.y,
-			nameY: block.y - block.height / 2 - HEX_LABEL_NAME_ABOVE_CHORDS_PX,
-			leader: block.leader
-		});
+		}): Placed => {
+			// The chords sit at the block's bottom, the name above them.
+			const chords = chordsOf.get(block.item)!;
+			const y = block.y + block.height / 2 - chords.height / 2;
+			return {
+				text: block.item,
+				x: block.x,
+				y,
+				nameY: y - chords.height / 2 - HEX_LABEL_NAME_ABOVE_CHORDS_PX,
+				leader: block.leader
+			};
+		};
 		return [...stacked.map(toPlaced), ...rest.map(toPlaced)];
 	};
 	const placed: Placed[] = chordBlockOf
