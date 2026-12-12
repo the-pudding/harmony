@@ -44,7 +44,8 @@ export type CopyMap = {
 	holdView?: string;
 	// "true" when the map is just a backdrop to a lot of text: the whole map
 	// fades to 20% before the text shows, and back up before the slide is
-	// left.
+	// left. "withText": the map first comes to rest (e.g. zooms out), then
+	// fades to 20% as the text shows.
 	backdrop?: string;
 	// Everyone else fades out.
 	onlySongs?: CopyList;
@@ -641,7 +642,7 @@ const copy: Copy = {
 						movable: "false",
 						hoverable: "false",
 						hideLabels: "true",
-						backdrop: "true"
+						backdrop: "withText"
 					}
 				},
 				{

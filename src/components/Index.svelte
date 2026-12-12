@@ -534,15 +534,19 @@
 	// backdrop: the map sits at 20% behind the slide's text. It fades down
 	// before the text shows. Leaving the slide, the text fades out first,
 	// then the map fades back up, then the slide changes (another tap
-	// meanwhile leaves at once).
+	// meanwhile leaves at once). "withText" instead waits for the map to come
+	// to rest (e.g. zoom out), then fades it down as the text shows.
 	const MAP_BACKDROP_FADE_MS = 400;
 	const TEXT_LEAVE_MS = 150;
 	let textLeaving = $state(false);
 	let backdropLifted = $state(false);
 	let backdropTimer;
-	let mapBackdrop = $derived(
-		allSlides[slideI].map?.backdrop === "true" && !backdropLifted
-	);
+	let mapBackdrop = $derived.by(() => {
+		const backdrop = allSlides[slideI].map?.backdrop;
+		if (backdropLifted) return false;
+		if (backdrop === "withText") return !slideText.waiting;
+		return backdrop === "true";
+	});
 	$effect(() => () => clearTimeout(backdropTimer));
 	const goToSlide = (i) => {
 		if (i === slideI) return;
