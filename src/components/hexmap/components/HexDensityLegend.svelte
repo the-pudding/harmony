@@ -34,7 +34,10 @@
 		<span>0%</span>
 		<span>100%</span>
 	</div>
-	<div class="caption">Share of songs in each hex that use the four chords</div>
+	<div class="caption">
+		Share of songs in each hex that use at least one recombination of axis of
+		awesome
+	</div>
 </div>
 
 <style>

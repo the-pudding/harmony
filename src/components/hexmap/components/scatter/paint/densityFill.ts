@@ -1,5 +1,4 @@
-import { hcl, interpolateLab } from "d3";
-import { GRAYED_HEX_TOWARD_BACKGROUND } from "../constants.js";
+import { interpolateLab } from "d3";
 
 // The share of a hex's songs that are in `set` (0 for an empty hex).
 // With a prior, the share is pulled toward prior.share as if the hex had
@@ -43,15 +42,8 @@ export const createDensityFill = ({
 	};
 };
 
-// The gray a density of 0 draws: the theme's unmatched gray, sunk toward
-// the background like the grayed clusters when only some are colored.
-export const hexDensityBase = (theme: {
-	readonly unmatched: string;
-	readonly labelHalo: string;
-}): string =>
-	hcl(
-		interpolateLab(
-			theme.unmatched,
-			theme.labelHalo
-		)(GRAYED_HEX_TOWARD_BACKGROUND)
-	).formatHex();
+// The gray a density of 0 draws: the theme's muted gray, the same one
+// uncolored clusters take when only some are colored, so slides that
+// highlight clusters and the density slide share one "not this" gray.
+export const hexDensityBase = (theme: { readonly muted: string }): string =>
+	theme.muted;

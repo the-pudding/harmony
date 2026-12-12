@@ -136,7 +136,7 @@ export const createRegionFills = ({
 	strayRegionBySongKey = null,
 	sharesBySongKey,
 	isColored = null,
-	grayToward = null
+	grayFill = null
 }: {
 	colorByRegionName: ReadonlyMap<string, string>;
 	themeColors: HexThemeColors;
@@ -144,20 +144,19 @@ export const createRegionFills = ({
 	strayRegionBySongKey?: ReadonlyMap<string, ClusterRegion> | null;
 	sharesBySongKey: ReadonlyMap<string, readonly ProgressionShare[]> | null;
 	// Regions this returns false for are drawn in grayscale (same
-	// lightness, no hue). Omit to color every region.
+	// lightness, no hue), or in grayFill when it's given. Omit to color
+	// every region.
 	isColored?: ((name: string) => boolean) | null;
-	// Where grays sink toward (the map's background) and how far, 0 to 1.
-	grayToward?: { color: string; amount: number } | null;
+	// One flat fill for every region isColored returns false for.
+	grayFill?: string | null;
 }): RegionFills => {
 	// Grays are cached by color, since hexes ask for them every frame.
 	const grayByColor = new Map<string, string>();
 	const toGray = (color: string): string => {
+		if (grayFill !== null) return grayFill;
 		let gray = grayByColor.get(color);
 		if (gray === undefined) {
-			const plain = lab(lab(color).l, 0, 0).formatRgb();
-			gray = grayToward
-				? interpolateLab(plain, grayToward.color)(grayToward.amount)
-				: plain;
+			gray = lab(lab(color).l, 0, 0).formatRgb();
 			grayByColor.set(color, gray);
 		}
 		return gray;

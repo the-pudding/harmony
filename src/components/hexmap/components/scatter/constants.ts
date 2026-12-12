@@ -274,27 +274,27 @@ export const CONFUSABLE_REGION_PAIRS = new Set(
 // Per theme: what a hex fades toward when it's only partly its main
 // progression (faded), the fill for songs or hexes with no matched
 // progression (unmatched), hexes and songs outside a clearly defined
-// cluster (ambiguous), and region label text with its halo.
+// cluster (ambiguous), region label text with its halo, and the one flat,
+// subtle gray for everything a slide isn't highlighting (muted): the
+// uncolored clusters under coloredClusterNames, and a hex density's 0%.
 export const HEX_THEME_COLORS = {
 	dark: {
 		faded: "#2a2a2e",
 		unmatched: "#27272a",
 		ambiguous: "#3f3f46",
 		labelText: "#f4f4f5",
-		labelHalo: "#09090b"
+		labelHalo: "#09090b",
+		muted: "#202024"
 	},
 	light: {
 		faded: "#ececee",
 		unmatched: "#f4f4f5",
 		ambiguous: "#e4e4e7",
 		labelText: "#18181b",
-		labelHalo: "#ffffff"
+		labelHalo: "#ffffff",
+		muted: "#ededef"
 	}
 } as const;
-// With only some clusters colored (coloredClusterNames), how far the other
-// clusters' grays and the unclustered hexes' grays sink toward the
-// background (0 = unchanged, 1 = background).
-export const GRAYED_HEX_TOWARD_BACKGROUND = 0.65;
 // The hex density's crossfade from the cluster colors (see hexDensity).
 export const HEX_DENSITY_FADE_MS = 900;
 // Lifts low densities so a hex with a few of the songs still shows them.

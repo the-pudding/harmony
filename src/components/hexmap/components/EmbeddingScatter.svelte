@@ -33,7 +33,6 @@
 		OUTLINED_POINT_RADIUS,
 		CLUSTERABLE_METHODS,
 		HEX_THEME_COLORS,
-		GRAYED_HEX_TOWARD_BACKGROUND,
 		MAX_PIXEL_RATIO,
 		TWEEN_DURATION_MS,
 		LAYOUT_CHANGE_TWEEN_MS,
@@ -293,17 +292,15 @@
 
 	const interactive = $derived(movable || hoverable);
 
-	// With only some clusters colored, the unclustered grays sink toward
-	// the background along with the grayed clusters (see regionFills).
+	// With only some clusters colored, the unclustered hexes take the same
+	// flat muted gray as the uncolored clusters (see regionFills).
 	const hexColors = $derived.by(() => {
 		const colors = HEX_THEME_COLORS[theme];
 		if (coloredClusterNames === null) return colors;
-		const sink = (color: string) =>
-			interpolateLab(color, colors.labelHalo)(GRAYED_HEX_TOWARD_BACKGROUND);
 		return {
 			...colors,
-			unmatched: sink(colors.unmatched),
-			ambiguous: sink(colors.ambiguous)
+			unmatched: colors.muted,
+			ambiguous: colors.muted
 		};
 	});
 
@@ -829,13 +826,8 @@
 							coloredClusterNames.some((colored) =>
 								sameClusterName(colored, name)
 							),
-			grayToward:
-				coloredClusterNames === null
-					? null
-					: {
-							color: HEX_THEME_COLORS[theme].labelHalo,
-							amount: GRAYED_HEX_TOWARD_BACKGROUND
-						}
+			grayFill:
+				coloredClusterNames === null ? null : HEX_THEME_COLORS[theme].muted
 		})
 	);
 
