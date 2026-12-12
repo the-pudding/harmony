@@ -43,6 +43,7 @@
 	import { createSlideText } from "$runes/slideText.svelte";
 	import { holdTextFor } from "$runes/textGate.svelte";
 	import { stageMap } from "$runes/stageMap.svelte";
+	import { mapColors } from "$runes/mapColors.svelte";
 	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (1/4): see src/utils/slideParam.js. Delete this import.
 	import { readSlideParam, writeSlideParam } from "$utils/slideParam";
 	import mutedSvg from "$svg/muted.svg";
@@ -302,6 +303,24 @@
 			button.setAttribute("aria-pressed", String(selected));
 		}
 	});
+
+	// A cluster name as the text writes it, without trailing punctuation
+	// ("free fallin.").
+	const clusterNameIn = (strong) =>
+		strong.textContent.trim().replace(/[.,;:!?]+$/, "");
+
+	// Each cluster name in the text is underlined in its cluster's color.
+	const colorClusterNames = (node) => {
+		const colors = mapColors.byProgression;
+		for (const strong of node.querySelectorAll("strong.progression")) {
+			const name = clusterNameIn(strong);
+			const color = [...colors].find(([progression]) =>
+				sameClusterName(progression, name)
+			)?.[1];
+			if (color) strong.style.setProperty("--cluster-color", color);
+			else strong.style.removeProperty("--cluster-color");
+		}
+	};
 
 	const onTextClick = (event) => {
 		const strong = event.target
@@ -798,6 +817,7 @@
 							out:fade={{ duration: 150 }}
 							bind:clientHeight={incomingTextHeight}
 							{@attach chordify}
+							{@attach colorClusterNames}
 						>
 							<CMS content={text} {components} />
 						</div>
@@ -1175,6 +1195,21 @@
 
 	.text :global(button) {
 		font-family: var(--font-mono);
+	}
+
+	/* cluster names, lightly underlined in their cluster's color */
+	.text :global(strong.progression) {
+		text-decoration-line: underline;
+		text-decoration-color: color-mix(
+			in srgb,
+			var(--cluster-color, transparent) 70%,
+			transparent
+		);
+		text-decoration-thickness: 0.16em;
+		/* unbroken where letters sit on it */
+		text-decoration-skip-ink: none;
+		/* on the baseline, not below the descenders */
+		text-underline-offset: 0;
 	}
 
 	/* room for inline cluster buttons, on slides whose text has them. Set

@@ -765,7 +765,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"<button><strong class=progression>whatcha say</strong></button>, <button><strong class=progression>viva la vida</strong></button>, <button><strong class=progression>mr. brightside</strong></button>, <button><strong class=progression>never getting back together</strong></button>, <button><strong class=progression>doo wop</strong></button>, and <button><strong class=progression>shivers</strong></button> all use the same four chords as <button><strong class=progression>axis of awesome</strong></button>, just rearranged."
+								"Clusters <strong class=progression>whatcha say</strong>, <strong class=progression>viva la vida</strong>, <strong class=progression>mr. brightside</strong>, <strong class=progression>never getting back together</strong>, <strong class=progression>doo wop</strong>, and <strong class=progression>shivers</strong> all use the same four chords as <strong class=progression>axis of awesome</strong>, just rearranged."
 						}
 					],
 					map: {
