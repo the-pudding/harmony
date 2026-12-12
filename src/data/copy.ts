@@ -640,7 +640,8 @@ const copy: Copy = {
 						fit: "edge",
 						movable: "false",
 						hoverable: "false",
-						hideLabels: "true"
+						hideLabels: "true",
+						backdrop: "true"
 					}
 				},
 				{
