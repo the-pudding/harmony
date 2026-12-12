@@ -12,6 +12,7 @@ import {
 } from "$components/hexmap/components/scatter/constants.js";
 import { GUIDE_BOTTOM_RIGHT_CLEARANCE } from "$components/hexmap/components/scatter/constants.js";
 import type { SongTable } from "../songTable.js";
+import { DECADE_FOOTER_PX, DECADE_LENGTH, decadeLabel } from "./decadeAxis.js";
 import { hashUnit } from "./seededRandom.js";
 import {
 	PHONE_MAX_FRAME_WIDTH,
@@ -54,7 +55,7 @@ export const DEFAULT_PROGRESSION_OVER_TIME_PARAMS: ProgressionOverTimeParams = {
 // labels under the columns; the right side stays clear of the mute button.
 const GUTTER_PX = { phone: 36, wide: 48 };
 const RIGHT_PX = GUIDE_BOTTOM_RIGHT_CLEARANCE;
-const FOOTER_PX = 36;
+const FOOTER_PX = DECADE_FOOTER_PX;
 const LABEL_GAP_PX = 8;
 // Between the peak year's stack and its note's last line, clearing the
 // featured song's dot there.
@@ -66,7 +67,6 @@ const MIN_RADIUS = 1;
 // most MAX_Y_TICK_STEPS ticks above 0.
 const Y_TICK_STEPS = [0.01, 0.02, 0.05, 0.1, 0.2];
 const MAX_Y_TICK_STEPS = 5;
-const DECADE_LENGTH = 10;
 // The plot's widest, centered in the frame.
 const MAX_PLOT_WIDTH_PX = 880;
 // A dot's fill runs from this mix of its color into the background (a song
@@ -91,7 +91,6 @@ const ANNOTATION_NOTE_PX = 10;
 // When guides appear, arriving from another layout (see Guide's enter):
 // the trend line, then the rest, then annotations.
 const ENTER = { line: 0, rest: 1, annotation: 2 } as const;
-const LIT_DECADE_COLOR = "#f4f4f5";
 const ANNOTATION_COLOR = "#a9a9ad";
 
 const YEAR_COUNT = TIMELINE_LAST_YEAR - TIMELINE_FIRST_YEAR + 1;
@@ -357,10 +356,6 @@ const trendLine = (
 const columnX = (plot: Plot, year: number) =>
 	plot.x + ((year - TIMELINE_FIRST_YEAR) / YEAR_COUNT) * plot.width;
 
-// "80s" in the 1900s; "2000s" after, as "00s" reads oddly.
-const decadeName = (decade: number) =>
-	decade < 2000 ? `${String(decade).slice(2)}s` : `${decade}s`;
-
 // Ids keep them in place, at full opacity, while the chart updates.
 const axisGuides = (
 	frame: LayoutFrame,
@@ -396,15 +391,14 @@ const axisGuides = (
 			highlight !== null && decade >= highlight.start && decade < highlight.end;
 		const end = Math.min(decade + DECADE_LENGTH, TIMELINE_LAST_YEAR + 1);
 		decades.push({
-			kind: "label",
-			id: `progressionOverTime:decade:${decade}`,
-			text: decadeName(decade),
-			x: columnX(plot, (decade + end) / 2) / frame.width,
-			y: FOOTER_PX / 2 / frame.height,
-			align: "center",
-			size: lit ? (phone ? "large" : "xlarge") : phone ? "medium" : "large",
-			enter: ENTER.rest,
-			...(lit && { color: LIT_DECADE_COLOR, weight: "bold" as const })
+			...decadeLabel(decade, {
+				id: `progressionOverTime:decade:${decade}`,
+				x: columnX(plot, (decade + end) / 2) / frame.width,
+				frameHeight: frame.height,
+				phone,
+				lit
+			}),
+			enter: ENTER.rest
 		});
 	}
 	return [...ticks, ...decades];

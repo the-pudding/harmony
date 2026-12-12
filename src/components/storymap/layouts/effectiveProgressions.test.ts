@@ -152,8 +152,8 @@ describe("effectiveProgressions layouts", () => {
 		const texts = guides.flatMap((guide) =>
 			guide.kind === "label" ? [guide.text] : []
 		);
-		expect(texts).toContain("1968–69");
-		expect(texts).toContain("1970–75");
+		expect(texts).not.toContain("60s");
+		expect(texts).toContain("70s");
 	});
 
 	it("caches by frame size through computeLayout", () => {

@@ -10,6 +10,7 @@ import {
 } from "$routes/demo/shared/progressionHomogeneity.js";
 import { GUIDE_BOTTOM_RIGHT_CLEARANCE } from "$components/hexmap/components/scatter/constants.js";
 import type { SongTable } from "../songTable.js";
+import { DECADE_FOOTER_PX, DECADE_LENGTH, decadeLabel } from "./decadeAxis.js";
 import { hashUnit } from "./seededRandom.js";
 import { yearStagger } from "./stagger.js";
 import { PHONE_MAX_FRAME_WIDTH, type TimelineParams } from "./timeline.js";
@@ -25,7 +26,6 @@ const LOOP_BAND = HOMOGENEITY_BANDS[0];
 const GUTTER_PX = { phone: 80, wide: 96 };
 const RIGHT_PX = GUIDE_BOTTOM_RIGHT_CLEARANCE;
 const SINGLE_BAR_FOOTER_PX = 20;
-const DECADE_FOOTER_PX = 24;
 // Between stacked bands; above ≈1 it's also wide enough to still show
 // between its box's thick border and the band above.
 const BAND_GAP_PX = 10;
@@ -48,7 +48,9 @@ type Bar = {
 	// Song indexes, oldest first.
 	songs: readonly number[];
 	rect: Rect;
-	label?: string;
+	// The decade it's labeled with; none for one mostly missing (1958–59),
+	// as on the timeline's axis.
+	decade?: number;
 };
 
 type PackedBar = {
@@ -307,8 +309,6 @@ export const effectiveProgressionsLayout: Layout<EffectiveProgressionsParams> =
 		}
 	};
 
-const DECADE_LENGTH = 10;
-
 export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsParams> =
 	{
 		name: "effectiveProgressionsByDecade",
@@ -333,27 +333,14 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 					const decades = [...byDecade].sort(([a], [b]) => a - b);
 					// Bars are as wide as the years they cover, so the first and
 					// last decades' are narrower (the songs run from 1958 to
-					// 2026), and those are labeled with their years.
+					// 2026).
 					const years = placed.map((i) => songs.year[i]);
 					const firstYear = Math.min(...years);
 					const lastYear = Math.max(...years);
-					const spanOf = (decade: number) => ({
-						start: Math.max(decade, firstYear),
-						end: Math.min(decade + DECADE_LENGTH - 1, lastYear)
-					});
-					const yearsOf = (decade: number) => {
-						const { start, end } = spanOf(decade);
-						return end - start + 1;
-					};
-					const labelOf = (decade: number) => {
-						const { start, end } = spanOf(decade);
-						const short = (year: number) => `’${String(year).slice(2)}`;
-						if (yearsOf(decade) === DECADE_LENGTH) {
-							return phone ? short(decade) : `${decade}s`;
-						}
-						const range = `${String(end).slice(2)}`;
-						return phone ? `${short(start)}–${range}` : `${start}–${range}`;
-					};
+					const yearsOf = (decade: number) =>
+						Math.min(decade + DECADE_LENGTH - 1, lastYear) -
+						Math.max(decade, firstYear) +
+						1;
 					const totalYears = decades.reduce(
 						(total, [decade]) => total + yearsOf(decade),
 						0
@@ -368,7 +355,7 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 						left += width + gap;
 						return {
 							songs: members,
-							label: labelOf(decade),
+							...(yearsOf(decade) * 2 >= DECADE_LENGTH && { decade }),
 							rect: {
 								x,
 								y: DECADE_FOOTER_PX,
@@ -409,13 +396,15 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 								size: phone ? "medium" : "xlarge",
 								layer: "over"
 							},
-							{
-								kind: "label",
-								text: bars[column].label ?? "",
-								x: centerX,
-								y: DECADE_FOOTER_PX / 2 / frame.height,
-								align: "center"
-							}
+							...(bars[column].decade === undefined
+								? []
+								: [
+										decadeLabel(bars[column].decade, {
+											x: centerX,
+											frameHeight: frame.height,
+											phone
+										})
+									])
 						] satisfies Guide[];
 					})
 				]
