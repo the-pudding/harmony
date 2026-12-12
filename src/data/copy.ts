@@ -62,8 +62,13 @@ export type CopyMap = {
 	emphasizeProgressions?: CopyList;
 	// A CSS color the emphasized songs' dots are filled with (e.g. "#ffffff").
 	emphasizeColor?: string;
-	// A CSS color for just the emphasized dots that would otherwise be gray.
-	emphasizeGrayColor?: string;
+	// Color every hex by the share of its songs that use any of these
+	// progressions (by name): gray at 0, hexDensityColor at 1. Nothing is
+	// dimmed and the hexes stay on.
+	hexDensityProgressions?: CopyList;
+	// A CSS color for full density; omitted: the first progression's cluster
+	// color.
+	hexDensityColor?: string;
 	// "true" keeps the map as dots when zoomed out, instead of hexes.
 	dots?: string;
 	// Only these clusters (comma-separated names) keep their color; the
@@ -781,10 +786,10 @@ const copy: Copy = {
 						visible: "true",
 						fit: "whole",
 						movable: "false",
-						dots: "true",
-						emphasizeProgressions: FOUR_CHORDS_FAMILY,
-						emphasizeGrayColor: "#c4c4c8",
-						hidePlayer: "true"
+						hoverable: "false",
+						hidePlayer: "true",
+						hideLabels: "true",
+						hexDensityProgressions: FOUR_CHORDS_FAMILY
 					}
 				},
 				{

@@ -80,7 +80,8 @@ const NEW_KEYS = [
 	"litVideoSongs",
 	"gatherVideoSongs",
 	"revealClusters",
-	"revealSongs"
+	"revealSongs",
+	"hexDensityProgressions"
 ];
 const usesNewKeys = (map: Record<string, unknown>) =>
 	NEW_KEYS.some((key) => key in map);
@@ -279,6 +280,22 @@ describe("parseMapScene", () => {
 			litVideoSongs: "examples",
 			gatherVideoSongs: null
 		});
+	});
+
+	it("reads hexDensity, null by default", () => {
+		expect(parse({}).hexDensity).toBeNull();
+		expect(DEFAULT_MAP_SCENE.hexDensity).toBeNull();
+		expect(STAGE_SCENE.hexDensity).toBeNull();
+		expect(
+			parse({ hexDensityProgressions: ["shivers", " doo wop "] }).hexDensity
+		).toEqual({ progressions: ["shivers", "doo wop"], color: null });
+		expect(
+			parse({
+				hexDensityProgressions: "shivers, doo wop",
+				hexDensityColor: " #c07050 "
+			}).hexDensity
+		).toEqual({ progressions: ["shivers", "doo wop"], color: "#c07050" });
+		expect(parse({ hexDensityColor: "#fff" }).hexDensity).toBeNull();
 	});
 
 	it("reads the tooltip, defaulting to full", () => {

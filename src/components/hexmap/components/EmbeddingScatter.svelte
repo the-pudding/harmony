@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount, untrack } from "svelte";
 	import { prefersReducedMotion } from "svelte/motion";
-	import { hcl, interpolateLab, zoomIdentity, type ZoomTransform } from "d3";
+	import { interpolateLab, zoomIdentity, type ZoomTransform } from "d3";
 	import { createDelayedHoverTooltip } from "../../../routes/demo/shared/delayedHoverTooltip.svelte.js";
 	import { createClickAfterDragGuard } from "../../../routes/demo/shared/clickAfterDragGuard.js";
 	import {
@@ -34,7 +34,6 @@
 		CLUSTERABLE_METHODS,
 		HEX_THEME_COLORS,
 		GRAYED_HEX_TOWARD_BACKGROUND,
-		GRAY_FILL_MAX_CHROMA,
 		MAX_PIXEL_RATIO,
 		TWEEN_DURATION_MS,
 		LAYOUT_CHANGE_TWEEN_MS,
@@ -52,6 +51,9 @@
 		HEX_FADE_IN_MS,
 		HEX_FADE_OUT_MS,
 		HEX_LABEL_FADE_IN_MS,
+		HEX_DENSITY_FADE_MS,
+		HEX_DENSITY_GAMMA,
+		HEX_DENSITY_PRIOR_WEIGHT,
 		CLUSTER_OUTLINE_DRAW_MS,
 		INTRODUCE_HEX_FADE_MS,
 		PIN_TRAVEL_MS
@@ -155,6 +157,11 @@
 		type HexLayout
 	} from "./scatter/paint/hexLayout.js";
 	import { drawHexes } from "./scatter/paint/hexes.js";
+	import {
+		binDensity,
+		createDensityFill,
+		hexDensityBase
+	} from "./scatter/paint/densityFill.js";
 	import { drawHexRegionLabels } from "./scatter/paint/hexLabels.js";
 	import { drawConstellation } from "./scatter/paint/constellation.js";
 	import * as view from "./scatter/viewport.js";
@@ -232,7 +239,8 @@
 		familyEmphasisSongKeys = null,
 		emphasisFillColor = null,
 		filledSongKeys = null,
-		grayFillColor = null,
+		hexDensity = null,
+		onHexDensityFade = null,
 		accentSongKeys = null,
 		accentFillColor = null,
 		outlinedSongKeys = null,
@@ -721,26 +729,38 @@
 					ny: transitionTarget.y[index]
 				});
 
-	// Whether a fill is gray enough for grayFillColor, by color.
-	const grayByFill = new Map<string, boolean>();
-	const isGrayFill = (fill: string): boolean => {
-		let gray = grayByFill.get(fill);
-		if (gray === undefined) {
-			gray = !(hcl(fill).c > GRAY_FILL_MAX_CHROMA);
-			grayByFill.set(fill, gray);
-		}
-		return gray;
+	// The density being drawn: hexDensity, kept while it fades out.
+	let shownDensity = $state.raw<typeof hexDensity>(untrack(() => hexDensity));
+	$effect(() => {
+		if (hexDensity !== null) shownDensity = hexDensity;
+	});
+	const densityBase = $derived(hexDensityBase(HEX_THEME_COLORS[theme]));
+	const densityFill = $derived(
+		shownDensity === null
+			? null
+			: createDensityFill({
+					base: densityBase,
+					color: shownDensity.color,
+					gamma: HEX_DENSITY_GAMMA
+				})
+	);
+	// A fill crossfaded toward the density's, by its fade.
+	const towardDensity = (own: string, dense: string): string => {
+		const fade = densityFade.current;
+		if (fade <= 0) return own;
+		if (fade >= 1) return dense;
+		return interpolateLab(own, dense)(fade);
 	};
-	// grayFillColor in place of filledSongKeys' gray fills.
-	const withGrayFill =
+	// At dot zoom: the density's songs in its color, the rest in its gray.
+	const withDensityFill =
 		(fill: (songKey: string) => string) =>
 		(songKey: string): string => {
 			const own = fill(songKey);
-			return grayFillColor !== null &&
-				(filledSongKeys?.has(songKey) ?? false) &&
-				isGrayFill(own)
-				? grayFillColor
-				: own;
+			if (shownDensity === null || densityFade.current <= 0) return own;
+			return towardDensity(
+				own,
+				shownDensity.songKeys.has(songKey) ? shownDensity.color : densityBase
+			);
 		};
 
 	const isAccented = (songKey: string): boolean =>
@@ -1365,13 +1385,35 @@
 		});
 		hexFrame = layout;
 		setTitleSpots([]);
+		const density =
+			shownDensity !== null && densityFill !== null && densityFade.current > 0
+				? {
+						songKeys: shownDensity.songKeys,
+						fill: densityFill,
+						prior: {
+							share:
+								shownDensity.songKeys.size / Math.max(1, songs.keys.length),
+							weight: HEX_DENSITY_PRIOR_WEIGHT
+						}
+					}
+				: null;
 		drawHexes(scene, {
 			layout,
 			mode: hexStyle,
 			regionFill: regionFills.regionFill,
 			selectedSongKey,
 			hoveredRegionId: hoveredHex?.region.id ?? null,
-			watercolorLayer
+			watercolorLayer,
+			binFill: density
+				? (bin, defaultFill) =>
+						towardDensity(
+							defaultFill,
+							density.fill(
+								binDensity(bin.songKeys, density.songKeys, density.prior)
+							)
+						)
+				: undefined,
+			skipHoverOutline: shownDensity !== null
 		});
 		if (fadeContext && hexFadeCanvas) {
 			mainScene.context.globalAlpha = opacity;
@@ -1718,7 +1760,9 @@
 				: []
 		);
 
-		const dotRegionFill = withGrayFill(songRegionFill ?? songRegionFillAt(1));
+		const dotRegionFill = withDensityFill(
+			songRegionFill ?? songRegionFillAt(1)
+		);
 
 		// under the dots, so each line meets its stars at their edges
 		if (markers && constellationIndexes.length > 1) {
@@ -2158,13 +2202,47 @@
 		fallMs: 0,
 		onFrame: draw
 	});
+	// Whether the labels, and the density, are faded all the way out
+	// (updated as their fades step). A density there from the start shows
+	// at once, with no labels.
+	let densityGone = $state(untrack(() => hexDensity === null));
+	let labelsGone = $state(
+		untrack(() => !hexesFullyShown || hexDensity !== null)
+	);
+	// A hex density waits for the labels to fade out, and they wait for it
+	// to fade out; a jump (instantCamera) skips both fades.
+	const densityInstant = $derived(
+		instantCamera && (hexDensity !== null || shownDensity !== null)
+	);
 	const hexLabelFade = createFade({
 		get target() {
-			return hexesFullyShown ? 1 : 0;
+			return hexesFullyShown && hexDensity === null && densityGone ? 1 : 0;
 		},
 		riseMs: HEX_LABEL_FADE_IN_MS,
-		fallMs: HEX_FADE_OUT_MS,
-		onFrame: draw
+		get fallMs() {
+			return densityInstant ? 0 : HEX_FADE_OUT_MS;
+		},
+		onFrame: () => {
+			labelsGone = hexLabelFade.current === 0;
+			draw();
+		}
+	});
+	const densityFade = createFade({
+		get target() {
+			return hexDensity !== null && (labelsGone || densityInstant) ? 1 : 0;
+		},
+		get riseMs() {
+			return densityInstant ? 0 : HEX_DENSITY_FADE_MS;
+		},
+		get fallMs() {
+			return densityInstant ? 0 : HEX_DENSITY_FADE_MS;
+		},
+		onFrame: () => {
+			densityGone = densityFade.current === 0;
+			if (densityGone && hexDensity === null) shownDensity = null;
+			onHexDensityFade?.(densityFade.current);
+			draw();
+		}
 	});
 
 	// Marks on their way back to the map, with no anchor left.
@@ -2182,6 +2260,8 @@
 			cameraMovingByScript ||
 			!hexFade.settled ||
 			!hexLabelFade.settled ||
+			!densityFade.settled ||
+			(hexDensity !== null && densityGone) ||
 			outlinesDrawing ||
 			marksReturning
 	);

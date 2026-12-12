@@ -106,9 +106,6 @@ export const DIMMED_SONG_ALPHA = 0.35;
 // Songs left out of an emphasized set (see MapScene songs.emphasized) are
 // drawn at this alpha, in gray: faint, so the set stands out across the
 // whole map.
-// A dot fill at or below this chroma (CIE LCh) counts as gray for
-// grayFillColor: unclustered songs, and ones faded far toward gray.
-export const GRAY_FILL_MAX_CHROMA = 15;
 export const EMPHASIS_DIMMED_SONG_ALPHA = 0.08;
 // Hexes fade in after songs settle and the camera stops, and out before
 // songs move away. Hex labels fade in once the hexes are in.
@@ -298,6 +295,13 @@ export const HEX_THEME_COLORS = {
 // clusters' grays and the unclustered hexes' grays sink toward the
 // background (0 = unchanged, 1 = background).
 export const GRAYED_HEX_TOWARD_BACKGROUND = 0.65;
+// The hex density's crossfade from the cluster colors (see hexDensity).
+export const HEX_DENSITY_FADE_MS = 900;
+// Lifts low densities so a hex with a few of the songs still shows them.
+export const HEX_DENSITY_GAMMA = 1;
+// How many songs' worth a hex's density leans toward the map-wide share,
+// so hexes of one or two songs don't light up fully (see binDensity).
+export const HEX_DENSITY_PRIOR_WEIGHT = 2;
 // Faintest a hex can get, so even a mixed hex keeps a hint of its hue.
 export const MIN_REGION_TINT = 0.2;
 // How much hexes fade by progression share when fully zoomed out (0 = solid

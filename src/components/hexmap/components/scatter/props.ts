@@ -152,10 +152,13 @@ export type EmbeddingScatterProps = {
 	// Songs filled with emphasisFillColor without emphasizedSongKeys'
 	// dimming of the rest (emphasizedSongKeys wins when both are set).
 	filledSongKeys?: ReadonlySet<string> | null;
-	// Of filledSongKeys, the ones whose own fill is gray (see
-	// GRAY_FILL_MAX_CHROMA) are filled with this instead; the rest keep
-	// their colors. Used without emphasisFillColor.
-	grayFillColor?: string | null;
+	// Colors each hex by the share of its songs in songKeys: the theme's
+	// sunk gray at 0, color at 1 (see densityFill.ts). Hex labels fade out
+	// before it fades in, and it fades out before they come back. At dot
+	// zoom, songKeys take color and the rest the gray.
+	hexDensity?: { songKeys: ReadonlySet<string>; color: string } | null;
+	// Called with the density's fade (0 to 1) on each frame of it.
+	onHexDensityFade?: ((fade: number) => void) | null;
 	// Fill color for songs in accentSongKeys. Unlike emphasizedSongKeys it
 	// dims nothing, so the rest of the map keeps its structure. Accented
 	// dots are drawn last so they sit on top of the dots around them.

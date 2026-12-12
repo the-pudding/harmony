@@ -331,7 +331,7 @@
 
 	.highlight-shape .arrow-line,
 	.highlight-shape .arrow-head {
-		/* the map's "axis of awesome" purple (PINNED_REGION_COLORS) */
+		/* the four-chord cluster color, from the map's signature-chord strategy */
 		color: var(--color-accent-2);
 		opacity: 1;
 		transition: color 0.3s ease;

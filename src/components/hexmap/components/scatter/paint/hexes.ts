@@ -1,6 +1,7 @@
 import {
 	gradientStrengthForZoom,
-	type ClusterRegion
+	type ClusterRegion,
+	type HexBin
 } from "../../../embedding/layout/hexBins.js";
 import {
 	paintWatercolor,
@@ -37,7 +38,9 @@ export const drawHexes = (
 		regionFill,
 		selectedSongKey,
 		hoveredRegionId,
-		watercolorLayer
+		watercolorLayer,
+		binFill,
+		skipHoverOutline = false
 	}: {
 		layout: HexLayout;
 		mode: HexPaintMode;
@@ -46,6 +49,11 @@ export const drawHexes = (
 		hoveredRegionId: string | null;
 		// An offscreen canvas the watercolor modes paint through.
 		watercolorLayer: () => HTMLCanvasElement;
+		// When given, decides each cell's fill, given the fill it would
+		// have had.
+		binFill?: (bin: HexBin, defaultFill: string) => string;
+		// Leaves out the hovered cluster's outline.
+		skipHoverOutline?: boolean;
 	}
 ) => {
 	const { context, viewport, themeColors } = scene;
@@ -67,15 +75,16 @@ export const drawHexes = (
 		const x = transform.applyX(bin.x);
 		const y = transform.applyY(bin.y);
 		if (!isOnScreen(viewport, { x, y }, cullMargin)) continue;
+		const defaultFill =
+			region === null
+				? themeColors.ambiguous
+				: regionFill(region.name, share, gradient);
 		cells.push({
 			key,
 			songKeys: bin.songKeys,
 			x,
 			y,
-			fill:
-				region === null
-					? themeColors.ambiguous
-					: regionFill(region.name, share, gradient)
+			fill: binFill ? binFill(bin, defaultFill) : defaultFill
 		});
 	}
 
@@ -112,7 +121,7 @@ export const drawHexes = (
 		}
 	}
 
-	if (hoveredRegionId !== null) {
+	if (hoveredRegionId !== null && !skipHoverOutline) {
 		drawRegionOutline(scene, layout, hoveredRegionId, screenRadius);
 	}
 };

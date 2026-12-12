@@ -31,6 +31,10 @@ export type MapScene = {
 	// Only these clusters (by name) keep their color; the rest go gray.
 	// Null colors every cluster.
 	colorClusters: readonly string[] | null;
+	// Color every hex by the share of its songs using any of these
+	// progressions: gray at 0, `color` at 1 (null: the progressions' own
+	// cluster color). Nothing is dimmed. Null: no density coloring.
+	hexDensity: { progressions: string[]; color: string | null } | null;
 	camera: // Zoomed out, resting as fit says (see mapFitTransform).
 		// hold keeps the previous slide's resting view exactly.
 		| { kind: "home"; fit: MapFit; hold: boolean }
@@ -56,10 +60,6 @@ export type MapScene = {
 			progressions: readonly string[];
 			// Their dots' fill; null keeps their own colors.
 			color: string | null;
-			// The fill of just those whose own color is gray (see
-			// GRAY_FILL_MAX_CHROMA), so they stand apart from the dimmed
-			// grays; null keeps them gray.
-			grayColor: string | null;
 		} | null;
 		// Spotlights the sky's named songs in turn (SKY_CYCLE_SONGS).
 		cycle: boolean;
@@ -107,6 +107,7 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 	frame: "text",
 	hexes: true,
 	colorClusters: null,
+	hexDensity: null,
 	camera: { kind: "home", fit: "edge", hold: false },
 	songs: {
 		only: null,
@@ -138,6 +139,7 @@ export const STAGE_SCENE: MapScene = {
 	frame: "text",
 	hexes: true,
 	colorClusters: null,
+	hexDensity: null,
 	camera: { kind: "stay" },
 	songs: {
 		only: null,
@@ -179,7 +181,8 @@ const KNOWN_KEYS = new Set<string>([
 	"emphasizeSongs",
 	"emphasizeProgressions",
 	"emphasizeColor",
-	"emphasizeGrayColor",
+	"hexDensityProgressions",
+	"hexDensityColor",
 	"cycleSongs",
 	"beckonSong",
 	"followVideo",
@@ -295,6 +298,7 @@ export const parseMapScene = (
 	const beckonSongKey = parseText(copyMap.beckonSong);
 	const emphasizedSongKeys = parseList(copyMap.emphasizeSongs);
 	const emphasizedProgressions = parseList(copyMap.emphasizeProgressions);
+	const hexDensityProgressions = parseList(copyMap.hexDensityProgressions);
 
 	return {
 		layout,
@@ -303,6 +307,13 @@ export const parseMapScene = (
 		frame,
 		hexes: parseBoolean(copyMap.dots) !== true,
 		colorClusters: parseList(copyMap.colorClusters),
+		hexDensity:
+			hexDensityProgressions === null
+				? null
+				: {
+						progressions: hexDensityProgressions,
+						color: parseText(copyMap.hexDensityColor) ?? null
+					},
 		camera,
 		songs: {
 			only: parseList(copyMap.onlySongs),
@@ -315,8 +326,7 @@ export const parseMapScene = (
 					: {
 							songKeys: emphasizedSongKeys ?? [],
 							progressions: emphasizedProgressions ?? [],
-							color: parseText(copyMap.emphasizeColor) ?? null,
-							grayColor: parseText(copyMap.emphasizeGrayColor) ?? null
+							color: parseText(copyMap.emphasizeColor) ?? null
 						},
 			cycle: parseBoolean(copyMap.cycleSongs) ?? false,
 			beckon: beckonSongKey ? { songKey: beckonSongKey } : null

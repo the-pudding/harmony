@@ -24,6 +24,8 @@
 	import { fade } from "svelte/transition";
 	import { zoomIdentity, type ZoomTransform } from "d3";
 	import EmbeddingScatter from "$components/hexmap/components/EmbeddingScatter.svelte";
+	import HexDensityLegend from "$components/hexmap/components/HexDensityLegend.svelte";
+	import { hexDensityBase } from "$components/hexmap/components/scatter/paint/densityFill.js";
 	import { buildSongTable } from "$components/storymap/songTable.js";
 	import { computeLayout } from "$components/storymap/layouts/cache.js";
 	import { revealStagger as rippleFrom } from "$components/storymap/revealStagger.js";
@@ -33,6 +35,8 @@
 		MAP_BOX_MARGIN,
 		SONG_FOCUS_SCALE,
 		EMPHASIS_DIMMED_SONG_ALPHA,
+		HEX_DENSITY_GAMMA,
+		HEX_THEME_COLORS,
 		ZOOM_OUT_TRANSITION_MS
 	} from "$components/hexmap/components/scatter/constants.js";
 	import {
@@ -385,6 +389,76 @@
 			emphasis === null
 	);
 
+	// Songs using any of the progressions at least once.
+	const songKeysWithAnyProgression = (
+		coverageBySongKey: ReadonlyMap<string, readonly ProgressionCoverage[]>,
+		names: readonly string[]
+	): Set<string> => {
+		const songKeys = new Set<string>();
+		if (names.length === 0) return songKeys;
+		const wanted = new Set(names.map((name) => name.toLowerCase()));
+		for (const [songKey, coverage] of coverageBySongKey) {
+			if (
+				coverage.some(
+					({ name, coveragePercent }) =>
+						coveragePercent > 0 && wanted.has(name.toLowerCase())
+				)
+			) {
+				songKeys.add(songKey);
+			}
+		}
+		return songKeys;
+	};
+
+	const progressionColor = (
+		colors: ReadonlyMap<string, string>,
+		name: string | undefined
+	): string | undefined => {
+		if (name === undefined) return undefined;
+		const own = colors.get(name);
+		if (own !== undefined) return own;
+		for (const [other, color] of colors) {
+			if (other.toLowerCase() === name.toLowerCase()) return color;
+		}
+		return undefined;
+	};
+
+	// What the labels show. Under a hex density they keep the last scene's,
+	// since EmbeddingScatter fades those out before the density comes in
+	// (and only brings labels back once it has faded out).
+	const sceneLabelProps = $derived({
+		showLabels: labelsVisible && !rotateLabels,
+		showRotatingLabels: labelsVisible && rotateLabels,
+		labelNames: showLabels ?? null,
+		labelChords: scene.labels.chords,
+		showClusterNames: labelsVisible
+	});
+	// The clusters colored under the density: the last scene's, so it
+	// crossfades from that scene's colors (e.g. only the four chords').
+	let colorClustersBeforeDensity: MapScene["colorClusters"] = null;
+	const hexColorClusters = $derived.by(() => {
+		if (scene.hexDensity === null) {
+			colorClustersBeforeDensity = scene.colorClusters;
+			return scene.colorClusters;
+		}
+		return colorClustersBeforeDensity;
+	});
+	let labelPropsBeforeDensity: typeof sceneLabelProps | null = null;
+	const labelProps = $derived.by(() => {
+		if (scene.hexDensity === null) {
+			labelPropsBeforeDensity = sceneLabelProps;
+			return sceneLabelProps;
+		}
+		return (
+			labelPropsBeforeDensity ?? {
+				...sceneLabelProps,
+				showLabels: false,
+				showRotatingLabels: false,
+				showClusterNames: false
+			}
+		);
+	});
+
 	const NO_SONG_KEYS = new Set<string>();
 	const NO_SONGS = new Map();
 
@@ -500,23 +574,44 @@
 			...(sceneEmphasis?.songKeys ?? []),
 			...(emphasizedSongKeys ?? [])
 		]);
-		const progressionNames = new Set(
-			(sceneEmphasis?.progressions ?? []).map((name) => name.toLowerCase())
-		);
-		if (progressionNames.size > 0) {
-			for (const [songKey, coverage] of coverageBySongKey) {
-				if (
-					coverage.some(
-						({ name, coveragePercent }) =>
-							coveragePercent > 0 && progressionNames.has(name.toLowerCase())
-					)
-				) {
-					songKeys.add(songKey);
-				}
-			}
+		for (const songKey of songKeysWithAnyProgression(
+			coverageBySongKey,
+			sceneEmphasis?.progressions ?? []
+		)) {
+			songKeys.add(songKey);
 		}
 		return songKeys;
 	});
+
+	// The scene's hex density: each hex colored by its share of songs with
+	// any of the progressions. EmbeddingScatter stages it (labels fade out,
+	// then the colors crossfade) and fades it back out before labels return.
+	const hexDensity = $derived.by(() => {
+		const density = scene.hexDensity;
+		if (density === null) return null;
+		const color =
+			density.color ??
+			progressionColor(mapColors.byProgression, density.progressions[0]);
+		if (color === undefined) return null;
+		return {
+			songKeys: songKeysWithAnyProgression(
+				coverageBySongKey,
+				density.progressions
+			),
+			color
+		};
+	});
+	let hexDensityFade = $state(0);
+	// The legend's colors, kept while the density fades out.
+	let legendColor = $state<string | null>(null);
+	$effect(() => {
+		if (hexDensity !== null) legendColor = hexDensity.color;
+	});
+	// The legend sits in the map box's bottom-left corner; on a phone the box
+	// is too small, so it sits in the screen's, below the map.
+	const legendBox = $derived(
+		onPhone ? { x: 0, y: 0, width, height } : mapBox({ width, height })
+	);
 
 	// A song needs at least this much of the explored cluster's progression
 	// to be lit up when it sits outside the cluster's outline.
@@ -772,11 +867,11 @@
 				{hoverable}
 				songTooltips={scene.interaction.hoverable}
 				clickable={!playerHidden}
-				showLabels={labelsVisible && !rotateLabels}
-				showRotatingLabels={labelsVisible && rotateLabels}
-				labelNames={showLabels ?? null}
-				labelChords={scene.labels.chords}
-				showClusterNames={labelsVisible}
+				showLabels={labelProps.showLabels}
+				showRotatingLabels={labelProps.showRotatingLabels}
+				labelNames={labelProps.labelNames}
+				labelChords={labelProps.labelChords}
+				showClusterNames={labelProps.showClusterNames}
 				{focusClusterName}
 				{focusSongKey}
 				focusScale={focusSongKey === undefined
@@ -788,13 +883,11 @@
 				{dimExceptSongKeys}
 				dimmedAlpha={emphasis === null ? undefined : EMPHASIS_DIMMED_SONG_ALPHA}
 				dimToGray={emphasis !== null}
-				coloredClusterNames={scene.colorClusters}
-				filledSongKeys={shownSceneEmphasis?.color ||
-				shownSceneEmphasis?.grayColor
-					? emphasis
-					: null}
+				coloredClusterNames={hexColorClusters}
+				filledSongKeys={shownSceneEmphasis?.color ? emphasis : null}
 				emphasisFillColor={shownSceneEmphasis?.color ?? null}
-				grayFillColor={shownSceneEmphasis?.grayColor ?? null}
+				{hexDensity}
+				onHexDensityFade={(fade) => (hexDensityFade = fade)}
 				hexes={scene.hexes && emphasis === null}
 				revealStagger={reveal?.stagger ?? null}
 				revealOriginSongKey={reveal?.originSongKey ?? null}
@@ -853,6 +946,23 @@
 				{introduceAnchoredSongs}
 			/>
 
+			{#if legendColor !== null && hexDensityFade > 0 && width > 0}
+				<div
+					class="density-legend-box"
+					style:left="{legendBox.x}px"
+					style:top="{legendBox.y}px"
+					style:width="{legendBox.width}px"
+					style:height="{legendBox.height}px"
+				>
+					<HexDensityLegend
+						base={hexDensityBase(HEX_THEME_COLORS[theme])}
+						color={legendColor}
+						gamma={HEX_DENSITY_GAMMA}
+						opacity={hexDensityFade}
+					/>
+				</div>
+			{/if}
+
 			{#if width > 0 && height > 0}
 				<div
 					class="inset"
@@ -908,8 +1018,19 @@
 	}
 
 	.fade-wrap {
+		position: relative;
 		width: 100%;
 		height: 100%;
+	}
+
+	.density-legend-box {
+		position: absolute;
+		pointer-events: none;
+	}
+
+	.hex-map:not(.dark) .density-legend-box {
+		--color-bg: white;
+		--color-fg: #18181b;
 	}
 
 	.hex-map.dark {
