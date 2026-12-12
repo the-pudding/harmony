@@ -180,7 +180,8 @@ export const CHART_LABEL_SIZE_PX = {
 	medium: 14,
 	semilarge: 16,
 	large: 18,
-	xlarge: 24
+	xlarge: 24,
+	xxlarge: 32
 };
 export const CHART_LABEL_HALO = "rgba(9, 9, 11, 0.9)";
 export const CHART_LABEL_HALO_WIDTH = 4;

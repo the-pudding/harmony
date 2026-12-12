@@ -4,11 +4,15 @@
 // every song; "effectiveProgressionsByDecade" splits it into a bar per
 // decade, so going from one to the other the bar comes apart by decade.
 // Songs with no effective count aren't placed.
+import { interpolateRgb } from "d3";
 import {
 	HOMOGENEITY_BANDS,
 	homogeneityBandFor
 } from "$routes/demo/shared/progressionHomogeneity.js";
-import { GUIDE_BOTTOM_RIGHT_CLEARANCE } from "$components/hexmap/components/scatter/constants.js";
+import {
+	CHART_LABEL_COLOR,
+	GUIDE_BOTTOM_RIGHT_CLEARANCE
+} from "$components/hexmap/components/scatter/constants.js";
 import type { SongTable } from "../songTable.js";
 import { DECADE_FOOTER_PX, DECADE_LENGTH, decadeLabel } from "./decadeAxis.js";
 import { hashUnit } from "./seededRandom.js";
@@ -40,7 +44,15 @@ const MIN_RADIUS = 1;
 // So a chart of few songs doesn't draw them as blobs.
 const MAX_RADIUS = 8;
 const LABEL_GAP_PX = 8;
-const LINE_HEIGHT_PX = { regular: 14, medium: 16, large: 20 };
+// How far below its band's middle the ≈1 band's label sits when its
+// share is hidden (by decade), whose room otherwise pushes it up.
+const LOOP_LABEL_DROP_PX = 14;
+const LINE_HEIGHT_PX = { regular: 14, medium: 16, large: 20, xlarge: 26 };
+// Where the by-decade chart dims every band but ≈1, its colors are mixed
+// this far from the background toward their own.
+const BACKGROUND = "#09090b";
+const DIMMED_MIX = 0.35;
+const dimmed = (color: string) => interpolateRgb(BACKGROUND, color)(DIMMED_MIX);
 
 type Rect = { x: number; y: number; width: number; height: number };
 
@@ -152,20 +164,23 @@ type GutterLine = {
 	text: string;
 	color?: string;
 	weight?: "regular" | "bold";
-	size?: "regular" | "medium" | "large";
+	size?: "regular" | "medium" | "large" | "xlarge";
 	// Takes its room in the stack but isn't drawn.
 	hidden?: boolean;
 };
 
-// Lines in the gutter beside a rect, centered on its middle.
+// Lines in the gutter beside a rect, centered on its middle, then moved
+// down by drop px.
 const gutterLabel = (
 	frame: LayoutFrame,
 	rect: Rect,
-	lines: readonly GutterLine[]
+	lines: readonly GutterLine[],
+	drop = 0
 ): Guide[] => {
 	const heights = lines.map(({ size }) => LINE_HEIGHT_PX[size ?? "regular"]);
 	let top =
-		rect.y +
+		rect.y -
+		drop +
 		rect.height / 2 +
 		heights.reduce((total, height) => total + height, 0) / 2;
 	return lines.flatMap(({ hidden, ...line }, index) => {
@@ -182,59 +197,87 @@ const gutterLabel = (
 	});
 };
 
-// A band's name in the gutter. Readers start at the top, so the top band's
-// also says what the names count, and its share what it's of. Hidden shares
-// still take their room, so the names sit where they did when shown.
+// A band's name in the gutter. The ≈1 and top bands' say what the names
+// count ("1 / progression", "6+ / progressions"), ≈1's sitting a little
+// low, and their shares say what they're of. Hidden shares
+// still take their room, so the names sit where they did when shown. Names
+// drop the band's "≈", which the chart doesn't need.
 const bandLabel = (
 	frame: LayoutFrame,
 	{ band, share, rect }: PackedBar["segments"][number],
-	{ explained, shareHidden }: { explained: boolean; shareHidden: boolean }
-): Guide[] =>
-	gutterLabel(frame, rect, [
-		{
-			id: `${band.id}:name`,
-			text: band.shortLabel,
-			color: band.color,
-			weight: "bold",
-			size: "large"
-		},
-		...(explained
-			? [
-					{ id: `${band.id}:effective`, text: "effective", color: band.color },
-					{
-						id: `${band.id}:progressions`,
-						text: "progressions",
-						color: band.color
-					}
-				]
-			: []),
-		{ text: percent(share), size: "medium", hidden: shareHidden },
-		...(explained ? [{ text: "of all songs", hidden: shareHidden }] : [])
-	]);
+	{
+		explained,
+		shareHidden,
+		dim
+	}: {
+		explained: "progression" | "progressions" | false;
+		shareHidden: boolean;
+		dim: boolean;
+	}
+): Guide[] => {
+	const loop = band === LOOP_BAND;
+	const color = dim ? dimmed(band.color) : band.color;
+	const muted = dim ? dimmed(CHART_LABEL_COLOR) : undefined;
+	return gutterLabel(
+		frame,
+		rect,
+		[
+			{
+				id: `${band.id}:name`,
+				text: band.shortLabel.replace("≈", ""),
+				color,
+				weight: "bold",
+				size: "xlarge"
+			},
+			...(explained
+				? [{ id: `${band.id}:progression`, text: explained, color }]
+				: []),
+			{
+				text: percent(share),
+				size: "medium",
+				color: muted,
+				hidden: shareHidden
+			},
+			...(explained
+				? [{ text: "of all songs", color: muted, hidden: shareHidden }]
+				: [])
+		],
+		loop && shareHidden ? LOOP_LABEL_DROP_PX : 0
+	);
+};
 
-// Labels for a bar's non-empty bands, the top one explained.
+// Labels for a bar's non-empty bands, the ≈1 and top ones explained; with
+// dimOthers, all but ≈1's dimmed.
 const bandLabels = (
 	frame: LayoutFrame,
 	{ segments }: PackedBar,
-	shareHidden: boolean
+	{ shareHidden, dimOthers }: { shareHidden: boolean; dimOthers: boolean }
 ): Guide[] => {
 	const shown = segments.filter(({ share }) => share > 0);
 	return shown.flatMap((segment, index) =>
 		bandLabel(frame, segment, {
-			explained: index === shown.length - 1,
-			shareHidden
+			explained:
+				segment.band === LOOP_BAND
+					? "progression"
+					: index === shown.length - 1
+						? "progressions"
+						: false,
+			shareHidden,
+			dim: dimOthers && segment.band !== LOOP_BAND
 		})
 	);
 };
 
 // Lays out the bars, converts px to 0–1 across the frame and leaves songs
-// that aren't in any bar unplaced.
+// that aren't in any bar unplaced. With dimOthers, songs outside ≈1 are
+// dimmed.
 const chartLayout = (
 	name: string,
 	songs: SongTable,
 	frame: LayoutFrame,
 	bars: (placed: readonly number[]) => Bar[],
-	guidesFor: (packed: PackedBar[], bars: Bar[]) => Guide[]
+	guidesFor: (packed: PackedBar[], bars: Bar[]) => Guide[],
+	dimOthers = false
 ): LayoutResult => {
 	const bandIndex = bandIndexOf(songs);
 	const x = new Float32Array(songs.count).fill(NaN);
@@ -260,9 +303,11 @@ const chartLayout = (
 		framed: true,
 		aggregate: "none",
 		color: "star",
-		fill: Array.from(bandIndex, (band) =>
-			band < 0 ? null : HOMOGENEITY_BANDS[band].color
-		),
+		fill: Array.from(bandIndex, (band) => {
+			if (band < 0) return null;
+			const { color } = HOMOGENEITY_BANDS[band];
+			return dimOthers && band > 0 ? dimmed(color) : color;
+		}),
 		pointRadius: radiusFor(tightest),
 		radius,
 		stagger: yearStagger(songs),
@@ -282,29 +327,16 @@ export const effectiveProgressionsLayout: Layout<EffectiveProgressionsParams> =
 				width: frame.width - gutter - RIGHT_PX,
 				height: frame.height - SINGLE_BAR_FOOTER_PX
 			};
-			const footerY = SINGLE_BAR_FOOTER_PX / 2 / frame.height;
 			return chartLayout(
 				"effectiveProgressions",
 				songs,
 				frame,
 				(placed) => [{ songs: placed, rect }],
-				([bar]) => [
-					...bandLabels(frame, bar, false),
-					{
-						kind: "label",
-						text: "← older",
-						x: rect.x / frame.width,
-						y: footerY,
-						align: "left"
-					},
-					{
-						kind: "label",
-						text: "newer →",
-						x: (rect.x + rect.width) / frame.width,
-						y: footerY,
-						align: "right"
-					}
-				]
+				([bar]) =>
+					bandLabels(frame, bar, {
+						shareHidden: false,
+						dimOthers: false
+					})
 			);
 		}
 	};
@@ -367,9 +399,13 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 				},
 				(packed, bars) => [
 					// Bands are named beside the first decade's bar.
-					...bandLabels(frame, packed[0], true),
+					...bandLabels(frame, packed[0], {
+						shareHidden: true,
+						dimOthers: true
+					}),
 					// Each decade's ≈1 band is boxed, its share on the box's top
-					// edge, over the songs.
+					// edge, over the songs; not the share of the stub bar of
+					// 1958–59, which has too few songs to mean much.
 					...packed.flatMap(({ segments: [loop] }, column) => {
 						const { rect } = bars[column];
 						const centerX = (rect.x + rect.width / 2) / frame.width;
@@ -384,18 +420,24 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 								height: (loop.rect.height + outset * 2) / frame.height,
 								layer: "over"
 							},
-							{
-								kind: "label",
-								text: percent(loop.share),
-								x: centerX,
-								y: boxTop / frame.height,
-								align: "center",
-								color: LOOP_BAND.color,
-								weight: "bold",
-								// Wider than a phone's bars at the large size.
-								size: phone ? "medium" : "xlarge",
-								layer: "over"
-							},
+							...(bars[column].decade === undefined
+								? []
+								: [
+										{
+											kind: "label" as const,
+											text: percent(loop.share),
+											x: centerX,
+											y: boxTop / frame.height,
+											align: "center" as const,
+											color: LOOP_BAND.color,
+											weight: "bold" as const,
+											// Wider than a phone's bars at the large size.
+											size: phone
+												? ("semilarge" as const)
+												: ("xxlarge" as const),
+											layer: "over" as const
+										}
+									]),
 							...(bars[column].decade === undefined
 								? []
 								: [
@@ -407,7 +449,8 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 									])
 						] satisfies Guide[];
 					})
-				]
+				],
+				true
 			);
 		}
 	};

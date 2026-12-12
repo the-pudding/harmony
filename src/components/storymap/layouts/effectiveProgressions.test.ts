@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { homogeneityBandFor } from "$routes/demo/shared/progressionHomogeneity.js";
+import {
+	HOMOGENEITY_BANDS,
+	homogeneityBandFor
+} from "$routes/demo/shared/progressionHomogeneity.js";
 import { buildSongTable } from "../songTable.js";
 import { fixtureSnapshot } from "../testSnapshot.js";
 import { computeLayout } from "./cache.js";
@@ -113,10 +116,18 @@ describe("effectiveProgressions layouts", () => {
 		}
 	});
 
-	it("fills each placed song with its band's color", () => {
-		for (const { fill } of [single(), byDecade()]) {
+	it("fills each placed song with its band's color, dimmed outside ≈1 by decade", () => {
+		for (const [{ fill }, dims] of [
+			[single(), false],
+			[byDecade(), true]
+		] as const) {
 			for (const index of placed) {
-				expect(fill![index]).toBe(bandOf(index).color);
+				const band = bandOf(index);
+				if (dims && band !== HOMOGENEITY_BANDS[0]) {
+					expect(fill![index]).not.toBe(band.color);
+				} else {
+					expect(fill![index]).toBe(band.color);
+				}
 			}
 			const unplaced = Array.from({ length: songs.count }, (_, i) => i).filter(
 				(index) => !songs.homogeneity[index]

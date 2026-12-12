@@ -20,7 +20,8 @@ export type GuideLabelSize =
 	| "medium"
 	| "semilarge"
 	| "large"
-	| "xlarge";
+	| "xlarge"
+	| "xxlarge";
 
 // Axis labels, ticks, labels and boxes drawn with a layout. Positions are
 // 0–1 across the frame, y up.
