@@ -51,7 +51,7 @@ const LINE_HEIGHT_PX = { regular: 14, medium: 16, large: 20, xlarge: 26 };
 // Where the by-decade chart dims every band but ≈1, its colors are mixed
 // this far from the background toward their own.
 const BACKGROUND = "#09090b";
-const DIMMED_MIX = 0.35;
+const DIMMED_MIX = 0.6;
 const dimmed = (color: string) => interpolateRgb(BACKGROUND, color)(DIMMED_MIX);
 
 type Rect = { x: number; y: number; width: number; height: number };
