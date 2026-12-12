@@ -742,7 +742,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"For example, <strong class=progression>shivers</strong> uses the same four chords, just shuffled."
+								"For example, <strong class=progression>shivers</strong> uses the same <strong class=progression>axis of awesome</strong> <span class=chords>I-V-vi-IV</span> 4-chord loop, but just starts the loop on <span class=chord>vi</span>."
 						},
 						{
 							type: "NerdNote",
@@ -773,7 +773,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"A full six clusters simply rearrange the four chords from <strong class=progression>axis of awesome</strong>: <strong class=progression>whatcha say</strong>, <strong class=progression>viva la vida</strong>, <strong class=progression>mr. brightside</strong>, <strong class=progression>never getting back together</strong>, <strong class=progression>doo wop</strong>, and <strong class=progression>shivers</strong>."
+								"A full six clusters simply rearrange the four chords from <strong class=progression>axis of awesome</strong>."
 						}
 					],
 					map: {
