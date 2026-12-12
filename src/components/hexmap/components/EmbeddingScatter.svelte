@@ -201,6 +201,7 @@
 		dimToGray = false,
 		coloredClusterNames = null,
 		hexes = true,
+		hexesDuringZoom = false,
 		revealStagger = null,
 		revealOriginSongKey = null,
 		revealStages = null,
@@ -2175,7 +2176,12 @@
 
 	let cameraMovingByScript = $state(false);
 	const hexFadeTarget = () =>
-		hexMode && transition.settled && !cameraMovingByScript ? 1 : 0;
+		hexMode &&
+		transition.settled &&
+		(!cameraMovingByScript ||
+			(hexesDuringZoom && transform.k < HEX_ZOOM.dotsAtZoom))
+			? 1
+			: 0;
 	// Flips only when the hexes reach or leave full opacity.
 	let hexesFullyShown = $state(hexFadeTarget() === 1);
 	const hexFade = createFade({

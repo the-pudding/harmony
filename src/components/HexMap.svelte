@@ -889,6 +889,7 @@
 				{hexDensity}
 				onHexDensityFade={(fade) => (hexDensityFade = fade)}
 				hexes={scene.hexes && emphasis === null}
+				hexesDuringZoom={scene.hexesDuringZoom}
 				revealStagger={reveal?.stagger ?? null}
 				revealOriginSongKey={reveal?.originSongKey ?? null}
 				revealStages={sceneRevealStages}

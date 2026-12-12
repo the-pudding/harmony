@@ -45,6 +45,9 @@ export type EmbeddingScatterProps = {
 	coloredClusterNames?: readonly string[] | null;
 	// Off: a hex layout stays as dots at every zoom. On by default.
 	hexes?: boolean;
+	// On: hexes fade in during a scripted zoom out, once it reaches hex
+	// range, instead of after it.
+	hexesDuringZoom?: boolean;
 	// Per-song stagger (0–1, see STAGGER_SPAN) for a reveal; overrides the layout's own.
 	revealStagger?: Float32Array | null;
 	// The song a reveal ripples from; spotlit without fading the rest.

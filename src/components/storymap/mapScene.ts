@@ -28,6 +28,9 @@ export type MapScene = {
 	frame: "text" | "full";
 	// False keeps a hex layout (UMAP) as dots, even zoomed out.
 	hexes: boolean;
+	// True: zooming out to hexes, they fade in during the zoom (once it
+	// reaches hex range) instead of after it.
+	hexesDuringZoom: boolean;
 	// Only these clusters (by name) keep their color; the rest go gray.
 	// Null colors every cluster.
 	colorClusters: readonly string[] | null;
@@ -106,6 +109,7 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 	annotations: [],
 	frame: "text",
 	hexes: true,
+	hexesDuringZoom: false,
 	colorClusters: null,
 	hexDensity: null,
 	camera: { kind: "home", fit: "edge", hold: false },
@@ -138,6 +142,7 @@ export const STAGE_SCENE: MapScene = {
 	annotations: [],
 	frame: "text",
 	hexes: true,
+	hexesDuringZoom: false,
 	colorClusters: null,
 	hexDensity: null,
 	camera: { kind: "stay" },
@@ -168,6 +173,7 @@ const KNOWN_KEYS = new Set<string>([
 	"chartAnnotations",
 	"frame",
 	"dots",
+	"hexesDuringZoom",
 	"colorClusters",
 	"focusCluster",
 	"focusSong",
@@ -306,6 +312,7 @@ export const parseMapScene = (
 		annotations: parseAnnotations(copyMap.chartAnnotations),
 		frame,
 		hexes: parseBoolean(copyMap.dots) !== true,
+		hexesDuringZoom: parseBoolean(copyMap.hexesDuringZoom) ?? false,
 		colorClusters: parseList(copyMap.colorClusters),
 		hexDensity:
 			hexDensityProgressions === null

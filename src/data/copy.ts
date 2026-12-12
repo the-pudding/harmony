@@ -71,6 +71,9 @@ export type CopyMap = {
 	hexDensityColor?: string;
 	// "true" keeps the map as dots when zoomed out, instead of hexes.
 	dots?: string;
+	// "true": zooming out to hexes, they fade in during the zoom (once it
+	// reaches hex range) instead of after it.
+	hexesDuringZoom?: string;
 	// Only these clusters (comma-separated names) keep their color; the
 	// rest of the map goes grayscale.
 	colorClusters?: CopyList;
@@ -647,6 +650,7 @@ const copy: Copy = {
 						movable: "false",
 						hoverable: "false",
 						hideLabels: "true",
+						hexesDuringZoom: "true",
 						backdrop: "withText"
 					}
 				},
