@@ -83,6 +83,8 @@ export type MapScene = {
 		rotate: boolean;
 		// Each cluster's label shows its progression's chords underneath.
 		chords: boolean;
+		// These clusters' chords go in one column, with leaders (stackLabels).
+		stack: readonly string[];
 	};
 	interaction: {
 		movable: boolean;
@@ -123,7 +125,13 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 		beckon: null
 	},
 	media: { followVideo: null, litVideoSongs: null, gatherVideoSongs: null },
-	labels: { hidden: false, only: null, rotate: false, chords: false },
+	labels: {
+		hidden: false,
+		only: null,
+		rotate: false,
+		chords: false,
+		stack: []
+	},
 	interaction: {
 		movable: true,
 		hoverable: true,
@@ -156,7 +164,7 @@ export const STAGE_SCENE: MapScene = {
 		beckon: null
 	},
 	media: { followVideo: null, litVideoSongs: null, gatherVideoSongs: null },
-	labels: { hidden: true, only: null, rotate: false, chords: false },
+	labels: { hidden: true, only: null, rotate: false, chords: false, stack: [] },
 	interaction: {
 		movable: false,
 		hoverable: false,
@@ -198,6 +206,7 @@ const KNOWN_KEYS = new Set<string>([
 	"showLabels",
 	"rotateLabels",
 	"labelChords",
+	"stackLabels",
 	"movable",
 	"hoverable",
 	"pickClusters",
@@ -347,7 +356,8 @@ export const parseMapScene = (
 			hidden: parseBoolean(copyMap.hideLabels) ?? false,
 			only: parseList(copyMap.showLabels),
 			rotate: parseBoolean(copyMap.rotateLabels) ?? false,
-			chords: parseBoolean(copyMap.labelChords) ?? false
+			chords: parseBoolean(copyMap.labelChords) ?? false,
+			stack: parseList(copyMap.stackLabels) ?? []
 		},
 		interaction: {
 			movable: parseBoolean(copyMap.movable) ?? true,

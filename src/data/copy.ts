@@ -96,6 +96,10 @@ export type CopyMap = {
 	// "true" shows each labeled cluster's chords (e.g. I-V-vi-IV) under its
 	// name on the zoomed-out map.
 	labelChords?: string;
+	// With labelChords: these clusters' chords go in one column beside them,
+	// each with a dashed line to its cluster (for clusters too close
+	// together to label one by one).
+	stackLabels?: string;
 	movable?: string;
 	hoverable?: string;
 	// "true" on a map that isn't explorable: clicking a cluster (one of
@@ -777,6 +781,7 @@ const copy: Copy = {
 						showLabels:
 							"whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
 						labelChords: "true",
+						stackLabels: "whatcha say, mr. brightside, shivers",
 						pickClusters: "true"
 					}
 				},

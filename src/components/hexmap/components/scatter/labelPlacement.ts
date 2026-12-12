@@ -209,15 +209,19 @@ export const placeNearestBlocks = <T>(
 		width,
 		height,
 		gap,
-		obstacles = []
+		obstacles = [],
+		taken = []
 	}: {
 		width: number;
 		height: number;
 		gap: number;
 		obstacles?: readonly Box[];
+		// Boxes already claimed (e.g. a stack's), kept clear like placed ones.
+		taken?: readonly Box[];
 	}
 ): (BlockRequest<T> & { box: Box })[] => {
-	const placed: (BlockRequest<T> & { box: Box })[] = [];
+	const placed: { box: Box }[] = taken.map((box) => ({ box }));
+	const result: (BlockRequest<T> & { box: Box })[] = [];
 	for (const request of requests) {
 		const own = request.own ?? [];
 		const reach = request.reach ?? 0;
@@ -264,16 +268,18 @@ export const placeNearestBlocks = <T>(
 				? null
 				: [cx, edge + reach + hexHalfHeight + 0.5];
 		};
-		const beside = (side: 1 | -1) => (dy: number): [number, number] | null => {
-			const cy = request.y + dy;
-			const top = cy - hexHalfHeight - reach;
-			const bottom = cy + hexHalfHeight;
-			const row = own.filter((hex) => hex.top < bottom && hex.bottom > top);
-			if (row.length === 0) return null;
-			return side > 0
-				? [Math.max(...row.map((hex) => hex.right)) + hexHalfWidth + 0.5, cy]
-				: [Math.min(...row.map((hex) => hex.left)) - hexHalfWidth - 0.5, cy];
-		};
+		const beside =
+			(side: 1 | -1) =>
+			(dy: number): [number, number] | null => {
+				const cy = request.y + dy;
+				const top = cy - hexHalfHeight - reach;
+				const bottom = cy + hexHalfHeight;
+				const row = own.filter((hex) => hex.top < bottom && hex.bottom > top);
+				if (row.length === 0) return null;
+				return side > 0
+					? [Math.max(...row.map((hex) => hex.right)) + hexHalfWidth + 0.5, cy]
+					: [Math.min(...row.map((hex) => hex.left)) - hexHalfWidth - 0.5, cy];
+			};
 		const rightGap = Math.max(...own.map((hex) => hex.right)) - request.x;
 		const leftGap = request.x - Math.min(...own.map((hex) => hex.left));
 		const sides =
@@ -310,9 +316,7 @@ export const placeNearestBlocks = <T>(
 			const avoidAll = [...own, ...obstacles];
 			for (const hexes of [avoidAll, own]) {
 				spot =
-					find(below, hexes) ??
-					find(sides[0], hexes) ??
-					find(sides[1], hexes);
+					find(below, hexes) ?? find(sides[0], hexes) ?? find(sides[1], hexes);
 				if (spot) break;
 			}
 			spot ??= nearest(own, true);
@@ -321,12 +325,134 @@ export const placeNearestBlocks = <T>(
 			clamp(request.x, halfWidth, width),
 			clamp(request.y, halfHeight, height)
 		];
-		placed.push({
+		const done = {
 			...request,
 			x: spot[0],
 			y: spot[1],
 			box: boxAt(spot[0], spot[1])
-		});
+		};
+		placed.push(done);
+		result.push(done);
 	}
-	return placed;
+	return result;
+};
+
+// The point of a box nearest p.
+const nearestOnBox = (box: Box, p: Point2D): Point2D => ({
+	x: Math.min(Math.max(p.x, box.left), box.right),
+	y: Math.min(Math.max(p.y, box.top), box.bottom)
+});
+
+// Blocks whose clusters sit too close together to label one by one: a
+// left-aligned column beside the clusters (left of them if it fits, else
+// right), in the clusters' top-to-bottom order, each with a leader from its
+// block's inner edge to its own cluster's nearest hex. The column keeps
+// sideGap px from the clusters (room for the leaders) and is slid up or
+// down, then outward, until it's on the canvas and clear of the taken
+// boxes and obstacles.
+export const placeStackedBlocks = <T>(
+	requests: readonly (BlockRequest<T> & { own: readonly Box[] })[],
+	{
+		width,
+		height,
+		gap,
+		sideGap,
+		obstacles = [],
+		taken = []
+	}: {
+		width: number;
+		height: number;
+		gap: number;
+		sideGap: number;
+		obstacles?: readonly Box[];
+		taken?: readonly Box[];
+	}
+): (BlockRequest<T> & {
+	box: Box;
+	leader: { from: Point2D; to: Point2D };
+})[] => {
+	const withHexes = requests.filter((request) => request.own.length > 0);
+	if (withHexes.length === 0) return [];
+	const middleY = (request: BlockRequest<T> & { own: readonly Box[] }) =>
+		request.own.reduce((sum, hex) => sum + (hex.top + hex.bottom) / 2, 0) /
+		request.own.length;
+	const sorted = [...withHexes].sort((a, b) => middleY(a) - middleY(b));
+	const hexes = sorted.flatMap((request) => request.own);
+	const clusterLeft = Math.min(...hexes.map((hex) => hex.left));
+	const clusterRight = Math.max(...hexes.map((hex) => hex.right));
+	const clusterMiddle =
+		sorted.reduce((sum, request) => sum + middleY(request), 0) / sorted.length;
+	const columnWidth = Math.max(...sorted.map((request) => request.width));
+	const columnHeight =
+		sorted.reduce((sum, request) => sum + request.height, 0) +
+		gap * (sorted.length - 1);
+
+	const columnAt = (left: number, top: number): Box => ({
+		left: left - gap / 2,
+		right: left + columnWidth + gap / 2,
+		top: top - gap / 2,
+		bottom: top + columnHeight + gap / 2
+	});
+	const fits = (box: Box) =>
+		boxFitsWithin(box, width, height) &&
+		!taken.some((other) => boxesOverlap(box, other)) &&
+		!obstacles.some((other) => boxesOverlap(box, other)) &&
+		!hexes.some((other) => boxesOverlap(box, other));
+
+	const sides = [
+		(out: number) => clusterLeft - sideGap - columnWidth - out,
+		(out: number) => clusterRight + sideGap + out
+	];
+	let spot: { left: number; top: number; side: number } | null = null;
+	search: for (const [side, leftAt] of sides.entries()) {
+		for (let out = 0; out <= NEAREST_REACH; out += NEAREST_STEP * 4) {
+			for (const dy of slideOffsets) {
+				const left = leftAt(out);
+				const top = clusterMiddle - columnHeight / 2 + dy;
+				if (fits(columnAt(left, top))) {
+					spot = { left, top, side };
+					break search;
+				}
+			}
+		}
+	}
+	spot ??= {
+		left: Math.max(gap / 2, sides[0](0)),
+		top: Math.min(
+			Math.max(gap / 2, clusterMiddle - columnHeight / 2),
+			Math.max(gap / 2, height - columnHeight - gap / 2)
+		),
+		side: 0
+	};
+
+	let top = spot.top;
+	return sorted.map((request) => {
+		const x = spot.left + request.width / 2;
+		const y = top + request.height / 2;
+		top += request.height + gap;
+		const from = {
+			x: spot.side === 0 ? spot.left + request.width : spot.left,
+			y
+		};
+		const to = request.own
+			.map((hex) => nearestOnBox(hex, from))
+			.reduce((best, p) =>
+				Math.hypot(p.x - from.x, p.y - from.y) <
+				Math.hypot(best.x - from.x, best.y - from.y)
+					? p
+					: best
+			);
+		return {
+			...request,
+			x,
+			y,
+			box: {
+				left: x - request.width / 2 - gap / 2,
+				right: x + request.width / 2 + gap / 2,
+				top: y - request.height / 2 - gap / 2,
+				bottom: y + request.height / 2 + gap / 2
+			},
+			leader: { from, to }
+		};
+	});
 };

@@ -332,6 +332,7 @@ describe("parseMapScene", () => {
 			showLabels: "a, b",
 			rotateLabels: "true",
 			labelChords: "true",
+			stackLabels: "c, d",
 			movable: "false",
 			hoverable: "false",
 			pickClusters: "true",
@@ -342,7 +343,8 @@ describe("parseMapScene", () => {
 			hidden: true,
 			only: ["a", "b"],
 			rotate: true,
-			chords: true
+			chords: true,
+			stack: ["c", "d"]
 		});
 		expect(scene.interaction).toEqual({
 			movable: false,

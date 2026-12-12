@@ -263,6 +263,7 @@
 		showRotatingLabels = false,
 		labelNames = null,
 		labelChords = false,
+		stackedLabelNames = [],
 		theme = "dark",
 		onTransformChange = null,
 		onOutlinedSongClick = null,
@@ -286,6 +287,9 @@
 		introduceAnchoredSongs = false
 	}: Props = $props();
 
+	const stackedLabelNameSet = $derived(
+		new Set(stackedLabelNames.map(normalizeName))
+	);
 	const labelNameSet = $derived(
 		labelNames === null ? null : new Set(labelNames.map(normalizeName))
 	);
@@ -948,8 +952,70 @@
 	// painted this frame.
 	type ChordLabel = { name: string; x: number; y: number; opacity: number };
 	let chordLabels = $state.raw<ChordLabel[]>([]);
-	// A label's chords block, in px: its swatches side by side, scaled.
+	// Each label's chords as drawn, measured once rendered (their line box
+	// and the swatches' padding make the element bigger than the paint):
+	// the paint's size, and how far its middle sits from the element's.
+	type ChordPaint = { width: number; height: number; dx: number; dy: number };
+	let chordPaints = $state.raw(new Map<string, ChordPaint>());
+	const measureChordPaint = (node: HTMLElement, name: string) => {
+		let frame = 0;
+		let tries = 0;
+		const measure = () => {
+			const outer = node.getBoundingClientRect();
+			let left = Infinity;
+			let top = Infinity;
+			let right = -Infinity;
+			let bottom = -Infinity;
+			for (const svg of node.querySelectorAll("svg")) {
+				const rect = svg.getBoundingClientRect();
+				const view = svg.viewBox.baseVal;
+				let content: DOMRect;
+				try {
+					content = svg.getBBox();
+				} catch {
+					continue;
+				}
+				if (!view || view.width === 0 || content.width === 0) continue;
+				const scale = rect.width / view.width;
+				left = Math.min(left, rect.left + (content.x - view.x) * scale);
+				top = Math.min(top, rect.top + (content.y - view.y) * scale);
+				right = Math.max(
+					right,
+					rect.left + (content.x + content.width - view.x) * scale
+				);
+				bottom = Math.max(
+					bottom,
+					rect.top + (content.y + content.height - view.y) * scale
+				);
+			}
+			if (!(right > left)) {
+				if (tries++ < 30) frame = requestAnimationFrame(measure);
+				return;
+			}
+			const next = {
+				width: right - left,
+				height: bottom - top,
+				dx: (left + right) / 2 - (outer.left + outer.right) / 2,
+				dy: (top + bottom) / 2 - (outer.top + outer.bottom) / 2
+			};
+			const current = untrack(() => chordPaints.get(name));
+			if (
+				current &&
+				(["width", "height", "dx", "dy"] as const).every(
+					(key) => Math.abs(current[key] - next[key]) < 0.5
+				)
+			)
+				return;
+			chordPaints = new Map(untrack(() => chordPaints)).set(name, next);
+		};
+		frame = requestAnimationFrame(measure);
+		return { destroy: () => cancelAnimationFrame(frame) };
+	};
+	// A label's chords block, in px: as measured, else its swatches side by
+	// side, scaled.
 	const chordBlockSize = (name: string) => {
+		const paint = chordPaints.get(name);
+		if (paint) return { width: paint.width, height: paint.height };
 		const count = progressionFor(name)?.chordProgression.split("-").length ?? 0;
 		const side = CHORD_SIZE * SMALL_TITLE_ZOOM;
 		return { width: Math.max(count, 1) * side, height: side };
@@ -1424,6 +1490,7 @@
 						keepAll: labelNameSet !== null,
 						chordBlockOf: labelChords ? chordBlockSize : null,
 						namesOnHover: labelNamesOnHover,
+						isStacked: (name) => stackedLabelNameSet.has(normalizeName(name)),
 						textAlphaOf: labelNamesOnHover
 							? (name) =>
 									hoverLabelName !== null &&
@@ -2482,8 +2549,9 @@
 	{#each chordLabels as label (label.name)}
 		<div
 			class="label-chords"
-			style:left="{label.x}px"
-			style:top="{label.y}px"
+			use:measureChordPaint={label.name}
+			style:left="{label.x - (chordPaints.get(label.name)?.dx ?? 0)}px"
+			style:top="{label.y - (chordPaints.get(label.name)?.dy ?? 0)}px"
 			style:opacity={label.opacity}
 			aria-hidden="true"
 		>

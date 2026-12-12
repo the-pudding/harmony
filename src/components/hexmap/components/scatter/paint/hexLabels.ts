@@ -2,6 +2,10 @@ import {
 	HEX_LABEL_EXTRA_PADDING_UNTIL_ZOOM,
 	HEX_LABEL_EXTRA_PADDING_ZOOMED_OUT,
 	HEX_LABEL_CHORDS_GAP_PX,
+	HEX_LABEL_LEADER_ALPHA,
+	HEX_LABEL_LEADER_DASH,
+	HEX_LABEL_LEADER_WIDTH,
+	HEX_LABEL_STACK_SIDE_GAP_PX,
 	HEX_LABEL_MIN_PX,
 	clusterFontFamily,
 	clusterLabelPx,
@@ -12,8 +16,12 @@ import {
 	HEX_LABEL_REPEAT_DISTANCE_PX,
 	MIN_ZOOM
 } from "../constants.js";
-import { placeCenteredLabels, placeNearestBlocks } from "../labelPlacement.js";
-import type { Box, LabelSpot } from "../types.js";
+import {
+	placeCenteredLabels,
+	placeNearestBlocks,
+	placeStackedBlocks
+} from "../labelPlacement.js";
+import type { Box, LabelSpot, Point2D } from "../types.js";
 import { fromBasePixel } from "../viewport.js";
 import type { HexLayout } from "./hexLayout.js";
 import type { Scene } from "./scene.js";
@@ -43,7 +51,8 @@ export const drawHexRegionLabels = (
 		extraBottom = 0,
 		textAlphaOf = null,
 		chordBlockOf = null,
-		namesOnHover = false
+		namesOnHover = false,
+		isStacked = () => false
 	}: {
 		layout: HexLayout;
 		draw: boolean;
@@ -66,6 +75,10 @@ export const drawHexRegionLabels = (
 		// Names show only on hover: a block then needn't keep room for its
 		// name off its cluster, so it sits right against it.
 		namesOnHover?: boolean;
+		// With chordBlockOf, these labels' blocks go in one column beside
+		// their clusters, each with a dashed leader to its own (see
+		// placeStackedBlocks).
+		isStacked?: (name: string) => boolean;
 	}
 ): (LabelSpot & { px: number })[] => {
 	const { context, viewport, themeColors } = scene;
@@ -132,43 +145,87 @@ export const drawHexRegionLabels = (
 	}
 
 	const extraPadding = extraLabelPadding(transform.k);
-	const placed: { text: string; x: number; y: number; nameY: number }[] =
-		chordBlockOf
-			? placeNearestBlocks(
-					requests.map((request) => ({
-						...request,
-						...chordBlockOf(request.text),
-						own: hexBoxesByRegionId.get(request.regionId) ?? [],
-						reach: namesOnHover
-							? 0
-							: HEX_LABEL_NAME_ABOVE_CHORDS_PX + pxOf(request.text) / 2
-					})),
-					{
-						width: viewport.width,
-						height: viewport.height,
-						gap: HEX_LABEL_CHORDS_GAP_PX,
-						obstacles: [...hexBoxesByRegionId.values()].flat()
-					}
-				).map(({ item, x, y, height }) => ({
-					text: requests.find((request) => request.item === item)!.text,
-					x,
-					y,
-					nameY: y - height / 2 - HEX_LABEL_NAME_ABOVE_CHORDS_PX
-				}))
-			: placeCenteredLabels(requests, {
-					measure: (text) => {
-						context.font = fontOf(text);
-						return context.measureText(text).width;
-					},
-					width: viewport.width,
-					height: viewport.height,
-					paddingX: HEX_LABEL_PADDING_X + extraPadding,
-					paddingY: HEX_LABEL_PADDING_Y + extraPadding,
-					halfHeightOf: (text) => pxOf(text) / 2,
-					repeatDistance: HEX_LABEL_REPEAT_DISTANCE_PX,
-					keepAll,
-					extraBottom
-				}).map(({ text, x, y }) => ({ text, x, y, nameY: y }));
+	type Placed = {
+		text: string;
+		x: number;
+		y: number;
+		nameY: number;
+		leader?: { from: Point2D; to: Point2D };
+	};
+	const placeBlocks = (blockOf: NonNullable<typeof chordBlockOf>): Placed[] => {
+		// Keyed by name, which each placed block comes back with.
+		const blocks = requests.map((request) => ({
+			...request,
+			item: request.text,
+			...blockOf(request.text),
+			own: hexBoxesByRegionId.get(request.regionId) ?? [],
+			reach: namesOnHover
+				? 0
+				: HEX_LABEL_NAME_ABOVE_CHORDS_PX + pxOf(request.text) / 2
+		}));
+		const options = {
+			width: viewport.width,
+			height: viewport.height,
+			gap: HEX_LABEL_CHORDS_GAP_PX,
+			obstacles: [...hexBoxesByRegionId.values()].flat()
+		};
+		const stacked = placeStackedBlocks(
+			blocks.filter((block) => isStacked(block.item)),
+			{ ...options, sideGap: HEX_LABEL_STACK_SIDE_GAP_PX }
+		);
+		const stackedTexts = new Set(stacked.map((block) => block.item));
+		const rest = placeNearestBlocks(
+			blocks.filter((block) => !stackedTexts.has(block.item)),
+			{ ...options, taken: stacked.map((block) => block.box) }
+		);
+		const toPlaced = (block: {
+			item: string;
+			x: number;
+			y: number;
+			height: number;
+			leader?: Placed["leader"];
+		}): Placed => ({
+			text: block.item,
+			x: block.x,
+			y: block.y,
+			nameY: block.y - block.height / 2 - HEX_LABEL_NAME_ABOVE_CHORDS_PX,
+			leader: block.leader
+		});
+		return [...stacked.map(toPlaced), ...rest.map(toPlaced)];
+	};
+	const placed: Placed[] = chordBlockOf
+		? placeBlocks(chordBlockOf)
+		: placeCenteredLabels(requests, {
+				measure: (text) => {
+					context.font = fontOf(text);
+					return context.measureText(text).width;
+				},
+				width: viewport.width,
+				height: viewport.height,
+				paddingX: HEX_LABEL_PADDING_X + extraPadding,
+				paddingY: HEX_LABEL_PADDING_Y + extraPadding,
+				halfHeightOf: (text) => pxOf(text) / 2,
+				repeatDistance: HEX_LABEL_REPEAT_DISTANCE_PX,
+				keepAll,
+				extraBottom
+			}).map(({ text, x, y }) => ({ text, x, y, nameY: y }));
+
+	// A stacked block's dashed leader to its cluster.
+	if (draw) {
+		context.save();
+		context.setLineDash(HEX_LABEL_LEADER_DASH);
+		context.lineWidth = HEX_LABEL_LEADER_WIDTH;
+		context.strokeStyle = themeColors.labelText;
+		context.globalAlpha *= HEX_LABEL_LEADER_ALPHA;
+		for (const { leader } of placed) {
+			if (!leader) continue;
+			context.beginPath();
+			context.moveTo(leader.from.x, leader.from.y);
+			context.lineTo(leader.to.x, leader.to.y);
+			context.stroke();
+		}
+		context.restore();
+	}
 
 	if (draw) {
 		const baseAlpha = context.globalAlpha;

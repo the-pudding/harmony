@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
 	boxesOverlap,
 	placeCenteredLabels,
-	placeNearestBlocks
+	placeNearestBlocks,
+	placeStackedBlocks
 } from "./labelPlacement.js";
 
 const options = {
@@ -131,5 +132,61 @@ describe("placeNearestBlocks around its cluster's hexes", () => {
 		});
 		expect(Math.abs(placed.x - 200)).toBeGreaterThan(30 + 27);
 		for (const h of own) expect(boxesOverlap(bare(placed, 12), h)).toBe(false);
+	});
+});
+
+describe("placeStackedBlocks", () => {
+	const hex = (x: number, y: number) => ({
+		left: x - 9,
+		right: x + 9,
+		top: y - 10,
+		bottom: y + 10
+	});
+	// Three small clusters near each other, given out of vertical order.
+	const placed = placeStackedBlocks(
+		[
+			{
+				item: "low",
+				x: 300,
+				y: 220,
+				width: 80,
+				height: 20,
+				own: [hex(300, 220)]
+			},
+			{
+				item: "high",
+				x: 320,
+				y: 160,
+				width: 60,
+				height: 20,
+				own: [hex(320, 160)]
+			},
+			{
+				item: "mid",
+				x: 290,
+				y: 190,
+				width: 80,
+				height: 20,
+				own: [hex(290, 190)]
+			}
+		],
+		{ width: 600, height: 400, gap: 6, sideGap: 30 }
+	);
+
+	it("stacks them top to bottom in their clusters' order, left-aligned", () => {
+		expect(placed.map(({ item }) => item)).toEqual(["high", "mid", "low"]);
+		const lefts = placed.map(({ x, width }) => x - width / 2);
+		expect(new Set(lefts).size).toBe(1);
+		for (const [i, a] of placed.entries())
+			for (const b of placed.slice(i + 1))
+				expect(boxesOverlap(a.box, b.box)).toBe(false);
+	});
+
+	it("goes left of the clusters, leaders running to each one's hex", () => {
+		for (const { box, leader, own } of placed) {
+			expect(box.right).toBeLessThanOrEqual(281 - 30 + 3);
+			expect(leader.from.x).toBe(box.right - 3);
+			expect(leader.to.x).toBe(own[0].left);
+		}
 	});
 });

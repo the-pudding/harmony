@@ -349,6 +349,12 @@ export const hexLabelFont = (
 // the name (on hover) this far above the block's top edge to its middle.
 export const HEX_LABEL_CHORDS_GAP_PX = 6;
 export const HEX_LABEL_NAME_ABOVE_CHORDS_PX = 9;
+// Stacked chord labels (stackLabels): the column keeps this far (px) from
+// the clusters, with a dashed leader from each block to its cluster.
+export const HEX_LABEL_STACK_SIDE_GAP_PX = 36;
+export const HEX_LABEL_LEADER_DASH = [3, 3];
+export const HEX_LABEL_LEADER_WIDTH = 0.9;
+export const HEX_LABEL_LEADER_ALPHA = 0.7;
 // labelNamesOnHover: how long a hovered cluster's name takes to fade in/out.
 export const HOVER_LABEL_FADE_MS = 200;
 // Any colored region this many hexes or larger can be labeled.

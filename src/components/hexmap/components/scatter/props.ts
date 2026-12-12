@@ -222,6 +222,9 @@ export type EmbeddingScatterProps = {
 	labelNames?: readonly string[] | null;
 	// Zoomed out, each region label's progression chords on a line under it.
 	labelChords?: boolean;
+	// With labelChords: these regions' chords go in one column beside them,
+	// each with a dashed leader to its region (case-insensitive names).
+	stackedLabelNames?: readonly string[];
 	// Zoomed out, only these clusters' hexes can be hovered (null: any).
 	hoverableClusterNames?: readonly string[] | null;
 	// Zoomed out, region labels' names show only on hover, fading in over
