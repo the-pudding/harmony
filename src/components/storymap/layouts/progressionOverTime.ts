@@ -6,6 +6,10 @@
 // placed. The y axis tops out at the highest share any of axisProgressions
 // (the story's charts) reaches, so it holds still from chart to chart.
 import { interpolateRgb } from "d3";
+import {
+	CHART_LABEL_COLOR,
+	CHART_LABEL_SIZE_PX
+} from "$components/hexmap/components/scatter/constants.js";
 import { GUIDE_BOTTOM_RIGHT_CLEARANCE } from "$components/hexmap/components/scatter/constants.js";
 import type { SongTable } from "../songTable.js";
 import { hashUnit } from "./seededRandom.js";
@@ -50,10 +54,11 @@ export const DEFAULT_PROGRESSION_OVER_TIME_PARAMS: ProgressionOverTimeParams = {
 // labels under the columns; the right side stays clear of the mute button.
 const GUTTER_PX = { phone: 36, wide: 48 };
 const RIGHT_PX = GUIDE_BOTTOM_RIGHT_CLEARANCE;
-const FOOTER_PX = 24;
+const FOOTER_PX = 36;
 const LABEL_GAP_PX = 8;
-// Between the highlighted decade's tallest stack and its share.
-const SHARE_GAP_PX = 18;
+// Between the peak year's stack and its note's last line, clearing the
+// featured song's dot there.
+const NOTE_GAP_PX = 16;
 // A dot's radius as a share of its cell's shorter side: just touching.
 const RADIUS_PER_CELL = 0.5;
 const MIN_RADIUS = 1;
@@ -68,11 +73,26 @@ const MAX_PLOT_WIDTH_PX = 880;
 // barely using the progression) to its full color (all progression).
 const BACKGROUND = "#09090b";
 const MIN_SHADE = 0.25;
-// The peak-year note's lines, from its share's center.
-const NOTE_LINE_PX = 22;
-// An annotation's note sits this far under the plot's top, its dashed rule
-// running from it down to the x axis.
+// The peak-year note's line spacing; the plot leaves room over its top for
+// the note's lines over the highest peak.
+const NOTE_LINE_PX = 20;
+const NOTE_ROOM_PX = NOTE_GAP_PX + NOTE_LINE_PX * 4.5;
+// Rough text widths, to keep the note inside the frame and clear of an
+// annotation's rule.
+const CHAR_WIDTH_EM = 0.62;
+const textWidth = (text: string, sizePx: number) =>
+	text.length * sizePx * CHAR_WIDTH_EM;
+const NOTE_WORD_GAP_PX = 5;
+// The note's gap beside an annotation's rule.
+const NOTE_RULE_GAP_PX = 8;
+// An annotation's note sits this far under the frame's top, its dashed
+// rule running from it down to the x axis.
 const ANNOTATION_NOTE_PX = 10;
+// When guides appear, arriving from another layout (see Guide's enter):
+// the trend line, then the rest, then annotations.
+const ENTER = { line: 0, rest: 1, annotation: 2 } as const;
+const LIT_DECADE_COLOR = "#f4f4f5";
+const ANNOTATION_COLOR = "#a9a9ad";
 
 const YEAR_COUNT = TIMELINE_LAST_YEAR - TIMELINE_FIRST_YEAR + 1;
 
@@ -166,7 +186,7 @@ export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 			x: gutter + (room - plotWidth) / 2,
 			y: FOOTER_PX,
 			width: plotWidth,
-			height: Math.max(1, frame.height - FOOTER_PX)
+			height: Math.max(1, frame.height - FOOTER_PX - NOTE_ROOM_PX)
 		};
 		const columnWidth = plot.width / YEAR_COUNT;
 		const columns = songsByYear(songs);
@@ -195,6 +215,10 @@ export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 		const featuredSet = new Set(featured);
 		const shade = interpolateRgb(BACKGROUND, color);
 		let smallestCell = Infinity;
+		// Each placed song's row in its stack and its stack's row spacing;
+		// y waits for the dot radius, so every bottom row sits on the axis.
+		const row = new Float32Array(songs.count);
+		const rowHeight = new Float32Array(songs.count);
 		columns.forEach((members, column) => {
 			if (members.length === 0) return;
 			const share = new Map<number, number>();
@@ -225,14 +249,25 @@ export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 					MIN_SHADE + (1 - MIN_SHADE) * Math.min(1, share.get(index)!)
 				);
 				x[index] = (left + ((order % perRow) + 0.5) * cellWidth) / frame.width;
-				y[index] =
-					(plot.y + (Math.floor(order / perRow) + 0.5) * cellHeight) /
-					frame.height;
+				row[index] = Math.floor(order / perRow);
+				rowHeight[index] = cellHeight;
 			});
 			matchCount[column] = matching.length;
 			stackTop[column] =
 				plot.y + Math.ceil(matching.length / perRow) * cellHeight;
 		});
+
+		const pointRadius = Number.isFinite(smallestCell)
+			? Math.max(
+					MIN_RADIUS,
+					Math.min(STAR_RADIUS, smallestCell * RADIUS_PER_CELL)
+				)
+			: STAR_RADIUS;
+		for (let index = 0; index < songs.count; index++) {
+			if (Number.isNaN(x[index])) continue;
+			y[index] =
+				(plot.y + pointRadius + row[index] * rowHeight[index]) / frame.height;
+		}
 
 		return {
 			name: "progressionOverTime",
@@ -242,28 +277,32 @@ export const progressionOverTimeLayout: Layout<ProgressionOverTimeParams> = {
 			aggregate: "none",
 			color: "star",
 			fill,
-			pointRadius: Number.isFinite(smallestCell)
-				? Math.max(
-						MIN_RADIUS,
-						Math.min(STAR_RADIUS, smallestCell * RADIUS_PER_CELL)
-					)
-				: STAR_RADIUS,
+			pointRadius,
 			guides: [
 				...axisGuides(frame, plot, phone, axis, highlight),
 				...(progression === null
 					? []
 					: [
-							trendLine(frame, plot, color, axis.top, {
+							trendLine(frame, plot, color, axis.top, highlight, {
 								columns,
 								matchCount
 							})
 						]),
-				...(highlight
-					? highlightGuides(frame, plot, highlight, color, {
-							columns,
-							matchCount,
-							stackTop
-						})
+				...(highlight && progression !== null
+					? peakNote(
+							frame,
+							plot,
+							highlight,
+							progression,
+							color,
+							axis.top,
+							annotations,
+							{
+								columns,
+								matchCount,
+								stackTop
+							}
+						)
 					: []),
 				...annotations.flatMap((annotation) =>
 					annotationGuides(frame, plot, annotation)
@@ -277,17 +316,29 @@ type Plot = { x: number; y: number; width: number; height: number };
 
 // Each year's share of songs with the progression, at its column's
 // middle: the old time-series line, along the top of the colored stacks.
-// It morphs into the next progression's.
+// It morphs into the next progression's, thick over the highlighted years.
 const trendLine = (
 	frame: LayoutFrame,
 	plot: Plot,
 	color: string,
 	axisTop: number,
+	highlight: YearSpan | null,
 	{ columns, matchCount }: { columns: number[][]; matchCount: Int32Array }
 ): Guide => ({
 	kind: "line",
 	id: "progressionOverTime:trend",
 	color,
+	enter: ENTER.line,
+	...(highlight && {
+		emphasis: {
+			start:
+				columnX(plot, Math.max(TIMELINE_FIRST_YEAR, highlight.start)) /
+				frame.width,
+			end:
+				columnX(plot, Math.min(TIMELINE_LAST_YEAR + 1, highlight.end)) /
+				frame.width
+		}
+	}),
 	points: columns.flatMap((members, column) =>
 		members.length === 0
 			? []
@@ -305,6 +356,10 @@ const trendLine = (
 
 const columnX = (plot: Plot, year: number) =>
 	plot.x + ((year - TIMELINE_FIRST_YEAR) / YEAR_COUNT) * plot.width;
+
+// "80s" in the 1900s; "2000s" after, as "00s" reads oddly.
+const decadeName = (decade: number) =>
+	decade < 2000 ? `${String(decade).slice(2)}s` : `${decade}s`;
 
 // Ids keep them in place, at full opacity, while the chart updates.
 const axisGuides = (
@@ -324,7 +379,8 @@ const axisGuides = (
 				text: percent(share),
 				x: (plot.x - LABEL_GAP_PX) / frame.width,
 				y: (plot.y + (share / top) * plot.height) / frame.height,
-				align: "right"
+				align: "right",
+				enter: ENTER.rest
 			};
 		}
 	);
@@ -338,43 +394,51 @@ const axisGuides = (
 	) {
 		const lit =
 			highlight !== null && decade >= highlight.start && decade < highlight.end;
+		const end = Math.min(decade + DECADE_LENGTH, TIMELINE_LAST_YEAR + 1);
 		decades.push({
 			kind: "label",
 			id: `progressionOverTime:decade:${decade}`,
-			text: phone ? `’${String(decade).slice(2)}` : String(decade),
-			x: columnX(plot, decade) / frame.width,
+			text: decadeName(decade),
+			x: columnX(plot, (decade + end) / 2) / frame.width,
 			y: FOOTER_PX / 2 / frame.height,
-			align: "left",
-			...(lit
-				? { color: "#f4f4f5", weight: "bold" as const, size: "large" as const }
-				: {})
+			align: "center",
+			size: lit ? (phone ? "large" : "xlarge") : phone ? "medium" : "large",
+			enter: ENTER.rest,
+			...(lit && { color: LIT_DECADE_COLOR, weight: "bold" as const })
 		});
 	}
 	return [...ticks, ...decades];
 };
 
-// The highlighted years shaded, and their share of songs over their
-// tallest stack; both move to the next highlight rather than fading.
-const highlightGuides = (
+// Over the highlighted years' peak year: "At its 1961 peak, / 26% of songs
+// / used doo wop / at least once", just over the featured song atop that
+// year's stack, if any. Ids move it to the next highlight's peak rather
+// than fading.
+const peakNote = (
 	frame: LayoutFrame,
 	plot: Plot,
 	{ start, end }: YearSpan,
+	progression: string,
 	color: string,
+	axisTop: number,
+	annotations: readonly ChartAnnotation[],
 	{
 		columns,
 		matchCount,
 		stackTop
-	}: { columns: number[][]; matchCount: Int32Array; stackTop: Float64Array }
+	}: {
+		columns: number[][];
+		matchCount: Int32Array;
+		stackTop: Float64Array;
+	}
 ): Guide[] => {
 	const first = Math.max(TIMELINE_FIRST_YEAR, start);
 	const last = Math.min(TIMELINE_LAST_YEAR + 1, end);
 	if (!(last > first)) return [];
-	let top = plot.y;
 	let peakYear = first;
 	let peakShare = -1;
 	for (let year = first; year < last; year++) {
 		const column = year - TIMELINE_FIRST_YEAR;
-		top = Math.max(top, stackTop[column]);
 		const count = columns[column].length;
 		const share = count === 0 ? 0 : matchCount[column] / count;
 		if (share > peakShare) {
@@ -382,65 +446,86 @@ const highlightGuides = (
 			peakYear = year;
 		}
 	}
-	const left = columnX(plot, first);
-	const right = columnX(plot, last);
-	return [
-		{
-			kind: "box",
-			id: "progressionOverTime:highlight",
-			style: "shade",
-			x: left / frame.width,
-			y: plot.y / frame.height,
-			width: (right - left) / frame.width,
-			height: plot.height / frame.height
-		},
-		...peakNote(frame, (left + right) / 2, {
-			// the share's center, kept under the plot's top with its lines
-			y: Math.min(
-				plot.y + plot.height - NOTE_LINE_PX,
-				top + SHARE_GAP_PX + NOTE_LINE_PX
-			),
-			year: peakYear,
-			share: Math.max(0, peakShare),
-			color
-		})
-	];
-};
-
-// "in the peak year of ’07 / 8% / of songs contained the progression".
-const peakNote = (
-	frame: LayoutFrame,
-	x: number,
-	{
-		y,
-		year,
-		share,
-		color
-	}: { y: number; year: number; share: number; color: string }
-): Guide[] => {
-	const line = (
+	const column = peakYear - TIMELINE_FIRST_YEAR;
+	// Over the stack, or over the line where it peaks above the stack's
+	// last (partial) row.
+	const lineTop = plot.y + (Math.max(0, peakShare) / axisTop) * plot.height;
+	const bottom =
+		Math.max(stackTop[column], lineTop, plot.y) +
+		NOTE_GAP_PX +
+		NOTE_LINE_PX / 2;
+	// Left-aligned to the peak year's column, kept inside the frame (clear
+	// of the mute button's corner); beside an annotation's rule that would
+	// cut through it, aligned to the peak's column on the side away from
+	// the rule (so the rule's note, beside the rule, reads after it).
+	const shareText = percent(Math.max(0, peakShare));
+	const small = CHART_LABEL_SIZE_PX.medium;
+	const halfWidth =
+		Math.max(
+			textWidth(shareText, CHART_LABEL_SIZE_PX.xlarge) +
+				NOTE_WORD_GAP_PX +
+				textWidth("of songs", small),
+			textWidth(`used ${progression}`, small)
+		) / 2;
+	const peakX = columnX(plot, peakYear + 0.5);
+	const width = halfWidth * 2;
+	const left = Math.min(
+		columnX(plot, peakYear),
+		frame.width - RIGHT_PX - width
+	);
+	const rule = annotations
+		.map(({ year }) => columnX(plot, year + 0.5))
+		.find(
+			(ruleX) =>
+				ruleX > left - NOTE_RULE_GAP_PX &&
+				ruleX < left + width + NOTE_RULE_GAP_PX
+		);
+	const align: "left" | "right" =
+		rule !== undefined && rule >= peakX ? "right" : "left";
+	// beside a rule: ending at the peak column's left edge, or starting at
+	// its right edge
+	const x =
+		rule === undefined
+			? left
+			: columnX(plot, align === "right" ? peakYear : peakYear + 1);
+	const label = (
 		id: string,
 		text: string,
 		offset: number,
-		style: Partial<Extract<Guide, { kind: "label" }>> = {}
+		style: Partial<Extract<Guide, { kind: "label" }>>
 	): Guide => ({
 		kind: "label",
-		id: `progressionOverTime:highlight:${id}`,
+		id: `progressionOverTime:peak:${id}`,
 		text,
 		x: x / frame.width,
-		y: (y + offset) / frame.height,
-		align: "center",
+		y: (bottom + offset) / frame.height,
+		align,
 		layer: "over",
+		enter: ENTER.rest,
 		...style
 	});
+	// the share big and in color; the rest small and gray, but for the
+	// progression's name, in color
 	return [
-		line("peak", `in the peak year of ’${String(year).slice(2)}`, NOTE_LINE_PX),
-		line("share", percent(share), 0, {
+		label("peak", `At its ${peakYear} peak,`, 3 * NOTE_LINE_PX + 8, {
+			size: "medium"
+		}),
+		label("share", shareText, 2 * NOTE_LINE_PX + 4, {
 			color,
 			weight: "bold",
-			size: "xlarge"
+			size: "xlarge",
+			suffix: {
+				text: "of songs",
+				size: "medium",
+				color: CHART_LABEL_COLOR,
+				weight: "regular"
+			}
 		}),
-		line("caption", "of songs contained the progression", -NOTE_LINE_PX)
+		label("used", "used", NOTE_LINE_PX, {
+			size: "medium",
+			suffix: { text: progression, size: "medium", color, weight: "bold" }
+		}),
+		label("once", "at least once", 0, { size: "medium" })
 	];
 };
 
@@ -453,31 +538,42 @@ const annotationGuides = (
 ): Guide[] => {
 	if (year < TIMELINE_FIRST_YEAR || year > TIMELINE_LAST_YEAR) return [];
 	const x = columnX(plot, year + 0.5);
-	const note = plot.y + plot.height - ANNOTATION_NOTE_PX;
+	// The year over its note, beside the rule's top: to its right, or to
+	// its left if the note would run off the frame.
+	const yearY = frame.height - ANNOTATION_NOTE_PX;
+	const noteY = yearY - NOTE_LINE_PX;
+	const right =
+		x + NOTE_RULE_GAP_PX + textWidth(text, CHART_LABEL_SIZE_PX.medium) <=
+		frame.width - RIGHT_PX;
+	const label = (part: string, partText: string, y: number): Guide => ({
+		kind: "label",
+		id: `progressionOverTime:annotation:${year}:${part}`,
+		text: partText,
+		x: (x + (right ? 1 : -1) * NOTE_RULE_GAP_PX) / frame.width,
+		y: y / frame.height,
+		align: right ? "left" : "right",
+		color: ANNOTATION_COLOR,
+		size: "medium",
+		layer: "over",
+		enter: ENTER.annotation
+	});
 	return [
 		{
 			kind: "line",
 			id: `progressionOverTime:annotation:${year}:rule`,
-			color: "#f4f4f5",
+			color: ANNOTATION_COLOR,
 			points: [
 				{ x: x / frame.width, y: plot.y / frame.height },
-				{ x: x / frame.width, y: (note - ANNOTATION_NOTE_PX) / frame.height }
+				{
+					x: x / frame.width,
+					y: (yearY + CHART_LABEL_SIZE_PX.medium / 2) / frame.height
+				}
 			],
-			late: true,
-			dashed: true
+			enter: ENTER.annotation,
+			dashed: true,
+			fadeDown: true
 		},
-		{
-			kind: "label",
-			id: `progressionOverTime:annotation:${year}:note`,
-			text,
-			x: x / frame.width,
-			y: note / frame.height,
-			align: x > frame.width * 0.6 ? "right" : "left",
-			color: "#f4f4f5",
-			weight: "bold",
-			size: "medium",
-			layer: "over",
-			late: true
-		}
+		label("year", String(year), yearY),
+		label("note", text, noteY)
 	];
 };

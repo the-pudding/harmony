@@ -234,7 +234,8 @@ export const warn = (message: string) => {
 	if (import.meta.env.DEV) console.warn(`[map] ${message}`);
 };
 
-// "2009: The Axis of Awesome's 4 Chords video, …": a year, then its note.
+// "2009: Axis of Awesome video released": a year, then its note (shown
+// as written).
 const parseAnnotations = (value: unknown): ChartAnnotation[] =>
 	[value ?? []].flat().flatMap((item) => {
 		const match = String(item).match(/^\s*(\d{4})\s*:\s*(.+?)\s*$/);

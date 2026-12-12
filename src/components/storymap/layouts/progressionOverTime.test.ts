@@ -204,63 +204,74 @@ describe("progressionOverTime layout", () => {
 		const idOf = (guide: Guide) => ("id" in guide ? guide.id : undefined);
 		const idsOf = (guides: readonly Guide[]) => guides.map(idOf);
 
-		it("shades the years and shows the share of matching songs", () => {
+		const textOf = (guides: readonly Guide[], id: string) =>
+			(
+				guides.find((g) => idOf(g) === `progressionOverTime:peak:${id}`) as
+					| { text: string }
+					| undefined
+			)?.text;
+
+		it("notes the peak year's share of matching songs", () => {
 			const { songs, layout } = run(crowdedSnapshot(), { highlight });
-			const box = layout.guides!.find(
-				(g) => g.kind === "box" && g.id === "progressionOverTime:highlight"
+			const inYear = Array.from({ length: songs.count }, (_, i) => i).filter(
+				(i) => songs.year[i] === 1980
 			);
-			expect(box).toMatchObject({ kind: "box", style: "shade" });
-			const inYears = Array.from({ length: songs.count }, (_, i) => i).filter(
-				(i) => songs.year[i] >= 1980 && songs.year[i] < 1990
-			);
-			const matching = inYears.filter((i) =>
+			const matching = inYear.filter((i) =>
 				containsProgression(songs, i, PROGRESSION)
 			);
-			expect(inYears.length).toBe(14);
 			expect(matching.length).toBeGreaterThan(0);
-			expect(matching.length).toBeLessThan(inYears.length);
-			const share = layout.guides!.find(
-				(g) => idOf(g) === "progressionOverTime:highlight:share"
-			);
-			expect(share).toMatchObject({
-				kind: "label",
-				text: `${Math.round((matching.length / inYears.length) * 100)}%`
-			});
-		});
-
-		it("reads 0% with no progression and 100% when all songs match", () => {
-			const textOf = (overrides: Partial<ProgressionOverTimeParams>) =>
+			expect(matching.length).toBeLessThan(inYear.length);
+			const share = Math.round((matching.length / inYear.length) * 100);
+			expect(textOf(layout.guides, "share")).toBe(`${share}%`);
+			expect(
 				(
-					run(crowdedSnapshot(), {
-						highlight,
-						...overrides
-					}).layout.guides!.find(
-						(g) => idOf(g) === "progressionOverTime:highlight:share"
-					) as { text: string }
-				).text;
-			expect(textOf({ progression: null })).toBe("0%");
-			expect(textOf({ progression: "I V vi IV" })).toBe("100%");
+					layout.guides.find(
+						(g) => idOf(g) === "progressionOverTime:peak:share"
+					) as { suffix?: { text: string } }
+				).suffix?.text
+			).toBe("of songs");
+			expect(textOf(layout.guides, "peak")).toBe("At its 1980 peak,");
+			expect(textOf(layout.guides, "used")).toBe("used");
+			expect(
+				(
+					layout.guides.find(
+						(g) => idOf(g) === "progressionOverTime:peak:used"
+					) as { suffix?: { text: string } }
+				).suffix?.text
+			).toBe(PROGRESSION);
+			expect(textOf(layout.guides, "once")).toBe("at least once");
 		});
 
-		it("covers the highlighted years' columns, within the frame", () => {
+		it("thickens the trend line over the highlighted years", () => {
 			const { layout } = run(crowdedSnapshot(), { highlight });
-			const box = layout.guides!.find(
-				(g) => idOf(g) === "progressionOverTime:highlight"
-			) as { x: number; width: number };
-			expect(box.x).toBeGreaterThan(0);
-			expect(box.width).toBeGreaterThan(0);
-			expect(box.x + box.width).toBeLessThanOrEqual(1);
+			const trend = layout.guides.find((g) => g.kind === "line") as {
+				emphasis: { start: number; end: number };
+			};
+			expect(trend.emphasis.start).toBeGreaterThan(0);
+			expect(trend.emphasis.end).toBeGreaterThan(trend.emphasis.start);
+			expect(trend.emphasis.end).toBeLessThanOrEqual(1);
 		});
 
 		it("has no highlight guides when highlight is null", () => {
 			const { layout } = run(crowdedSnapshot(), { highlight: null });
 			const ids = idsOf(layout.guides!);
-			expect(ids).not.toContain("progressionOverTime:highlight");
-			expect(ids).not.toContain("progressionOverTime:highlight:share");
+			expect(ids).not.toContain("progressionOverTime:peak:share");
 			expect(ids.some((id) => id?.startsWith("progressionOverTime:y:"))).toBe(
 				true
 			);
 		});
+	});
+
+	it("sits every year's bottom row on the same line", () => {
+		const { songs, layout } = run(crowdedSnapshot());
+		const lowest = new Map<number, number>();
+		for (let index = 0; index < songs.count; index++) {
+			if (Number.isNaN(layout.y[index])) continue;
+			const year = songs.year[index];
+			lowest.set(year, Math.min(lowest.get(year) ?? 1, layout.y[index]));
+		}
+		expect(lowest.size).toBeGreaterThan(1);
+		expect(new Set([...lowest.values()].map((y) => y.toFixed(5))).size).toBe(1);
 	});
 
 	it("puts a featured song atop its year's stack", () => {
@@ -281,7 +292,7 @@ describe("progressionOverTime layout", () => {
 		}
 	});
 
-	it("marks an annotation's year with late guides", () => {
+	it("marks an annotation's year with guides that enter last", () => {
 		const { layout } = run(crowdedSnapshot(), {
 			annotations: [{ year: 1985, text: "a note" }]
 		});
@@ -290,8 +301,8 @@ describe("progressionOverTime layout", () => {
 				"progressionOverTime:annotation:1985"
 			)
 		);
-		expect(notes).toHaveLength(2);
+		expect(notes).toHaveLength(3);
 		for (const note of notes)
-			expect((note as { late?: boolean }).late).toBe(true);
+			expect((note as { enter?: number }).enter).toBe(2);
 	});
 });

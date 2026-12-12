@@ -181,6 +181,7 @@ export const CHART_LINE_DASH = [5, 4];
 export const CHART_LABEL_SIZE_PX = {
 	regular: 12,
 	medium: 14,
+	semilarge: 16,
 	large: 18,
 	xlarge: 24
 };
@@ -194,6 +195,11 @@ export const CHART_SHADE_FILL = "rgba(255, 255, 255, 0.07)";
 // A line guide, over a dark halo so it reads against the songs.
 export const CHART_LINE_WIDTH = 2;
 export const CHART_LINE_HALO_WIDTH = 6;
+// A line with an emphasized span: thin outside it, thick over it.
+export const CHART_LINE_THIN_WIDTH = 1.25;
+export const CHART_LINE_THIN_HALO_WIDTH = 4;
+export const CHART_LINE_THICK_WIDTH = 3.5;
+export const CHART_LINE_THICK_HALO_WIDTH = 8;
 
 // ── Cluster outlines (dot mode) ───────────────────────────────────────
 // Density clustering is only meaningful over layouts UMAP actually produced

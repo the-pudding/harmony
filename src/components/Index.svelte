@@ -371,10 +371,34 @@
 	// Measured off screen; only plain text and lists, so components in the
 	// text aren't mounted twice.
 	const MEASURED_BLOCK_TYPES = ["text", "ol", "NerdNote"];
-	let runTextHeights = $state([]);
+	// Also the slides beside this one, so a slide's text height is known
+	// the moment it arrives: otherwise the map would frame itself under the
+	// last slide's text first, then move once the new text is measured.
+	let measuredSlideIs = $derived.by(() => {
+		const is = new Set();
+		const runStart = stageRun.length ? allSlides.indexOf(stageRun[0]) : -1;
+		stageRun.forEach((_, i) => is.add(runStart + i));
+		for (let i = slideI - 1; i <= slideI + 1; i++) {
+			if (i >= 0 && i < allSlides.length) is.add(i);
+		}
+		return [...is].sort((a, b) => a - b);
+	});
+	// The text box's height for each measured slide, by slide index.
+	let measuredTextHeights = $state({});
 	let reservedTextHeight = $derived(
 		stageRun.length
-			? Math.max(0, ...runTextHeights.slice(0, stageRun.length).map(Number))
+			? Math.max(
+					0,
+					...stageRun.map((slide) =>
+						Number(measuredTextHeights[allSlides.indexOf(slide)] ?? 0)
+					)
+				)
+			: 0
+	);
+	// This slide's, when all of its text is measured off screen.
+	let measuredTextBoxHeight = $derived(
+		(text ?? []).every((block) => MEASURED_BLOCK_TYPES.includes(block.type))
+			? measuredTextHeights[slideI] || 0
 			: 0
 	);
 	// The height the text box is heading to (it animates there).
@@ -398,9 +422,11 @@
 		if (searchResultsOpen && lastFocusFrame) return lastFocusFrame;
 		const frameRect = clusterFrameEl.getBoundingClientRect();
 		const growth =
-			text.length && incomingTextHeight && textBoxEl
-				? Math.max(incomingTextHeight + TEXT_PADDING, reservedTextHeight) -
-					textBoxEl.getBoundingClientRect().height
+			text.length && (measuredTextBoxHeight || incomingTextHeight) && textBoxEl
+				? Math.max(
+						measuredTextBoxHeight || incomingTextHeight + TEXT_PADDING,
+						reservedTextHeight
+					) - textBoxEl.getBoundingClientRect().height
 				: 0;
 		const top = Math.round(frameRect.top + growth);
 		const height = Math.round(frameRect.bottom) - top;
@@ -767,12 +793,16 @@
 		</div>
 	{/if}
 
-	{#if stageRun.length}
-		<!-- every text in the stage run, laid out like the real one but hidden,
-		     to find the tallest -->
+	{#if measuredSlideIs.length}
+		<!-- every text in the stage run (to find the tallest) and the slides
+		     beside this one, laid out like the real one but hidden -->
 		<div class="text text-measure" aria-hidden="true">
-			{#each stageRun as slide, i (i)}
-				<div class="text-inner" bind:clientHeight={runTextHeights[i]}>
+			{#each measuredSlideIs as slideIndex (slideIndex)}
+				{@const slide = allSlides[slideIndex]}
+				<div
+					class="text-inner"
+					bind:clientHeight={measuredTextHeights[slideIndex]}
+				>
 					<div {@attach chordify}>
 						<CMS
 							content={(slide.text ?? []).filter((block) =>

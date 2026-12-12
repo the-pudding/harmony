@@ -964,7 +964,7 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						layout: "progressionOverTime",
-						chartAnnotations: "2009: Axis of Awesome's “4 Chords” video",
+						chartAnnotations: "2009: Axis of Awesome video released",
 						movable: "false",
 						tooltip: "basic"
 					}

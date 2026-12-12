@@ -123,6 +123,8 @@
 	import {
 		drawAxisLabels,
 		drawGuides,
+		enteringGuidesOf,
+		enterSteps,
 		transitionGuides,
 		type GuideSet
 	} from "./scatter/paint/guides.js";
@@ -1225,41 +1227,95 @@
 	// Current and previous layouts' guides, moved or crossfaded by
 	// transitionGuides until the songs arrive.
 	const NO_GUIDES: readonly Guide[] = [];
-	const LATE_GUIDE_FADE_IN_MS = 600;
-	const LATE_GUIDE_FADE_OUT_MS = 200;
+	// Each enter step's fade, one after another once the songs settle.
+	const GUIDE_ENTER_STEP_MS = 450;
+	// Settled this long after a layout change, its songs had nowhere to move.
+	const ENTER_NO_MOVE_WAIT_MS = 100;
 	// Any new layout result counts, so a chart's guides also move when only
 	// its params change (e.g. the progression it features).
 	let guideLayout: LayoutResult | null = null;
 	let guidesBefore = NO_GUIDES;
 	let outgoingGuides = NO_GUIDES;
+	// This layout's guides with an enter step that didn't move from the last
+	// layout's, and when the songs settled (they wait until then).
+	let enteringGuides = new Set<Guide>();
+	// What was drawn last frame (by id, else the guide): a new layout's
+	// guides only move from, or leave as, guides actually seen, so a layout
+	// replaced before its guides showed (e.g. a chart before its stage
+	// picks the progression) hands nothing on.
+	let shownGuides = new Set<Guide | string>();
+	const shownKey = (guide: Guide) =>
+		("id" in guide ? guide.id : undefined) ?? guide;
+	// The layout's change, and whether its songs have moved since: its
+	// transition starts in an effect after the layout arrives, so "settled"
+	// right then is the last move's.
+	let layoutChangedAtMs = 0;
+	let movedSinceChange = false;
+	let enterStartMs: number | null = null;
+	let enterFrame = 0;
+	$effect(() => () => cancelAnimationFrame(enterFrame));
+	const repaintNextFrame = () => {
+		if (enterFrame) return;
+		enterFrame = requestAnimationFrame(() => {
+			enterFrame = 0;
+			draw();
+		});
+	};
 	const guideSets = (): readonly GuideSet[] => {
 		if (guideLayout !== layout) {
-			outgoingGuides = guidesBefore;
+			outgoingGuides = guidesBefore.filter((guide) =>
+				shownGuides.has(shownKey(guide))
+			);
 			guideLayout = layout;
+			enteringGuides = enteringGuidesOf(outgoingGuides, layout.guides);
+			enterStartMs = null;
+			layoutChangedAtMs = performance.now();
+			movedSinceChange = false;
 		}
 		guidesBefore = layout.guides;
 		if (transition.progress >= 1) outgoingGuides = NO_GUIDES;
-		const onTime = (guides: readonly Guide[]) =>
-			guides.some(isLate) ? guides.filter((guide) => !isLate(guide)) : guides;
+		const sets = withEntering();
+		shownGuides = new Set(
+			sets
+				.filter(({ opacity }) => opacity > 0)
+				.flatMap(({ guides }) => guides.map(shownKey))
+		);
+		return sets;
+	};
+	const withEntering = (): readonly GuideSet[] => {
+		if (enteringGuides.size === 0) {
+			return transitionGuides(
+				outgoingGuides,
+				layout.guides,
+				transition.progress
+			);
+		}
+		if (!transition.settled) movedSinceChange = true;
+		const now = performance.now();
+		if (
+			enterStartMs === null &&
+			transition.settled &&
+			transition.progress >= 1 &&
+			(movedSinceChange || now - layoutChangedAtMs > ENTER_NO_MOVE_WAIT_MS)
+		) {
+			enterStartMs = now;
+		}
+		const steps = enterSteps(
+			[...enteringGuides],
+			enterStartMs === null ? -1 : now - enterStartMs,
+			GUIDE_ENTER_STEP_MS
+		);
+		// keeps painting until the last step is in
+		if (steps.some(({ opacity }) => opacity < 1)) repaintNextFrame();
 		return [
 			...transitionGuides(
-				onTime(outgoingGuides),
-				onTime(layout.guides),
+				outgoingGuides,
+				layout.guides.filter((guide) => !enteringGuides.has(guide)),
 				transition.progress
 			),
-			{ guides: lateGuides, opacity: lateGuideFade.current }
+			...steps
 		];
 	};
-
-	// Late guides (e.g. a chart's annotation) wait for the songs to settle,
-	// then fade in; leaving, they fade out from where they were.
-	const isLate = (guide: Guide) =>
-		(guide.kind === "label" || guide.kind === "line") && guide.late === true;
-	let lateGuides = $state.raw<readonly Guide[]>(NO_GUIDES);
-	const layoutLateGuides = $derived(layout.guides.filter(isLate));
-	$effect(() => {
-		if (layoutLateGuides.length > 0) lateGuides = layoutLateGuides;
-	});
 
 	// Reuses one alpha buffer across frames.
 	let fadedAlpha = new Float32Array(0);
@@ -1457,37 +1513,67 @@
 		};
 	};
 
-	// The layout's per-song fills, blended from the previous layout's (star
-	// white where either has none) until the songs arrive; songs the new
-	// layout doesn't show keep their old fill.
+	// The layout's per-song fills, blended from the previous layout's until
+	// the songs arrive. A side without a fill for the song is its region
+	// color on a region-colored layout, else star white, so a chart's fill
+	// goes straight to the map's cluster color and back, never through
+	// white. Songs the new layout doesn't show keep their old fill.
 	const blendFill = createFillBlend();
 	// A layout without fills is all star white.
 	const STAR_FILLS: readonly (string | null)[] = [];
 	let fillLayout: LayoutResult | null = null;
 	let fillsBefore = STAR_FILLS;
+	let regionBefore = false;
 	let outgoingFills: readonly (string | null)[] | null = null;
-	const layoutFill = (): ((index: number) => string | null) | null => {
+	let outgoingRegion = false;
+	// starFill is the settled layout's fill; blend, while one runs, the
+	// blend for songs with a fill on either side (it beats the star/region
+	// mix, which would pass through white).
+	const layoutFill = (
+		regionFill: (songKey: string) => string
+	): {
+		starFill: ((index: number) => string | null) | null;
+		blend: ((index: number) => string | null) | null;
+	} => {
 		const incoming = layout.fill ?? STAR_FILLS;
+		const incomingRegion = layout.color === "region";
 		if (fillLayout !== layout) {
-			if (fillLayout !== null) outgoingFills = fillsBefore;
+			// Replaced mid-blend (e.g. a chart the slide's stage picks a
+			// progression for a frame later), it keeps blending from where
+			// it started, not from a layout never really shown.
+			if (fillLayout !== null && outgoingFills === null) {
+				outgoingFills = fillsBefore;
+				outgoingRegion = regionBefore;
+			}
 			fillLayout = layout;
 		}
 		fillsBefore = incoming;
+		regionBefore = incomingRegion;
 		const { progress } = transition;
 		if (progress >= 1 || outgoingFills === incoming) outgoingFills = null;
 		const outgoing = outgoingFills;
-		if (outgoing === null) {
-			return incoming === STAR_FILLS ? null : (index) => incoming[index];
-		}
-		// Songs leaving keep their color as they fade.
-		return (index) =>
-			isDrawnIndex(index)
-				? blendFill(
-						outgoing[index] ?? STAR_FILL,
-						incoming[index] ?? STAR_FILL,
-						progress
-					)
-				: outgoing[index];
+		const starFill =
+			incoming === STAR_FILLS ? null : (index: number) => incoming[index];
+		if (outgoing === null) return { starFill, blend: null };
+		const sideFill = (
+			fills: readonly (string | null)[],
+			region: boolean,
+			index: number
+		) => fills[index] ?? (region ? regionFill(songs.keys[index]) : STAR_FILL);
+		const fromRegion = outgoingRegion;
+		return {
+			starFill,
+			blend: (index) => {
+				if (outgoing[index] == null && incoming[index] == null) return null;
+				// Songs leaving keep their color as they fade.
+				if (!isDrawnIndex(index)) return outgoing[index];
+				return blendFill(
+					sideFill(outgoing, fromRegion, index),
+					sideFill(incoming, incomingRegion, index),
+					progress
+				);
+			}
+		};
 	};
 
 	// Ghosts' rings and labels, and flashed songs' labels, fading as they
@@ -1632,6 +1718,8 @@
 				: []
 		);
 
+		const dotRegionFill = withGrayFill(songRegionFill ?? songRegionFillAt(1));
+
 		// under the dots, so each line meets its stars at their edges
 		if (markers && constellationIndexes.length > 1) {
 			drawConstellation(scene, constellationIndexes);
@@ -1646,11 +1734,11 @@
 				emphasizedSongKeys: emphasizedSongKeys ?? filledSongKeys,
 				mix: transition.mix,
 				// In hexMode, region colors follow the zoom's gradient.
-				regionFill: withGrayFill(songRegionFill ?? songRegionFillAt(1)),
+				regionFill: dotRegionFill,
 				mixFill,
 				accentFillColor,
 				isAccented,
-				starFill: layoutFill()
+				...layoutFill(dotRegionFill)
 			})
 		});
 
@@ -2039,16 +2127,6 @@
 			draw();
 			endStagedRevealOnceShown();
 		}
-	});
-
-	// Declared after transition, which its target reads at creation.
-	const lateGuideFade = createFade({
-		get target() {
-			return layoutLateGuides.length > 0 && transition.settled ? 1 : 0;
-		},
-		riseMs: LATE_GUIDE_FADE_IN_MS,
-		fallMs: LATE_GUIDE_FADE_OUT_MS,
-		onFrame: () => draw()
 	});
 
 	let cameraMovingByScript = $state(false);

@@ -20,7 +20,8 @@ export const createDotFill = ({
 	mixFill,
 	accentFillColor,
 	isAccented,
-	starFill = null
+	starFill = null,
+	blend = null
 }: {
 	emphasisFillColor: string | null;
 	emphasizedSongKeys: ReadonlySet<string> | null;
@@ -32,11 +33,16 @@ export const createDotFill = ({
 	isAccented: (songKey: string) => boolean;
 	// By song index (see LayoutResult.fill); null keeps star white.
 	starFill?: ((index: number) => string | null) | null;
+	// Between two layouts' fills (see layoutFill); null for a song falls
+	// through to the rest.
+	blend?: ((index: number) => string | null) | null;
 }): DotFill => {
 	return (songKey, index) => {
 		if (emphasisFillColor && emphasizedSongKeys?.has(songKey)) {
 			return emphasisFillColor;
 		}
+		const blended = blend?.(index);
+		if (blended != null) return blended;
 		const step = mixStep(mix[index]);
 		if (step === COLOR_MIX_STEPS) return regionFill(songKey);
 		if (step > 0) return mixFill(songKey, step);

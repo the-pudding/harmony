@@ -10,6 +10,18 @@ export type LayoutContext = { songs: SongTable; frame: LayoutFrame };
 // pointer.
 export type GuideLayer = "under" | "over";
 
+// Appearing (not moving from the last layout's guide with its id), a guide
+// with an enter step waits until the songs settle, then fades in after the
+// lower steps; one without fades in as the songs arrive.
+export type GuideEnter = number;
+
+export type GuideLabelSize =
+	| "regular"
+	| "medium"
+	| "semilarge"
+	| "large"
+	| "xlarge";
+
 // Axis labels, ticks, labels and boxes drawn with a layout. Positions are
 // 0–1 across the frame, y up.
 export type Guide =
@@ -31,10 +43,17 @@ export type Guide =
 			align: "left" | "center" | "right";
 			color?: string;
 			weight?: "regular" | "bold";
-			size?: "regular" | "medium" | "large" | "xlarge";
+			size?: GuideLabelSize;
+			// More text after it on its baseline (in its color and weight
+			// unless given); the two align together.
+			suffix?: {
+				text: string;
+				size: GuideLabelSize;
+				color?: string;
+				weight?: "regular" | "bold";
+			};
 			layer?: GuideLayer;
-			// Fades in once the layout's songs have settled (see guideSets).
-			late?: boolean;
+			enter?: GuideEnter;
 	  }
 	// An outline (the default) or a faint shade; (x, y) is its bottom-left
 	// corner. Like a label, it moves to the next layout's box with its id.
@@ -57,8 +76,12 @@ export type Guide =
 			points: readonly { x: number; y: number }[];
 			color: string;
 			layer?: GuideLayer;
-			late?: boolean;
+			enter?: GuideEnter;
 			dashed?: boolean;
+			// Fading from its top down to faint at its bottom, without a halo.
+			fadeDown?: boolean;
+			// Thick over these frame xs (0–1), thin elsewhere.
+			emphasis?: { start: number; end: number };
 	  };
 
 export type LayoutResult = {
