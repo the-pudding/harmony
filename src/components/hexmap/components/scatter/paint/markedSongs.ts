@@ -45,7 +45,8 @@ export const drawMarkedSongs = (
 		hoveredSongKey,
 		isPlayable,
 		playingSongKey,
-		playback
+		playback,
+		restingAlpha = 1
 	}: {
 		style: PointStyle;
 		innerFill: (songKey: string) => string;
@@ -54,6 +55,8 @@ export const drawMarkedSongs = (
 		isPlayable: (songKey: string) => boolean;
 		playingSongKey: string | null;
 		playback: Playback;
+		// Scales every marker but the hovered and playing ones (1: none).
+		restingAlpha?: number;
 	}
 ) => {
 	const { context, viewport } = scene;
@@ -71,7 +74,11 @@ export const drawMarkedSongs = (
 			outlined
 		});
 		if (!isOnScreen(viewport, screen, radius + glowBlur)) continue;
-		const alpha = style.alphaFor(songKey) * scene.alpha[index];
+		const resting =
+			songKey === hoveredSongKey || songKey === playingSongKey
+				? 1
+				: restingAlpha;
+		const alpha = style.alphaFor(songKey) * scene.alpha[index] * resting;
 		const iconFor = (): MarkIcon => {
 			if (songKey === playingSongKey) {
 				return emphasis > 0

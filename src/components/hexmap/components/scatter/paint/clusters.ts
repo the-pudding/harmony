@@ -38,7 +38,8 @@ export type ClusterOutlineOptions = {
 	drawnFraction: number;
 	// Fades clusters without the spotlit song along with their dots.
 	spotlight: Spotlight;
-	// Scales every outline's stroke but activeClusterHashes' (1: none).
+	// Scales every outline (stroke and name) but activeClusterHashes' (1:
+	// none).
 	restingOutlineAlpha?: number;
 	activeClusterHashes?: ReadonlySet<string> | null;
 };
@@ -137,9 +138,10 @@ export const drawClusterOutlines = (
 						CLUSTER_UNNAMED_STROKE_ALPHA
 					)) * clusterSpotlightAlpha(cluster, spotlight);
 
-		context.globalAlpha =
-			strokeAlpha *
-			(activeClusterHashes?.has(cluster.hash) ? 1 : restingOutlineAlpha);
+		const restingAlpha = activeClusterHashes?.has(cluster.hash)
+			? 1
+			: restingOutlineAlpha;
+		context.globalAlpha = strokeAlpha * restingAlpha;
 		context.setLineDash(CLUSTER_DASH_PATTERN);
 		context.strokeStyle = CLUSTER_STROKE_COLOR;
 		context.lineWidth = CLUSTER_STROKE_WIDTH;
@@ -158,7 +160,7 @@ export const drawClusterOutlines = (
 		context.globalAlpha = 1;
 
 		if (name && showNames) {
-			context.globalAlpha = strokeAlpha;
+			context.globalAlpha = strokeAlpha * restingAlpha;
 			context.fillStyle = CLUSTER_NAME_COLOR;
 			context.font = clusterNameFont();
 			context.textAlign = "center";

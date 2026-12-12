@@ -211,7 +211,7 @@
 	}
 
 	.full-chords {
-		margin-top: 1.5rem;
+		margin-top: 0.5rem;
 		padding: 0.25rem 0.625rem;
 		font-size: 0.6875rem;
 		color: rgba(255, 255, 255, 0.4);

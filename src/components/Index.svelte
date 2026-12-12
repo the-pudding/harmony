@@ -10,6 +10,7 @@
 	import NerdNote from "$components/NerdNote.svelte";
 	import Player from "$components/Player.svelte";
 	import ClusterBeeswarm from "$components/ClusterBeeswarm.svelte";
+	import ArtistProgressions from "$components/ArtistProgressions.svelte";
 	import SongChordsDrawer from "$components/song-chords-drawer/SongChordsDrawer.svelte";
 	import UltimateGuitar from "$components/UltimateGuitar.svelte";
 	import RomanNumerals from "$components/RomanNumerals.svelte";
@@ -450,7 +451,9 @@
 				: 0;
 		const top = Math.round(frameRect.top + growth);
 		const height = Math.round(frameRect.bottom) - top;
-		lastFocusFrame = height > 0 ? { top, height } : null;
+		// Exploring, a cluster sits low, its title just over the panel.
+		lastFocusFrame =
+			height > 0 ? { top, height, alignBottom: onExploreSlide } : null;
 		return lastFocusFrame;
 	});
 	// Insets for rect-framed layouts: margin on the sides and bottom, gap below
@@ -919,8 +922,8 @@
 				{/if}
 			</div>
 		{:else if pickedArtist}
-			<!-- just the player, so only its own room (not the explore
-			     panel's, which a beeswarm fills) -->
+			<!-- the player and their progressions bar, in only their own room
+			     (not the explore panel's, which a beeswarm fills) -->
 			<div class="panel artist" data-wheel-to-map in:fade={{ duration: 300 }}>
 				<div class="player-slot">
 					{#key pickedArtist.name}
@@ -938,6 +941,7 @@
 						/>
 					{/key}
 				</div>
+				<ArtistProgressions songKeys={pickedArtist.songKeys} />
 			</div>
 		{/if}
 	</div>
@@ -1151,7 +1155,13 @@
 
 	/* the artist player, clear of the screen's bottom edge */
 	.panel.artist {
-		padding-bottom: 2.5rem;
+		padding-bottom: 1rem;
+	}
+
+	@media (max-width: 600px) {
+		.panel.artist {
+			padding-bottom: 2.5rem;
+		}
 	}
 
 	.song-pins {

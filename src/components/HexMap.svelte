@@ -436,7 +436,12 @@
 		labelChords: scene.labels.chords,
 		stackedLabelNames: scene.labels.stack,
 		labelChordNames: scene.labels.chordNames,
-		showClusterNames: labelsVisible
+		// Not hidden by an explore emphasis (e.g. an artist's songs): there the
+		// hexes are off, so names only show on a hovered cluster's outline.
+		showClusterNames:
+			!hideLabels &&
+			focusCluster === undefined &&
+			scene.songs.emphasized === null
 	});
 	// The clusters colored under the density: the last scene's, so it
 	// crossfades from that scene's colors (e.g. only the four chords').

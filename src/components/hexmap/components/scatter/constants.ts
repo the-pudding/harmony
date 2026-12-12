@@ -140,6 +140,14 @@ export const OUTLINE_GLOW_BLUR = 10;
 export const PLAYING_POINT_RADIUS = 14;
 export const PLAYING_GLOW_BLUR = 28;
 export const NOT_PLAYING_ALPHA = 0.3;
+
+// A picked artist's most prominent clusters (holding the most of their
+// songs), outlined and named this faintly until one is hovered; the rest
+// show only while hovered.
+export const PROMINENT_HOVER_OUTLINE_COUNT = 3;
+export const HOVER_OUTLINE_RESTING_ALPHA = 0.45;
+// A picked artist's playable songs, this faint until hovered or playing.
+export const ARTIST_MARKER_RESTING_ALPHA = 0.6;
 // How long the playing marker takes to grow (and the last one to shrink).
 export const PLAYING_TWEEN_MS = 400;
 // How long a pinned song's mark takes to travel to its anchor, or back.

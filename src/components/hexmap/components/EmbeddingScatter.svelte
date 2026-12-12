@@ -55,9 +55,13 @@
 		HEX_DENSITY_PRIOR_WEIGHT,
 		CLUSTER_OUTLINE_DRAW_MS,
 		INTRODUCE_HEX_FADE_MS,
-		PIN_TRAVEL_MS
+		PIN_TRAVEL_MS,
+		HOVER_OUTLINE_RESTING_ALPHA,
+		ARTIST_MARKER_RESTING_ALPHA,
+		PROMINENT_HOVER_OUTLINE_COUNT
 	} from "./scatter/constants.js";
 	import type { EmbeddingScatterProps as Props } from "./scatter/props.js";
+	import type { DensityCluster } from "../embedding/clustering/densityClusters.js";
 	import type {
 		Guide,
 		LayoutResult
@@ -892,15 +896,32 @@
 	// The clusters holding any of hoverOutlineSongKeys, with their songs by
 	// index.
 	const hoverOutlineClusters = $derived.by(() => {
-		const kept = clusters.flatMap((cluster, i) =>
-			hoverOutlineSongKeys !== null &&
-			cluster.songKeys.some((songKey) => hoverOutlineSongKeys.has(songKey))
-				? [i]
-				: []
+		const songCountOf = (cluster: DensityCluster) =>
+			hoverOutlineSongKeys === null
+				? 0
+				: cluster.songKeys.filter((songKey) =>
+						hoverOutlineSongKeys.has(songKey)
+					).length;
+		const kept = clusters.flatMap((cluster, i) => {
+			const songCount = songCountOf(cluster);
+			return songCount > 0 ? [{ i, songCount }] : [];
+		});
+		// The few holding the most of the songs (then the biggest) show
+		// faintly before any hover; the rest only while hovered.
+		const prominentHashes = new Set(
+			[...kept]
+				.sort(
+					(a, b) =>
+						b.songCount - a.songCount ||
+						clusters[b.i].songKeys.length - clusters[a.i].songKeys.length
+				)
+				.slice(0, PROMINENT_HOVER_OUTLINE_COUNT)
+				.map(({ i }) => clusters[i].hash)
 		);
 		return {
-			clusters: kept.map((i) => clusters[i]),
-			memberIndexes: kept.map((i) => clusterMemberIndexes[i])
+			clusters: kept.map(({ i }) => clusters[i]),
+			memberIndexes: kept.map(({ i }) => clusterMemberIndexes[i]),
+			prominentHashes
 		};
 	});
 
@@ -1724,32 +1745,33 @@
 
 	// Outlines, dots, overDots (e.g. chart boxes), markers and labels, then
 	// selection rings, so song marks and labels are drawn over everything.
-	// hoverOutlineSongKeys: the regions of the clusters holding any of them,
-	// for hovering, with only the hovered one's outline and name drawn.
-	// Returns those regions.
+	// hoverOutlineSongKeys: the clusters holding any of them, the most
+	// prominent outlined and named faintly, the hovered one in full. Returns
+	// all their regions, for hovering.
 	const drawHoveredClusterOutline = (scene: Scene): ClusterHit[] => {
-		const hits = clusterEllipseHits(
-			scene,
-			hoverOutlineClusters.clusters,
-			hoverOutlineClusters.memberIndexes
-		);
+		const {
+			clusters: outlined,
+			memberIndexes,
+			prominentHashes
+		} = hoverOutlineClusters;
 		const hash = hoveredClusterHit?.cluster.hash;
-		const hovered = hits.find(({ cluster }) => cluster.hash === hash);
-		if (hovered) {
-			drawClusterOutlines(scene, {
-				clusters: [hovered.cluster],
-				memberIndexes: [
-					clusterMemberIndexes[clusters.indexOf(hovered.cluster)]
-				],
-				names: resolvedClusterNames,
-				emphasizedClusterHashes: null,
-				familyEmphasisSongKeys: null,
-				showNames: showClusterNames,
-				countClusterHash: null,
-				drawnFraction: 1,
-				spotlight: spotlight.current
-			});
-		}
+		const hits = clusterEllipseHits(scene, outlined, memberIndexes);
+		const drawn = outlined.flatMap((cluster, i) =>
+			cluster.hash === hash || prominentHashes.has(cluster.hash) ? [i] : []
+		);
+		drawClusterOutlines(scene, {
+			clusters: drawn.map((i) => outlined[i]),
+			memberIndexes: drawn.map((i) => memberIndexes[i]),
+			names: resolvedClusterNames,
+			emphasizedClusterHashes: null,
+			familyEmphasisSongKeys: null,
+			showNames: showClusterNames,
+			countClusterHash: null,
+			drawnFraction: 1,
+			spotlight: spotlight.current,
+			restingOutlineAlpha: HOVER_OUTLINE_RESTING_ALPHA,
+			activeClusterHashes: hash === undefined ? null : new Set([hash])
+		});
 		return hits;
 	};
 
@@ -1858,7 +1880,10 @@
 			hoveredSongKey,
 			isPlayable: isPlayableOutlined,
 			playingSongKey,
-			playback: { progressFraction: playingClipProgressFraction }
+			playback: { progressFraction: playingClipProgressFraction },
+			// An artist's playable songs, quieter than their lines and clusters
+			restingAlpha:
+				hoverOutlineSongKeys === null ? 1 : ARTIST_MARKER_RESTING_ALPHA
 		});
 
 		const labelOffsets = songSummaryByKey
@@ -1867,7 +1892,10 @@
 					summaries: songSummaryByKey,
 					titlePrefix: outlinedTitlePrefix,
 					isPrefixed: isPlayableOutlined,
+					// An artist's playable songs go unlabeled; hovering one shows
+					// its tooltip, as for any other song.
 					isLabeled: (songKey) =>
+						hoverOutlineSongKeys === null &&
 						!(smallOutlinedSongKeys?.has(songKey) ?? false),
 					restingScreenOf
 				})

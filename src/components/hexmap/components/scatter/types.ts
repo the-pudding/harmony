@@ -25,7 +25,14 @@ export type Viewport = ViewSize & { transform: ZoomTransform };
 
 // The part of the canvas a focused cluster or song should fill, in screen
 // pixels from its top.
-export type FocusFrame = { top: number; height: number };
+export type FocusFrame = {
+	top: number;
+	height: number;
+	// A focused cluster sits low in the frame instead of centered, its
+	// title starting at the frame's bottom, just over what's below it (e.g.
+	// the explore panel, which keeps the title's room).
+	alignBottom?: boolean;
+};
 
 // Insets in pixels from the canvas edges; framed layouts fill the rect inside.
 export type MapFrame = {

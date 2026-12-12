@@ -1,6 +1,9 @@
 import { zoomIdentity, type ZoomTransform } from "d3";
+import { fitClusterEllipse2D } from "../../embedding/clustering/clusterBounds.js";
 import {
 	CLUSTER_FOCUS_PADDING,
+	CLUSTER_LABEL_GAP,
+	CLUSTER_RADIUS_PADDING,
 	FRAME_FOCUS_FILL,
 	HEX_FOCUS_SCALE,
 	MAP_ASPECT,
@@ -331,7 +334,34 @@ export const clusterFocusTransform = (
 			),
 			MAX_ZOOM
 		);
-		return transformCenteredInFrame(size.width, focusFrame, center, frameScale);
+		const centered = transformCenteredInFrame(
+			size.width,
+			focusFrame,
+			center,
+			frameScale
+		);
+		if (!focusFrame.alignBottom) return centered;
+		// Low in the frame: its outline (as drawn, so outlying songs don't
+		// lift it) ends where its title can start at the frame's bottom, but
+		// never higher than centered.
+		const ellipse = fitClusterEllipse2D(
+			basePoints.map(({ x, y }) => ({ x: x * frameScale, y: y * frameScale })),
+			CLUSTER_RADIUS_PADDING
+		);
+		if (!ellipse) return centered;
+		const { centroid, semiAxisX, semiAxisY, rotationRadians } = ellipse;
+		const halfHeight = Math.hypot(
+			semiAxisX * Math.sin(rotationRadians),
+			semiAxisY * Math.cos(rotationRadians)
+		);
+		const lowY =
+			focusFrame.top +
+			focusFrame.height -
+			CLUSTER_LABEL_GAP -
+			(centroid.y + halfHeight);
+		return lowY > centered.y
+			? zoomIdentity.translate(centered.x, lowY).scale(frameScale)
+			: centered;
 	}
 	if (!hexMode && fitInFrame && focusFrame && focusFrame.height > 0) {
 		// Out past MIN_ZOOM if that's what it takes (the camera lets

@@ -5,7 +5,7 @@ import type { Point2D } from "../types.js";
 import { screenOfIndex, type Scene } from "./scene.js";
 
 const LINE_COLOR = "#ffffff";
-const LINE_ALPHA = 0.35;
+const LINE_ALPHA = 0.5;
 const LINE_WIDTH = 1;
 
 // Pairs of indexes into points, n - 1 of them (Prim's algorithm; groups
