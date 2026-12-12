@@ -1233,9 +1233,36 @@
 		margin-top: 3rem;
 	}
 
+	/* hand-drawn strike: an SVG stroke stretched across each line of text
+	   (box-decoration-break: clone gives every wrapped line its own stroke).
+	   stroke colour is hardcoded (light gray); data URIs can't read CSS vars */
 	.text :global(s) {
-		color: var(--color-fg-light);
-		text-decoration: line-through 0.1em var(--color-fg);
+		--strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 30 10, 55 12, 90 10.5 S 150 8, 197 7' fill='none' stroke='%23d4d4d8' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+		/* the text itself is painted as a text-clipped background layer, so the
+		   strike (first layer = topmost) draws over the glyphs, not behind them */
+		color: transparent;
+		text-decoration: none;
+		/* .frosted's dark text-shadow paints above background layers, which
+		   would darken the clipped text and punch gaps in the strike */
+		text-shadow: none;
+		background:
+			var(--strike) no-repeat 0 60% / 100% 0.45em,
+			linear-gradient(var(--color-fg-light), var(--color-fg-light));
+		-webkit-background-clip: border-box, text;
+		background-clip: border-box, text;
+		padding-inline: 0.12em;
+		margin-inline: -0.12em;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	/* vary the stroke per item so stacked strikes don't look stamped */
+	.text :global(li:nth-child(3n + 2) s) {
+		--strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 11, 70 8.5, 110 10 S 170 12.5, 198 10' fill='none' stroke='%23d4d4d8' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+	}
+
+	.text :global(li:nth-child(3n) s) {
+		--strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 35 12.5, 60 9, 100 9.5 C 140 10, 165 7.5, 196 9' fill='none' stroke='%23d4d4d8' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 	}
 
 	.text :global(li:has(s))::marker {
