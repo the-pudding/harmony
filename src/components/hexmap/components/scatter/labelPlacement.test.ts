@@ -79,3 +79,57 @@ describe("placeNearestBlocks", () => {
 		expect(placed[2].box.top).toBeGreaterThanOrEqual(0);
 	});
 });
+
+describe("placeNearestBlocks around its cluster's hexes", () => {
+	const hex = (x: number, y: number) => ({
+		left: x - 9,
+		right: x + 9,
+		top: y - 10,
+		bottom: y + 10
+	});
+	// A 3x3 patch of hexes around (200, 150), bottom edge at 170.
+	const own = [140, 150, 160].flatMap((y) =>
+		[182, 200, 218].map((x) => hex(x, y))
+	);
+	const block = { x: 200, y: 150, width: 60, height: 20, own, reach: 12 };
+	// The block itself, without the gap kept between blocks.
+	const bare = ({ x, y }: { x: number; y: number }, reach = 0) => ({
+		left: x - 30,
+		right: x + 30,
+		top: y - 10 - reach,
+		bottom: y + 10
+	});
+
+	it("sits just beneath the cluster when it fits", () => {
+		const [placed] = placeNearestBlocks([{ item: 1, ...block }], {
+			width: 400,
+			height: 300,
+			gap: 6
+		});
+		expect(placed.x).toBe(200);
+		// Clear of the hexes (with room for its name), but snug against them.
+		expect(bare(placed, 12).top).toBeGreaterThanOrEqual(170);
+		expect(bare(placed, 12).top).toBeLessThanOrEqual(173);
+		for (const h of own) expect(boxesOverlap(bare(placed, 12), h)).toBe(false);
+	});
+
+	it("with no name room, sits right against the cluster", () => {
+		const [placed] = placeNearestBlocks([{ item: 1, ...block, reach: 0 }], {
+			width: 400,
+			height: 300,
+			gap: 6
+		});
+		expect(bare(placed).top).toBeGreaterThanOrEqual(170);
+		expect(bare(placed).top).toBeLessThanOrEqual(173);
+	});
+
+	it("goes beside the cluster when there's no room beneath", () => {
+		const [placed] = placeNearestBlocks([{ item: 1, ...block }], {
+			width: 400,
+			height: 185,
+			gap: 6
+		});
+		expect(Math.abs(placed.x - 200)).toBeGreaterThan(30 + 27);
+		for (const h of own) expect(boxesOverlap(bare(placed, 12), h)).toBe(false);
+	});
+});

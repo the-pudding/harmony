@@ -13,7 +13,7 @@ import {
 	MIN_ZOOM
 } from "../constants.js";
 import { placeCenteredLabels, placeNearestBlocks } from "../labelPlacement.js";
-import type { LabelSpot } from "../types.js";
+import type { Box, LabelSpot } from "../types.js";
 import { fromBasePixel } from "../viewport.js";
 import type { HexLayout } from "./hexLayout.js";
 import type { Scene } from "./scene.js";
@@ -42,7 +42,8 @@ export const drawHexRegionLabels = (
 		keepAll = false,
 		extraBottom = 0,
 		textAlphaOf = null,
-		chordBlockOf = null
+		chordBlockOf = null,
+		namesOnHover = false
 	}: {
 		layout: HexLayout;
 		draw: boolean;
@@ -56,10 +57,15 @@ export const drawHexRegionLabels = (
 		textAlphaOf?: ((name: string) => number) | null;
 		// With labelChords: each label's chords block (px), drawn over the
 		// canvas at the returned spot. Every label is then placed as its
-		// block, as near its region's middle as it fits clear of the others
-		// (the name, drawn above the block, may overlap a neighbor's, as
-		// only one name shows at a time); null places names as usual.
+		// block, clear of the others and never over its own cluster's hexes:
+		// beneath the cluster if it fits, else beside it (see
+		// placeNearestBlocks). The name, drawn above the block, may overlap
+		// a neighbor's, as only one name shows at a time; null places names
+		// as usual.
 		chordBlockOf?: ((name: string) => { width: number; height: number }) | null;
+		// Names show only on hover: a block then needn't keep room for its
+		// name off its cluster, so it sits right against it.
+		namesOnHover?: boolean;
 	}
 ): (LabelSpot & { px: number })[] => {
 	const { context, viewport, themeColors } = scene;
@@ -92,6 +98,7 @@ export const drawHexRegionLabels = (
 			{
 				item: region,
 				text,
+				regionId: region.name,
 				x: transform.applyX(anchor.x),
 				y: transform.applyY(anchor.y),
 				songCount: layout.songCountByRegionId.get(region.name) ?? 0
@@ -102,18 +109,45 @@ export const drawHexRegionLabels = (
 	// smaller cluster's label.
 	requests.sort((a, b) => b.songCount - a.songCount);
 
+	// With chordBlockOf, each labeled cluster's hexes (screen boxes), which
+	// its block keeps off and the others' blocks try to.
+	const hexBoxesByRegionId = new Map<string, Box[]>();
+	if (chordBlockOf) {
+		const wanted = new Set(requests.map((request) => request.regionId));
+		const halfWidth = (layout.radius * transform.k * Math.sqrt(3)) / 2;
+		const halfHeight = layout.radius * transform.k;
+		for (const { bin, region } of layout.orderedBins) {
+			if (region === null || !wanted.has(region.id)) continue;
+			const x = transform.applyX(bin.x);
+			const y = transform.applyY(bin.y);
+			const boxes = hexBoxesByRegionId.get(region.id) ?? [];
+			boxes.push({
+				left: x - halfWidth,
+				right: x + halfWidth,
+				top: y - halfHeight,
+				bottom: y + halfHeight
+			});
+			hexBoxesByRegionId.set(region.id, boxes);
+		}
+	}
+
 	const extraPadding = extraLabelPadding(transform.k);
 	const placed: { text: string; x: number; y: number; nameY: number }[] =
 		chordBlockOf
 			? placeNearestBlocks(
 					requests.map((request) => ({
 						...request,
-						...chordBlockOf(request.text)
+						...chordBlockOf(request.text),
+						own: hexBoxesByRegionId.get(request.regionId) ?? [],
+						reach: namesOnHover
+							? 0
+							: HEX_LABEL_NAME_ABOVE_CHORDS_PX + pxOf(request.text) / 2
 					})),
 					{
 						width: viewport.width,
 						height: viewport.height,
-						gap: HEX_LABEL_CHORDS_GAP_PX
+						gap: HEX_LABEL_CHORDS_GAP_PX,
+						obstacles: [...hexBoxesByRegionId.values()].flat()
 					}
 				).map(({ item, x, y, height }) => ({
 					text: requests.find((request) => request.item === item)!.text,

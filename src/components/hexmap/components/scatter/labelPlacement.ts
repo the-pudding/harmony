@@ -164,6 +164,10 @@ export type BlockRequest<T> = {
 	y: number;
 	width: number;
 	height: number;
+	// The hexes of the cluster it labels (screen boxes), which the block,
+	// and the reach px above it (for its name), must never cover.
+	own?: readonly Box[];
+	reach?: number;
 };
 
 // Offsets (px) out to NEAREST_REACH, nearest first, NEAREST_STEP apart.
@@ -183,16 +187,40 @@ const nearestOffsets: [number, number][] = (() => {
 		(a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1])
 	);
 })();
+// How far (px) a block keeps from its cluster's hexes.
+const HEX_GAP = 2;
+// Slides along one axis, nearest first: 0, +s, -s, +2s, ...
+const slideOffsets: number[] = (() => {
+	const offsets = [0];
+	for (let d = NEAREST_STEP; d <= NEAREST_REACH; d += NEAREST_STEP)
+		offsets.push(d, -d);
+	return offsets;
+})();
 
-// Places every block (none is dropped) centered as near its spot as it
-// can be while on the canvas and clear of the blocks placed before it,
-// gap px apart: the nearest free spot within NEAREST_REACH, else its own.
+// Places every block (none is dropped), clear of the blocks placed before
+// it (gap px apart) and of its own cluster's hexes: just beneath the
+// cluster if it fits there, else beside it (whichever side is nearer),
+// else at the nearest free spot. Each spot is first tried clear of every
+// obstacle (the other labeled clusters' hexes) too. With no hexes given,
+// a block goes at the nearest free spot within NEAREST_REACH, else its own.
 export const placeNearestBlocks = <T>(
 	requests: readonly BlockRequest<T>[],
-	{ width, height, gap }: { width: number; height: number; gap: number }
+	{
+		width,
+		height,
+		gap,
+		obstacles = []
+	}: {
+		width: number;
+		height: number;
+		gap: number;
+		obstacles?: readonly Box[];
+	}
 ): (BlockRequest<T> & { box: Box })[] => {
 	const placed: (BlockRequest<T> & { box: Box })[] = [];
 	for (const request of requests) {
+		const own = request.own ?? [];
+		const reach = request.reach ?? 0;
 		const halfWidth = request.width / 2 + gap / 2;
 		const halfHeight = request.height / 2 + gap / 2;
 		const clamp = (value: number, half: number, size: number) =>
@@ -203,18 +231,96 @@ export const placeNearestBlocks = <T>(
 			top: cy - halfHeight,
 			bottom: cy + halfHeight
 		});
-		const x0 = clamp(request.x, halfWidth, width);
-		const y0 = clamp(request.y, halfHeight, height);
-		let spot: [number, number] = [x0, y0];
-		for (const [dx, dy] of nearestOffsets) {
-			const cx = clamp(request.x + dx, halfWidth, width);
-			const cy = clamp(request.y + dy, halfHeight, height);
+		// The block (HEX_GAP px around it) plus its name above, which hexes
+		// must not touch.
+		const hexHalfWidth = request.width / 2 + HEX_GAP;
+		const hexHalfHeight = request.height / 2 + HEX_GAP;
+		const hexBoxAt = (cx: number, cy: number): Box => ({
+			left: cx - hexHalfWidth,
+			right: cx + hexHalfWidth,
+			top: cy - hexHalfHeight - reach,
+			bottom: cy + hexHalfHeight
+		});
+		const clearOfBlocks = (cx: number, cy: number) => {
 			const box = boxAt(cx, cy);
-			if (!placed.some((other) => boxesOverlap(box, other.box))) {
-				spot = [cx, cy];
-				break;
+			return !placed.some((other) => boxesOverlap(box, other.box));
+		};
+		const clearOf = (cx: number, cy: number, hexes: readonly Box[]) => {
+			const box = hexBoxAt(cx, cy);
+			return !hexes.some((hex) => boxesOverlap(box, hex));
+		};
+		const onCanvas = (cx: number, cy: number) =>
+			boxFitsWithin(hexBoxAt(cx, cy), width, height);
+
+		// Directly beneath (or beside) the cluster, sliding along it from
+		// its middle: the spot just past its farthest hex in that lane.
+		const below = (dx: number): [number, number] | null => {
+			const cx = request.x + dx;
+			let edge = -Infinity;
+			for (const hex of own)
+				if (hex.left < cx + hexHalfWidth && hex.right > cx - hexHalfWidth)
+					edge = Math.max(edge, hex.bottom);
+			return edge === -Infinity
+				? null
+				: [cx, edge + reach + hexHalfHeight + 0.5];
+		};
+		const beside = (side: 1 | -1) => (dy: number): [number, number] | null => {
+			const cy = request.y + dy;
+			const top = cy - hexHalfHeight - reach;
+			const bottom = cy + hexHalfHeight;
+			const row = own.filter((hex) => hex.top < bottom && hex.bottom > top);
+			if (row.length === 0) return null;
+			return side > 0
+				? [Math.max(...row.map((hex) => hex.right)) + hexHalfWidth + 0.5, cy]
+				: [Math.min(...row.map((hex) => hex.left)) - hexHalfWidth - 0.5, cy];
+		};
+		const rightGap = Math.max(...own.map((hex) => hex.right)) - request.x;
+		const leftGap = request.x - Math.min(...own.map((hex) => hex.left));
+		const sides =
+			rightGap <= leftGap ? [beside(1), beside(-1)] : [beside(-1), beside(1)];
+
+		const find = (
+			lane: (offset: number) => [number, number] | null,
+			hexes: readonly Box[]
+		): [number, number] | null => {
+			for (const offset of slideOffsets) {
+				const spot = lane(offset);
+				if (
+					spot &&
+					onCanvas(...spot) &&
+					clearOfBlocks(...spot) &&
+					clearOf(...spot, hexes)
+				)
+					return spot;
 			}
+			return null;
+		};
+		const nearest = (hexes: readonly Box[], strict: boolean) => {
+			for (const [dx, dy] of nearestOffsets) {
+				const cx = clamp(request.x + dx, halfWidth, width);
+				const cy = clamp(request.y + dy, halfHeight + reach, height);
+				if (clearOfBlocks(cx, cy) && (!strict || clearOf(cx, cy, hexes)))
+					return [cx, cy] as [number, number];
+			}
+			return null;
+		};
+
+		let spot: [number, number] | null = null;
+		if (own.length > 0) {
+			const avoidAll = [...own, ...obstacles];
+			for (const hexes of [avoidAll, own]) {
+				spot =
+					find(below, hexes) ??
+					find(sides[0], hexes) ??
+					find(sides[1], hexes);
+				if (spot) break;
+			}
+			spot ??= nearest(own, true);
 		}
+		spot ??= nearest([], false) ?? [
+			clamp(request.x, halfWidth, width),
+			clamp(request.y, halfHeight, height)
+		];
 		placed.push({
 			...request,
 			x: spot[0],

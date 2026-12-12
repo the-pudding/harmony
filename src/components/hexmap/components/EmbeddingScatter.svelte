@@ -1423,6 +1423,7 @@
 						// Named labels are all shown, since the slide names them.
 						keepAll: labelNameSet !== null,
 						chordBlockOf: labelChords ? chordBlockSize : null,
+						namesOnHover: labelNamesOnHover,
 						textAlphaOf: labelNamesOnHover
 							? (name) =>
 									hoverLabelName !== null &&
