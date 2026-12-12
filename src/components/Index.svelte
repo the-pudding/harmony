@@ -769,6 +769,7 @@
 		<div
 			class="text frosted"
 			class:empty={slideText.waiting && !slideText.firstBlockLeads}
+			class:map-moving={mapMoving}
 			bind:this={textBoxEl}
 			onclick={onTextClick}
 			style:height={textBoxTarget ? `${textBoxTarget}px` : null}
@@ -1060,6 +1061,11 @@
 	.text.frosted.empty::before {
 		opacity: 0;
 		transition-delay: 300ms;
+	}
+
+	/* the text waits out the map's move: drop the blur along with the text */
+	.text.frosted.empty.map-moving::before {
+		transition: opacity 150ms ease;
 	}
 
 	.stage {
