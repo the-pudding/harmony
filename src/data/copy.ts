@@ -911,12 +911,12 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: `From the 1960s through the 1980s, less than ${upToTen(Math.max(oneProgression["1960s"], oneProgression["1970s"], oneProgression["1980s"]))} of songs were composed of effectively 1 progression. That shot up to a peak of almost ${upToTen(oneProgression["2010s"])} of songs in the 2010s.`
+							value: `From the 1960s through the 1980s, less than ${upToTen(Math.max(oneProgression["1960s"], oneProgression["1970s"], oneProgression["1980s"]))} of songs were composed of effectively 1 progression. That shot up to ${Math.round(oneProgression["2010s"])}% of songs by the 2010s.`
 						},
 						{
 							type: "text",
 							value:
-								"So even though it's not the case that most songs are just 1 loop, songs are getting loopier. The Axis of Awesome boys had their finger on something real."
+								"So, while most songs are not a single loop, songs are getting loopier over time. The Axis of Awesome boys had their finger on something real."
 						}
 					],
 					map: {

@@ -10,7 +10,9 @@ import {
 	homogeneityBandFor
 } from "$routes/demo/shared/progressionHomogeneity.js";
 import {
+	CHART_BOX_WIDTH,
 	CHART_LABEL_COLOR,
+	CHART_LABEL_SIZE_PX,
 	GUIDE_BOTTOM_RIGHT_CLEARANCE
 } from "$components/hexmap/components/scatter/constants.js";
 import type { SongTable } from "../songTable.js";
@@ -18,7 +20,13 @@ import { DECADE_FOOTER_PX, DECADE_LENGTH, decadeLabel } from "./decadeAxis.js";
 import { hashUnit } from "./seededRandom.js";
 import { yearStagger } from "./stagger.js";
 import { PHONE_MAX_FRAME_WIDTH, type TimelineParams } from "./timeline.js";
-import type { Guide, Layout, LayoutFrame, LayoutResult } from "./types.js";
+import type {
+	Guide,
+	GuideLabelSize,
+	Layout,
+	LayoutFrame,
+	LayoutResult
+} from "./types.js";
 
 export type EffectiveProgressionsParams = TimelineParams;
 
@@ -35,6 +43,10 @@ const SINGLE_BAR_FOOTER_PX = 20;
 const BAND_GAP_PX = 10;
 // How far each decade's ≈1 box sits outside its songs.
 const BOX_OUTSET_PX = 1.5;
+// Between a ≈1 box's top and the share on it.
+const SHARE_GAP_PX = 3;
+// Half a digit's height, in ems of its font size.
+const DIGIT_HALF_HEIGHT_EM = 0.36;
 const DECADE_GAP_PX = { phone: 4, wide: 14 };
 // Bars, and bands within them, differ in how many songs they hold, so each
 // band's dots are sized to its own grid: neighbors overlap by the same
@@ -403,14 +415,21 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 						shareHidden: true,
 						dimOthers: true
 					}),
-					// Each decade's ≈1 band is boxed, its share on the box's top
-					// edge, over the songs; not the share of the stub bar of
+					// Each decade's ≈1 band is boxed, its share sitting on the
+					// box's top edge, over the songs above; not the share of the stub bar of
 					// 1958–59, which has too few songs to mean much.
 					...packed.flatMap(({ segments: [loop] }, column) => {
 						const { rect } = bars[column];
 						const centerX = (rect.x + rect.width / 2) / frame.width;
 						const outset = BOX_OUTSET_PX;
 						const boxTop = loop.rect.y + loop.rect.height + outset;
+						const shareSize: GuideLabelSize = phone ? "semilarge" : "xxlarge";
+						// From the box's top to the share's middle: half the box's
+						// border, a gap, and half the digits' height.
+						const shareRise =
+							CHART_BOX_WIDTH / 2 +
+							SHARE_GAP_PX +
+							CHART_LABEL_SIZE_PX[shareSize] * DIGIT_HALF_HEIGHT_EM;
 						return [
 							{
 								kind: "box",
@@ -427,14 +446,12 @@ export const effectiveProgressionsByDecadeLayout: Layout<EffectiveProgressionsPa
 											kind: "label" as const,
 											text: percent(loop.share),
 											x: centerX,
-											y: boxTop / frame.height,
+											y: (boxTop + shareRise) / frame.height,
 											align: "center" as const,
 											color: LOOP_BAND.color,
 											weight: "bold" as const,
 											// Wider than a phone's bars at the large size.
-											size: phone
-												? ("semilarge" as const)
-												: ("xxlarge" as const),
+											size: shareSize,
 											layer: "over" as const
 										}
 									]),
