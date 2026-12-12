@@ -161,7 +161,8 @@
 	let textFocusCluster = $state();
 	// Going back, the map moves in one go, without the staged reveal.
 	// zoomAfterMove: the camera stays zoomed out while the songs move to their
-	// places (from the map's first move to its rest), then zooms in.
+	// places (from the map's first move to its rest), then zooms in. Hexes
+	// stay out meanwhile, so the map stays dots from start to finish.
 	let zoomHeld = $state(false);
 	let zoomHeldMoved = false;
 	let zoomHeldTimer;
@@ -757,6 +758,7 @@
 		{flashSongKeys}
 		{litSongKeys}
 		onMovingChange={(moving) => (mapMoving = moving)}
+		holdHexes={zoomHeld}
 		onStagedRevealChange={(running) => (mapRevealRunning = running)}
 		onExploredTitleAnchor={(anchor) => (titleAnchor = anchor)}
 		pinCanvas={pinCanvasEl}

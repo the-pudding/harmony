@@ -131,6 +131,8 @@
 		// Called with true while the songs, hexes, labels or view are on
 		// their way to what the scene asks for.
 		onMovingChange?: (moving: boolean) => void;
+		// Keeps the map on dots, hexes faded out (see EmbeddingScatter).
+		holdHexes?: boolean;
 		// Called with where the explored cluster's title goes at dot zoom
 		// (its top center, in viewport pixels), or null when it isn't titled
 		// on screen.
@@ -172,6 +174,7 @@
 		litSongKeys = [],
 		onStagedRevealChange = undefined,
 		onMovingChange = undefined,
+		holdHexes = false,
 		onExploredTitleAnchor = undefined,
 		pinCanvas = null,
 		introduceAnchoredSongs = false,
@@ -894,6 +897,7 @@
 				onHexDensityFade={(fade) => (hexDensityFade = fade)}
 				hexes={scene.hexes && emphasis === null}
 				hexesDuringZoom={scene.hexesDuringZoom}
+				{holdHexes}
 				revealStagger={reveal?.stagger ?? null}
 				revealOriginSongKey={reveal?.originSongKey ?? null}
 				revealStages={sceneRevealStages}

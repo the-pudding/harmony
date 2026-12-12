@@ -48,6 +48,9 @@ export type EmbeddingScatterProps = {
 	// On: hexes fade in during a scripted zoom out, once it reaches hex
 	// range, instead of after it.
 	hexesDuringZoom?: boolean;
+	// On: hexes stay faded out (dots only) at every zoom, without leaving
+	// hex mode, e.g. while the camera waits to zoom in after the songs move.
+	holdHexes?: boolean;
 	// Per-song stagger (0–1, see STAGGER_SPAN) for a reveal; overrides the layout's own.
 	revealStagger?: Float32Array | null;
 	// The song a reveal ripples from; spotlit without fading the rest.

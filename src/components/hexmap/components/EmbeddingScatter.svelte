@@ -201,6 +201,7 @@
 		coloredClusterNames = null,
 		hexes = true,
 		hexesDuringZoom = false,
+		holdHexes = false,
 		revealStagger = null,
 		revealOriginSongKey = null,
 		revealStages = null,
@@ -2249,6 +2250,7 @@
 		transform.k < scriptedMoveFromK;
 	const hexFadeTarget = () =>
 		hexMode &&
+		!holdHexes &&
 		transition.settled &&
 		(!cameraMovingByScript ||
 			(hexesDuringZoom && transform.k < HEX_ZOOM.dotsAtZoom))
