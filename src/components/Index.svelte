@@ -535,7 +535,8 @@
 	// before the text shows. Leaving the slide, the text fades out first,
 	// then the map fades back up, then the slide changes (another tap
 	// meanwhile leaves at once). "withText" instead waits for the map to come
-	// to rest (e.g. zoom out), then fades it down as the text shows.
+	// to rest (e.g. zoom out), then fades it down, more slowly and to 30%, as
+	// the text shows.
 	const MAP_BACKDROP_FADE_MS = 400;
 	const TEXT_LEAVE_MS = 150;
 	let textLeaving = $state(false);
@@ -694,6 +695,8 @@
 	bind:this={mapLayerEl}
 	class:visible={mapShown}
 	class:backdrop={mapBackdrop}
+	class:backdrop-with-text={mapBackdrop &&
+		allSlides[slideI].map?.backdrop === "withText"}
 	class:faded={overlay}
 	aria-hidden={!mapShown}
 >
@@ -961,6 +964,11 @@
 	/* MAP_BACKDROP_FADE_MS is this fade's duration */
 	.map-layer.backdrop {
 		opacity: 0.2;
+	}
+
+	.map-layer.backdrop-with-text {
+		opacity: 0.3;
+		transition: opacity 900ms ease;
 	}
 
 	.map-layer.faded {
