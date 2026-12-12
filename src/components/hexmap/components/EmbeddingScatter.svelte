@@ -1271,8 +1271,8 @@
 						hexOpacity === 0 ? scene : fadedScene(scene, 1 - hexOpacity),
 						hexOpacity === 0,
 						// markers belong to a hex layout's dot zoom, not to its
-						// dots flying in or fading under hexes
-						!(hexMode && zoomLevel?.kind === "hex"),
+						// dots flying in, fading under hexes or zooming out to them
+						!(hexMode && zoomLevel?.kind === "hex") && !zoomingOutToHexes(),
 						// under song marks and labels
 						() => drawGuides(scene, guides, frame, "over")
 					)
@@ -2235,6 +2235,16 @@
 	});
 
 	let cameraMovingByScript = $state(false);
+	// The zoom a scripted move started at (null when none is under way).
+	let scriptedMoveFromK: number | null = null;
+	// With hexesDuringZoom, a scripted zoom out (to hexes) leaves the song
+	// markers out, which would only clutter the dots on their way out.
+	const zoomingOutToHexes = () =>
+		hexMode &&
+		hexesDuringZoom &&
+		cameraMovingByScript &&
+		scriptedMoveFromK !== null &&
+		transform.k < scriptedMoveFromK;
 	const hexFadeTarget = () =>
 		hexMode &&
 		transition.settled &&
@@ -2436,7 +2446,12 @@
 		},
 		onGestureStart: () => delayedTooltip.startDrag(),
 		onGestureEnd: () => delayedTooltip.endDrag(),
-		onScriptedMoveChange: (moving) => (cameraMovingByScript = moving)
+		onScriptedMoveChange: (moving) => {
+			cameraMovingByScript = moving;
+			// Untracked: this runs inside the camera's effects, which mustn't
+			// rerun (restarting the move) on every frame's transform.
+			scriptedMoveFromK = moving ? untrack(() => transform.k) : null;
+		}
 	});
 
 	// Repaints whenever anything draw() reads changes.

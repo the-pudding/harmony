@@ -776,6 +776,7 @@ const copy: Copy = {
 						visible: "true",
 						fit: "whole",
 						movable: "false",
+						hexesDuringZoom: "true",
 						colorClusters:
 							"whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
 						showLabels:
