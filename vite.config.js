@@ -53,7 +53,7 @@ export default defineConfig({
 			// the page (and recompute every song's coverage) on each save. The
 			// review page reads them through its API instead; other pages pick
 			// up review edits on the next dev server start.
-			ignored: ["**/src/data/reviews/**"]
+			ignored: ["**/src/data/reviews/**", "**/src/data/musicians-eye/**"]
 		}
 	}
 });

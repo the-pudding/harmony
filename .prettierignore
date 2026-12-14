@@ -13,3 +13,6 @@ node_modules
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+# Written by tools (/demo/musicians-eye, npm run eye:eval)
+/src/data/musicians-eye
+/plans/musicians-eye-report.md

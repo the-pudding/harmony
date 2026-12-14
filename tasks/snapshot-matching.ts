@@ -1,6 +1,5 @@
 // `vite-node tasks/snapshot-matching.ts <output.json>` snapshots per-song core
-// coverage and hex-map cluster membership, for diffing two matcher versions
-// with tasks/build-matching-change-report.ts.
+// coverage and hex-map cluster membership, for diffing two matcher versions.
 import fs from "fs";
 import path from "path";
 import type { SongInput } from "../src/chord-processing/types.js";

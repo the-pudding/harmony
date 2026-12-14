@@ -1,0 +1,884 @@
+<script lang="ts">
+	import "../review/review.css";
+	import { onMount } from "svelte";
+	import { goto } from "$app/navigation";
+	import { page } from "$app/state";
+	import coreProgressionsData from "$data/core-progressions.js";
+	import TopNavBar from "../../../chord-search-demo/top-nav-bar/TopNavBar.svelte";
+	import { TOP_NAV_HEIGHT } from "../../../chord-search-demo/constants.js";
+	import { createAllSongsCoverageState } from "../define-chord-progression/compute-coverage-of-all-songs/createAllSongsCoverageState.svelte.js";
+	import SongSelectDropdown from "../define-chord-progression/components/SongSelectDropdown.svelte";
+	import { findGroupedSongByKey } from "../../../data/songBrowserData.js";
+	import {
+		problematicSongs,
+		trickySongsToMatchCorrectly
+	} from "../../../data/hand-reviewed-songs.js";
+	import {
+		REVIEWERS,
+		songChordsFingerprint,
+		type MatchLayout,
+		type Reviewer
+	} from "../../../data/songReview.js";
+	import {
+		commentOn,
+		EYE_CORRECTION_KINDS,
+		commentsForSaving,
+		describeSpans,
+		eyeSampleRank,
+		layoutAdjustments,
+		layoutsMatch,
+		withComment,
+		type EyeAdjustment,
+		type EyeComment,
+		type EyeCorrectionKind,
+		type EyeLabel,
+		type EyeSkipReason,
+		type EyeSource
+	} from "../../../data/musiciansEye.js";
+	import { autoLayoutOf } from "../../../data/musiciansEyeEval.js";
+	import MatchEditor from "../review/components/MatchEditor.svelte";
+	import {
+		popularPool,
+		problematicPool,
+		type ReviewPoolSong
+	} from "../review/reviewPools.js";
+
+	type Pool = Exclude<EyeSource, "picked">;
+
+	const API = "/demo/musicians-eye/api";
+	// Shared with /demo/review.
+	const REVIEWER_STORAGE_KEY = "harmony-review-reviewer-name";
+	const POOL_NAMES: Record<Pool, string> = {
+		random: "random",
+		popular: "popular",
+		problematic: "likely wrong",
+		flagged: "flagged"
+	};
+	const POOLS: Pool[] = ["random", "popular", "problematic", "flagged"];
+
+	const coverage = createAllSongsCoverageState();
+
+	let reviewer = $state<Reviewer | null>(null);
+	let labels = $state.raw<Map<string, EyeLabel>>(new Map());
+	let labelsLoaded = $state(false);
+	let busy = $state(false);
+	let actionError = $state("");
+	let searchQuery = $state("");
+	// The queue the current song was opened from.
+	let openedFrom = $state<{ songKey: string; pool: Pool } | null>(null);
+	let lastPool = $state<Pool>("random");
+
+	let layoutDraft = $state.raw<MatchLayout | null>(null);
+	// Which song + chords the drafts are for; see `activeDraft`.
+	let layoutDraftKey = $state("");
+	let noteDraft = $state("");
+	let commentsDraft = $state.raw<EyeComment[]>([]);
+	let view = $state<"yours" | "matcher">("yours");
+
+	const songKey = $derived(page.url.searchParams.get("song"));
+
+	onMount(() => {
+		const stored = localStorage.getItem(REVIEWER_STORAGE_KEY);
+		if (REVIEWERS.includes(stored as Reviewer)) reviewer = stored as Reviewer;
+		void fetch(API)
+			.then((res) => res.json())
+			.then((loaded: EyeLabel[]) => {
+				labels = new Map(loaded.map((label) => [label.songKey, label]));
+				labelsLoaded = true;
+			})
+			.catch(
+				(err) =>
+					(actionError = err instanceof Error ? err.message : String(err))
+			);
+	});
+
+	const chooseReviewer = (name: string) => {
+		if (!REVIEWERS.includes(name as Reviewer)) return;
+		reviewer = name as Reviewer;
+		localStorage.setItem(REVIEWER_STORAGE_KEY, name);
+	};
+
+	// The song as the piece has it.
+	const song = $derived(
+		songKey ? findGroupedSongByKey(coverage.songs, songKey) : null
+	);
+	const fingerprint = $derived(song ? songChordsFingerprint(song) : "");
+	const autoLayout = $derived(song ? autoLayoutOf(song) : null);
+
+	const savedLabel = $derived(songKey ? (labels.get(songKey) ?? null) : null);
+	// The saved label, while it still lines up with the song's chords.
+	const freshLabel = $derived(
+		savedLabel && savedLabel.chordsFingerprint === fingerprint
+			? savedLabel
+			: null
+	);
+	// What corrections are measured against: the matcher's layout when the
+	// song was labelled, so a correction (and its comments) stays a correction
+	// after the matcher learns to get it right.
+	const baseline = $derived(freshLabel?.auto ?? autoLayout);
+
+	const draftKey = $derived(`${songKey}|${fingerprint}`);
+
+	// Start from the saved label (or the matcher's layout) whenever the song,
+	// its chords or its label change.
+	$effect(() => {
+		layoutDraft = freshLabel?.expected ?? autoLayout;
+		noteDraft = freshLabel?.note ?? "";
+		commentsDraft = freshLabel?.comments ?? [];
+		layoutDraftKey = draftKey;
+		view = "yours";
+	});
+
+	// Right after switching songs the draft still holds the last song's boxes
+	// until the effect above runs, so everything reads this instead.
+	const activeDraft = $derived(
+		layoutDraftKey === draftKey ? layoutDraft : null
+	);
+
+	const adjustments = $derived<EyeAdjustment[]>(
+		baseline && activeDraft ? layoutAdjustments(baseline, activeDraft) : []
+	);
+	const commentsToSave = $derived(
+		commentsForSaving(commentsDraft, adjustments)
+	);
+
+	const dirty = $derived.by(() => {
+		if (!activeDraft || !autoLayout) return false;
+		if (!freshLabel)
+			return !layoutsMatch(activeDraft, autoLayout) || noteDraft.trim() !== "";
+		return (
+			!layoutsMatch(activeDraft, freshLabel.expected) ||
+			noteDraft.trim() !== freshLabel.note ||
+			(adjustments.length > 0 &&
+				JSON.stringify(commentsToSave) !== JSON.stringify(freshLabel.comments))
+		);
+	});
+
+	// How the matcher does today against the saved label.
+	const matcherNowRight = $derived(
+		freshLabel && freshLabel.verdict !== "skip" && autoLayout
+			? layoutsMatch(autoLayout, freshLabel.expected)
+			: null
+	);
+
+	// ---- queues ------------------------------------------------------------
+
+	const knownKeys = $derived(new Set(coverage.songs.map((s) => s.songKey)));
+	const randomPool = $derived<ReviewPoolSong[]>(
+		coverage.songs
+			.map((s) => ({ songKey: s.songKey, rank: eyeSampleRank(s.songKey) }))
+			.sort((a, b) => a.rank.localeCompare(b.rank))
+			.map(({ songKey }) => ({
+				songKey,
+				reason: "Random sample of every song"
+			}))
+	);
+	const popular = $derived(popularPool(coverage.songs));
+	const problematic = $derived(
+		problematicPool(
+			problematicSongs,
+			coverage.allSongsCoverageResult?.songCoverages ?? null
+		)
+	);
+	// Songs flagged as tricky before this tool existed. Some notes are about
+	// the old matcher and may no longer hold.
+	const flagged: ReviewPoolSong[] = trickySongsToMatchCorrectly.map((s) => ({
+		songKey: s.id,
+		reason: s.chordMatchingChallenges
+	}));
+	const poolSongs = (pool: Pool): ReviewPoolSong[] =>
+		({ random: randomPool, popular, problematic, flagged })[pool];
+	const flaggedLeft = $derived(
+		flagged.filter((s) => knownKeys.has(s.songKey) && !labels.has(s.songKey))
+			.length
+	);
+
+	const poolReason = $derived(
+		openedFrom && openedFrom.songKey === songKey
+			? poolSongs(openedFrom.pool).find((s) => s.songKey === songKey)?.reason
+			: undefined
+	);
+	const knownIssue = $derived(problematicSongs.find((s) => s.id === songKey));
+	const flaggedNote = $derived(
+		trickySongsToMatchCorrectly.find((s) => s.id === songKey)
+			?.chordMatchingChallenges
+	);
+
+	const confirmLeave = (): boolean =>
+		!dirty ||
+		confirm("You have unsaved changes on this song. Leave without saving?");
+
+	const openSong = (key: string, pool?: Pool) => {
+		if (key === songKey) return;
+		openedFrom = pool ? { songKey: key, pool } : null;
+		void goto(`${page.url.pathname}?song=${encodeURIComponent(key)}`, {
+			noScroll: true,
+			keepFocus: true
+		});
+		window.scrollTo({ top: 0 });
+	};
+
+	const pickSong = (key: string) => {
+		if (confirmLeave()) openSong(key);
+	};
+
+	// The next unlabelled song in `pool` after the current one, wrapping.
+	const nextSong = (pool: Pool) => {
+		const list = poolSongs(pool);
+		const startAt = songKey
+			? list.findIndex((s) => s.songKey === songKey) + 1
+			: 0;
+		lastPool = pool;
+		for (let offset = 0; offset < list.length; offset++) {
+			const candidate = list[(startAt + offset) % list.length];
+			if (
+				candidate.songKey !== songKey &&
+				knownKeys.has(candidate.songKey) &&
+				!labels.has(candidate.songKey)
+			) {
+				openSong(candidate.songKey, pool);
+				return;
+			}
+		}
+		actionError = `Nothing left in the ${POOL_NAMES[pool]} queue.`;
+	};
+
+	const goNext = (pool: Pool) => {
+		if (confirmLeave()) nextSong(pool);
+	};
+
+	// ---- saving ------------------------------------------------------------
+
+	const save = async (skipReason?: EyeSkipReason): Promise<boolean> => {
+		if (!songKey || !reviewer || !activeDraft || !baseline) return false;
+		const corrected = !skipReason && adjustments.length > 0;
+		const label: Omit<EyeLabel, "at"> = {
+			songKey,
+			verdict: skipReason ? "skip" : corrected ? "corrected" : "correct",
+			...(skipReason ? { skipReason } : {}),
+			chordsFingerprint: fingerprint,
+			auto: baseline,
+			expected: skipReason ? baseline : activeDraft,
+			note: noteDraft.trim(),
+			comments: corrected ? commentsToSave : [],
+			source:
+				freshLabel?.source ??
+				(openedFrom?.songKey === songKey ? openedFrom.pool : "picked"),
+			by: reviewer
+		};
+		busy = true;
+		actionError = "";
+		try {
+			const res = await fetch(API, {
+				method: "POST",
+				headers: { "content-type": "application/json" },
+				body: JSON.stringify(label)
+			});
+			if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`);
+			const saved: EyeLabel = await res.json();
+			labels = new Map(labels).set(saved.songKey, saved);
+			return true;
+		} catch (err) {
+			actionError = err instanceof Error ? err.message : String(err);
+			return false;
+		} finally {
+			busy = false;
+		}
+	};
+
+	const saveAndNext = async (skipReason?: EyeSkipReason) => {
+		if (await save(skipReason)) nextSong(lastPool);
+	};
+
+	const removeLabel = async () => {
+		if (!songKey || !confirm("Remove this song's label?")) return;
+		busy = true;
+		actionError = "";
+		try {
+			const res = await fetch(`${API}?song=${encodeURIComponent(songKey)}`, {
+				method: "DELETE"
+			});
+			if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`);
+			const next = new Map(labels);
+			next.delete(songKey);
+			labels = next;
+		} catch (err) {
+			actionError = err instanceof Error ? err.message : String(err);
+		} finally {
+			busy = false;
+		}
+	};
+
+	// ---- progress ----------------------------------------------------------
+
+	const tally = $derived.by(() => {
+		const all = [...labels.values()];
+		const count = (pick: (label: EyeLabel) => boolean) =>
+			all.filter(pick).length;
+		const random = all.filter(
+			(label) => label.source === "random" && label.verdict !== "skip"
+		);
+		return {
+			total: all.length,
+			correct: count((label) => label.verdict === "correct"),
+			corrected: count((label) => label.verdict === "corrected"),
+			skipped: count((label) => label.verdict === "skip"),
+			random: random.length,
+			randomCorrect: random.filter((label) => label.verdict === "correct")
+				.length
+		};
+	});
+
+	const recentLabels = $derived(
+		[...labels.values()].sort((a, b) => b.at.localeCompare(a.at))
+	);
+
+	const sectionName = (index: number): string =>
+		song?.sections[index]?.label ?? `Section ${index + 1}`;
+	const chordsIn = (adjustment: EyeAdjustment): string =>
+		song?.sections[adjustment.section]?.romanTokens
+			.slice(adjustment.start, adjustment.start + adjustment.length)
+			.join(" ") ?? "";
+	const listenUrl = $derived(
+		song
+			? `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.artists.join(" ")} ${song.title}`)}`
+			: ""
+	);
+</script>
+
+<svelte:head>
+	<title>Musician's Eye · Harmony</title>
+	<link
+		rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+	/>
+</svelte:head>
+
+<svelte:window
+	onbeforeunload={(e) => {
+		if (dirty) e.preventDefault();
+	}}
+/>
+
+<div class="review-page" style="--top-nav-height: {TOP_NAV_HEIGHT};">
+	<TopNavBar showSearch={false} />
+
+	<div class="content">
+		<header class="page-header">
+			<h1>Musician's Eye</h1>
+			<p class="muted">
+				Would a musician box this song's chords the way the matcher did? If so,
+				say so; if not, fix the boxes and say why. Labels are saved to
+				<code>src/data/musicians-eye/&lt;song&gt;.json</code> and the matcher is
+				measured against them with <code>npm run eye:eval</code>. They don't
+				change the map or the charts.
+			</p>
+		</header>
+
+		<section class="progress" aria-label="Progress">
+			{#if labelsLoaded}
+				<span><strong>{tally.total}</strong> labelled</span>
+				<span>{tally.correct} matcher right</span>
+				<span>{tally.corrected} corrected</span>
+				<span>{tally.skipped} skipped</span>
+				<span class="muted"
+					>Random sample: matcher right on {tally.randomCorrect} of {tally.random}{tally.random
+						? ` (${Math.round((tally.randomCorrect / tally.random) * 100)}%)`
+						: ""}</span
+				>
+			{:else}
+				<span class="muted">Loading labels…</span>
+			{/if}
+		</section>
+
+		<div class="picker">
+			<label class="as">
+				Labelling as
+				<select
+					value={reviewer ?? ""}
+					onchange={(e) => chooseReviewer(e.currentTarget.value)}
+				>
+					<option value="" disabled>choose…</option>
+					{#each REVIEWERS as name (name)}
+						<option value={name}>{name}</option>
+					{/each}
+				</select>
+			</label>
+			{#each POOLS as pool (pool)}
+				<button
+					type="button"
+					disabled={coverage.songs.length === 0 || !labelsLoaded}
+					onclick={() => goNext(pool)}
+					>Next {POOL_NAMES[pool]}{pool === "flagged" && labelsLoaded
+						? ` (${flaggedLeft})`
+						: ""}</button
+				>
+			{/each}
+			<div class="search">
+				<SongSelectDropdown
+					songs={coverage.baseList}
+					selectedSong={song}
+					selectedKey={songKey ?? ""}
+					bind:searchQuery
+					onSelectedKeyChange={pickSong}
+				/>
+			</div>
+		</div>
+		<p class="muted small">
+			Random gives an honest measure of how often the matcher is right. Popular
+			covers the songs readers know. Likely wrong finds problems fastest{coverage.allSongsCoverageResult
+				? ""
+				: " (still working out which songs those are; known issues come first)"}.
+			Flagged are songs noted as tricky before this page existed.
+		</p>
+
+		{#if actionError || coverage.loadError}
+			<p class="error">{actionError || coverage.loadError}</p>
+		{/if}
+
+		{#if !songKey}
+			<p class="muted">Pick a queue, or search for a song.</p>
+		{:else if coverage.loading || !labelsLoaded}
+			<p class="muted">Loading song…</p>
+		{:else if !song || !autoLayout}
+			<p class="error">No song "{songKey}" in songs.json.</p>
+		{:else if !activeDraft}
+			<p class="muted">Loading song…</p>
+		{:else}
+			<article class="song">
+				<header class="song-header">
+					<h2>{song.title}</h2>
+					<p class="muted">
+						{song.artists.join(", ")}{song.year
+							? ` · ${Math.floor(song.year)}`
+							: ""} · <code>{songKey}</code> ·
+						<a href={listenUrl} target="_blank" rel="noreferrer">listen</a> ·
+						<a href="/demo/review/?song={encodeURIComponent(songKey)}"
+							>fix chords</a
+						>
+					</p>
+					<p class="pills">
+						{#if freshLabel}
+							<span
+								class="pill"
+								class:approved={freshLabel.verdict === "correct"}
+								class:edited={freshLabel.verdict === "corrected"}
+								>{freshLabel.verdict === "correct"
+									? "matcher right"
+									: freshLabel.verdict === "corrected"
+										? "corrected"
+										: `skipped: ${freshLabel.skipReason === "bad-chords" ? "chords wrong" : "can't tell"}`}
+								· {freshLabel.by}</span
+							>
+							{#if freshLabel.verdict === "corrected" && matcherNowRight}
+								<span class="pill approved">matcher now gets this right</span>
+							{:else if freshLabel.verdict === "correct" && matcherNowRight === false}
+								<span class="pill stale">matcher no longer gets this right</span
+								>
+							{/if}
+						{:else if savedLabel}
+							<span class="pill stale"
+								>chords changed since this was labelled; label again</span
+							>
+						{:else}
+							<span class="pill">not labelled</span>
+						{/if}
+						{#if dirty}<span class="unsaved">unsaved changes</span>{/if}
+					</p>
+				</header>
+				{#if flaggedNote}
+					<p class="issue">
+						Flagged earlier (may be out of date): {flaggedNote}
+						{#if !noteDraft.trim()}
+							<button
+								type="button"
+								class="link"
+								onclick={() => (noteDraft = flaggedNote)}>use as my note</button
+							>
+						{/if}
+					</p>
+				{/if}
+				{#if knownIssue}
+					<p class="issue">Known issue: {knownIssue.chordProgressionIssues}</p>
+				{:else if poolReason && !flaggedNote}
+					<p class="muted small">Why this song: {poolReason}</p>
+				{/if}
+
+				<section class="panel">
+					<div class="segmented">
+						<button
+							type="button"
+							class:active={view === "yours"}
+							onclick={() => (view = "yours")}
+							>{adjustments.length > 0 ? "Your boxes" : "Boxes"}</button
+						>
+						<button
+							type="button"
+							class:active={view === "matcher"}
+							onclick={() => (view = "matcher")}>Matcher's boxes</button
+						>
+					</div>
+					{#if view === "yours"}
+						<MatchEditor
+							{song}
+							bind:layout={
+								() => activeDraft, (layout) => (layoutDraft = layout)
+							}
+							coreProgressions={coreProgressionsData}
+							{autoLayout}
+						/>
+					{:else}
+						<MatchEditor
+							{song}
+							layout={autoLayout}
+							coreProgressions={coreProgressionsData}
+							readonly
+						/>
+					{/if}
+				</section>
+
+				{#if adjustments.length > 0}
+					<section class="panel">
+						<h3>
+							Your {adjustments.length === 1
+								? "correction"
+								: `${adjustments.length} corrections`}
+						</h3>
+						{#each adjustments as adjustment (`${adjustment.section}:${adjustment.start}:${adjustment.length}`)}
+							<div class="adjustment">
+								<p class="where">
+									{sectionName(adjustment.section)} · chords {adjustment.start +
+										1}–{adjustment.start + adjustment.length}
+									<code>{chordsIn(adjustment)}</code>
+								</p>
+								<p class="change">
+									<span class="muted">Matcher</span>
+									<span>{describeSpans(adjustment.was)}</span>
+									<span class="muted">You</span>
+									<span>{describeSpans(adjustment.now)}</span>
+								</p>
+								<input
+									type="text"
+									placeholder="Why? (optional)"
+									value={commentOn(commentsDraft, adjustment)?.text ?? ""}
+									oninput={(e) =>
+										(commentsDraft = withComment(commentsDraft, adjustment, {
+											text: e.currentTarget.value
+										}))}
+								/>
+								<select
+									aria-label="Kind of correction"
+									value={commentOn(commentsDraft, adjustment)?.kind ?? ""}
+									onchange={(e) =>
+										(commentsDraft = withComment(commentsDraft, adjustment, {
+											kind:
+												(e.currentTarget.value as EyeCorrectionKind) ||
+												undefined
+										}))}
+								>
+									<option value="">Kind of correction (optional)</option>
+									{#each EYE_CORRECTION_KINDS as option (option.value)}
+										<option value={option.value}>{option.label}</option>
+									{/each}
+								</select>
+							</div>
+						{/each}
+					</section>
+				{/if}
+
+				<section class="panel">
+					<label class="field column">
+						<span class="muted">Note on this song (optional)</span>
+						<textarea
+							class="notes"
+							rows="2"
+							bind:value={noteDraft}
+							placeholder="What did the matcher miss, or what makes this song hard?"
+						></textarea>
+					</label>
+					<div class="actions">
+						<button
+							type="button"
+							class={adjustments.length > 0 ? "primary" : "approve"}
+							disabled={busy || !reviewer || (freshLabel !== null && !dirty)}
+							onclick={() => saveAndNext()}
+							>{adjustments.length > 0 ? "Save correction" : "Matcher is right"} ·
+							next {POOL_NAMES[lastPool]}</button
+						>
+						<button
+							type="button"
+							disabled={busy || !reviewer || (freshLabel !== null && !dirty)}
+							onclick={() => save()}>Save and stay</button
+						>
+						{#if adjustments.length > 0}
+							<button
+								type="button"
+								disabled={busy}
+								onclick={() => (layoutDraft = baseline)}
+								>Undo my corrections</button
+							>
+						{/if}
+						<span class="spacer"></span>
+						<button
+							type="button"
+							disabled={busy || !reviewer}
+							title="The chords themselves are wrong, so the boxes can't be judged"
+							onclick={() => saveAndNext("bad-chords")}
+							>Skip: chords wrong</button
+						>
+						<button
+							type="button"
+							disabled={busy || !reviewer}
+							title="More than one boxing is fair, or you can't tell without hearing it"
+							onclick={() => saveAndNext("ambiguous")}>Skip: can't tell</button
+						>
+						{#if savedLabel}
+							<button type="button" disabled={busy} onclick={removeLabel}
+								>Remove label</button
+							>
+						{/if}
+					</div>
+					{#if !reviewer}
+						<p class="muted small">Choose who's labelling to save.</p>
+					{/if}
+				</section>
+			</article>
+		{/if}
+
+		{#if recentLabels.length > 0}
+			<section class="panel">
+				<h3>Labelled songs</h3>
+				<ul class="labelled">
+					{#each recentLabels as label (label.songKey)}
+						<li>
+							<span
+								class="pill"
+								class:approved={label.verdict === "correct"}
+								class:edited={label.verdict === "corrected"}
+								>{label.verdict}</span
+							>
+							<button
+								type="button"
+								class="link"
+								onclick={() => pickSong(label.songKey)}>{label.songKey}</button
+							>
+							<span class="muted note">{label.note}</span>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+	</div>
+</div>
+
+<style>
+	.content {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 1.5rem 12px 5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+
+	h1 {
+		font-size: 1.125rem;
+	}
+
+	h2 {
+		font-size: 1.05rem;
+	}
+
+	h3 {
+		font-size: 0.85rem;
+	}
+
+	code {
+		color: #d4d4d8;
+	}
+
+	a {
+		color: #a5b4fc;
+	}
+
+	.page-header,
+	.song-header {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+	}
+
+	.muted {
+		font-size: 0.75rem;
+		color: #a1a1aa;
+	}
+
+	.small {
+		font-size: 0.7rem;
+	}
+
+	.error {
+		font-size: 0.75rem;
+		color: #fca5a5;
+	}
+
+	.progress {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.375rem 1.5rem;
+		padding: 0.75rem;
+		border: 1px solid #27272a;
+		border-radius: 0.5rem;
+		font-size: 0.75rem;
+	}
+
+	.picker {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.as {
+		margin-right: 0.5rem;
+		font-size: 0.75rem;
+		color: #d4d4d8;
+	}
+
+	.search {
+		flex: 1;
+		min-width: 16rem;
+	}
+
+	.song {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.pills {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.unsaved {
+		font-size: 0.7rem;
+		color: #fbbf24;
+	}
+
+	.issue {
+		padding: 0.5rem 0.75rem;
+		border-left: 3px solid #f59e0b;
+		background: #1c1408;
+		font-size: 0.75rem;
+		color: #fde68a;
+	}
+
+	.panel {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.75rem;
+		padding: 0.875rem;
+		border: 1px solid #27272a;
+		border-radius: 0.5rem;
+		background: #0c0c0f;
+	}
+
+	.segmented {
+		align-self: flex-start;
+	}
+
+	.adjustment {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+		padding: 0.5rem 0.625rem;
+		border-left: 3px solid #f59e0b;
+		background: #111114;
+		font-size: 0.75rem;
+	}
+
+	.adjustment select {
+		align-self: flex-start;
+	}
+
+	.where code {
+		margin-left: 0.5rem;
+	}
+
+	.change {
+		display: grid;
+		grid-template-columns: 4.5rem 1fr;
+		gap: 0.125rem 0.5rem;
+	}
+
+	.field {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.field.column {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.25rem;
+	}
+
+	.notes {
+		width: 100%;
+		box-sizing: border-box;
+		resize: vertical;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.spacer {
+		flex: 1;
+	}
+
+	.labelled {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		font-size: 0.75rem;
+	}
+
+	.labelled li {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
+	.note {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:global(.review-page button.link) {
+		background: none;
+		border: none;
+		padding: 0 0.25rem;
+		color: #a5b4fc;
+		text-decoration: underline;
+	}
+</style>

@@ -12,6 +12,8 @@
 		"hexmap": "vite-node tasks/build-hexmap.ts",
 		"charts": "vite-node tasks/build-charts.ts",
 		"reviews:summary": "vite-node tasks/build-review-summary.ts",
+		"eye:eval": "vite-node tasks/musicians-eye-eval.ts",
+		"eye:ratchet": "vite-node tasks/musicians-eye-eval.ts -- --ratchet",
 		"rebuild": "npm run hexmap && npm run charts && npm run reviews:summary",
 		"style": "node tasks/style-dictionary.js",
 		"vtt": "node tasks/vtt-timer.js",

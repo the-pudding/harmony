@@ -60,10 +60,10 @@
 				>core progressions</a
 			>
 			<a
-				href="/demo/matching-changes"
+				href="/demo/musicians-eye"
 				class="page-link"
-				class:active={page.url.pathname === "/demo/matching-changes"}
-				>matching changes</a
+				class:active={page.url.pathname.startsWith("/demo/musicians-eye")}
+				>musician's eye</a
 			>
 			<a
 				href="/demo/artists"
