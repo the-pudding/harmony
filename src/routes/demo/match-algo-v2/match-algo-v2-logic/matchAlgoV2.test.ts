@@ -14,7 +14,7 @@ import {
 	coreFeature
 } from "./features.js";
 import { computeScoredTile } from "./score.js";
-import { canonicalRomanString, generateCandidates } from "./candidates.js";
+import { generateCandidates } from "./candidates.js";
 import { tileSection } from "./tileSection.js";
 import { matchSongV2 } from "./matchSongV2.js";
 import { DEFAULT_WEIGHTS } from "./weights.js";
@@ -642,26 +642,8 @@ describe("v2 slash bass ignored in matching", () => {
 	});
 });
 
-describe("canonicalRomanString", () => {
-	it("names a back-and-forth the same whichever chord starts it", () => {
-		expect(canonicalRomanString("vi-V-vi-V")).toBe("V-vi-V-vi");
-		expect(canonicalRomanString("V-vi-V-vi")).toBe("V-vi-V-vi");
-		expect(canonicalRomanString("ii-I-ii-I")).toBe("I-ii-I-ii");
-		expect(canonicalRomanString("IV-i-IV-i")).toBe("i-IV-i-IV");
-	});
-
-	it("puts a flat just below its degree", () => {
-		expect(canonicalRomanString("VII-bVII-VII-bVII")).toBe("bVII-VII-bVII-VII");
-	});
-
-	it("leaves anything else alone", () => {
-		expect(canonicalRomanString("vi-IV-I-V")).toBe("vi-IV-I-V");
-		expect(canonicalRomanString("V-vi-V")).toBe("V-vi-V");
-	});
-});
-
 describe("matchSongV2 with a back-and-forth starting on either chord", () => {
-	it("gives the song one unnamed progression", () => {
+	it("keeps each starting chord its own progression", () => {
 		const verse = makeSection(
 			[G, A_min, G, A_min, G, A_min, G, A_min],
 			["V", "vi", "V", "vi", "V", "vi", "V", "vi"]
@@ -671,6 +653,9 @@ describe("matchSongV2 with a back-and-forth starting on either chord", () => {
 			["vi", "V", "vi", "V", "vi", "V", "vi", "V"]
 		);
 		const result = matchSongV2(makeSong([verse, chorus]), []);
-		expect(result.matches.map((m) => m.name)).toEqual(["V-vi-V-vi"]);
+		expect(result.matches.map((m) => m.name).sort()).toEqual([
+			"V-vi-V-vi",
+			"vi-V-vi-V"
+		]);
 	});
 });

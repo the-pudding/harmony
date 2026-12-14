@@ -22,7 +22,6 @@ import { progressionGroupNameFor } from "$data/core-progressions.util.js";
 import type { MatchWeights } from "./weights.js";
 import { DEFAULT_WEIGHTS } from "./weights.js";
 import { tileSection, type TileSpan } from "./tileSection.js";
-import { canonicalRomanString } from "./candidates.js";
 import { spansFromOverride } from "./overrideSpans.js";
 import { matchOverrideFor } from "../../../../data/songReviews.js";
 import type { MatchLayout } from "../../../../data/songReview.js";
@@ -182,12 +181,7 @@ export const matchSongV2 = (
 		const section = song.sections[firstSpan.sectionIndex];
 		const unified: UnifiedProgression = {
 			harmonicKey,
-			// Unnamed back-and-forths get one name whichever chord they start
-			// on, so the merge below unifies them (named ones list both
-			// starting points as variants in core-progressions.ts).
-			romanString: firstSpan.tile.tile.coreName
-				? firstSpan.tile.tile.unitRomanString
-				: canonicalRomanString(firstSpan.tile.tile.unitRomanString),
+			romanString: firstSpan.tile.tile.unitRomanString,
 			scale: section.scale,
 			coreName: firstSpan.tile.tile.coreName,
 			highlightPalette: UNGROUPED_PROGRESSION_PALETTE, // placeholder

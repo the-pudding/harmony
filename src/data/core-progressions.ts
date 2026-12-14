@@ -16,8 +16,7 @@ const happyMajoryProgressions: ProgressionGroup = {
 	progressions: [
 		{
 			name: "imagine",
-			// either chord can start the back-and-forth
-			chordProgression: ["I-IV-I-IV", "IV-I-IV-I"],
+			chordProgression: "I-IV-I-IV",
 			scale: "major",
 			description: ""
 		},
@@ -26,16 +25,14 @@ const happyMajoryProgressions: ProgressionGroup = {
 		// collapse. Coverage moved to "I-V vamp" / "imagine" instead.
 		{
 			name: "I-V vamp",
-			// either chord can start the back-and-forth
-			chordProgression: ["I-V-I-V", "V-I-V-I"],
+			chordProgression: "I-V-I-V",
 			scale: "major",
 			description: ""
 		},
 		{
 			// @michelle: this feels darker, more minor-y to me
 			name: "hey there delilah (chorus)",
-			// either chord can start the back-and-forth
-			chordProgression: ["I-vi-I-vi", "vi-I-vi-I"],
+			chordProgression: "I-vi-I-vi",
 			scale: "major",
 			description: ""
 		},
@@ -103,9 +100,8 @@ const happyMajoryProgressions: ProgressionGroup = {
 		},
 		{
 			name: "IV-V vamp",
-			// either chord can start the back-and-forth (V-IV-V-IV was its own
-			// "V-IV vamp" until 2026-12-09)
-			chordProgression: ["IV-V-IV-V", "V-IV-V-IV"],
+			// only starting on IV: V-IV-V-IV is its own (unnamed) progression
+			chordProgression: "IV-V-IV-V",
 			scale: "major",
 			description: "",
 			technicalNotes:
@@ -298,16 +294,14 @@ const minoryProgressions: ProgressionGroup = {
 		},
 		{
 			name: "i VI vamp",
-			// either chord can start the back-and-forth (VI-i-VI-i was its own
-			// "scars to your beautiful (vamp)" until 2026-12-09)
-			chordProgression: ["i-VI-i-VI", "VI-i-VI-i"],
+			// only starting on i: VI-i-VI-i is its own (unnamed) progression
+			chordProgression: "i-VI-i-VI",
 			scale: "minor",
 			description: ""
 		},
 		{
 			name: "V i vamp",
-			// either chord can start the back-and-forth
-			chordProgression: ["V-i-V-i", "i-V-i-V"],
+			chordProgression: "V-i-V-i",
 			scale: "minor",
 			// this can also be in a major key: 'III-vi-III-vi'
 			description: ""
@@ -457,8 +451,7 @@ const minoryProgressions: ProgressionGroup = {
 		},
 		{
 			name: "i iv vamp",
-			// either chord can start the back-and-forth
-			chordProgression: ["i-iv-i-iv", "iv-i-iv-i"],
+			chordProgression: "i-iv-i-iv",
 			scale: "minor",
 			description: ""
 		},
@@ -537,8 +530,7 @@ const jazzyProgressions: ProgressionGroup = {
 		},
 		{
 			name: "ii-V vamp",
-			// either chord can start the back-and-forth
-			chordProgression: ["ii-V-ii-V", "V-ii-V-ii"],
+			chordProgression: "ii-V-ii-V",
 			scale: "major",
 			description: ""
 		}

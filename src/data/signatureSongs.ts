@@ -28,7 +28,7 @@ export const signatureSongs: Record<string, SignatureSongs> = {
 		songs: [{ songKey: "ben-e-king__stand-by-me" }]
 	},
 	// No recorded song is built on it yet.
-	"1970s": { progression: "ii-V vamp", songs: [] },
+	"1970s": { progression: "jazz ii-V-I", songs: [] },
 	"1980s": { progression: "royal road", songs: [] },
 	"1990s": { progression: "dorian build up", songs: [] },
 	"2000s": {

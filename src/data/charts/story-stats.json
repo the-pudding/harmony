@@ -4,7 +4,7 @@
 	"lastYear": 2026,
 	"axisExampleCount": 21,
 	"axisOfAwesomeSongSharePercent": 3.113,
-	"fourChordsFamilySongSharePercent": 12.204,
+	"fourChordsFamilySongSharePercent": 12.218,
 	"primaryChordsSharePercent": 52.141,
 	"axisOfAwesomeIn2000s": {
 		"sharePercent": 8.288,
@@ -17,13 +17,13 @@
 		"timesOverall": 2.147
 	},
 	"oneProgressionSharePercentByDecade": {
-		"1950s": 10.112,
-		"1960s": 9.274,
-		"1970s": 7.878,
-		"1980s": 8.384,
-		"1990s": 18.835,
-		"2000s": 28.255,
-		"2010s": 40.169,
-		"2020s": 34.704
+		"1950s": 9.551,
+		"1960s": 8.69,
+		"1970s": 7.566,
+		"1980s": 7.851,
+		"1990s": 17.751,
+		"2000s": 27.562,
+		"2010s": 39.807,
+		"2020s": 33.882
 	}
 }

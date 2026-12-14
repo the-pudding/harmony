@@ -3,10 +3,7 @@ import type { CoreProgression } from "$data/core-progressions.js";
 import type { SongSection } from "../../../../data/songBrowser.js";
 import { hasConsecutivelyRepeatedBlock } from "../../define-chord-progression/progression-matching-logic/progressionConstraints.js";
 import { chordProgressionVariants } from "$data/core-progressions.util.js";
-import {
-	parseRomanToken,
-	romanTokensToParsedProgression
-} from "../../../../chord-processing/romanNumerals.js";
+import { romanTokensToParsedProgression } from "../../../../chord-processing/romanNumerals.js";
 import {
 	coreTonicOffset,
 	lookupCoreEntry,
@@ -87,25 +84,6 @@ export const isTwoChordAlternation = (tokens: readonly string[]): boolean =>
 	tokens[0] !== tokens[1] &&
 	tokens[0] === tokens[2] &&
 	tokens[1] === tokens[3];
-
-// One name for a two-chord back-and-forth whichever chord it starts on:
-// V-vi-V-vi and vi-V-vi-V are the same loop (where a section starts is up to
-// how its chord sheet was split), so both are named with the chord nearer
-// home first, by scale degree ("V-vi-V-vi", "I-ii-I-ii"). Other strings come
-// back unchanged.
-export const canonicalRomanString = (romanString: string): string => {
-	const tokens = romanString.split("-");
-	if (!isTwoChordAlternation(tokens)) return romanString;
-	const rank = (token: string) => {
-		const parsed = parseRomanToken(token);
-		if (!parsed) return Infinity;
-		// a flat sits just below its degree, a sharp just above
-		return parsed.degree + (parsed.flat ? -0.5 : parsed.sharp ? 0.5 : 0);
-	};
-	const [a, b] = tokens;
-	const aFirst = rank(a) < rank(b) || (rank(a) === rank(b) && a <= b);
-	return aFirst ? romanString : [b, a, b, a].join("-");
-};
 
 // Path A: generate literal section slices that don't repeat inside
 // themselves (except two-chord back-and-forths), annotating cores that
