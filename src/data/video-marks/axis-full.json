@@ -4,13 +4,13 @@
 		{
 			"artist": "Journey",
 			"song": "Don't Stop Believing",
-			"songKey": "journey__dont-stop-believin",
+			"songKey": "journey__don-t-stop-believin",
 			"startSeconds": 51.86
 		},
 		{
 			"artist": "James Blunt",
 			"song": "You're Beautiful",
-			"songKey": "james-blunt__youre-beautiful",
+			"songKey": "james-blunt__you-re-beautiful",
 			"startSeconds": 60.09
 		},
 		{
@@ -22,7 +22,7 @@
 		{
 			"artist": "Jason Mraz",
 			"song": "I'm Yours",
-			"songKey": "jason-mraz__im-yours",
+			"songKey": "jason-mraz__i-m-yours",
 			"startSeconds": 76.07
 		},
 		{
@@ -46,7 +46,7 @@
 		{
 			"artist": "Elton John",
 			"song": "Can You Feel The Love Tonight",
-			"songKey": "elton-john__can-you-feel-the-love-tonight",
+			"songKey": "elton-john__can-you-feel-the-love-tonight-from-the-lion-king",
 			"startSeconds": 109.33
 		},
 		{

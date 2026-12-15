@@ -14,10 +14,10 @@ export type VideoCue = {
 // title, and its key in our data, or null when it isn't in it).
 export const AXIS_MEDLEY = (
 	[
-		["Journey", "Don't Stop Believing", "journey__dont-stop-believin"],
-		["James Blunt", "You're Beautiful", "james-blunt__youre-beautiful"],
+		["Journey", "Don't Stop Believing", "journey__don-t-stop-believin"],
+		["James Blunt", "You're Beautiful", "james-blunt__you-re-beautiful"],
 		["Alphaville", "Forever Young", null],
-		["Jason Mraz", "I'm Yours", "jason-mraz__im-yours"],
+		["Jason Mraz", "I'm Yours", "jason-mraz__i-m-yours"],
 		["Mika", "Happy Ending", null],
 		["Alex Lloyd", "Amazing", null],
 		[
@@ -28,7 +28,7 @@ export const AXIS_MEDLEY = (
 		[
 			"Elton John",
 			"Can You Feel The Love Tonight",
-			"elton-john__can-you-feel-the-love-tonight"
+			"elton-john__can-you-feel-the-love-tonight-from-the-lion-king"
 		],
 		["Maroon 5", "She Will Be Loved", "maroon-5__she-will-be-loved"],
 		["The Last Goodnight", "Pictures Of You", null],
@@ -100,11 +100,11 @@ const yearOf = ({ song, songKey }: { song: string; songKey: string | null }) =>
 // The "examples" clip plays four of the medley's songs; each starts where its
 // first caption does (static/assets/video/examples.vtt).
 const examplesPlayed: VideoCue[] = [
-	{ ...medleySong("journey__dont-stop-believin"), startSeconds: 0.298 },
-	{ ...medleySong("james-blunt__youre-beautiful"), startSeconds: 8.529 },
+	{ ...medleySong("journey__don-t-stop-believin"), startSeconds: 0.298 },
+	{ ...medleySong("james-blunt__you-re-beautiful"), startSeconds: 8.529 },
 	// Alphaville's, not in our data: a dotted ring in the sky instead.
 	{ ...medleySong("Forever Young"), startSeconds: 16.675 },
-	{ ...medleySong("jason-mraz__im-yours"), startSeconds: 24.513 }
+	{ ...medleySong("jason-mraz__i-m-yours"), startSeconds: 24.513 }
 ];
 
 const examples: VideoCue[] = examplesPlayed;

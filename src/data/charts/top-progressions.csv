@@ -1,73 +1,73 @@
 rank,name,chordProgression,scale,group,avgCoveragePercent,songCount,songSharePercent
-1,imagine,I-IV-I-IV,major,"Happy, major-y progressions",2.518,770,10.606
-2,la bamba,I-IV-V,major,"Happy, major-y progressions",2.103,688,9.477
-3,doo wop,I-vi-IV-V,major,"Happy, major-y progressions",1.709,347,4.78
-4,free fallin,I-IV-I-V,major,"Happy, major-y progressions",1.511,474,6.529
-5,drops of jupiter,I-V-IV,major,"Happy, major-y progressions",1.178,434,5.978
-6,axis of awesome,I-V-vi-IV,major,Axis of awesome,1.159,226,3.113
-7,I-V vamp,I-V-I-V,major,"Happy, major-y progressions",1.141,435,5.992
-8,sweet home alabama,V-IV-I,major,"Happy, major-y progressions",1.072,520,7.163
-9,happy walk down,IV-V-I,major,"Happy, major-y progressions",0.933,591,8.14
-10,we found love,i-VI-III-VII,minor,Minor-y progressions,0.833,102,1.405
-11,mmmbop,I-V-IV-V,major,"Happy, major-y progressions",0.66,187,2.576
-12,i VI VII,i-VI-VII,minor,Minor-y progressions,0.66,180,2.479
-13,jazz doo wop,I-vi-ii-V,major,Jazzy progressions,0.639,163,2.245
-14,IV-V vamp,IV-V-IV-V,major,"Happy, major-y progressions",0.576,281,3.871
-15,hey there delilah (chorus),I-vi-I-vi,major,"Happy, major-y progressions",0.564,197,2.713
-16,beat it,i-VII-i-VII,minor,Minor-y progressions,0.564,126,1.736
-17,ii-V vamp,ii-V-ii-V,major,Jazzy progressions,0.517,157,2.163
-18,i iv vamp,i-iv-i-iv,minor,Minor-y progressions,0.505,103,1.419
-19,party rock,i-VII-VI,minor,Minor-y progressions,0.495,167,2.3
-20,the boy is mine,i-v-i-v,minor,Minor-y progressions,0.495,83,1.143
-21,jazz ii-V-I,ii-bii-I,major,Jazzy progressions,0.489,361,4.972
-22,silly love songs,I-iii-IV,major,"Happy, major-y progressions",0.427,219,3.017
-23,(mini)axis of awesome,I-V-vi,major,Axis of awesome,0.41,271,3.733
-24,Cheerleader (chorus),I-IV-V-IV,major,"Happy, major-y progressions",0.398,141,1.942
-25,mr. brightside,I-IV-vi-V,major,"Happy, major-y progressions",0.391,84,1.157
-26,i VI vamp,i-VI-i-VI,minor,Minor-y progressions,0.373,97,1.336
-27,go your own way,vi-IV-V,major,Minor-y progressions,0.353,270,3.719
-28,never getting back together,IV-I-V-vi,major,Axis of awesome,0.32,85,1.171
-29,whatcha say,IV-I-vi-V,major,"Happy, major-y progressions",0.316,63,0.868
-30,my boo,i-VII-VI-VII,minor,Minor-y progressions,0.302,86,1.185
-31,jazz changes (dominant-y),III-VI-II-V,major,Jazzy progressions,0.3,146,2.011
-32,shivers,vi-IV-I-V,major,"Happy, major-y progressions",0.288,112,1.543
-33,viva la vida,IV-V-I-vi,major,"Happy, major-y progressions",0.265,125,1.722
-34,paradise,ii-IV-I-V,major,"Happy, major-y progressions",0.259,57,0.785
-35,hit the road jack,i-VII-VI-V,minor,Minor-y progressions,0.245,54,0.744
-36,jazz changes (diatonic),vi-ii-V-I,major,Jazzy progressions,0.244,120,1.653
-37,emo walk down,I-Imaj7-vi-V-IV,major,"Happy, major-y progressions",0.234,81,1.116
-38,roxanne,ii-V-I-IV,major,Jazzy progressions,0.222,115,1.584
-39,timber,i-III-VII-VI,minor,Minor-y progressions,0.212,39,0.537
-40,sweet dreams,i-VI-V,minor,Minor-y progressions,0.2,51,0.702
-41,axis of angsty,I-iii-vi-IV,major,"Happy, major-y progressions",0.183,46,0.634
-42,dangerous,i-III-VI,minor,Minor-y progressions,0.182,65,0.895
-43,gangnam verse i-iv-v,i-iv-v,minor,Minor-y progressions,0.181,51,0.702
-44,classic i-iv-V,i-iv-V,minor,Minor-y progressions,0.18,46,0.634
-45,stay with me,i-VI-III,minor,Minor-y progressions,0.178,54,0.744
-46,dorian build up,ii-I-V,major,Minor-y progressions,0.17,99,1.364
-47,attention,i-VII-v-VI,minor,Minor-y progressions,0.169,24,0.331
-48,halo,I-ii-vi-IV,major,"Happy, major-y progressions",0.136,20,0.275
-49,royal road,IV-V-iii-vi,major,Minor-y progressions,0.123,45,0.62
-50,hey there delilah (verse),I-iii-I-iii,major,Minor-y progressions,0.114,38,0.523
-51,rockabye,i-VI-VII-v,minor,Minor-y progressions,0.107,15,0.207
-52,save your tears,I-vi-iii-V,major,"Happy, major-y progressions",0.106,24,0.331
-53,blues rock,I-bIII-IV,major,"Happy, major-y progressions",0.104,56,0.771
-54,boyband,VI-V-i,minor,Minor-y progressions,0.102,57,0.785
-55,IV-iv-I turnaround,IV-iv-I,major,"Happy, major-y progressions",0.084,69,0.95
-56,adore you,i-III-VI-VII,minor,Minor-y progressions,0.082,21,0.289
-57,V i vamp,V-i-V-i,minor,Minor-y progressions,0.081,25,0.344
-58,call me by your (flamenco) name,I-bII-I-bII,major,Minor-y progressions,0.072,11,0.152
-59,lean on,VI-VII-i-III,minor,Minor-y progressions,0.066,27,0.372
-60,if i aint got you,IV-iii-ii-I,major,"Happy, major-y progressions",0.064,37,0.51
-61,plagal cascade,i-III-VII-IV,minor,Minor-y progressions,0.042,7,0.096
-62,kissed a girl,i-III-iv-VI,minor,Minor-y progressions,0.04,10,0.138
-63,just like fire,i-VI-III-iv,minor,Minor-y progressions,0.038,10,0.138
-64,come undone,III-VI-VII-i,minor,Minor-y progressions,0.038,23,0.317
-65,come & get it,i-III-VI-iv,minor,Minor-y progressions,0.038,12,0.165
-66,addicted to love,I-bVII-IV-V,major,"Happy, major-y progressions",0.036,17,0.234
-67,rising sun,i-III-IV-VI,minor,Minor-y progressions,0.032,11,0.152
-68,neo-soul,IV-iii-vi-ii,major,Jazzy progressions,0.029,20,0.275
-69,build me up buttercup,I-III-IV-V,major,"Happy, major-y progressions",0.028,14,0.193
-70,tainted love,i-III-VI-IV,minor,Minor-y progressions,0.025,4,0.055
+1,imagine,I-IV-I-IV,major,"Happy, major-y progressions",2.428,744,10.379
+2,la bamba,I-IV-V,major,"Happy, major-y progressions",2.095,697,9.724
+3,doo wop,I-vi-IV-V,major,"Happy, major-y progressions",1.667,345,4.813
+4,free fallin,I-IV-I-V,major,"Happy, major-y progressions",1.504,463,6.459
+5,axis of awesome,I-V-vi-IV,major,Axis of awesome,1.155,222,3.097
+6,sweet home alabama,V-IV-I,major,"Happy, major-y progressions",1.15,549,7.659
+7,drops of jupiter,I-V-IV,major,"Happy, major-y progressions",1.144,435,6.069
+8,I-V vamp,I-V-I-V,major,"Happy, major-y progressions",1.122,435,6.069
+9,we found love,i-VI-III-VII,minor,Minor-y progressions,0.954,116,1.618
+10,happy walk down,IV-V-I,major,"Happy, major-y progressions",0.944,602,8.398
+11,i VI VII,i-VI-VII,minor,Minor-y progressions,0.683,186,2.595
+12,jazz doo wop,I-vi-ii-V,major,Jazzy progressions,0.651,165,2.302
+13,mmmbop,I-V-IV-V,major,"Happy, major-y progressions",0.633,182,2.539
+14,IV-V vamp,IV-V-IV-V,major,"Happy, major-y progressions",0.63,294,4.102
+15,hey there delilah (chorus),I-vi-I-vi,major,"Happy, major-y progressions",0.54,187,2.609
+16,ii-V vamp,ii-V-ii-V,major,Jazzy progressions,0.537,169,2.358
+17,beat it,i-VII-i-VII,minor,Minor-y progressions,0.529,122,1.702
+18,party rock,i-VII-VI,minor,Minor-y progressions,0.528,171,2.386
+19,jazz ii-V-I,ii-bii-I,major,Jazzy progressions,0.485,350,4.883
+20,the boy is mine,i-v-i-v,minor,Minor-y progressions,0.481,87,1.214
+21,(mini)axis of awesome,I-V-vi,major,Axis of awesome,0.436,296,4.129
+22,i iv vamp,i-iv-i-iv,minor,Minor-y progressions,0.425,96,1.339
+23,silly love songs,I-iii-IV,major,"Happy, major-y progressions",0.396,206,2.874
+24,Cheerleader (chorus),I-IV-V-IV,major,"Happy, major-y progressions",0.374,136,1.897
+25,mr. brightside,I-IV-vi-V,major,"Happy, major-y progressions",0.369,81,1.13
+26,i VI vamp,i-VI-i-VI,minor,Minor-y progressions,0.356,97,1.353
+27,go your own way,vi-IV-V,major,Minor-y progressions,0.342,268,3.739
+28,whatcha say,IV-I-vi-V,major,"Happy, major-y progressions",0.32,64,0.893
+29,never getting back together,IV-I-V-vi,major,Axis of awesome,0.317,81,1.13
+30,jazz changes (dominant-y),III-VI-II-V,major,Jazzy progressions,0.31,165,2.302
+31,my boo,i-VII-VI-VII,minor,Minor-y progressions,0.301,87,1.214
+32,paradise,ii-IV-I-V,major,"Happy, major-y progressions",0.299,63,0.879
+33,hit the road jack,i-VII-VI-V,minor,Minor-y progressions,0.286,61,0.851
+34,viva la vida,IV-V-I-vi,major,"Happy, major-y progressions",0.268,126,1.758
+35,shivers,vi-IV-I-V,major,"Happy, major-y progressions",0.254,111,1.549
+36,timber,i-III-VII-VI,minor,Minor-y progressions,0.251,41,0.572
+37,emo walk down,I-Imaj7-vi-V-IV,major,"Happy, major-y progressions",0.217,77,1.074
+38,jazz changes (diatonic),vi-ii-V-I,major,Jazzy progressions,0.214,109,1.521
+39,roxanne,ii-V-I-IV,major,Jazzy progressions,0.212,108,1.507
+40,attention,i-VII-v-VI,minor,Minor-y progressions,0.203,23,0.321
+41,sweet dreams,i-VI-V,minor,Minor-y progressions,0.202,53,0.739
+42,stay with me,i-VI-III,minor,Minor-y progressions,0.198,56,0.781
+43,axis of angsty,I-iii-vi-IV,major,"Happy, major-y progressions",0.198,43,0.6
+44,classic i-iv-V,i-iv-V,minor,Minor-y progressions,0.173,49,0.684
+45,dorian build up,ii-I-V,major,Minor-y progressions,0.17,93,1.297
+46,dangerous,i-III-VI,minor,Minor-y progressions,0.164,62,0.865
+47,gangnam verse i-iv-v,i-iv-v,minor,Minor-y progressions,0.163,49,0.684
+48,halo,I-ii-vi-IV,major,"Happy, major-y progressions",0.143,21,0.293
+49,hey there delilah (verse),I-iii-I-iii,major,Minor-y progressions,0.116,39,0.544
+50,royal road,IV-V-iii-vi,major,Minor-y progressions,0.112,43,0.6
+51,save your tears,I-vi-iii-V,major,"Happy, major-y progressions",0.112,25,0.349
+52,boyband,VI-V-i,minor,Minor-y progressions,0.102,57,0.795
+53,blues rock,I-bIII-IV,major,"Happy, major-y progressions",0.099,57,0.795
+54,IV-iv-I turnaround,IV-iv-I,major,"Happy, major-y progressions",0.086,68,0.949
+55,adore you,i-III-VI-VII,minor,Minor-y progressions,0.086,24,0.335
+56,rockabye,i-VI-VII-v,minor,Minor-y progressions,0.085,13,0.181
+57,if i aint got you,IV-iii-ii-I,major,"Happy, major-y progressions",0.079,39,0.544
+58,lean on,VI-VII-i-III,minor,Minor-y progressions,0.067,28,0.391
+59,V i vamp,V-i-V-i,minor,Minor-y progressions,0.061,25,0.349
+60,call me by your (flamenco) name,I-bII-I-bII,major,Minor-y progressions,0.059,10,0.14
+61,come & get it,i-III-VI-iv,minor,Minor-y progressions,0.051,13,0.181
+62,kissed a girl,i-III-iv-VI,minor,Minor-y progressions,0.04,11,0.153
+63,come undone,III-VI-VII-i,minor,Minor-y progressions,0.038,23,0.321
+64,addicted to love,I-bVII-IV-V,major,"Happy, major-y progressions",0.037,18,0.251
+65,rising sun,i-III-IV-VI,minor,Minor-y progressions,0.031,10,0.14
+66,neo-soul,IV-iii-vi-ii,major,Jazzy progressions,0.029,21,0.293
+67,build me up buttercup,I-III-IV-V,major,"Happy, major-y progressions",0.028,14,0.195
+68,plagal cascade,i-III-VII-IV,minor,Minor-y progressions,0.026,4,0.056
+69,just like fire,i-VI-III-iv,minor,Minor-y progressions,0.026,8,0.112
+70,tainted love,i-III-VI-IV,minor,Minor-y progressions,0.025,4,0.056
 71,hit me baby one more time,i-V-III-iv-V,minor,Minor-y progressions,0.007,1,0.014
-72,tell me what you want,I-bIII-IV-bVII,major,"Happy, major-y progressions",0.003,3,0.041
+72,tell me what you want,I-bIII-IV-bVII,major,"Happy, major-y progressions",0.005,3,0.042

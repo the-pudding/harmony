@@ -234,10 +234,10 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						layout: "sky",
-						focusSong: "journey__dont-stop-believin",
-						onlySongs: ["journey__dont-stop-believin"],
-						playableSongs: ["journey__dont-stop-believin"],
-						beckonSong: "journey__dont-stop-believin",
+						focusSong: "journey__don-t-stop-believin",
+						onlySongs: ["journey__don-t-stop-believin"],
+						playableSongs: ["journey__don-t-stop-believin"],
+						beckonSong: "journey__don-t-stop-believin",
 						movable: "false",
 						hoverable: "false",
 						tooltip: "label"
@@ -253,7 +253,7 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						layout: "sky",
-						playableSongs: ["journey__dont-stop-believin"],
+						playableSongs: ["journey__don-t-stop-believin"],
 						movable: "false",
 						tooltip: "label"
 					}
@@ -472,7 +472,7 @@ const copy: Copy = {
 					stage: {
 						component: "EffectiveProgressions",
 						songs: [
-							"journey__dont-stop-believin",
+							"journey__don-t-stop-believin",
 							"justin-bieber-featuring-chance-the-rapper__holy"
 						],
 						showEffective: "false"
@@ -501,7 +501,7 @@ const copy: Copy = {
 						focusCluster: "axis of awesome",
 						hidePlayer: "true",
 						highlightSongs: [
-							"journey__dont-stop-believin",
+							"journey__don-t-stop-believin",
 							"justin-bieber-featuring-chance-the-rapper__holy"
 						],
 						revealClusters: ["axis of awesome"]

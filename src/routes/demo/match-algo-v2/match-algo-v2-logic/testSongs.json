@@ -1,0 +1,1799 @@
+[
+	{
+		"id": "coldplay__viva-la-vida__1724361",
+		"songKey": "coldplay__viva-la-vida",
+		"source": "HT",
+		"title": "Viva La Vida (Bridge)",
+		"artists": ["Coldplay"],
+		"popularityScore": 4078,
+		"year": 2008.480874,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": [
+			"VI",
+			"i",
+			"VI",
+			"i",
+			"VI",
+			"i",
+			"VIImaj7sus4",
+			"VImaj7",
+			"VIImaj7sus4",
+			"III",
+			"i11",
+			"VImaj7",
+			"VIImaj7sus4",
+			"III",
+			"i11"
+		],
+		"key": "F",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"minor",
+			"major",
+			"minor",
+			"major",
+			"minor",
+			"maj7",
+			"maj7",
+			"maj7",
+			"major",
+			"minor",
+			"maj7",
+			"maj7",
+			"major",
+			"minor"
+		],
+		"deltas": [4, 8, 4, 8, 4, 10, 10, 2, 5, 9, 8, 2, 5, 9],
+		"bassIntervals": [
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null
+		],
+		"wrapDelta": 8
+	},
+	{
+		"id": "coldplay__viva-la-vida__1688051",
+		"songKey": "coldplay__viva-la-vida",
+		"source": "HT",
+		"title": "Viva La Vida (Chorus)",
+		"artists": ["Coldplay"],
+		"popularityScore": 4078,
+		"year": 2008.480874,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major",
+				"bassNoteName": "C"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "9"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": [
+			"VImaj7",
+			"VIImaj7sus4",
+			"III",
+			"i11",
+			"VImaj7",
+			"VIImaj7sus4",
+			"III",
+			"i11",
+			"VImaj7",
+			"VIImaj7sus4",
+			"III/3",
+			"i11",
+			"VImaj7",
+			"VIImaj7",
+			"III9",
+			"i"
+		],
+		"key": "F",
+		"scale": "minor",
+		"suffixes": [
+			"maj7",
+			"maj7",
+			"major",
+			"minor",
+			"maj7",
+			"maj7",
+			"major",
+			"minor",
+			"maj7",
+			"maj7",
+			"major",
+			"minor",
+			"maj7",
+			"maj7",
+			"9",
+			"minor"
+		],
+		"deltas": [2, 5, 9, 8, 2, 5, 9, 8, 2, 5, 9, 8, 2, 5, 9],
+		"bassIntervals": [
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			4,
+			null,
+			null,
+			null,
+			null,
+			null
+		],
+		"wrapDelta": 8
+	},
+	{
+		"id": "coldplay__viva-la-vida__1744193",
+		"songKey": "coldplay__viva-la-vida",
+		"source": "HT",
+		"title": "Viva La Vida (Intro)",
+		"artists": ["Coldplay"],
+		"popularityScore": 4078,
+		"year": 2008.480874,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "sus2",
+				"bassNoteName": "F"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "sus2",
+				"bassNoteName": "F"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": [
+			"VI(no3)",
+			"VIsus2/3",
+			"III",
+			"i",
+			"VI(no3)",
+			"VIsus2/3",
+			"III",
+			"i"
+		],
+		"key": "F",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"sus2",
+			"major",
+			"minor",
+			"major",
+			"sus2",
+			"major",
+			"minor"
+		],
+		"deltas": [0, 7, 9, 8, 0, 7, 9],
+		"bassIntervals": [null, 4, null, null, null, 4, null, null],
+		"wrapDelta": 8
+	},
+	{
+		"id": "coldplay__viva-la-vida__1724362",
+		"songKey": "coldplay__viva-la-vida",
+		"source": "HT",
+		"title": "Viva La Vida (Outro)",
+		"artists": ["Coldplay"],
+		"popularityScore": 4078,
+		"year": 2008.480874,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "9"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "9"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": [
+			"VImaj7",
+			"VIImaj7",
+			"III9",
+			"i",
+			"VImaj7",
+			"VIImaj7",
+			"III9",
+			"i"
+		],
+		"key": "F",
+		"scale": "minor",
+		"suffixes": ["maj7", "maj7", "9", "minor", "maj7", "maj7", "9", "minor"],
+		"deltas": [2, 5, 9, 8, 2, 5, 9],
+		"bassIntervals": [null, null, null, null, null, null, null, null],
+		"wrapDelta": 8
+	},
+	{
+		"id": "coldplay__viva-la-vida__1688050",
+		"songKey": "coldplay__viva-la-vida",
+		"source": "HT",
+		"title": "Viva La Vida (Verse)",
+		"artists": ["Coldplay"],
+		"popularityScore": 4078,
+		"year": 2008.480874,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": [
+			"VI",
+			"VIImaj7sus4",
+			"III",
+			"i",
+			"VI",
+			"VIImaj7sus4",
+			"III",
+			"i"
+		],
+		"key": "F",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"maj7",
+			"major",
+			"minor",
+			"major",
+			"maj7",
+			"major",
+			"minor"
+		],
+		"deltas": [2, 5, 9, 8, 2, 5, 9],
+		"bassIntervals": [null, null, null, null, null, null, null, null],
+		"wrapDelta": 8
+	},
+	{
+		"id": "sia__chandelier__ug-bridge-3",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Bridge)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			}
+		],
+		"romanTokens": ["VI", "VII", "III", "VI", "VII", "III", "VI"],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": ["major", "major", "major", "major", "major", "major", "major"],
+		"deltas": [2, 5, 5, 2, 5, 5],
+		"bassIntervals": [null, null, null, null, null, null, null],
+		"wrapDelta": 0
+	},
+	{
+		"id": "sia__chandelier__ug-bridge-7",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Bridge)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			}
+		],
+		"romanTokens": [
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI"
+		],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major"
+		],
+		"deltas": [2, 5, 5, 2, 5, 5, 2, 5, 5, 2, 5, 5],
+		"bassIntervals": [
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			8,
+			null,
+			null,
+			8,
+			null
+		],
+		"wrapDelta": 0
+	},
+	{
+		"id": "sia__chandelier__ug-chorus-2",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Chorus)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			}
+		],
+		"romanTokens": [
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI"
+		],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major"
+		],
+		"deltas": [2, 5, 5, 2, 5, 5, 2, 5, 5, 2, 5, 5],
+		"bassIntervals": [
+			null,
+			null,
+			8,
+			null,
+			null,
+			8,
+			null,
+			null,
+			8,
+			null,
+			null,
+			8,
+			null
+		],
+		"wrapDelta": 0
+	},
+	{
+		"id": "sia__chandelier__ug-chorus-6",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Chorus)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C#",
+				"suffix": "major",
+				"bassNoteName": "A"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			}
+		],
+		"romanTokens": [
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI",
+			"VII",
+			"III",
+			"VI"
+		],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major",
+			"major"
+		],
+		"deltas": [2, 5, 5, 2, 5, 5, 2, 5, 5, 2, 5, 5],
+		"bassIntervals": [
+			null,
+			null,
+			8,
+			null,
+			null,
+			8,
+			null,
+			null,
+			8,
+			null,
+			null,
+			8,
+			null
+		],
+		"wrapDelta": 0
+	},
+	{
+		"id": "sia__chandelier__ug-pre-chorus-1",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Pre-Chorus)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Bb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			}
+		],
+		"romanTokens": ["VI", "i", "VII"],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": ["major", "minor", "major"],
+		"deltas": [4, 10],
+		"bassIntervals": [null, null, null],
+		"wrapDelta": 10
+	},
+	{
+		"id": "sia__chandelier__ug-pre-chorus-5",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Pre-Chorus)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Bb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			}
+		],
+		"romanTokens": ["VI", "i", "VII"],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": ["major", "minor", "major"],
+		"deltas": [4, 10],
+		"bassIntervals": [null, null, null],
+		"wrapDelta": 10
+	},
+	{
+		"id": "sia__chandelier__ug-verse-1-0",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Verse 1)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "Bb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Bb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": ["i", "VI", "VII", "v", "i", "VI", "VII", "v"],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": [
+			"minor",
+			"major",
+			"major",
+			"minor",
+			"minor",
+			"major",
+			"major",
+			"minor"
+		],
+		"deltas": [8, 2, 9, 5, 8, 2, 9],
+		"bassIntervals": [null, null, null, null, null, null, null, null],
+		"wrapDelta": 5
+	},
+	{
+		"id": "sia__chandelier__ug-verse-2-4",
+		"songKey": "sia__chandelier",
+		"source": "UG",
+		"title": "Chandelier (Verse 2)",
+		"artists": ["Sia"],
+		"popularityScore": 3405,
+		"year": 2014.632877,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "Bb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "F#",
+				"suffix": "major"
+			},
+			{
+				"noteName": "Ab",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": ["i", "VI", "VII", "v"],
+		"key": "Bb",
+		"scale": "minor",
+		"suffixes": ["minor", "major", "major", "minor"],
+		"deltas": [8, 2, 9],
+		"bassIntervals": [null, null, null, null],
+		"wrapDelta": 5
+	},
+	{
+		"id": "gwen-stefani__hollaback-girl__1281984",
+		"songKey": "gwen-stefani__hollaback-girl",
+		"source": "HT",
+		"title": "Hollaback Girl (Bridge)",
+		"artists": ["Gwen Stefani"],
+		"popularityScore": 2603,
+		"year": 2005.336986,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "Eb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			}
+		],
+		"romanTokens": [
+			"i(no3)",
+			"i/5",
+			"VImaj7",
+			"i(no3)",
+			"i/5",
+			"VImaj7",
+			"i(no3)",
+			"i/5",
+			"VImaj7",
+			"i(no3)",
+			"i/5",
+			"VImaj7",
+			"i(no3)",
+			"i/5",
+			"VImaj7"
+		],
+		"key": "D#",
+		"scale": "minor",
+		"suffixes": [
+			"minor",
+			"minor",
+			"maj7",
+			"minor",
+			"minor",
+			"maj7",
+			"minor",
+			"minor",
+			"maj7",
+			"minor",
+			"minor",
+			"maj7",
+			"minor",
+			"minor",
+			"maj7"
+		],
+		"deltas": [0, 8, 4, 0, 8, 4, 0, 8, 4, 0, 8, 4, 0, 8],
+		"bassIntervals": [
+			null,
+			7,
+			null,
+			null,
+			7,
+			null,
+			null,
+			7,
+			null,
+			null,
+			7,
+			null,
+			null,
+			7,
+			null
+		],
+		"wrapDelta": 4
+	},
+	{
+		"id": "gwen-stefani__hollaback-girl__1742341",
+		"songKey": "gwen-stefani__hollaback-girl",
+		"source": "HT",
+		"title": "Hollaback Girl (Chorus-Lead-Out)",
+		"artists": ["Gwen Stefani"],
+		"popularityScore": 2603,
+		"year": 2005.336986,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			}
+		],
+		"romanTokens": [
+			"VImaj7",
+			"i/5",
+			"VImaj7",
+			"i/5",
+			"VImaj7",
+			"i/5",
+			"VImaj7",
+			"i/5",
+			"VImaj7",
+			"i/5",
+			"VImaj7",
+			"i/5",
+			"VImaj7",
+			"i/5",
+			"VImaj7",
+			"i/5"
+		],
+		"key": "D#",
+		"scale": "minor",
+		"suffixes": [
+			"maj7",
+			"minor",
+			"maj7",
+			"minor",
+			"maj7",
+			"minor",
+			"maj7",
+			"minor",
+			"maj7",
+			"minor",
+			"maj7",
+			"minor",
+			"maj7",
+			"minor",
+			"maj7",
+			"minor"
+		],
+		"deltas": [4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4],
+		"bassIntervals": [
+			null,
+			7,
+			null,
+			7,
+			null,
+			7,
+			null,
+			7,
+			null,
+			7,
+			null,
+			7,
+			null,
+			7,
+			null,
+			7
+		],
+		"wrapDelta": 8
+	},
+	{
+		"id": "gwen-stefani__hollaback-girl__1742340",
+		"songKey": "gwen-stefani__hollaback-girl",
+		"source": "HT",
+		"title": "Hollaback Girl (Chorus)",
+		"artists": ["Gwen Stefani"],
+		"popularityScore": 2603,
+		"year": 2005.336986,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Eb",
+				"suffix": "minor",
+				"bassNoteName": "Bb"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "Bb",
+				"suffix": "minor7"
+			},
+			{
+				"noteName": "B",
+				"suffix": "maj7"
+			}
+		],
+		"romanTokens": ["VImaj7", "i/5", "VImaj7", "v7", "VImaj7"],
+		"key": "D#",
+		"scale": "minor",
+		"suffixes": ["maj7", "minor", "maj7", "minor7", "maj7"],
+		"deltas": [4, 8, 11, 1],
+		"bassIntervals": [null, 7, null, null, null],
+		"wrapDelta": 0
+	},
+	{
+		"id": "natasha-bedingfield__pocketful-of-sunshine__1007798",
+		"songKey": "natasha-bedingfield__pocketful-of-sunshine",
+		"source": "HT",
+		"title": "Pocketful of Sunshine (Bridge)",
+		"artists": ["Natasha Bedingfield"],
+		"popularityScore": 2466,
+		"year": 2008.5,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "D",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "D",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": ["VI", "i", "VII", "VI", "iv", "i", "VII", "VI", "iv(add6)"],
+		"key": "A",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"minor",
+			"major",
+			"major",
+			"minor",
+			"minor",
+			"major",
+			"major",
+			"minor"
+		],
+		"deltas": [4, 10, 10, 9, 7, 10, 10, 9],
+		"bassIntervals": [null, null, null, null, null, null, null, null, null],
+		"wrapDelta": 3
+	},
+	{
+		"id": "natasha-bedingfield__pocketful-of-sunshine__870490",
+		"songKey": "natasha-bedingfield__pocketful-of-sunshine",
+		"source": "HT",
+		"title": "Pocketful of Sunshine (Chorus)",
+		"artists": ["Natasha Bedingfield"],
+		"popularityScore": 2466,
+		"year": 2008.5,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C",
+				"suffix": "major"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "C",
+				"suffix": "major"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			}
+		],
+		"romanTokens": ["i", "III", "VII", "VI", "i", "III", "VII", "VI"],
+		"key": "A",
+		"scale": "minor",
+		"suffixes": [
+			"minor",
+			"major",
+			"major",
+			"major",
+			"minor",
+			"major",
+			"major",
+			"major"
+		],
+		"deltas": [3, 7, 10, 4, 3, 7, 10],
+		"bassIntervals": [null, null, null, null, null, null, null, null],
+		"wrapDelta": 4
+	},
+	{
+		"id": "natasha-bedingfield__pocketful-of-sunshine__1633264",
+		"songKey": "natasha-bedingfield__pocketful-of-sunshine",
+		"source": "HT",
+		"title": "Pocketful of Sunshine (Intro)",
+		"artists": ["Natasha Bedingfield"],
+		"popularityScore": 2466,
+		"year": 2008.5,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "D",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": ["i", "VII", "VI", "iv"],
+		"key": "A",
+		"scale": "minor",
+		"suffixes": ["minor", "major", "major", "minor"],
+		"deltas": [10, 10, 9],
+		"bassIntervals": [null, null, null, null],
+		"wrapDelta": 7
+	},
+	{
+		"id": "natasha-bedingfield__pocketful-of-sunshine__888781",
+		"songKey": "natasha-bedingfield__pocketful-of-sunshine",
+		"source": "HT",
+		"title": "Pocketful of Sunshine (Outro)",
+		"artists": ["Natasha Bedingfield"],
+		"popularityScore": 2466,
+		"year": 2008.5,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "C",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "C",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "C",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "C",
+				"suffix": "major"
+			},
+			{
+				"noteName": "C",
+				"suffix": "maj7"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor7"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor7"
+			},
+			{
+				"noteName": "G",
+				"suffix": "sus4"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "sus4"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor7"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor7"
+			},
+			{
+				"noteName": "G",
+				"suffix": "sus4"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "sus4"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": [
+			"III",
+			"IIImaj7sus2",
+			"III(add6)",
+			"IIImaj7sus2",
+			"III",
+			"IIImaj7sus2",
+			"III(add6)",
+			"IIImaj7sus2",
+			"i7",
+			"i",
+			"i7sus2",
+			"VIIsus4",
+			"VII",
+			"VI",
+			"VIsus4(add9)",
+			"i7",
+			"i",
+			"i7sus2",
+			"VIIsus4",
+			"VII",
+			"VI",
+			"VIsus4(add9)",
+			"i"
+		],
+		"key": "A",
+		"scale": "minor",
+		"suffixes": [
+			"major",
+			"maj7",
+			"major",
+			"maj7",
+			"major",
+			"maj7",
+			"major",
+			"maj7",
+			"minor7",
+			"minor",
+			"minor7",
+			"sus4",
+			"major",
+			"major",
+			"sus4",
+			"minor7",
+			"minor",
+			"minor7",
+			"sus4",
+			"major",
+			"major",
+			"sus4",
+			"minor"
+		],
+		"deltas": [
+			0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 10, 0, 10, 0, 4, 0, 0, 10, 0, 10, 0, 4
+		],
+		"bassIntervals": [
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null
+		],
+		"wrapDelta": 3
+	},
+	{
+		"id": "natasha-bedingfield__pocketful-of-sunshine__870488",
+		"songKey": "natasha-bedingfield__pocketful-of-sunshine",
+		"source": "HT",
+		"title": "Pocketful of Sunshine (Verse)",
+		"artists": ["Natasha Bedingfield"],
+		"popularityScore": 2466,
+		"year": 2008.5,
+		"inTop10": true,
+		"inTop20": true,
+		"inTop40": true,
+		"inTop100": true,
+		"progression": [
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "D",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "A",
+				"suffix": "minor"
+			},
+			{
+				"noteName": "G",
+				"suffix": "major"
+			},
+			{
+				"noteName": "F",
+				"suffix": "major"
+			},
+			{
+				"noteName": "D",
+				"suffix": "minor"
+			}
+		],
+		"romanTokens": ["i", "VII", "VI", "iv", "i", "VII", "VI", "iv"],
+		"key": "A",
+		"scale": "minor",
+		"suffixes": [
+			"minor",
+			"major",
+			"major",
+			"minor",
+			"minor",
+			"major",
+			"major",
+			"minor"
+		],
+		"deltas": [10, 10, 9, 7, 10, 10, 9],
+		"bassIntervals": [null, null, null, null, null, null, null, null],
+		"wrapDelta": 7
+	}
+]

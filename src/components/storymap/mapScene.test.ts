@@ -149,10 +149,10 @@ describe("parseMapScene on the real copy", () => {
 		expect(dot).toMatchObject({
 			layout: { name: "sky" },
 			frame: "full",
-			camera: { kind: "song", songKey: "journey__dont-stop-believin" },
+			camera: { kind: "song", songKey: "journey__don-t-stop-believin" },
 			songs: {
-				only: ["journey__dont-stop-believin"],
-				playable: ["journey__dont-stop-believin"]
+				only: ["journey__don-t-stop-believin"],
+				playable: ["journey__don-t-stop-believin"]
 			},
 			interaction: { movable: false, hoverable: false }
 		});
@@ -161,7 +161,7 @@ describe("parseMapScene on the real copy", () => {
 			frame: "full",
 			songs: {
 				only: null,
-				playable: ["journey__dont-stop-believin"],
+				playable: ["journey__don-t-stop-believin"],
 				dimmed: false
 			}
 		});
@@ -241,8 +241,8 @@ describe("parseMapScene", () => {
 
 	it("reads focusSong, and lets focusCluster win", () => {
 		expect(
-			parse({ focusSong: " journey__dont-stop-believin " }).camera
-		).toEqual({ kind: "song", songKey: "journey__dont-stop-believin" });
+			parse({ focusSong: " journey__don-t-stop-believin " }).camera
+		).toEqual({ kind: "song", songKey: "journey__don-t-stop-believin" });
 		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 		expect(parse({ focusSong: "a", focusCluster: "doo wop" }).camera).toEqual({
 			kind: "cluster",

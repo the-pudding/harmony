@@ -3,7 +3,9 @@ import type { ParsedProgressionChord } from "../../../../chord-processing/types.
 import type { GroupedSong, SongSection } from "../../../../data/songBrowser.js";
 import { groupSongs } from "../../../../data/songBrowser.js";
 import { applyHandReviewedCorrections } from "../../../../data/applyHandReviewedCorrections.js";
-import songs from "../../../../../static/data/songs.json";
+// Frozen copies of a few songs as they were in the data on 2026-12-01
+// (three still from Hooktheory), so these tests don't move with the data.
+import songs from "./testSongs.json";
 import coreProgressions from "$data/core-progressions.js";
 import type {
 	ChordAnnotation,

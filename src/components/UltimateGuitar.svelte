@@ -52,7 +52,7 @@
 		highlightChords = false
 	} = $props();
 
-	const SONG_KEY = "journey__dont-stop-believin";
+	const SONG_KEY = "journey__don-t-stop-believin";
 	const song = committedSyncedSongs[SONG_KEY];
 	// the first two lines of [Verse 1], one box per chord in song.chords
 	const chordBoxes = [

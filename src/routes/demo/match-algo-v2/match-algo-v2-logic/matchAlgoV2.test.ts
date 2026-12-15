@@ -2,7 +2,9 @@ import { describe, it, expect } from "vitest";
 import type { ParsedProgressionChord } from "../../../../chord-processing/types.js";
 import type { SongSection, GroupedSong } from "../../../../data/songBrowser.js";
 import { groupSongs } from "../../../../data/songBrowser.js";
-import songs from "../../../../../static/data/songs.json";
+// Frozen copies of a few songs as they were in the data on 2026-12-01
+// (three still from Hooktheory), so these tests don't move with the data.
+import songs from "./testSongs.json";
 import coreProgressions from "$data/core-progressions.js";
 import { buildColoredHighlightSegments } from "../../define-chord-progression/progression-matching-logic/progressionMatchAnalysis.js";
 import {

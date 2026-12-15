@@ -1,6 +1,6 @@
 {
-	"songKey": "eurythmics__sweet-dreams---are-made-of-this",
-	"audioFile": "eurythmics__sweet-dreams---are-made-of-this.mp3",
+	"songKey": "eurythmics__sweet-dreams-are-made-of-this",
+	"audioFile": "eurythmics__sweet-dreams-are-made-of-this.mp3",
 	"key": { "tonic": "C", "scale": "harmonicMinor" },
 	"region": { "startSeconds": 49.919, "endSeconds": 65.553 },
 	"chords": [

@@ -302,7 +302,7 @@ export const handCorrectedSongs: HandCorrectedSong[] = [
 		}
 	},
 	{
-		id: "drake__whats-next",
+		id: "drake__what-s-next",
 		correctedSongContents: {
 			sections: [
 				{
@@ -504,7 +504,7 @@ export const handCorrectedSongs: HandCorrectedSong[] = [
 		}
 	},
 	{
-		id: "sia__cheap-thrills",
+		id: "sia-featuring-sean-paul__cheap-thrills",
 		technicalNotes:
 			"Originally from HT, which got it right, technically in terms of chords, but made a tiny mistake with sectioning: they included the two lead in chords as part of the verse (really, they are a 1 bar intro), which made the algo pick Axis of Awesome instead of the true *Minor* Axis of Awesome",
 		correctedSongContents: {

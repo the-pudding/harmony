@@ -6,7 +6,7 @@ import { signatureSongs } from "./signatureSongs.js";
 import { videoSongKeys } from "./videoCues.js";
 
 // Slide 0's lone star, which the map zooms out from.
-export const SKY_OPENING_SONG = "journey__dont-stop-believin";
+export const SKY_OPENING_SONG = "journey__don-t-stop-believin";
 
 // Hand-picked: no popularity data in the snapshot. Roughly by year.
 export const SKY_BIG_HITS = [
@@ -28,9 +28,9 @@ export const SKY_BIG_HITS = [
 	"spice-girls__wannabe",
 	"britney-spears__baby-one-more-time",
 	"outkast__hey-ya",
-	"beyonce__crazy-in-love-ft-jay-z",
-	"rihanna__umbrella",
-	"beyonce__single-ladies",
+	"beyonce-featuring-jay-z__crazy-in-love",
+	"rihanna-featuring-jay-z__umbrella",
+	"beyonce__single-ladies-put-a-ring-on-it",
 	"adele__rolling-in-the-deep",
 	"mark-ronson-featuring-bruno-mars__uptown-funk",
 	"ed-sheeran__shape-of-you",

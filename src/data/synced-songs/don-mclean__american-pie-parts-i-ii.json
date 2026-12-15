@@ -1,6 +1,6 @@
 {
-	"songKey": "don-mclean__american-pie",
-	"audioFile": "don-mclean__american-pie.mp3",
+	"songKey": "don-mclean__american-pie-parts-i-ii",
+	"audioFile": "don-mclean__american-pie-parts-i-ii.mp3",
 	"key": { "tonic": "G", "scale": "major" },
 	"region": { "startSeconds": 221.289, "endSeconds": 232.134 },
 	"chords": [

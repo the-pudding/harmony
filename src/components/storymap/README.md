@@ -18,7 +18,7 @@ and zoom. Slides declare what the map should look like; the code animates there.
 
 The keys, their values and their defaults are documented in
 `src/data/copy.ts` (`CopyMap`); unknown keys and layouts log a warning in
-dev. Song keys are the dataset's (e.g. `journey__dont-stop-believin`), and
+dev. Song keys are the dataset's (e.g. `journey__don-t-stop-believin`), and
 `followVideo` / `litVideoSongs` take a video id from `src/data/videoCues.ts`.
 Booleans are the strings `true` / `false`.
 `revealClusters` stages the arrival from another layout: each listed cluster
@@ -45,8 +45,8 @@ mounted across the three slides, so the chart only ever updates in place.
 {.map}
 visible: true
 layout: timeline
-onlySongs: journey__dont-stop-believin
-focusSong: journey__dont-stop-believin
+onlySongs: journey__don-t-stop-believin
+focusSong: journey__don-t-stop-believin
 {}
 ```
 

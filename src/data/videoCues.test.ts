@@ -42,10 +42,10 @@ describe("videoCues", () => {
 				startSeconds
 			])
 		).toEqual([
-			["Don't Stop Believing", "journey__dont-stop-believin", 0.298],
-			["You're Beautiful", "james-blunt__youre-beautiful", 8.529],
+			["Don't Stop Believing", "journey__don-t-stop-believin", 0.298],
+			["You're Beautiful", "james-blunt__you-re-beautiful", 8.529],
 			["Forever Young", null, 16.675],
-			["I'm Yours", "jason-mraz__im-yours", 24.513]
+			["I'm Yours", "jason-mraz__i-m-yours", 24.513]
 		]);
 		expect(videoCues.examples[2].year).toBe(1984);
 	});
@@ -54,7 +54,7 @@ describe("videoCues", () => {
 		const stagger = videoStaggers.examples;
 		expect(stagger.afterCue).toBe(2);
 		expect(stagger.songKeys).toHaveLength(18);
-		expect(stagger.songKeys).not.toContain("jason-mraz__im-yours");
+		expect(stagger.songKeys).not.toContain("jason-mraz__i-m-yours");
 		expect(
 			new Set([...stagger.songKeys, ...videoSongKeys.examples.slice(0, 3)])
 		).toEqual(new Set(AXIS_EXAMPLE_SONG_KEYS));
@@ -80,9 +80,9 @@ describe("videoSongKeys", () => {
 		expect(AXIS_EXAMPLE_SONG_KEYS).toHaveLength(21);
 		expect(new Set(keys)).toEqual(new Set(AXIS_EXAMPLE_SONG_KEYS));
 		expect(keys.slice(0, 3)).toEqual([
-			"journey__dont-stop-believin",
-			"james-blunt__youre-beautiful",
-			"jason-mraz__im-yours"
+			"journey__don-t-stop-believin",
+			"james-blunt__you-re-beautiful",
+			"jason-mraz__i-m-yours"
 		]);
 	});
 });

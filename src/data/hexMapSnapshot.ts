@@ -7,6 +7,7 @@ import { version } from "$app/environment";
 // Stored as parallel columns, which keeps the JSON small.
 import type { SongInput } from "../chord-processing/types.js";
 import { groupSongs, type GroupedSong } from "./songBrowser.js";
+import { withApostrophes } from "./songTitle.js";
 import type { SnapshotCluster } from "./hexMapClusters.js";
 
 // ?v= busts browser/CDN caches on each deploy (GitHub Pages caches for 10
@@ -71,7 +72,12 @@ export const loadShardedSong = async (
 			})
 			.then(
 				(inputs) =>
-					new Map(groupSongs(inputs).map((song) => [song.songKey, song]))
+					new Map(
+						groupSongs(inputs).map((song) => [
+							song.songKey,
+							{ ...song, title: withApostrophes(song.title, song.songKey) }
+						])
+					)
 			);
 		songs.catch(() => shardPromises.delete(shard));
 		shardPromises.set(shard, songs);
@@ -90,6 +96,13 @@ export const loadHexMapSnapshot = (): Promise<HexMapSnapshot> => {
 			}
 			return response.json() as Promise<HexMapSnapshot>;
 		})
+		// Titles as shown (see songTitle.ts).
+		.then((snapshot) => ({
+			...snapshot,
+			titles: snapshot.titles.map((title, i) =>
+				withApostrophes(title, snapshot.songKeys[i])
+			)
+		}))
 		.catch((error) => {
 			snapshotPromise = null;
 			throw error;

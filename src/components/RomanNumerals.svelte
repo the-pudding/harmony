@@ -64,7 +64,7 @@
 			artist: "The Beatles"
 		},
 		E: {
-			songKey: "journey__dont-stop-believin",
+			songKey: "journey__don-t-stop-believin",
 			title: "Don't Stop Believin'",
 			artist: "Journey"
 		},

@@ -28,8 +28,11 @@ export const signatureSongs: Record<string, SignatureSongs> = {
 		songs: [{ songKey: "ben-e-king__stand-by-me" }]
 	},
 	// No recorded song is built on it yet.
-	"1970s": { progression: "jazz ii-V-I", songs: [] },
-	"1980s": { progression: "royal road", songs: [] },
+	"1970s": { progression: "ii-V vamp", songs: [] },
+	"1980s": {
+		progression: "go your own way",
+		songs: [{ songKey: "michael-jackson__dirty-diana" }]
+	},
 	"1990s": { progression: "dorian build up", songs: [] },
 	"2000s": {
 		progression: "axis of awesome",
@@ -38,8 +41,6 @@ export const signatureSongs: Record<string, SignatureSongs> = {
 	// The recorded "we found love" songs (i VI III VII) contain this, but
 	// none is built on it.
 	"2010s": { progression: "stay with me", songs: [] },
-	"2020s": {
-		progression: "halo",
-		songs: [{ songKey: "taylor-swift__my-tears-ricochet" }]
-	}
+	// No recorded 2020s song is built on it yet.
+	"2020s": { progression: "save your tears", songs: [] }
 };
