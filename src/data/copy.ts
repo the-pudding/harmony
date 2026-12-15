@@ -628,7 +628,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Noticing a pattern in chord choice across all these biggest clusters?"
+								"So far, visiting the biggest clusters, we've only seen the chords <span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span>"
 						}
 					],
 					textArrives: "firstBlockNow",
@@ -641,7 +641,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `<span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span> dominate the major clusters -- and the dataset as whole.`
+							value: `<span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span> dominate the major clusters, and the dataset as whole.`
 						},
 						{
 							type: "text",
@@ -1047,7 +1047,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"It's the predecessor to <strong class=progression>axis of awesome</strong> (<span class=chords>I-V-vi-IV</span>), using the same chords in a slightly different order for a slightly different sound."
+								"It's the predecessor to <strong class=progression>axis of awesome</strong> <span class=chords>I-V-vi-IV</span>, using the same chords in a slightly different order for a slightly different sound."
 						},
 						{
 							type: "text",
