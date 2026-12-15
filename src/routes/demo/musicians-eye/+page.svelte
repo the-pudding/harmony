@@ -73,7 +73,6 @@
 	let layoutDraftKey = $state("");
 	let noteDraft = $state("");
 	let commentsDraft = $state.raw<EyeComment[]>([]);
-	let view = $state<"yours" | "matcher">("yours");
 
 	const songKey = $derived(page.url.searchParams.get("song"));
 
@@ -126,7 +125,6 @@
 		noteDraft = freshLabel?.note ?? "";
 		commentsDraft = freshLabel?.comments ?? [];
 		layoutDraftKey = draftKey;
-		view = "yours";
 	});
 
 	// Right after switching songs the draft still holds the last song's boxes
@@ -333,8 +331,14 @@
 		[...labels.values()].sort((a, b) => b.at.localeCompare(a.at))
 	);
 
-	const sectionName = (index: number): string =>
-		song?.sections[index]?.label ?? `Section ${index + 1}`;
+	const compareRegions = $derived(
+		adjustments.map(({ section, start, length, was }) => ({
+			section,
+			start,
+			length,
+			spans: was
+		}))
+	);
 	const chordsIn = (adjustment: EyeAdjustment): string =>
 		song?.sections[adjustment.section]?.romanTokens
 			.slice(adjustment.start, adjustment.start + adjustment.length)
@@ -505,86 +509,58 @@
 				{/if}
 
 				<section class="panel">
-					<div class="segmented">
-						<button
-							type="button"
-							class:active={view === "yours"}
-							onclick={() => (view = "yours")}
-							>{adjustments.length > 0 ? "Your boxes" : "Boxes"}</button
-						>
-						<button
-							type="button"
-							class:active={view === "matcher"}
-							onclick={() => (view = "matcher")}>Matcher's boxes</button
-						>
-					</div>
-					{#if view === "yours"}
-						<MatchEditor
-							{song}
-							bind:layout={
-								() => activeDraft, (layout) => (layoutDraft = layout)
-							}
-							coreProgressions={coreProgressionsData}
-							{autoLayout}
-						/>
-					{:else}
-						<MatchEditor
-							{song}
-							layout={autoLayout}
-							coreProgressions={coreProgressionsData}
-							readonly
-						/>
-					{/if}
+					<MatchEditor
+						{song}
+						bind:layout={
+							() => activeDraft, (layout) => (layoutDraft = layout)
+						}
+						coreProgressions={coreProgressionsData}
+						autoLayout={baseline ?? undefined}
+						compareLayout={baseline ?? undefined}
+						{compareRegions}
+					>
+						{#snippet belowSection(si)}
+							{#each adjustments.filter((a) => a.section === si) as adjustment (`${adjustment.start}:${adjustment.length}`)}
+								<div class="adjustment">
+									<p class="where">
+										Chords {adjustment.start + 1}–{adjustment.start +
+											adjustment.length}
+										<code>{chordsIn(adjustment)}</code>
+										<span class="muted"
+											>· matcher: {describeSpans(adjustment.was)}</span
+										>
+									</p>
+									<div class="why">
+										<input
+											type="text"
+											placeholder="Why did you change this? (optional)"
+											value={commentOn(commentsDraft, adjustment)?.text ?? ""}
+											oninput={(e) =>
+												(commentsDraft = withComment(commentsDraft, adjustment, {
+													text: e.currentTarget.value
+												}))}
+										/>
+										<select
+											aria-label="Kind of correction"
+											value={commentOn(commentsDraft, adjustment)?.kind ?? ""}
+											onchange={(e) =>
+												(commentsDraft = withComment(commentsDraft, adjustment, {
+													kind:
+														(e.currentTarget.value as EyeCorrectionKind) ||
+														undefined
+												}))}
+										>
+											<option value="">Kind of correction (optional)</option>
+											{#each EYE_CORRECTION_KINDS as option (option.value)}
+												<option value={option.value}>{option.label}</option>
+											{/each}
+										</select>
+									</div>
+								</div>
+							{/each}
+						{/snippet}
+					</MatchEditor>
 				</section>
-
-				{#if adjustments.length > 0}
-					<section class="panel">
-						<h3>
-							Your {adjustments.length === 1
-								? "correction"
-								: `${adjustments.length} corrections`}
-						</h3>
-						{#each adjustments as adjustment (`${adjustment.section}:${adjustment.start}:${adjustment.length}`)}
-							<div class="adjustment">
-								<p class="where">
-									{sectionName(adjustment.section)} · chords {adjustment.start +
-										1}–{adjustment.start + adjustment.length}
-									<code>{chordsIn(adjustment)}</code>
-								</p>
-								<p class="change">
-									<span class="muted">Matcher</span>
-									<span>{describeSpans(adjustment.was)}</span>
-									<span class="muted">You</span>
-									<span>{describeSpans(adjustment.now)}</span>
-								</p>
-								<input
-									type="text"
-									placeholder="Why? (optional)"
-									value={commentOn(commentsDraft, adjustment)?.text ?? ""}
-									oninput={(e) =>
-										(commentsDraft = withComment(commentsDraft, adjustment, {
-											text: e.currentTarget.value
-										}))}
-								/>
-								<select
-									aria-label="Kind of correction"
-									value={commentOn(commentsDraft, adjustment)?.kind ?? ""}
-									onchange={(e) =>
-										(commentsDraft = withComment(commentsDraft, adjustment, {
-											kind:
-												(e.currentTarget.value as EyeCorrectionKind) ||
-												undefined
-										}))}
-								>
-									<option value="">Kind of correction (optional)</option>
-									{#each EYE_CORRECTION_KINDS as option (option.value)}
-										<option value={option.value}>{option.label}</option>
-									{/each}
-								</select>
-							</div>
-						{/each}
-					</section>
-				{/if}
 
 				<section class="panel">
 					<label class="field column">
@@ -795,10 +771,6 @@
 		background: #0c0c0f;
 	}
 
-	.segmented {
-		align-self: flex-start;
-	}
-
 	.adjustment {
 		display: flex;
 		flex-direction: column;
@@ -809,18 +781,19 @@
 		font-size: 0.75rem;
 	}
 
-	.adjustment select {
-		align-self: flex-start;
-	}
-
 	.where code {
-		margin-left: 0.5rem;
+		margin: 0 0.5rem;
 	}
 
-	.change {
-		display: grid;
-		grid-template-columns: 4.5rem 1fr;
-		gap: 0.125rem 0.5rem;
+	.why {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.why input {
+		flex: 1;
+		min-width: 14rem;
 	}
 
 	.field {

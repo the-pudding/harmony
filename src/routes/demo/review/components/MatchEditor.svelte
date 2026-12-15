@@ -1,4 +1,18 @@
+<script lang="ts" module>
+	import type { MatchSpan as Span } from "../../../../data/songReview.js";
+
+	// A stretch of a section where `compareLayout` differs from the boxes being
+	// edited, and the boxes `compareLayout` has there.
+	export type CompareRegion = {
+		section: number;
+		start: number;
+		length: number;
+		spans: Span[];
+	};
+</script>
+
 <script lang="ts">
+	import type { Snippet } from "svelte";
 	import type { CoreProgression } from "$data/core-progressions.js";
 	import type { GroupedSong } from "../../../../data/songBrowser.js";
 	import type { MatchLayout, MatchSpan } from "../../../../data/songReview.js";
@@ -11,7 +25,10 @@
 		coreProgressions,
 		autoLayout,
 		readonly = false,
-		onlySections
+		onlySections,
+		compareLayout,
+		compareRegions = [],
+		belowSection
 	}: {
 		song: GroupedSong;
 		layout: MatchLayout;
@@ -20,6 +37,12 @@
 		readonly?: boolean;
 		// Show just these sections (by index); all when left out.
 		onlySections?: number[];
+		// Another layout (e.g. the matcher's) to show as a thin row of labels
+		// above each section, over just `compareRegions`.
+		compareLayout?: MatchLayout;
+		compareRegions?: CompareRegion[];
+		// Rendered under each section, given its index.
+		belowSection?: Snippet<[number]>;
 	} = $props();
 
 	const CELL = 54;
@@ -45,6 +68,14 @@
 	let stripEls = $state<HTMLDivElement[]>([]);
 
 	const labels = $derived(matchLabels(song, layout, coreProgressions));
+	const compareLabels = $derived(
+		compareLayout && compareRegions.length > 0
+			? matchLabels(song, compareLayout, coreProgressions)
+			: null
+	);
+	const regionsIn = (sectionIndex: number) =>
+		compareRegions.filter((region) => region.section === sectionIndex);
+
 	const coreNameOf = (sectionIndex: number, span: MatchSpan) =>
 		labels.coreNameOf(sectionIndex, span);
 	const colorOf = (sectionIndex: number, span: MatchSpan) =>
@@ -261,6 +292,7 @@
 		{#if !onlySections || onlySections.includes(si)}
 			{@const selectedHere =
 				selection?.section === si ? spansOf(si)[selection.index] : null}
+			{@const regions = compareLabels ? regionsIn(si) : []}
 			<div class="section">
 				<div class="section-header">
 					<span class="name">{section.label ?? `Section ${si + 1}`}</span>
@@ -283,6 +315,38 @@
 					{/if}
 				</div>
 				<div class="scroller">
+					{#if compareLabels && regions.length > 0}
+						<div
+							class="compare-strip"
+							style="width: {section.romanTokens.length * CELL}px;"
+							title="The matcher's boxes, where yours differ"
+						>
+							{#each regions as region (region.start)}
+								<div
+									class="compare-region"
+									style="left: {region.start * CELL}px; width: {region.length *
+										CELL}px;"
+								>
+									{#if region.spans.length === 0}
+										<span class="compare-empty">matcher: no box</span>
+									{/if}
+								</div>
+								{#each region.spans as span (span.start)}
+									<div
+										class="compare-box"
+										style="left: {span.start * CELL}px; width: {span.length *
+											CELL}px; --color: {compareLabels.colorOf(si, span)};"
+									>
+										<span class="label"
+											>{compareLabels.labelOf(si, span)}{span.repeatCount > 1
+												? ` ×${span.repeatCount}`
+												: ""}</span
+										>
+									</div>
+								{/each}
+							{/each}
+						</div>
+					{/if}
 					<div
 						class="strip"
 						bind:this={stripEls[si]}
@@ -365,6 +429,7 @@
 						>
 					</div>
 				{/if}
+				{@render belowSection?.(si)}
 			</div>
 		{/if}
 	{/each}
@@ -426,6 +491,49 @@
 	.readonly .strip {
 		cursor: default;
 		height: 3.75rem;
+	}
+
+	.compare-strip {
+		position: relative;
+		height: 1rem;
+		margin-bottom: 0.2rem;
+		pointer-events: none;
+	}
+
+	.compare-region {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		box-sizing: border-box;
+		border: 1px dashed #52525b;
+		border-radius: 0.25rem;
+	}
+
+	.compare-empty {
+		position: absolute;
+		left: 0.3rem;
+		top: 0.1rem;
+		font-size: 0.55rem;
+		font-style: italic;
+		color: #71717a;
+		white-space: nowrap;
+	}
+
+	.compare-box {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		box-sizing: border-box;
+		border: 1px solid var(--color);
+		background: color-mix(in srgb, var(--color) 18%, transparent);
+		border-radius: 0.25rem;
+		opacity: 0.85;
+	}
+
+	.compare-box .label {
+		top: 0.1rem;
+		font-size: 0.55rem;
+		color: #d4d4d8;
 	}
 
 	.cell {
