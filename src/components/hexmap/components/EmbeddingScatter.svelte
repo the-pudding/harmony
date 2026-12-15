@@ -1,7 +1,13 @@
 <script lang="ts">
 	import { onDestroy, onMount, untrack } from "svelte";
 	import { prefersReducedMotion } from "svelte/motion";
-	import { interpolateLab, zoomIdentity, type ZoomTransform } from "d3";
+	import {
+		easeCubicInOut,
+		hcl,
+		interpolateLab,
+		zoomIdentity,
+		type ZoomTransform
+	} from "d3";
 	import { createDelayedHoverTooltip } from "../../../routes/demo/shared/delayedHoverTooltip.svelte.js";
 	import { createClickAfterDragGuard } from "../../../routes/demo/shared/clickAfterDragGuard.js";
 	import {
@@ -57,8 +63,11 @@
 		INTRODUCE_HEX_FADE_MS,
 		PIN_TRAVEL_MS,
 		HOVER_OUTLINE_RESTING_ALPHA,
+		HOVER_OUTLINE_FADE_MS,
 		ARTIST_MARKER_RESTING_ALPHA,
-		PROMINENT_HOVER_OUTLINE_COUNT
+		ARTIST_DOT_LIGHTEN,
+		ARTIST_MARKERS_FROM_ZOOM,
+		ARTIST_MARKERS_AT_ZOOM
 	} from "./scatter/constants.js";
 	import type { EmbeddingScatterProps as Props } from "./scatter/props.js";
 	import type { DensityCluster } from "../embedding/clustering/densityClusters.js";
@@ -109,6 +118,7 @@
 	} from "./scatter/introduction.js";
 	import { createFade } from "./scatter/fade.svelte.js";
 	import { createSpotlightTween } from "./scatter/spotlightTween.svelte.js";
+	import { createOutlineFade } from "./scatter/outlineFade.svelte.js";
 	import { createCamera } from "./scatter/camera.svelte.js";
 	import { createRotatingLabels } from "./scatter/rotatingLabels.svelte.js";
 	import { createTooltipSong } from "./scatter/tooltipSong.svelte.js";
@@ -141,7 +151,8 @@
 	import {
 		clusterEllipseHits,
 		clusterSpotlightAlpha,
-		drawClusterOutlines
+		drawClusterOutlines,
+		pickUnoverlappedClusters
 	} from "./scatter/paint/clusters.js";
 	import {
 		createDotFill,
@@ -248,7 +259,7 @@
 		onHexDensityFade = null,
 		accentSongKeys = null,
 		accentFillColor = null,
-		outlinedSongKeys = null,
+		outlinedSongKeys: givenOutlinedSongKeys = null,
 		outlinedTitlePrefix = null,
 		inertOutlinedSongKeys = null,
 		smallOutlinedSongKeys = null,
@@ -771,6 +782,25 @@
 			);
 		};
 
+	// A picked artist's songs (hoverOutlineSongKeys), lightened so dark and
+	// gray ones stand out against the dimmed map; each keeps its hue.
+	const brightenedColors = new Map<string, string>();
+	const brightened = (color: string): string => {
+		let bright = brightenedColors.get(color);
+		if (bright === undefined) {
+			const { h, c, l } = hcl(color);
+			bright = hcl(h, c, l + (100 - l) * ARTIST_DOT_LIGHTEN).formatHex();
+			brightenedColors.set(color, bright);
+		}
+		return bright;
+	};
+	const brightenArtistSongs =
+		(fill: (songKey: string) => string) =>
+		(songKey: string): string =>
+			hoverOutlineSongKeys?.has(songKey)
+				? brightened(fill(songKey))
+				: fill(songKey);
+
 	const isAccented = (songKey: string): boolean =>
 		accentFillColor !== null && (accentSongKeys?.has(songKey) ?? false);
 
@@ -857,6 +887,40 @@
 		onSongColors?.(fullZoomSongFill);
 	});
 
+	// An artist's playable songs are plain dots while their whole group is in
+	// view (fitted), growing into play markers as the view zooms in from
+	// ARTIST_MARKERS_FROM_ZOOM to ARTIST_MARKERS_AT_ZOOM times that: 0 to 1.
+	// (A closure, as the camera is made further down.)
+	const artistMarkerAmount = $derived.by(() => {
+		const fitScale = camera.groupFitScale;
+		if (hoverOutlineSongKeys === null || fitScale === null) return 1;
+		const t =
+			(transform.k / fitScale - ARTIST_MARKERS_FROM_ZOOM) /
+			(ARTIST_MARKERS_AT_ZOOM - ARTIST_MARKERS_FROM_ZOOM);
+		return easeCubicInOut(Math.min(1, Math.max(0, t)));
+	});
+	// Its own boolean, so the outlined set changes only at the ends.
+	const artistZoomedOut = $derived(artistMarkerAmount < 1);
+	// While growing (or shrinking), how far each is a marker, for pointStyle's
+	// fadingOutlines: a fade that follows the zoom instead of the clock.
+	const artistMarkerFades = $derived.by(() => {
+		const amount = artistMarkerAmount;
+		if (amount <= 0 || amount >= 1 || !givenOutlinedSongKeys) return null;
+		return new Map(
+			[...givenOutlinedSongKeys].flatMap((songKey) =>
+				songKey === playingSongKey ? [] : [[songKey, amount] as const]
+			)
+		);
+	});
+	// (The playing one keeps its marker, for its progress ring.)
+	const outlinedSongKeys = $derived(
+		!artistZoomedOut
+			? givenOutlinedSongKeys
+			: playingSongKey !== null && givenOutlinedSongKeys?.has(playingSongKey)
+				? new Set([playingSongKey])
+				: null
+	);
+
 	const isOutlined = (songKey: string): boolean =>
 		outlinedSongKeys?.has(songKey) ?? false;
 
@@ -906,22 +970,15 @@
 			const songCount = songCountOf(cluster);
 			return songCount > 0 ? [{ i, songCount }] : [];
 		});
-		// The few holding the most of the songs (then the biggest) show
-		// faintly before any hover; the rest only while hovered.
-		const prominentHashes = new Set(
-			[...kept]
-				.sort(
-					(a, b) =>
-						b.songCount - a.songCount ||
-						clusters[b.i].songKeys.length - clusters[a.i].songKeys.length
-				)
-				.slice(0, PROMINENT_HOVER_OUTLINE_COUNT)
-				.map(({ i }) => clusters[i].hash)
+		// Most prominent first: holding the most of the songs, then biggest.
+		kept.sort(
+			(a, b) =>
+				b.songCount - a.songCount ||
+				clusters[b.i].songKeys.length - clusters[a.i].songKeys.length
 		);
 		return {
 			clusters: kept.map(({ i }) => clusters[i]),
-			memberIndexes: kept.map(({ i }) => clusterMemberIndexes[i]),
-			prominentHashes
+			memberIndexes: kept.map(({ i }) => clusterMemberIndexes[i])
 		};
 	});
 
@@ -1748,16 +1805,56 @@
 	// hoverOutlineSongKeys: the clusters holding any of them, the most
 	// prominent outlined and named faintly, the hovered one in full. Returns
 	// all their regions, for hovering.
+	// The faint outlines' fades (0 to 1) by cluster hash, stepped each frame
+	// toward shown (1) or not (0), and the frame that steps them on.
+	let hoverOutlineFades = new Map<string, number>();
+	let hoverOutlineShown = new Set<string>();
+	let hoverOutlineFadeMs: number | null = null;
+	let hoverOutlineFadeFrame = 0;
+	$effect(() => () => cancelAnimationFrame(hoverOutlineFadeFrame));
+
+	const stepHoverOutlineFades = (shown: ReadonlySet<string>) => {
+		const nowMs = performance.now();
+		// a long gap (nothing drawn a while) finishes any fade
+		const step =
+			hoverOutlineFadeMs === null
+				? 1
+				: Math.min(1, (nowMs - hoverOutlineFadeMs) / HOVER_OUTLINE_FADE_MS);
+		const fades = new Map<string, number>();
+		let fading = false;
+		for (const hash of new Set([...hoverOutlineFades.keys(), ...shown])) {
+			const from = hoverOutlineFades.get(hash) ?? 0;
+			const fade = shown.has(hash)
+				? Math.min(1, from + step)
+				: Math.max(0, from - step);
+			if (fade > 0) fades.set(hash, fade);
+			if (fade > 0 && fade < 1) fading = true;
+		}
+		hoverOutlineFades = fades;
+		hoverOutlineFadeMs = fading ? nowMs : null;
+		if (fading && hoverOutlineFadeFrame === 0) {
+			hoverOutlineFadeFrame = requestAnimationFrame(() => {
+				hoverOutlineFadeFrame = 0;
+				draw();
+			});
+		}
+	};
+
 	const drawHoveredClusterOutline = (scene: Scene): ClusterHit[] => {
-		const {
-			clusters: outlined,
-			memberIndexes,
-			prominentHashes
-		} = hoverOutlineClusters;
+		const { clusters: outlined, memberIndexes } = hoverOutlineClusters;
 		const hash = hoveredClusterHit?.cluster.hash;
 		const hits = clusterEllipseHits(scene, outlined, memberIndexes);
+		// As many as fit without overlapping, most prominent first (those
+		// already shown before the rest), each fading in or out as it changes.
+		hoverOutlineShown = pickUnoverlappedClusters(
+			scene.context,
+			hits,
+			showClusterNames ? resolvedClusterNames : new Map(),
+			hoverOutlineShown
+		);
+		stepHoverOutlineFades(hoverOutlineShown);
 		const drawn = outlined.flatMap((cluster, i) =>
-			cluster.hash === hash || prominentHashes.has(cluster.hash) ? [i] : []
+			cluster.hash === hash || hoverOutlineFades.has(cluster.hash) ? [i] : []
 		);
 		drawClusterOutlines(scene, {
 			clusters: drawn.map((i) => outlined[i]),
@@ -1769,7 +1866,8 @@
 			countClusterHash: null,
 			drawnFraction: 1,
 			spotlight: spotlight.current,
-			restingOutlineAlpha: HOVER_OUTLINE_RESTING_ALPHA,
+			restingOutlineAlpha: (clusterHash) =>
+				HOVER_OUTLINE_RESTING_ALPHA * (hoverOutlineFades.get(clusterHash) ?? 0),
 			activeClusterHashes: hash === undefined ? null : new Set([hash])
 		});
 		return hits;
@@ -1795,6 +1893,11 @@
 			radiusScaleFor: radiusScaleFor(),
 			spotlight: markers ? spotlight.current : NO_SPOTLIGHT,
 			outlinedSongKeys: markers ? outlinedSongKeys : null,
+			fadingOutlines: markers
+				? artistMarkerFades
+					? new Map([...outlineFade.current, ...artistMarkerFades])
+					: outlineFade.current
+				: null,
 			smallOutlinedSongKeys,
 			hoveredSongKey,
 			selectedSongKey,
@@ -1846,8 +1949,8 @@
 				: []
 		);
 
-		const dotRegionFill = withDensityFill(
-			songRegionFill ?? songRegionFillAt(1)
+		const dotRegionFill = brightenArtistSongs(
+			withDensityFill(songRegionFill ?? songRegionFillAt(1))
 		);
 
 		// under the dots, so each line meets its stars at their edges
@@ -1876,7 +1979,7 @@
 
 		drawMarkedSongs(scene, {
 			style,
-			innerFill: songRegionFill ?? (() => OUTLINE_COLOR),
+			innerFill: brightenArtistSongs(songRegionFill ?? (() => OUTLINE_COLOR)),
 			hoveredSongKey,
 			isPlayable: isPlayableOutlined,
 			playingSongKey,
@@ -2387,6 +2490,15 @@
 			revealSpotlightSongKey
 	);
 
+	// Songs that stop being outlined shrink back and fade their labels.
+	// (The given songs: an artist's markers shrinking as the view zooms out
+	// follow the zoom, in artistMarkerFades, not this.)
+	const outlineFade = createOutlineFade({
+		get outlinedSongKeys() {
+			return givenOutlinedSongKeys;
+		},
+		onFrame: () => draw()
+	});
 	const spotlight = createSpotlightTween({
 		get songKey() {
 			return spotlightSongKey;

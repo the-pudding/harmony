@@ -117,11 +117,17 @@ export const drawOutlinedSongLabels = (
 			},
 			{
 				lines,
-				// a spotlit song's label fades in and out with it
+				// a spotlit song's label fades in and out with it, and one losing
+				// its outline fades out with that
 				alpha:
 					style.alphaFor(songKey) *
 					alpha *
-					(style.isOutlined(songKey) ? 1 : style.emphasisFor(songKey)),
+					(style.isOutlined(songKey)
+						? 1
+						: Math.max(
+								style.emphasisFor(songKey),
+								style.outlineFadeFor(songKey)
+							)),
 				textColor: themeColors.labelText,
 				haloColor: themeColors.labelHalo
 			}

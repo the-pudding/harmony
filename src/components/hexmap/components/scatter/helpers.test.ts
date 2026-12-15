@@ -130,6 +130,24 @@ describe("createPointStyle", () => {
 		expect(style.isMarked("plain")).toBe(false);
 	});
 
+	it("shrinks a song losing its outline back to a plain dot", () => {
+		const style = createPointStyle({
+			...base,
+			spotlight: { emphasis: new Map(), fade: 0 },
+			fadingOutlines: new Map([
+				["fading", 0.5],
+				["outlined", 0.5]
+			])
+		});
+		expect(style.isMarked("fading")).toBe(true);
+		expect(style.restingRadiusFor("fading")).toBeCloseTo(
+			(POINT_RADIUS + OUTLINED_POINT_RADIUS) / 2
+		);
+		// still outlined: not fading
+		expect(style.outlineFadeFor("outlined")).toBe(0);
+		expect(style.markedInLabelOrder()).toEqual(["outlined", "fading"]);
+	});
+
 	it("fades everything but the spotlit song", () => {
 		const style = createPointStyle({
 			...base,

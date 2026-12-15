@@ -28,6 +28,7 @@ export type PointStyle = ReturnType<typeof createPointStyle>;
 export const createPointStyle = ({
 	spotlight,
 	outlinedSongKeys,
+	fadingOutlines = null,
 	smallOutlinedSongKeys = null,
 	pinnedSongKeys = null,
 	pointRadius = POINT_RADIUS,
@@ -36,6 +37,9 @@ export const createPointStyle = ({
 }: Omit<ScatterPointAlphaArgs, "songKey"> & {
 	spotlight: Spotlight;
 	outlinedSongKeys: ReadonlySet<string> | null;
+	// Songs no longer outlined, each with what's left of its outline (1 to 0;
+	// see outlineFade.svelte.ts), still marked while they shrink back.
+	fadingOutlines?: ReadonlyMap<string, number> | null;
 	// Of outlinedSongKeys, ones with a smaller marker.
 	smallOutlinedSongKeys?: ReadonlySet<string> | null;
 	// Drawn pinned to a slide's anchor instead (see songPins), so left out.
@@ -54,10 +58,16 @@ export const createPointStyle = ({
 	const isOutlined = (songKey: string): boolean =>
 		outlinedSongKeys?.has(songKey) ?? false;
 
+	// What's left of an outline a song just lost: 0 unless it's fading.
+	const outlineFadeFor = (songKey: string): number =>
+		isOutlined(songKey) ? 0 : (fadingOutlines?.get(songKey) ?? 0);
+
 	// Drawn as a ringed, glowing marker: outlined songs, plus a spotlit (or
-	// fading-out) song that isn't outlined.
+	// fading-out) song that isn't outlined, and one losing its outline.
 	const isMarked = (songKey: string): boolean =>
-		isOutlined(songKey) || emphasisFor(songKey) > 0;
+		isOutlined(songKey) ||
+		emphasisFor(songKey) > 0 ||
+		outlineFadeFor(songKey) > 0;
 
 	const isPinned = (songKey: string): boolean =>
 		pinnedSongKeys?.has(songKey) ?? false;
@@ -69,7 +79,11 @@ export const createPointStyle = ({
 			? smallOutlinedSongKeys?.has(songKey)
 				? SMALL_OUTLINED_POINT_RADIUS
 				: OUTLINED_POINT_RADIUS
-			: plainRadiusFor(songKey);
+			: lerp(
+					plainRadiusFor(songKey),
+					OUTLINED_POINT_RADIUS,
+					outlineFadeFor(songKey)
+				);
 
 	const radiusFor = (songKey: string): number => {
 		if (isMarked(songKey)) {
@@ -89,9 +103,14 @@ export const createPointStyle = ({
 		lerp(1, NOT_PLAYING_ALPHA, spotlight.fade * (1 - emphasisFor(songKey)));
 
 	// Marked songs in a fixed order, for laying out labels.
-	const markedInLabelOrder = (): string[] => [
-		...new Set([...(outlinedSongKeys ?? []), ...spotlight.emphasis.keys()])
-	];
+	const markedInLabelOrder = (): string[] =>
+		[
+			...new Set([
+				...(outlinedSongKeys ?? []),
+				...spotlight.emphasis.keys(),
+				...(fadingOutlines?.keys() ?? [])
+			])
+		].filter(isMarked);
 
 	// Marked songs, most emphasized last, so the spotlit song (and one
 	// shrinking back) draws on top.
@@ -101,6 +120,7 @@ export const createPointStyle = ({
 	return {
 		emphasisFor,
 		isOutlined,
+		outlineFadeFor,
 		isMarked,
 		isPinned,
 		restingRadiusFor,

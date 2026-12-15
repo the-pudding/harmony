@@ -132,13 +132,17 @@ export const createCamera = (input: CameraInput) => {
 	// fit under tall text), and so can a fit group (zoomSongKeys), so
 	// gestures may go as far out as they do.
 	let groupFitScale = $state<number | null>(null);
+	const scaleExtent = (): [number, number] => [
+		Math.min(MIN_ZOOM, input.homeTransform.k, groupFitScale ?? Infinity),
+		MAX_ZOOM
+	];
 	$effect(() => {
 		void input.canvas;
 		void input.movable;
-		zoomBehavior?.scaleExtent([
-			Math.min(MIN_ZOOM, input.homeTransform.k, groupFitScale ?? Infinity),
-			MAX_ZOOM
-		]);
+		// read first: behind ?. it would go unread (and untracked) while
+		// there's no behavior yet, and never re-run for a new fit
+		const extent = scaleExtent();
+		zoomBehavior?.scaleExtent(extent);
 	});
 
 	const isScripted = () =>
@@ -150,7 +154,9 @@ export const createCamera = (input: CameraInput) => {
 		if (!canvas) return;
 		const canMove = input.movable;
 		zoomBehavior = zoom<HTMLCanvasElement, unknown>()
-			.scaleExtent([MIN_ZOOM, MAX_ZOOM])
+			// as wide as the effect above sets it: a rebuild after that runs
+			// would otherwise stop gestures at MIN_ZOOM
+			.scaleExtent(untrack(scaleExtent))
 			.constrain(constrain)
 			// d3's default filter (no ctrl-drag, primary button only), and
 			// nothing at all unless movable. Scripted zooms bypass the filter.
@@ -367,6 +373,10 @@ export const createCamera = (input: CameraInput) => {
 	});
 
 	return {
+		// The zoom a fit group (zoomSongKeys) was fitted at, while fitted.
+		get groupFitScale() {
+			return groupFitScale;
+		},
 		// Zooms to scale around a screen point, e.g. a clicked hex.
 		scaleAround: (anchor: Point2D, scale: number, durationMs: number) => {
 			const canvas = input.canvas;

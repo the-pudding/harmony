@@ -67,6 +67,10 @@ export const ZOOM_OUT_MIN_SCALE_RATIO = 1.5;
 // scaled to fit within this fraction of both the viewport's width and
 // height, leaving breathing room around the edge.
 export const CLUSTER_FOCUS_PADDING = 0.65;
+// A fit group (e.g. an artist's songs) fitted in focusFrame fills it but for
+// these margins (px) around its songs: room for the outlines round them and
+// the cluster names over them.
+export const GROUP_FIT_MARGIN = { top: 44, bottom: 20, side: 72 } as const;
 export const MAX_CLUSTER_FOCUS_SCALE = 24;
 // Same idea, for hex mode with a focusFrame: the cluster fits within this
 // fraction of the frame's height (and the viewport's width), but zooms at
@@ -141,15 +145,28 @@ export const PLAYING_POINT_RADIUS = 14;
 export const PLAYING_GLOW_BLUR = 28;
 export const NOT_PLAYING_ALPHA = 0.3;
 
-// A picked artist's most prominent clusters (holding the most of their
-// songs), outlined and named this faintly until one is hovered; the rest
-// show only while hovered.
-export const PROMINENT_HOVER_OUTLINE_COUNT = 3;
+// A picked artist's clusters that fit on screen without overlapping (most
+// prominent first), outlined and named this faintly until one is hovered; the
+// rest show only while hovered.
 export const HOVER_OUTLINE_RESTING_ALPHA = 0.45;
+// How long one of those takes to fade in or out as zooming makes room or
+// crowds it out.
+export const HOVER_OUTLINE_FADE_MS = 250;
+// A picked artist's playable songs are plain dots in the view fitting all
+// their songs, growing into play markers as it zooms in from the first to the
+// second of these times that.
+export const ARTIST_MARKERS_FROM_ZOOM = 1.1;
+export const ARTIST_MARKERS_AT_ZOOM = 1.4;
 // A picked artist's playable songs, this faint until hovered or playing.
 export const ARTIST_MARKER_RESTING_ALPHA = 0.6;
+// A picked artist's dots are lightened this far toward white (in HCL
+// lightness, keeping hue), so the darkest lift the most.
+export const ARTIST_DOT_LIGHTEN = 0.6;
 // How long the playing marker takes to grow (and the last one to shrink).
 export const PLAYING_TWEEN_MS = 400;
+// A song that stops being outlined shrinks back to a plain dot, its label
+// fading, over this long (see outlineFade.svelte.ts).
+export const OUTLINE_FADE_OUT_MS = 400;
 // How long a pinned song's mark takes to travel to its anchor, or back.
 export const PIN_TRAVEL_MS = 900;
 // Introducing anchored songs on the hex map before they leave it (see

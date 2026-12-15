@@ -2,6 +2,7 @@ import { zoomIdentity, type ZoomTransform } from "d3";
 import { fitClusterEllipse2D } from "../../embedding/clustering/clusterBounds.js";
 import {
 	CLUSTER_FOCUS_PADDING,
+	GROUP_FIT_MARGIN,
 	CLUSTER_LABEL_GAP,
 	CLUSTER_RADIUS_PADDING,
 	FRAME_FOCUS_FILL,
@@ -366,12 +367,17 @@ export const clusterFocusTransform = (
 	if (!hexMode && fitInFrame && focusFrame && focusFrame.height > 0) {
 		// Out past MIN_ZOOM if that's what it takes (the camera lets
 		// gestures reach as far out meanwhile).
+		const { top, bottom, side } = GROUP_FIT_MARGIN;
+		const inner = {
+			top: focusFrame.top + top,
+			height: Math.max(focusFrame.height - top - bottom, 1)
+		};
 		const scale = Math.min(
-			(size.width * CLUSTER_FOCUS_PADDING) / boxWidth,
-			(focusFrame.height * CLUSTER_FOCUS_PADDING) / boxHeight,
+			Math.max(size.width - 2 * side, 1) / boxWidth,
+			inner.height / boxHeight,
 			MAX_CLUSTER_FOCUS_SCALE
 		);
-		return transformCenteredInFrame(size.width, focusFrame, center, scale);
+		return transformCenteredInFrame(size.width, inner, center, scale);
 	}
 	const fitScale = Math.min(
 		(size.width * CLUSTER_FOCUS_PADDING) / boxWidth,

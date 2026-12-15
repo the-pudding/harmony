@@ -68,11 +68,17 @@ export const drawMarkedSongs = (
 		const radius = style.radiusFor(songKey);
 		const emphasis = style.emphasisFor(songKey);
 		const outlined = style.isOutlined(songKey);
-		const { glowBlur, outlineWidth } = markerWidths({
+		// A song losing its outline keeps a ring and glow that thin out with it.
+		const outlineFade = style.outlineFadeFor(songKey);
+		const widths = markerWidths({
 			restingRadius: style.restingRadiusFor(songKey),
 			emphasis,
-			outlined
+			outlined: outlined || outlineFade > 0
 		});
+		const fading = !outlined && outlineFade > 0;
+		const scale = fading ? Math.max(outlineFade, emphasis) : 1;
+		const glowBlur = widths.glowBlur * scale;
+		const outlineWidth = widths.outlineWidth * scale;
 		if (!isOnScreen(viewport, screen, radius + glowBlur)) continue;
 		const resting =
 			songKey === hoveredSongKey || songKey === playingSongKey

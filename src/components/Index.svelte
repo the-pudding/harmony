@@ -435,6 +435,11 @@
 	// box, and the map would shrink and re-fit under them; it keeps its frame
 	// instead, the list drawn over the map.
 	let searchResultsOpen = $state(false);
+	// A picked artist's player keeps room for chords under their name, empty
+	// until one plays (the name sits lowered over it): the map frames down
+	// into it, the chords drawn over the map's bottom while they show. Held
+	// whether or not one plays, so starting one doesn't re-fit the map.
+	let artistChordsRoom = $state(0);
 	let lastFocusFrame = null;
 	let focusFrame = $derived.by(() => {
 		void textBoxHeight;
@@ -450,7 +455,8 @@
 					) - textBoxEl.getBoundingClientRect().height
 				: 0;
 		const top = Math.round(frameRect.top + growth);
-		const height = Math.round(frameRect.bottom) - top;
+		const bottom = frameRect.bottom + (pickedArtist ? artistChordsRoom : 0);
+		const height = Math.round(bottom) - top;
 		// Exploring, a cluster sits low, its title just over the panel.
 		lastFocusFrame =
 			height > 0 ? { top, height, alignBottom: onExploreSlide } : null;
@@ -935,6 +941,7 @@
 								: undefined}
 							bind:playingSongKey={explore.playingSongKey}
 							bind:height={playerHeight}
+							bind:lowerBy={artistChordsRoom}
 							chordsOpen={explore.chordsSongKey !== undefined &&
 								explore.chordsSongKey === explore.playingSongKey}
 							onToggleChords={explore.toggleChords}
@@ -1155,12 +1162,13 @@
 
 	/* the artist player, clear of the screen's bottom edge */
 	.panel.artist {
-		padding-bottom: 1rem;
+		min-height: 0;
+		padding-bottom: 1.75rem;
 	}
 
 	@media (max-width: 600px) {
 		.panel.artist {
-			padding-bottom: 2.5rem;
+			padding-bottom: 3.25rem;
 		}
 	}
 

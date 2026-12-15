@@ -26,6 +26,8 @@
 		onPrev = null,
 		onNext = null,
 		playable = false,
+		// false: no room kept for chords under a title (none will play)
+		reserveChords = true,
 		// At small size: the name's size in px on screen, like its cluster's
 		// hex label (sized and weighted by its song count), at
 		// TITLE_NAME_LINE_HEIGHT; null keeps the usual size.
@@ -41,7 +43,7 @@
 	class:small={size === "small"}
 	style:zoom={size === "small" ? SMALL_TITLE_ZOOM : null}
 >
-	<div class="header">
+	<div class="header" class:bare={!reserveChords}>
 		<div class="side start">
 			{#if showArrows && onPrev}
 				<div class="control">
@@ -85,7 +87,7 @@
 	</div>
 	<!-- under a title, the chords come and go with the song, so their row
 	     keeps its room and nothing below shifts -->
-	<div class="chords-row" class:reserve={title !== undefined}>
+	<div class="chords-row" class:reserve={title !== undefined && reserveChords}>
 		<SyncedChords {cluster} {chords} {currentTime} />
 	</div>
 </div>
@@ -119,6 +121,10 @@
 		align-items: center;
 		gap: 1rem;
 		margin-bottom: 1rem;
+	}
+
+	.header.bare {
+		margin-bottom: 0;
 	}
 
 	.side {

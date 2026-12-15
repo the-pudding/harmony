@@ -39,8 +39,8 @@ export type ClusterOutlineOptions = {
 	// Fades clusters without the spotlit song along with their dots.
 	spotlight: Spotlight;
 	// Scales every outline (stroke and name) but activeClusterHashes' (1:
-	// none).
-	restingOutlineAlpha?: number;
+	// none), or each by its cluster's hash.
+	restingOutlineAlpha?: number | ((clusterHash: string) => number);
 	activeClusterHashes?: ReadonlySet<string> | null;
 };
 
@@ -140,7 +140,9 @@ export const drawClusterOutlines = (
 
 		const restingAlpha = activeClusterHashes?.has(cluster.hash)
 			? 1
-			: restingOutlineAlpha;
+			: typeof restingOutlineAlpha === "number"
+				? restingOutlineAlpha
+				: restingOutlineAlpha(cluster.hash);
 		context.globalAlpha = strokeAlpha * restingAlpha;
 		context.setLineDash(CLUSTER_DASH_PATTERN);
 		context.strokeStyle = CLUSTER_STROKE_COLOR;
@@ -187,4 +189,86 @@ export const drawClusterOutlines = (
 		}
 	}
 	return hits;
+};
+
+type ScreenBox = { left: number; top: number; right: number; bottom: number };
+
+// Room kept between the outlines and names pickUnoverlappedClusters keeps.
+const UNOVERLAPPED_PADDING = 8;
+
+// The screen boxes a drawn cluster takes: its outline's, and its name's
+// above it (where drawClusterOutlines puts it), if it has one.
+const clusterBoxes = (
+	context: CanvasRenderingContext2D,
+	{ geometry }: ClusterHit,
+	name: string | undefined
+): ScreenBox[] => {
+	const { centroid, semiAxisX, semiAxisY, rotationRadians } = geometry;
+	const cos = Math.cos(rotationRadians);
+	const sin = Math.sin(rotationRadians);
+	const halfWidth = Math.hypot(semiAxisX * cos, semiAxisY * sin);
+	const halfHeight = Math.hypot(semiAxisX * sin, semiAxisY * cos);
+	const boxes: ScreenBox[] = [
+		{
+			left: centroid.x - halfWidth,
+			right: centroid.x + halfWidth,
+			top: centroid.y - halfHeight,
+			bottom: centroid.y + halfHeight
+		}
+	];
+	if (name) {
+		context.font = clusterNameFont();
+		const metrics = context.measureText(name);
+		const baseline =
+			centroid.y - clusterEllipseBoundingRadius(geometry) - CLUSTER_LABEL_GAP;
+		boxes.push({
+			left: centroid.x - metrics.width / 2,
+			right: centroid.x + metrics.width / 2,
+			top: baseline - metrics.actualBoundingBoxAscent,
+			bottom: baseline + metrics.actualBoundingBoxDescent
+		});
+	}
+	return boxes;
+};
+
+const boxesOverlap = (a: ScreenBox, b: ScreenBox, padding: number): boolean =>
+	a.left < b.right + padding &&
+	b.left < a.right + padding &&
+	a.top < b.bottom + padding &&
+	b.top < a.bottom + padding;
+
+// Of hits, in order of priority, the ones whose outline and name can all be
+// drawn without touching each other (as they sit on screen now, so zooming
+// changes which fit): each is kept unless it would overlap one kept before it.
+// The kept clusters (hashes) go first, so ones already shown stay while they
+// still fit instead of trading places with their neighbors as the view moves,
+// and a new one needs twice the room, so one on the edge of fitting doesn't
+// flicker in and out.
+export const pickUnoverlappedClusters = (
+	context: CanvasRenderingContext2D,
+	hits: readonly ClusterHit[],
+	names: ReadonlyMap<string, string>,
+	kept: ReadonlySet<string> = new Set()
+): Set<string> => {
+	const taken: ScreenBox[] = [];
+	const picked = new Set<string>();
+	const ordered = [
+		...hits.filter((hit) => kept.has(hit.cluster.hash)),
+		...hits.filter((hit) => !kept.has(hit.cluster.hash))
+	];
+	for (const hit of ordered) {
+		const boxes = clusterBoxes(context, hit, names.get(hit.cluster.hash));
+		const padding = kept.has(hit.cluster.hash)
+			? UNOVERLAPPED_PADDING
+			: UNOVERLAPPED_PADDING * 2;
+		if (
+			boxes.some((box) =>
+				taken.some((other) => boxesOverlap(box, other, padding))
+			)
+		)
+			continue;
+		taken.push(...boxes);
+		picked.add(hit.cluster.hash);
+	}
+	return picked;
 };

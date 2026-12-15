@@ -256,16 +256,18 @@
 				<h3>
 					All {otherSongs.length}
 					{artists.join(" & ")} songs in Top 20
+					<!-- not for an artist with only this song: their view would be it -->
 					{#if onViewArtist && snapshot}
-						<button
-							type="button"
-							class="view-artist"
-							onclick={() =>
-								onViewArtist(
-									artists.join(" & "),
-									songsFeaturingAny(snapshot!, artists)
-								)}>view</button
-						>
+						{@const artistSongKeys = songsFeaturingAny(snapshot, artists)}
+						{#if artistSongKeys.length > 1}
+							<button
+								type="button"
+								class="view-artist"
+								onclick={() =>
+									onViewArtist(artists.join(" & "), artistSongKeys)}
+								>view</button
+							>
+						{/if}
 					{/if}
 				</h3>
 				<ul>

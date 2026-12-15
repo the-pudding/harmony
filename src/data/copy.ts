@@ -567,12 +567,17 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"The map has no axes, so being at the top or on the left doesn't mean anything. What matters is what's nearby: songs that sit close together use similar progressions. Two clusters on opposite sides of the map aren't necessarily more different than two that are a little apart."
+								"The map has no axes, so top, bottom, left and right don't mean anything. What matters is what's nearby: songs with similar progressions sit close together. The map doesn't have a concept of which progressions are musically similar, so two clusters on opposite sides of the map aren't necessarily more different than two that are close together."
 						},
 						{
 							type: "text",
 							value:
-								"<span class=small>Learn more about how we matched chord progressions and made the map in the <a href=#methods>methods</a>.</span>"
+								"Our data comes from crowdsourced chord charts, so it isn't perfect. But the big trends still come through clearly in form of these clusters."
+						},
+						{
+							type: "text",
+							value:
+								"<span class=small>Read more about the data and how we made the map in the <a href=#methods>methods</a>.</span>"
 						}
 					],
 					map: {
@@ -917,8 +922,6 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						layout: "effectiveProgressionsByDecade",
-						highlightSongs:
-							"olivia-rodrigo__drop-dead, olivia-rodrigo__drivers-license",
 						movable: "false",
 						tooltip: "basic"
 					}

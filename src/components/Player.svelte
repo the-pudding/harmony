@@ -30,7 +30,9 @@
 		chordsOpen = false,
 		// with this, a button under the chords opens the playing song's
 		// full chords (and hides while they're open)
-		onToggleChords = null
+		onToggleChords = null,
+		// The room kept under the name for chords, in px (see lowered below).
+		lowerBy = $bindable(0)
 	} = $props();
 
 	let audioEls = $state({});
@@ -48,6 +50,31 @@
 		).map((d) => ({ ...d, data: committedSyncedSongs[d.songKey] }))
 	);
 	const currentSong = $derived(songs.find((d) => d.songKey === playingSongKey));
+	// The cluster whose chords show under the name, if any.
+	const chordsShownCluster = $derived(
+		title === undefined ? cluster : (currentSong?.songCluster ?? chordsCluster)
+	);
+
+	// Under a title (an artist's), with songs to play but no chords showing
+	// yet, the player sits lowered by the empty room under its name, so the
+	// name rests just over whatever follows; it rises as chords appear. The
+	// room stays reserved, so nothing around it moves.
+	let playerEl = $state();
+	const lowered = $derived(
+		title !== undefined && songs.length > 0 && chordsShownCluster === undefined
+	);
+	$effect(() => {
+		void height;
+		const header = playerEl?.querySelector(".header");
+		// (both move together when lowered, so their gap is the same)
+		lowerBy = header
+			? Math.max(
+					0,
+					playerEl.getBoundingClientRect().bottom -
+						header.getBoundingClientRect().bottom
+				)
+			: 0;
+	});
 	const currentTimeData = $derived(currentSong?.data?.chords);
 
 	// Each song's audio is a clip starting partway into it (see
@@ -155,14 +182,15 @@
 	<div
 		class="player"
 		class:anchored={anchor !== null}
+		class:lowered
 		style:left={anchor ? `${anchor.x}px` : null}
 		style:top={anchor ? `${anchor.y}px` : null}
+		style:--lower-by={`${lowerBy}px`}
+		bind:this={playerEl}
 		bind:clientHeight={height}
 	>
 		<ClusterTitle
-			cluster={title === undefined
-				? cluster
-				: (currentSong?.songCluster ?? chordsCluster)}
+			cluster={chordsShownCluster}
 			title={title ?? cluster}
 			chords={currentTimeData}
 			{currentTime}
@@ -170,9 +198,10 @@
 			onPlay={songs.length > 0 ? playExamples : null}
 			onPrev={songs.length > 1 ? playPrev : null}
 			onNext={songs.length > 1 ? playNext : null}
+			reserveChords={title === undefined || songs.length > 0}
 		/>
 
-		{#if onToggleChords}
+		{#if onToggleChords && songs.length > 0}
 			<!-- always takes its space, so nothing shifts when a song starts or
 			     its chords open -->
 			{@const shown = currentSong && !chordsOpen}
@@ -196,6 +225,17 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		transition: transform 400ms cubic-bezier(0.65, 0, 0.35, 1);
+	}
+
+	.player.lowered {
+		transform: translateY(var(--lower-by));
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.player {
+			transition: none;
+		}
 	}
 
 	/* Under its cluster on the map; only the arrows take clicks, so the
@@ -211,7 +251,8 @@
 	}
 
 	.full-chords {
-		margin-top: 0.5rem;
+		/* clear of the playing chord's swatch, which grows past its row */
+		margin-top: 1.25rem;
 		padding: 0.25rem 0.625rem;
 		font-size: 0.6875rem;
 		color: rgba(255, 255, 255, 0.4);

@@ -277,6 +277,16 @@
 			clearArtist();
 			query = result.cluster.name;
 			pickCluster(result.cluster.name);
+		} else if (
+			result.type === "artist" &&
+			result.artist.songKeys.length === 1
+		) {
+			// An artist with one song: just that song, as if it were picked.
+			const song = songs.find((d) => d.songKey === result.artist.songKeys[0]);
+			clearArtist();
+			query = `${song.title} — ${song.artist}`;
+			pickSong(song.songKey, song.clusterName);
+			pickedSongKey = song.songKey;
 		} else if (result.type === "artist") {
 			pickedSongKey = null;
 			query = result.artist.name;
