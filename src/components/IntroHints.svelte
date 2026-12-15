@@ -13,7 +13,9 @@
 
 {#if showNav}
 	<div class="hint nav" transition:fade={{ duration: 400 }}>
-		<div class="bubble">Click the arrows to advance, or use the keyboard</div>
+		<div class="bubble">
+			Click the arrows to advance, or use the keyboard arrows
+		</div>
 	</div>
 {/if}
 

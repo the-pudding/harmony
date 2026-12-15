@@ -29,6 +29,8 @@ import { computeTopProgressions } from "../src/routes/demo/history/topProgressio
 
 const ROOT = process.cwd();
 const SONGS_PATH = path.join(ROOT, "static/data/songs.json");
+// The map, built by npm run hexmap just before this (see npm run songs).
+const HEX_MAP_PATH = path.join(ROOT, "static/data/hexmap.json");
 const OUTPUT_DIR = path.join(ROOT, "src/data/charts");
 const PERCENT_DECIMALS = 3;
 // 1950s and 1960s are charted as the pooled "1950s-60s" entry instead (the
@@ -50,6 +52,24 @@ const inputs: SongInput[] = applyHandReviewedCorrections(
 const songs = sortAllSongs(groupSongs(inputs));
 const coverages = songs.map(computeSongCoverage);
 const songByKey = new Map(songs.map((song) => [song.songKey, song]));
+const hexMap: {
+	songKeys: string[];
+	clusters: { name: string; songIndexes: number[] }[];
+} = JSON.parse(fs.readFileSync(HEX_MAP_PATH, "utf8"));
+
+// The share of the map's songs in its biggest cluster with this name: the
+// dots shown when the story focuses it.
+const clusterSharePercent = (name: string) =>
+	round(
+		(Math.max(
+			0,
+			...hexMap.clusters
+				.filter((cluster) => cluster.name === name)
+				.map((cluster) => cluster.songIndexes.length)
+		) /
+			hexMap.songKeys.length) *
+			100
+	);
 
 const buildTopProgressions = () =>
 	// Unlimited, like the history page.
@@ -198,6 +218,7 @@ const buildStoryStats = () => {
 			songByKey.has(songKey)
 		).length,
 		axisOfAwesomeSongSharePercent: songSharePercent(["axis of awesome"]),
+		axisOfAwesomeClusterSharePercent: clusterSharePercent("axis of awesome"),
 		fourChordsFamilySongSharePercent: songSharePercent(FOUR_CHORDS_FAMILY),
 		primaryChordsSharePercent: round(
 			chordPercent("I") + chordPercent("IV") + chordPercent("V")

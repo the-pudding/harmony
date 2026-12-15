@@ -247,7 +247,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `Here it is alongside all ${count(stats.songCount)} Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
+							value: `Here it is alongside ${count(stats.songCount)} Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
 						}
 					],
 					map: {
@@ -324,7 +324,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: `Axis of Awesome cited ${count(stats.axisExampleCount)} of these hits. What about the other ${count(stats.songCount - stats.axisExampleCount)}? Do these claims hold up?`
+							value: `Of the 38 songs in Axis of Awesome's medley, ${count(stats.axisExampleCount)} are in our galaxy of top-20 hits. What about the rest of the galaxy? Do these claims hold up?`
 						}
 					],
 					map: {
@@ -347,7 +347,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `To find out, we gathered ${count(stats.songCount)} Billboard top-20 hits since ${stats.firstYear} and found their chords on popular online chord sites.`
+							value: `To find out, we gathered the chords for ${count(stats.songCount)} of the Billboard top-20 hits since ${stats.firstYear} from a popular online chord site.`
 						},
 						{
 							type: "text",
@@ -466,7 +466,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Songs also differ in how much they lean on a progression. Some are 100% one progression on repeat. Others use it as one ingredient in a more varied harmonic recipe."
+								"Songs differ in how much they lean on a progression. Some are 100% one progression on repeat. Others use it as one ingredient in a more varied harmonic recipe."
 						}
 					],
 					stage: {
@@ -511,7 +511,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `They were onto something: lots of songs rely heavily on this progression. That said, this cluster contains just ${percent(stats.axisOfAwesomeSongSharePercent)} of songs in this dataset.`
+							value: `They were onto something: lots of songs rely heavily on this progression. That said, what you see here is just ${percent(stats.axisOfAwesomeClusterSharePercent)} of the songs on the map.`
 						},
 						{
 							type: "text",
@@ -528,12 +528,12 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `Let's zoom out to all ${count(stats.songCount)} top-20 hits since ${stats.firstYear}.`
+							value: `Let's zoom out to the full map: ${count(stats.songCount)} top-20 hits going back to ${stats.firstYear}.`
 						},
 						{
 							type: "text",
 							value:
-								"Each color is a cluster, a concentration of similar songs. Songs in grey don't have enough close neighbors to belong to any cluster; their mix of progressions is too unusual."
+								"Similar songs gather into clusters, each colored by the chord progression most of its songs lean on. Songs in grey don't belong to any cluster; there aren't enough songs like them nearby."
 						}
 					],
 					textArrives: "firstBlockFirst",
@@ -552,12 +552,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"To make the clusters easier to see, we’ll merge nearby songs into larger hexagons, colored by the songs inside it."
-						},
-						{
-							type: "text",
-							value:
-								"Each cluster is labeled by its main chord progression, the one most of its songs lean on."
+								"To make the clusters easier to see, we'll merge nearby songs into larger hexagons and label each one with that cluster's main progression."
 						}
 					],
 					map: {
@@ -813,7 +808,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"So, no, pop isn't all <strong class=progression>axis of awesome</strong>. But there are some dominant patterns that operate in the same way."
+								"So, no, pop isn't all <strong class=progression>axis of awesome</strong>. But it is mostly the same handful of chords, rearranged slightly."
 						}
 					],
 					textArrives: "atOnce",
@@ -911,7 +906,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: `From the 1960s through the 1980s, less than ${upToTen(Math.max(oneProgression["1960s"], oneProgression["1970s"], oneProgression["1980s"]))} of songs were composed of effectively 1 progression. That shot up to ${Math.round(oneProgression["2010s"])}% of songs by the 2010s.`
+							value: `From the 1960s through the 1980s, under ${upToTen(Math.max(oneProgression["1960s"], oneProgression["1970s"], oneProgression["1980s"]))} of songs were composed of effectively 1 progression. That shot up to ${Math.round(oneProgression["2010s"])}% of songs by the 2010s.`
 						},
 						{
 							type: "text",
@@ -938,7 +933,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"What about the final claim, that progressions are deployed ubiquitously across time?"
+								"What about the final idea, that progressions are deployed ubiquitously across time?"
 						},
 						{
 							type: "ol",
@@ -971,7 +966,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: `This progression is ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades. It's in ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of the decade's songs, and a full ${percent(stats.axisOfAwesomeIn2000s.peakYearSharePercent)} in its peak year, ${stats.axisOfAwesomeIn2000s.peakYear}.`
+							value: `This progression was ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades. It's in ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of the decade's songs, and a full ${percent(stats.axisOfAwesomeIn2000s.peakYearSharePercent)} in its peak year, ${stats.axisOfAwesomeIn2000s.peakYear}.`
 						},
 						{
 							type: "text",
@@ -1067,21 +1062,17 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"\"The four chords\" joke works because it's not true, but it's also not <i>not</i> true."
+								"The Axis of Awesome were joking, but the joke works because it's kind of true. Pop does lean on the same few chords, it is getting loopier, and it often recycles the same progressions over time."
 						},
 						{
 							type: "text",
 							value:
-								"<span class=chords>I-V-vi-IV</span> on repeat works for a reason, and you can hear it and similar sounds across pop music going way back."
-						},
-						{
-							type: "text",
-							value: "*WIP*"
+								"But pop is also more varied than the joke lets on. Beyond the big clusters is a whole galaxy of smaller ones, and many songs that don't belong to one."
 						},
 						{
 							type: "text",
 							value:
-								"Curious what the next generation's <strong class=progression>axis of awesome</strong> progression will be? It's probably a tiny dot on our map right now, or maybe not even a cluster yet..."
+								"So what will the next generation's Axis of Awesome be singing about? Right now, it might be a tiny dot on our map, or not even a cluster yet..."
 						},
 						{
 							type: "ol",
@@ -1096,7 +1087,8 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						fit: "edge"
+						fit: "edge",
+						hideLabels: "true"
 					}
 				}
 			]
