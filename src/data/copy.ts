@@ -1023,7 +1023,7 @@ const copy: Copy = {
 						},
 						{
 							type: "text",
-							value: `${oneIn(stats.dooWopIn50sAnd60s.sharePercent)} songs during that period included a <strong class=progression>doo wop</strong> progression. It was ${times(stats.dooWopIn50sAnd60s.timesOverall, 1)} more common then than overall in the dataset.`
+							value: `${oneIn(stats.dooWopIn50sAnd60s.sharePercent)} songs during that period included a <strong class=progression>doo wop</strong> progression. It was ${times(stats.dooWopIn50sAnd60s.timesOverall, 1)} more common in the 50s and 60s than overall.`
 						}
 					],
 					stage: {
