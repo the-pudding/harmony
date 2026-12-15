@@ -28,7 +28,8 @@
 		onlySections,
 		compareLayout,
 		compareRegions = [],
-		belowSection
+		belowSection,
+		sectionActions
 	}: {
 		song: GroupedSong;
 		layout: MatchLayout;
@@ -43,6 +44,8 @@
 		compareRegions?: CompareRegion[];
 		// Rendered under each section, given its index.
 		belowSection?: Snippet<[number]>;
+		// Extra buttons in each section's header, given its index.
+		sectionActions?: Snippet<[number]>;
 	} = $props();
 
 	const CELL = 54;
@@ -300,8 +303,11 @@
 					<span class="meta"
 						>{coveredCount(si)}/{section.romanTokens.length} chords boxed</span
 					>
-					{#if !readonly}
+					{#if !readonly || sectionActions}
 						<span class="spacer"></span>
+					{/if}
+					{@render sectionActions?.(si)}
+					{#if !readonly}
 						{#if autoLayout}
 							<button
 								type="button"

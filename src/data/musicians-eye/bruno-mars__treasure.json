@@ -1,0 +1,637 @@
+{
+	"at": "2026-12-15T17:31:49.802Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"I",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "roxanne",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"ii",
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"I",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 12,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "be3490c0",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"I",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "roxanne",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"ii",
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"I",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 12,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"V",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"ii",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "chords are comically incorrect, despite the UG version we scraped have 280 reviews averaging 4.3 stars. We may have to open a UG account and input the correct chords ourselves",
+	"skipReason": "bad-chords",
+	"songKey": "bruno-mars__treasure",
+	"source": "picked",
+	"verdict": "skip"
+}

@@ -70,6 +70,14 @@ export type EyeComment = {
 	kind?: EyeCorrectionKind;
 };
 
+// What the reviewer said about a whole section, whether or not they changed
+// its boxes. Either a note, a kind, or both.
+export type EyeSectionNote = {
+	section: number;
+	text: string;
+	kind?: EyeCorrectionKind;
+};
+
 export type EyeLabel = {
 	songKey: string;
 	verdict: EyeVerdict;
@@ -83,6 +91,8 @@ export type EyeLabel = {
 	expected: MatchLayout;
 	note: string;
 	comments: EyeComment[];
+	// Missing in labels saved before section notes existed.
+	sectionNotes?: EyeSectionNote[];
 	source: EyeSource;
 	by: Reviewer;
 	at: string;
@@ -213,6 +223,36 @@ export const commentsForSaving = (
 			: [];
 	});
 
+// `kind: undefined` clears the kind.
+export const withSectionNote = (
+	notes: readonly EyeSectionNote[],
+	section: number,
+	change: { text: string } | { kind: EyeCorrectionKind | undefined }
+): EyeSectionNote[] => {
+	const { text, kind } = {
+		text: "",
+		...notes.find((n) => n.section === section),
+		...change
+	};
+	return [
+		...notes.filter((n) => n.section !== section),
+		{ section, text, ...(kind ? { kind } : {}) }
+	];
+};
+
+// What gets saved: the notes with a note or a kind, in section order.
+export const sectionNotesForSaving = (
+	notes: readonly EyeSectionNote[]
+): EyeSectionNote[] =>
+	notes
+		.map(({ section, text, kind }) => ({
+			section,
+			text: text.trim(),
+			...(kind ? { kind } : {})
+		}))
+		.filter((n) => n.text || n.kind)
+		.sort((a, b) => a.section - b.section);
+
 // "I-V-vi-IV ×2 (chords 1–8)"
 export const describeSpan = (span: MatchSpan): string =>
 	`${span.coreName ?? span.unit.join("-")}${span.repeatCount > 1 ? ` ×${span.repeatCount}` : ""} (chords ${span.start + 1}–${span.start + span.length})`;
@@ -275,6 +315,8 @@ export const eyeLabelError = (value: unknown): string => {
 	if (!isLayout(label.auto) || !isLayout(label.expected)) return "Bad layout";
 	if (typeof label.note !== "string" || !Array.isArray(label.comments))
 		return "Bad note or comments";
+	if (label.sectionNotes !== undefined && !Array.isArray(label.sectionNotes))
+		return "Bad section notes";
 	if (typeof label.by !== "string" || typeof label.source !== "string")
 		return "Missing reviewer or source";
 	return "";

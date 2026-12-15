@@ -1,6 +1,6 @@
 <script lang="ts">
 	import "../review/review.css";
-	import { onMount } from "svelte";
+	import { onMount, tick } from "svelte";
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
 	import coreProgressionsData from "$data/core-progressions.js";
@@ -27,11 +27,14 @@
 		eyeSampleRank,
 		layoutAdjustments,
 		layoutsMatch,
+		sectionNotesForSaving,
 		withComment,
+		withSectionNote,
 		type EyeAdjustment,
 		type EyeComment,
 		type EyeCorrectionKind,
 		type EyeLabel,
+		type EyeSectionNote,
 		type EyeSkipReason,
 		type EyeSource
 	} from "../../../data/musiciansEye.js";
@@ -73,6 +76,9 @@
 	let layoutDraftKey = $state("");
 	let noteDraft = $state("");
 	let commentsDraft = $state.raw<EyeComment[]>([]);
+	let sectionNotesDraft = $state.raw<EyeSectionNote[]>([]);
+	// Sections whose note form is open.
+	let openNotes = $state.raw<Set<number>>(new Set());
 
 	const songKey = $derived(page.url.searchParams.get("song"));
 
@@ -124,6 +130,9 @@
 		layoutDraft = freshLabel?.expected ?? autoLayout;
 		noteDraft = freshLabel?.note ?? "";
 		commentsDraft = freshLabel?.comments ?? [];
+		const sectionNotes = freshLabel?.sectionNotes ?? [];
+		sectionNotesDraft = sectionNotes;
+		openNotes = new Set(sectionNotes.map((n) => n.section));
 		layoutDraftKey = draftKey;
 	});
 
@@ -140,13 +149,21 @@
 		commentsForSaving(commentsDraft, adjustments)
 	);
 
+	const sectionNotesToSave = $derived(sectionNotesForSaving(sectionNotesDraft));
+
 	const dirty = $derived.by(() => {
 		if (!activeDraft || !autoLayout) return false;
 		if (!freshLabel)
-			return !layoutsMatch(activeDraft, autoLayout) || noteDraft.trim() !== "";
+			return (
+				!layoutsMatch(activeDraft, autoLayout) ||
+				noteDraft.trim() !== "" ||
+				sectionNotesToSave.length > 0
+			);
 		return (
 			!layoutsMatch(activeDraft, freshLabel.expected) ||
 			noteDraft.trim() !== freshLabel.note ||
+			JSON.stringify(sectionNotesToSave) !==
+				JSON.stringify(freshLabel.sectionNotes ?? []) ||
 			(adjustments.length > 0 &&
 				JSON.stringify(commentsToSave) !== JSON.stringify(freshLabel.comments))
 		);
@@ -259,6 +276,7 @@
 			expected: skipReason ? baseline : activeDraft,
 			note: noteDraft.trim(),
 			comments: corrected ? commentsToSave : [],
+			sectionNotes: sectionNotesToSave,
 			source:
 				freshLabel?.source ??
 				(openedFrom?.songKey === songKey ? openedFrom.pool : "picked"),
@@ -339,6 +357,26 @@
 			spans: was
 		}))
 	);
+	const sectionNoteOf = (section: number): EyeSectionNote | undefined =>
+		sectionNotesDraft.find((n) => n.section === section);
+	const toggleNote = (section: number) => {
+		const next = new Set(openNotes);
+		if (next.has(section)) {
+			next.delete(section);
+			// Closing the form drops what was in it.
+			sectionNotesDraft = sectionNotesDraft.filter(
+				(n) => n.section !== section
+			);
+			openNotes = next;
+		} else {
+			next.add(section);
+			openNotes = next;
+			void tick().then(() =>
+				document.getElementById(`section-note-${section}`)?.focus()
+			);
+		}
+	};
+
 	const chordsIn = (adjustment: EyeAdjustment): string =>
 		song?.sections[adjustment.section]?.romanTokens
 			.slice(adjustment.start, adjustment.start + adjustment.length)
@@ -519,7 +557,54 @@
 						compareLayout={baseline ?? undefined}
 						{compareRegions}
 					>
+						{#snippet sectionActions(si)}
+							<button
+								type="button"
+								class="note-toggle"
+								class:active={openNotes.has(si)}
+								onclick={() => toggleNote(si)}
+								>{openNotes.has(si) ? "Remove note" : "Note"}</button
+							>
+						{/snippet}
 						{#snippet belowSection(si)}
+							{#if openNotes.has(si)}
+								<div class="adjustment section-note">
+									<p class="where">Note on this section</p>
+									<div class="why">
+										<input
+											id="section-note-{si}"
+											type="text"
+											placeholder="What's worth knowing here? (optional)"
+											value={sectionNoteOf(si)?.text ?? ""}
+											oninput={(e) =>
+												(sectionNotesDraft = withSectionNote(
+													sectionNotesDraft,
+													si,
+													{ text: e.currentTarget.value }
+												))}
+										/>
+										<select
+											aria-label="Kind"
+											value={sectionNoteOf(si)?.kind ?? ""}
+											onchange={(e) =>
+												(sectionNotesDraft = withSectionNote(
+													sectionNotesDraft,
+													si,
+													{
+														kind:
+															(e.currentTarget.value as EyeCorrectionKind) ||
+															undefined
+													}
+												))}
+										>
+											<option value="">Kind (optional)</option>
+											{#each EYE_CORRECTION_KINDS as option (option.value)}
+												<option value={option.value}>{option.label}</option>
+											{/each}
+										</select>
+									</div>
+								</div>
+							{/if}
 							{#each adjustments.filter((a) => a.section === si) as adjustment (`${adjustment.start}:${adjustment.length}`)}
 								<div class="adjustment">
 									<p class="where">
@@ -783,6 +868,15 @@
 
 	.where code {
 		margin: 0 0.5rem;
+	}
+
+	.section-note {
+		border-left-color: #6366f1;
+	}
+
+	.note-toggle {
+		font-size: 0.65rem;
+		padding: 0.125rem 0.4rem;
 	}
 
 	.why {

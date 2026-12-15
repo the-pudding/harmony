@@ -133,13 +133,24 @@ const songDetail = (result: EyeResult): string => {
 		`\`${label.songKey}\` · labelled "${label.verdict}" by ${label.by} · from the ${label.source} queue`
 	];
 	if (label.note.trim()) lines.push("", `Note: ${label.note.trim()}`);
-	const sections = [...new Set(remaining.map((a) => a.section))];
+	const sectionNotes = label.sectionNotes ?? [];
+	const sections = [
+		...new Set([
+			...remaining.map((a) => a.section),
+			...sectionNotes.map((n) => n.section)
+		])
+	].sort((a, b) => a - b);
 	for (const sectionIndex of sections) {
 		const section = song?.sections[sectionIndex];
 		lines.push(
 			"",
 			`**${section?.label ?? `Section ${sectionIndex + 1}`}** (${section?.scale ?? "?"}): \`${section?.romanTokens.join(" ") ?? ""}\``
 		);
+		for (const note of sectionNotes.filter((n) => n.section === sectionIndex)) {
+			if (note.kind)
+				lines.push(`- Section kind: ${correctionKindLabel(note.kind)}`);
+			if (note.text) lines.push(`- Section note: ${note.text}`);
+		}
 		for (const adjustment of remaining.filter(
 			(a) => a.section === sectionIndex
 		)) {

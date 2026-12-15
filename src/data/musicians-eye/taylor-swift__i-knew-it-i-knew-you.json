@@ -1,0 +1,453 @@
+{
+	"at": "2026-12-15T17:48:44.053Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"IV",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"bVII",
+							"vi",
+							"VI",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"IV",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"bVII",
+							"vi",
+							"VI",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"bVII",
+							"vi",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 2,
+						"start": 6,
+						"unit": [
+							"ii",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"ii",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "3f4d6803",
+	"comments": [
+		{
+			"kind": "needs-playing",
+			"length": 8,
+			"section": 1,
+			"start": 4,
+			"text": "Tricky to know without listening, but I do feel like there's a clear harmonic through-line portrayed in the I bVII vi that a musician might recognize (certainly would hear/feel). Also the last 2 chrods (unmathced) are really the first 2 chords of a \"ii V I\" but the \"I\" is in the chorus."
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"I",
+							"bVII",
+							"vi",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"IV",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"bVII",
+							"vi",
+							"VI",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"bVII",
+							"vi",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 2,
+						"start": 6,
+						"unit": [
+							"ii",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"ii",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"songKey": "taylor-swift__i-knew-it-i-knew-you",
+	"source": "random",
+	"verdict": "corrected"
+}
