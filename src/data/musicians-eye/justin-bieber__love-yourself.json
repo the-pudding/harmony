@@ -1,0 +1,1003 @@
+{
+	"at": "2026-12-15T16:59:50.558Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 21,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 9,
+						"repeatCount": 3,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"V",
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 21,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 9,
+						"repeatCount": 3,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"V",
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "I-V vamp",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"V",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "shivers",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "fec6db7f",
+	"comments": [
+		{
+			"kind": "needs-playing",
+			"length": 13,
+			"section": 1,
+			"start": 0,
+			"text": "The pattern is \"3 chord pattern twice, then same pattern but with extended to a four chord pattern, then built into chorus\". I think the matcher should have gotten the first two vi VI I patterns. The rest of the matching is kinda impossible without listening to the song (eg why not a third vi IV I pattern, why include the V? Only from listening)"
+		},
+		{
+			"kind": "chords",
+			"length": 9,
+			"section": 2,
+			"start": 4,
+			"text": "hard to know without listening. but this is a classic case of Ultimate Guitar not repeating a chord if it appears, even though a musician would think of the same chord as \"happening twice\": The I VI I is one progression, then the next progression starts on I again (ie \"I V vi IV\"). So for matching purposes, it'd been ideal if the I was written twice, to go in each of the two progresions. My solution, short of editing the chords, here was to just to match the main progression (I V vi IV) and then just not match the \"I IV I\" so that I could leave the I free to be used to start the next \"I V vi IV\". This is a decent solution, but one that's hard to identify as the best option without hearing the song."
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 21,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 21,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "I-V vamp",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"V",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "shivers",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"coreName": "dorian build up",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"ii",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "axis of awesome",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "Great job on the verse's identifying the repeating 2 3-chord progressions (I V vi, ii I V).",
+	"songKey": "justin-bieber__love-yourself",
+	"source": "picked",
+	"verdict": "corrected"
+}
