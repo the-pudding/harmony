@@ -35,6 +35,9 @@
 	--radius-lg: 1rem;
 
 	--col-width: 550px;
+	/* how far in from the screen's edge content keeps, clear of the prev/next
+	   tabs (40px wide, Tap.svelte) plus a gap */
+	--tab-clearance: calc(40px + 0.75rem);
 
 	--color-bg: black;
 	--color-fg: white;

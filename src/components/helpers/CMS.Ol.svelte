@@ -2,7 +2,8 @@
 	let { li } = $props();
 </script>
 
-<ol>
+<!-- role: Safari drops list semantics from list-style: none lists -->
+<ol role="list">
 	{#each li as item}
 		<li>{@html item}</li>
 	{/each}

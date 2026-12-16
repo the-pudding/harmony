@@ -868,7 +868,12 @@
 			bind:clientHeight={clusterFrameHeight}
 		>
 			{#key StageComponent}
-				<div class="stage-slot" class:awaiting-map={stageWaits} out:leaveStage>
+				<div
+					class="stage-slot"
+					class:awaiting-map={stageWaits}
+					class:clear-tabs={stageComponentName !== "Landing"}
+					out:leaveStage
+				>
 					{#if StageComponent}
 						<!-- a fresh <video>/<track> per video, or the old track's cues linger -->
 						{#key stageProps.videoId}
@@ -1063,8 +1068,12 @@
 		pointer-events: none;
 	}
 
+	/* sides: at least --tab-clearance from the screen's edge; (100vw - 100%)
+	   / 2 is the room already outside the column (% is the column's width),
+	   so wide screens keep 1rem */
 	.text-inner {
 		padding: 1rem;
+		padding-inline: max(1rem, calc(var(--tab-clearance) - (100vw - 100%) / 2));
 		display: grid;
 	}
 
@@ -1126,6 +1135,13 @@
 		grid-area: 1 / 1;
 		min-height: 0;
 		transition: opacity 400ms ease;
+	}
+
+	/* clear of the prev/next tabs: with each stage component's own 1rem
+	   gutter, its content keeps --tab-clearance from the screen's edge, like
+	   the text's. The title slide has no tabs. */
+	.stage-slot.clear-tabs {
+		padding-inline: calc(var(--tab-clearance) - 1rem);
 	}
 
 	/* hidden at once, then faded in once the map and dots are there */
@@ -1247,10 +1263,28 @@
 		border-color: var(--color-fg);
 	}
 
+	/* numbers drawn as ::before, not ::marker, so they start flush with the
+	   text's left edge (a marker hangs right-aligned outside the padding, past
+	   it at this size); wrapped lines still indent under the item's text */
 	.text :global(ol) {
+		--num-width: 1.1em;
 		font-size: var(--36px);
 		font-family: var(--font-serif);
 		margin-top: 3rem;
+		padding-left: var(--num-width);
+		list-style: none;
+		counter-reset: item;
+	}
+
+	.text :global(ol > li) {
+		counter-increment: item;
+	}
+
+	.text :global(ol > li)::before {
+		content: counter(item) ".";
+		display: inline-block;
+		width: var(--num-width);
+		margin-left: calc(-1 * var(--num-width));
 	}
 
 	/* hand-drawn strike: an SVG stroke stretched across each line of text
@@ -1285,7 +1319,7 @@
 		--strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 35 12.5, 60 9, 100 9.5 C 140 10, 165 7.5, 196 9' fill='none' stroke='%23d4d4d8' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 	}
 
-	.text :global(li:has(s))::marker {
+	.text :global(li:has(s))::before {
 		color: var(--color-fg-light);
 	}
 
@@ -1293,8 +1327,8 @@
 		opacity: 0.6;
 	}
 
-	/* ::marker can't take opacity, so fade its color to match span.dim */
-	.text :global(li:has(span.dim))::marker {
+	/* fade the number's color to match span.dim */
+	.text :global(li:has(span.dim))::before {
 		color: color-mix(in srgb, currentColor 60%, transparent);
 	}
 

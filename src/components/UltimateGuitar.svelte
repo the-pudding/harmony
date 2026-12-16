@@ -639,8 +639,11 @@
 		display: flex;
 		flex-direction: column;
 		isolation: isolate;
+		box-sizing: border-box;
 		width: 100%;
 		height: 100%;
+		/* the 1rem side gutter every stage component keeps (Index.svelte) */
+		padding-inline: 1rem;
 	}
 
 	.stage {

@@ -18,6 +18,9 @@ import type { Layout, LayoutFrame } from "./types.js";
 export type SkyParams = {
 	// Songs gathered in a clump below the text, the other stars making room.
 	gather?: readonly string[];
+	// Where the story text ends, px down from the frame's top: a clump it
+	// would cover moves down below it, no lower than near the bottom edge.
+	textBottom?: number;
 };
 
 // Stars run this far past the frame on every side, so zooming out from the
@@ -42,8 +45,13 @@ const COLUMN_GAP = 40;
 const MIN_SIDE_BAND = 60;
 // Kept off the frame's very edge, 0–1.
 const EDGE = 0.03;
-// A phone's band of named songs, as tall as this share of the frame.
-const PHONE_BAND_HEIGHT = 0.09;
+// A phone's band of named songs, 0–1 up the frame: the sky under the text
+// and its video (at most 30svh, just under the text), down to near the
+// bottom edge; spots under the corner's controls are drawn again.
+const PHONE_BAND = { y0: 0.04, y1: 0.38 };
+// The opening song's height on a phone, 0–1 (y up): just above the corner's
+// controls, below the slide 1 note under the right tab (IntroHints.svelte).
+const PHONE_OPENING_HEIGHT = 0.045;
 
 // The page's fixed controls over the sky, in px from the frame's edges, kept
 // clear of named songs' dots and labels (which run right of their dots):
@@ -59,6 +67,12 @@ const SPOT_TRIES = 16;
 // story text, its dots this far apart (px) in a sunflower spiral.
 const GATHER_CENTER: [number, number] = [0.5, 0.22];
 const GATHER_SPACING = 16;
+const GATHER_SCALE = GATHER_SPACING / Math.sqrt(Math.PI);
+// Kept this far (px) under the text when it has to move down, and at least
+// this far off the bottom edge (centered, it's clear of the corner's mute
+// toggle; the sound note over that may cover it).
+const GATHER_TEXT_GAP = 12;
+const GATHER_BOTTOM_GAP = 16;
 // Other stars are squeezed out of a disk this much wider than the clump
 // into a band this wide around it, the nearest moved most.
 const GATHER_CLEARANCE = 14;
@@ -70,25 +84,45 @@ const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 export const GATHER_TWEEN_MS = 2000;
 const GATHER_STAGGER_WINDOW = 0.6;
 
+// The clump's center, 0–1 (y up): GATHER_CENTER, unless the text reaches
+// down over it (on a phone, its long text often does); then just under the
+// text, but kept off the bottom edge.
+export const gatherCenter = (
+	count: number,
+	frame: LayoutFrame,
+	textBottom?: number
+): [number, number] => {
+	if (textBottom === undefined) return GATHER_CENTER;
+	const height = Math.max(frame.height, 1);
+	const radius = GATHER_SCALE * Math.sqrt(count);
+	const belowText = height - textBottom - GATHER_TEXT_GAP - radius;
+	const aboveEdge = GATHER_BOTTOM_GAP + radius;
+	const y = Math.max(
+		aboveEdge,
+		Math.min(GATHER_CENTER[1] * height, belowText)
+	);
+	return [GATHER_CENTER[0], y / height];
+};
+
 // The clump's spots, 0–1 across the frame (y up), in the order given, and
 // the radius (px) around its center it clears.
 export const gatherSpots = (
 	count: number,
-	frame: LayoutFrame
+	frame: LayoutFrame,
+	center: [number, number] = GATHER_CENTER
 ): { spots: [number, number][]; clearRadius: number } => {
 	// Vogel's spiral: neighbors about GATHER_SPACING apart.
-	const scale = GATHER_SPACING / Math.sqrt(Math.PI);
 	const spots = Array.from({ length: count }, (_, i): [number, number] => {
-		const radius = scale * Math.sqrt(i + 0.5);
+		const radius = GATHER_SCALE * Math.sqrt(i + 0.5);
 		const angle = i * GOLDEN_ANGLE;
 		return [
-			GATHER_CENTER[0] + (radius * Math.cos(angle)) / Math.max(frame.width, 1),
-			GATHER_CENTER[1] + (radius * Math.sin(angle)) / Math.max(frame.height, 1)
+			center[0] + (radius * Math.cos(angle)) / Math.max(frame.width, 1),
+			center[1] + (radius * Math.sin(angle)) / Math.max(frame.height, 1)
 		];
 	});
 	return {
 		spots,
-		clearRadius: scale * Math.sqrt(count) + GATHER_CLEARANCE
+		clearRadius: GATHER_SCALE * Math.sqrt(count) + GATHER_CLEARANCE
 	};
 };
 
@@ -98,10 +132,11 @@ export const gatherSpots = (
 export const makeRoom = (
 	[x, y]: [number, number],
 	clearRadius: number,
-	frame: LayoutFrame
+	frame: LayoutFrame,
+	center: [number, number] = GATHER_CENTER
 ): [number, number] => {
-	const dx = (x - GATHER_CENTER[0]) * frame.width;
-	const dy = (y - GATHER_CENTER[1]) * frame.height;
+	const dx = (x - center[0]) * frame.width;
+	const dy = (y - center[1]) * frame.height;
 	const distance = Math.hypot(dx, dy);
 	const reach = clearRadius + GATHER_FALLOFF;
 	if (distance >= reach) return [x, y];
@@ -109,16 +144,15 @@ export const makeRoom = (
 	const [ux, uy] = distance > 0 ? [dx / distance, dy / distance] : [0, 1];
 	const moved = clearRadius + (distance * GATHER_FALLOFF) / reach;
 	return [
-		GATHER_CENTER[0] + (ux * moved) / Math.max(frame.width, 1),
-		GATHER_CENTER[1] + (uy * moved) / Math.max(frame.height, 1)
+		center[0] + (ux * moved) / Math.max(frame.width, 1),
+		center[1] + (uy * moved) / Math.max(frame.height, 1)
 	];
 };
 
 type Band = { x0: number; x1: number; y0: number; y1: number };
 
 // Where named songs go, 0–1 across the frame, y up: down both sides of the
-// text column, or, without room there, along the bottom below it, above the
-// corner's controls.
+// text column, or, without room there, across the lower sky below it.
 const namedSongBands = (frame: LayoutFrame): Band[] => {
 	const width = Math.max(frame.width, 1);
 	const columnEdge = 0.5 + (TEXT_COLUMN_WIDTH / 2 + COLUMN_GAP) / width;
@@ -129,8 +163,7 @@ const namedSongBands = (frame: LayoutFrame): Band[] => {
 			{ x0: columnEdge, x1: 1 - EDGE, y0: 0.06, y1: 0.94 }
 		];
 	}
-	const y0 = CORNER_CLEARANCE.height / Math.max(frame.height, 1);
-	return [{ x0: 0.08, x1: 0.92, y0, y1: y0 + PHONE_BAND_HEIGHT }];
+	return [{ x0: 0.08, x1: 0.92, ...PHONE_BAND }];
 };
 
 // Whether a spot (0–1, y up) is under the tabs or the corner's controls.
@@ -188,10 +221,11 @@ const bandSpot = (
 export const skyLayout: Layout<SkyParams> = {
 	name: "sky",
 	framed: true,
-	compute: ({ songs, frame }, { gather = [] }) => {
+	compute: ({ songs, frame }, { gather = [], textBottom }) => {
 		const bands = namedSongBands(frame);
 		const gathered = gather.filter((songKey) => songs.indexOf.has(songKey));
-		const clump = gatherSpots(gathered.length, frame);
+		const center = gatherCenter(gathered.length, frame, textBottom);
+		const clump = gatherSpots(gathered.length, frame, center);
 		const gatherIndex = new Map(gathered.map((songKey, i) => [songKey, i]));
 		// The others first (0), then the gathered songs in order.
 		const stagger =
@@ -205,7 +239,11 @@ export const skyLayout: Layout<SkyParams> = {
 				[x[index], y[index]] =
 					bands.length > 1
 						? OPENING_SPOT
-						: [0.5, (bands[0].y0 + bands[0].y1) / 2];
+						: [
+							0.5,
+							CORNER_CLEARANCE.height / Math.max(frame.height, 1) +
+								PHONE_OPENING_HEIGHT
+						];
 				continue;
 			}
 			if (SKY_PINNED_SONGS.has(songKey)) {
@@ -227,7 +265,8 @@ export const skyLayout: Layout<SkyParams> = {
 					[x[index], y[index]] = makeRoom(
 						[x[index], y[index]],
 						clump.clearRadius,
-						frame
+						frame,
+						center
 					);
 					continue;
 				}

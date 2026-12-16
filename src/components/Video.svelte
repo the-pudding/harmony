@@ -249,12 +249,12 @@
 
 	figure.stage .video-wrapper {
 		width: fit-content;
-		max-width: min(480px, 90vw);
+		max-width: min(480px, 100%);
 		margin: 0 auto;
 	}
 
 	figure.stage video {
-		max-width: min(480px, 90vw);
+		max-width: min(480px, 100%);
 		max-height: 30svh;
 		margin: 0 auto;
 	}

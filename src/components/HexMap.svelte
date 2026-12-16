@@ -750,6 +750,15 @@
 		return { width: rect.width, height: rect.height };
 	});
 
+	// Where the story text ends (focusFrame's top), px down from the layout
+	// frame's top, so the sky's clump of gathered songs stays out from under
+	// it; rounded, as it keys the layout cache.
+	const skyTextBottom = $derived(
+		focusFrame
+			? Math.round(focusFrame.top - frameRect({ width, height }, mapFrame).y)
+			: undefined
+	);
+
 	// DEV-ONLY-REMOVE-BEFORE-PUBLISH (dev layout)
 	const devLayout = readLayoutParam();
 	const layoutName = $derived(
@@ -795,7 +804,12 @@
 			const gatherVideo = scene.media.gatherVideoSongs;
 			return computeLayout(
 				layoutName,
-				gatherVideo ? { gather: [...(videoSongKeys[gatherVideo] ?? [])] } : {},
+				gatherVideo
+					? {
+							gather: [...(videoSongKeys[gatherVideo] ?? [])],
+							textBottom: skyTextBottom
+						}
+					: {},
 				context
 			);
 		}

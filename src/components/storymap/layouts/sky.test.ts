@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { buildSongTable } from "../songTable.js";
 import { fixtureSnapshot } from "../testSnapshot.js";
-import { GATHER_TWEEN_MS, gatherSpots, makeRoom, skyLayout } from "./sky.js";
+import {
+	GATHER_TWEEN_MS,
+	gatherCenter,
+	gatherSpots,
+	makeRoom,
+	skyLayout
+} from "./sky.js";
 
 const songs = buildSongTable(fixtureSnapshot());
 const frame = { width: 1000, height: 600 };
@@ -59,5 +65,44 @@ describe("sky gather", () => {
 		const empty = skyLayout.compute({ songs, frame }, { gather: [] });
 		expect([...empty.x]).toEqual([...plain.x]);
 		expect([...empty.y]).toEqual([...plain.y]);
+	});
+});
+
+describe("sky gather under the text", () => {
+	const phone = { width: 390, height: 844 };
+	const radius = gatherSpots(21, phone).clearRadius - 14;
+	// px from the frame's top to the clump's top and bottom
+	const edges = ([, y]: [number, number]) => {
+		const center = (1 - y) * phone.height;
+		return { top: center - radius, bottom: center + radius };
+	};
+
+	it("stays put when the text ends well above it", () => {
+		expect(gatherCenter(21, phone, 200)).toEqual(gatherCenter(21, phone));
+	});
+
+	it("moves down to just under text that would cover it", () => {
+		const { top } = edges(gatherCenter(21, phone, 640));
+		expect(top).toBeGreaterThanOrEqual(640);
+		expect(top).toBeLessThan(660);
+	});
+
+	it("never goes down off the bottom edge", () => {
+		const { bottom } = edges(gatherCenter(21, phone, 820));
+		expect(phone.height - bottom).toBeGreaterThanOrEqual(16);
+	});
+
+	it("clears the other stars around where it moved", () => {
+		const center = gatherCenter(21, phone, 640);
+		const moved = skyLayout.compute(
+			{ songs, frame: phone },
+			{ gather, textBottom: 640 }
+		);
+		const index = songs.indexOf.get(gather[0])!;
+		const distance = Math.hypot(
+			(moved.x[index] - center[0]) * phone.width,
+			(moved.y[index] - center[1]) * phone.height
+		);
+		expect(distance).toBeLessThan(radius + 1);
 	});
 });

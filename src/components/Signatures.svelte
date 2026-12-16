@@ -305,9 +305,13 @@
 {/if}
 
 <style>
+	/* the 1rem side gutter every stage component keeps (Index.svelte),
+	   outside its 700px */
 	figure {
+		box-sizing: border-box;
 		width: 100%;
-		max-width: 700px;
+		max-width: calc(700px + 2rem);
+		padding-inline: 1rem;
 		margin: 1rem auto 0;
 	}
 

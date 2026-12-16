@@ -343,7 +343,8 @@
 		height: 100%;
 		box-sizing: border-box;
 		margin: 0;
-		padding: 1.5rem 0;
+		/* the 1rem side gutter every stage component keeps (Index.svelte) */
+		padding: 1.5rem 1rem;
 	}
 
 	.circle-wrapper {

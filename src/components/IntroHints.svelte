@@ -80,6 +80,17 @@
 		font-size: 0.8125rem;
 	}
 
+	/* narrow screens: beside the tab it reaches the opening song's dot at the
+	   center, so it goes under the tab (3.5rem tall), right-aligned with it */
+	@media (max-width: 730px) {
+		.nav {
+			right: 0.5rem;
+			top: calc(50% + 1.75rem + 0.5rem);
+			translate: none;
+			max-width: min(10rem, calc(100vw - 1rem));
+		}
+	}
+
 	.audio .bubble::after {
 		bottom: -0.34rem;
 		right: 0.875rem;
