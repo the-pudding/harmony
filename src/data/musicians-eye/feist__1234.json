@@ -1,0 +1,781 @@
+{
+	"at": "2026-12-17T18:55:06.402Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "2be7fae6",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"I",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"coreName": "halo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"IV",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "Matching is spot on. Earlier I flagged this song because there's technically some more precise ways of showing/thinking about the walking down of the bass line (a trend I sort of wanted to name and explore in music), but honestly, this is totally fine for the purposes of matching progressions for this current piece.",
+	"sectionNotes": [],
+	"songKey": "feist__1234",
+	"source": "picked",
+	"verdict": "correct"
+}

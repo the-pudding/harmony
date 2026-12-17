@@ -178,6 +178,10 @@ export const problematicSongs: ProblematicSong[] = [
 	{
 		id: "billy-ocean__when-the-going-gets-tough-the-tough-get-going",
 		chordProgressionIssues: "Key says G major, is in fact E major."
+	},
+	{
+		id: "feist__1234",
+		chordProgressionIssues: "Says C major, is actually D major."
 	}
 ];
 
