@@ -245,6 +245,11 @@ export const keyTonalityIssues: KeyTonalityIssue[] = [
 		id: "calvin-harris-featuring-john-newman__blame",
 		keyTonalityIssues:
 			"I think it's probably in a minor key (A minor), so VI-i-VII(-iv) instead of IV-vi-V(-ii). Data has every section as F-Am-G(-Dm) in C major and never lands on C."
+	},
+	{
+		id: "genesis__land-of-confusion",
+		keyTonalityIssues:
+			"First off, the chords are written a half step above where they actually are, because the ultimate guitar page instructs everyone to tune their guitar down a half step. (maybe this is a special case our scrape didn't know to account for). Assuming we fix the key, I'm not sure if it's choosing the best tonal center: right nowwe see a ton of iv chords, which I think is actually i in a minor key."
 	}
 ];
 
