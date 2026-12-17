@@ -1,0 +1,690 @@
+{
+	"at": "2026-12-17T17:02:49.841Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "hey there delilah (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hey there delilah (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 26,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 29,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"IV",
+							"I",
+							"vi",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 13,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 19,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "hey there delilah (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 25,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"vi"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 29,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "cb62ba7d",
+	"comments": [
+		{
+			"kind": "needs-playing",
+			"length": 16,
+			"section": 4,
+			"start": 0,
+			"text": "matching 4 V vi VI V is a reasonable guess without hearing the song, which in fact repeats V vi IV 3 times and then the fourth (as is common) has sort of bridge/passing tone out of the effectively 4 repitition sequence: adds a V. I think a musician would see it as a passing chord, not a different progression."
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "hey there delilah (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hey there delilah (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 26,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 29,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"IV",
+							"I",
+							"vi",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 19,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "hey there delilah (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 25,
+						"unit": [
+							"I",
+							"vi",
+							"I",
+							"vi"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 29,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "Great matching on the verse!",
+	"sectionNotes": [],
+	"songKey": "billy-ocean__when-the-going-gets-tough-the-tough-get-going",
+	"source": "picked",
+	"verdict": "corrected"
+}
