@@ -10,11 +10,16 @@ import type { MatchLayout, MatchSpan } from "../../../data/songReview.js";
 import { matchSongV2 } from "../match-algo-v2/match-algo-v2-logic/matchSongV2.js";
 import { DEFAULT_WEIGHTS } from "../match-algo-v2/match-algo-v2-logic/weights.js";
 import { colorForNonCoreProgression } from "../define-chord-progression/components/progressionColors.js";
+import { computeSongHomogeneity } from "../shared/progressionHomogeneity.js";
+import type { ProgressionShareSegment } from "$components/hexmap/components/ProgressionShareBar.svelte";
 
 export type MatchLabels = {
 	coreNameOf: (sectionIndex: number, span: MatchSpan) => string | undefined;
 	labelOf: (sectionIndex: number, span: MatchSpan) => string;
 	colorOf: (sectionIndex: number, span: MatchSpan) => string;
+	// The song split by progression, colored as the boxes are, for
+	// ProgressionShareBar.
+	shareSegments: ProgressionShareSegment[];
 };
 
 export const matchLabels = (
@@ -41,15 +46,36 @@ export const matchLabels = (
 		)
 	];
 
+	const colorOfProgression = (
+		coreName: string | undefined,
+		unitKey: string
+	): string =>
+		coreName
+			? colorForProgressionGroupName(progressionGroupNameFor("", coreName))
+			: colorForNonCoreProgression(nonCoreUnits.indexOf(unitKey));
+
+	// Each progression's slice of the whole song: its share of the matched
+	// chords, scaled by how much of the song matched at all.
+	const matchByName = new Map(preview.matches.map((m) => [m.name, m]));
+	const shareSegments = (
+		computeSongHomogeneity(preview.matches)?.progressionShares ?? []
+	).map(({ name, share }) => {
+		const match = matchByName.get(name);
+		return {
+			name,
+			percent: share * preview.explainedPercent,
+			color: match?.isCoreProgression
+				? colorOfProgression(name, "")
+				: colorOfProgression(undefined, match?.chordProgression ?? name)
+		};
+	});
+
 	return {
 		coreNameOf,
+		shareSegments,
 		labelOf: (sectionIndex, span) =>
 			coreNameOf(sectionIndex, span) ?? span.unit.join("-"),
-		colorOf: (sectionIndex, span) => {
-			const coreName = coreNameOf(sectionIndex, span);
-			return coreName
-				? colorForProgressionGroupName(progressionGroupNameFor("", coreName))
-				: colorForNonCoreProgression(nonCoreUnits.indexOf(span.unit.join("-")));
-		}
+		colorOf: (sectionIndex, span) =>
+			colorOfProgression(coreNameOf(sectionIndex, span), span.unit.join("-"))
 	};
 };

@@ -41,6 +41,8 @@
 	} from "../../../data/musiciansEye.js";
 	import { autoLayoutOf } from "../../../data/musiciansEyeEval.js";
 	import MatchEditor from "../review/components/MatchEditor.svelte";
+	import { matchLabels } from "../review/matchLabels.js";
+	import ProgressionShareBar from "$components/hexmap/components/ProgressionShareBar.svelte";
 	import {
 		popularPool,
 		problematicPool,
@@ -159,6 +161,26 @@
 	const adjustments = $derived<EyeAdjustment[]>(
 		baseline && activeDraft ? layoutAdjustments(baseline, activeDraft) : []
 	);
+	// The song split by progression: as the matcher had it, then as edited
+	// when that differs.
+	const shareBars = $derived.by(() => {
+		if (!song || !baseline || !activeDraft) return [];
+		const bars = [
+			{
+				label: "Matcher",
+				segments: matchLabels(song, baseline, coreProgressionsData)
+					.shareSegments
+			}
+		];
+		if (!layoutsMatch(baseline, activeDraft))
+			bars.push({
+				label: "Edited",
+				segments: matchLabels(song, activeDraft, coreProgressionsData)
+					.shareSegments
+			});
+		return bars;
+	});
+
 	const commentsToSave = $derived(
 		commentsForSaving(commentsDraft, adjustments)
 	);
@@ -556,6 +578,16 @@
 						{/if}
 						{#if dirty}<span class="unsaved">unsaved changes</span>{/if}
 					</p>
+					<div class="share-bars">
+						{#each shareBars as bar (bar.label)}
+							<div class="share-bar">
+								{#if shareBars.length > 1}<span class="share-label muted"
+										>{bar.label}</span
+									>{/if}
+								<ProgressionShareBar segments={bar.segments} />
+							</div>
+						{/each}
+					</div>
 				</header>
 				{#if flaggedNote}
 					<p class="issue">
@@ -865,6 +897,30 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem;
+	}
+
+	.share-bars {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		max-width: 40rem;
+	}
+
+	.share-bar {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: start;
+		gap: 0.75rem;
+	}
+
+	.share-bar:only-child {
+		grid-template-columns: 1fr;
+	}
+
+	.share-label {
+		width: 3.5rem;
+		font-size: 0.65rem;
+		line-height: 0.625rem;
 	}
 
 	.unsaved {
