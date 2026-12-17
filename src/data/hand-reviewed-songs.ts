@@ -170,6 +170,14 @@ export const problematicSongs: ProblematicSong[] = [
 		id: "prince__kiss",
 		chordProgressionIssues:
 			"missing many sections. Data has just one unnamed section, I-V-IV-V-IV-Vsus4 (A-E-D-E-D-Esus4) in A major"
+	},
+	{
+		id: "j-cole__work-out",
+		chordProgressionIssues: "Says its in Am, but is in fact in Dm."
+	},
+	{
+		id: "billy-ocean__when-the-going-gets-tough-the-tough-get-going",
+		chordProgressionIssues: "Key says G major, is in fact E major."
 	}
 ];
 

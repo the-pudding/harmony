@@ -1,0 +1,583 @@
+{
+	"at": "2026-12-17T18:46:22.969Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "my boo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"III",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"VI",
+							"i",
+							"VII",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"III",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"III",
+							"i",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VII",
+							"VI",
+							"i",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"III",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "ec41ea2a",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "my boo",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"III",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"VI",
+							"i",
+							"VII",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"III",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"III",
+							"i",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VII",
+							"VI",
+							"i",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"III",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"IV",
+							"VI"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "ricky-martin-duet-with-christina-aguilera__nobody-wants-to-be-lonely",
+	"source": "picked",
+	"verdict": "correct"
+}
