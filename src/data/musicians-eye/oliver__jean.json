@@ -1,0 +1,504 @@
+{
+	"at": "2026-12-17T22:46:58.590Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"I",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"ii",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"I",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "4ede8dcb",
+	"comments": [
+		{
+			"kind": "generalizable",
+			"length": 11,
+			"section": 1,
+			"start": 0,
+			"text": "As a musician, progressions often start on I, but also you can see a pattern of \"I X IV V\" in the first two progressions. Ends on a ii V I which is pretty classic. The third progression is actually (in the song) I I7 IV iv which is more obviously a progression (TODO: was the V7 ignored by the algorithm, cuz it contains useful data on a clear 4 chord progression with V7-I (ie I7-IV here) turn)"
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"I",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"ii",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"iv"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "Identical verses were all wrong, I feel we could really do a better job of matching those progressions, looking at I-started progressions.",
+	"sectionNotes": [],
+	"songKey": "oliver__jean",
+	"source": "random",
+	"verdict": "corrected"
+}

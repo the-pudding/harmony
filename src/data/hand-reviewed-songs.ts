@@ -182,6 +182,10 @@ export const problematicSongs: ProblematicSong[] = [
 	{
 		id: "feist__1234",
 		chordProgressionIssues: "Says C major, is actually D major."
+	},
+	{
+		id: "oliver__jean",
+		chordProgressionIssues: "Says C major, is actually Eb major."
 	}
 ];
 

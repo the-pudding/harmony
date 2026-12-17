@@ -1,0 +1,611 @@
+{
+	"at": "2026-12-17T22:37:43.177Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "17abdc78",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "sabrina-carpenter__manchild",
+	"source": "picked",
+	"verdict": "correct"
+}
