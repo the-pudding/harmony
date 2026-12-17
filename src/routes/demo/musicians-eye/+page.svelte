@@ -354,6 +354,15 @@
 		if (await save(skipReason)) nextSong(lastPool);
 	};
 
+	const skipWithNote = () => {
+		if (!noteDraft.trim()) {
+			actionError = "Write why you're skipping in the song note first.";
+			document.getElementById("song-note")?.focus();
+			return;
+		}
+		saveAndNext("see-note");
+	};
+
 	const removeLabel = async () => {
 		if (!songKey || !confirm("Remove this song's label?")) return;
 		busy = true;
@@ -560,7 +569,7 @@
 									? "matcher right"
 									: freshLabel.verdict === "corrected"
 										? "corrected"
-										: `skipped: ${freshLabel.skipReason === "bad-chords" ? "chords wrong" : "can't tell"}`}
+										: `skipped: ${freshLabel.skipReason === "bad-chords" ? "chords wrong" : freshLabel.skipReason === "see-note" ? "see note" : "can't tell"}`}
 								· {freshLabel.by}</span
 							>
 							{#if freshLabel.verdict === "corrected" && matcherNowRight}
@@ -718,6 +727,7 @@
 					<label class="field column">
 						<span class="muted">Note on this song (optional)</span>
 						<textarea
+							id="song-note"
 							class="notes"
 							rows="2"
 							bind:value={noteDraft}
@@ -759,6 +769,12 @@
 							disabled={busy || !reviewer}
 							title="More than one boxing is fair, or you can't tell without hearing it"
 							onclick={() => saveAndNext("ambiguous")}>Skip: can't tell</button
+						>
+						<button
+							type="button"
+							disabled={busy || !reviewer}
+							title="Skip for a reason written in the song note"
+							onclick={skipWithNote}>Skip: see note</button
 						>
 						{#if savedLabel}
 							<button type="button" disabled={busy} onclick={removeLabel}

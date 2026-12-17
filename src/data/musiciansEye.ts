@@ -20,7 +20,7 @@ import {
 // skip: can't be judged, and is left out of the validation set.
 export type EyeVerdict = "correct" | "corrected" | "skip";
 
-export type EyeSkipReason = "bad-chords" | "ambiguous";
+export type EyeSkipReason = "bad-chords" | "ambiguous" | "see-note";
 
 // The reviewer's read on one correction (optional):
 // - generalizable: suggests a fix the matcher could learn.
