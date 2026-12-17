@@ -179,14 +179,24 @@
 						]
 					},
 					{
-						"length": 6,
-						"repeatCount": 2,
 						"start": 6,
+						"length": 3,
 						"unit": [
 							"ii",
 							"IV",
 							"I"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 9,
+						"length": 3,
+						"unit": [
+							"ii",
+							"IV",
+							"I"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 3,

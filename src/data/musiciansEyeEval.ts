@@ -11,6 +11,7 @@ import {
 	describeSpans,
 	eyeSplit,
 	layoutAdjustments,
+	splitRepeatedSpans,
 	type EyeAdjustment,
 	type EyeLabel,
 	type EyeSplit
@@ -85,8 +86,10 @@ export const evaluateEyeLabels = (
 					matcherBoxes: 0,
 					sharedBoxes: 0
 				};
-			const actual = layoutOf(song);
-			const remaining = layoutAdjustments(actual, label.expected);
+			// Both sides as boxes per repetition, so old merged labels still count.
+			const actual = splitRepeatedSpans(layoutOf(song));
+			const expected = splitRepeatedSpans(label.expected);
+			const remaining = layoutAdjustments(actual, expected);
 			const matcherBoxes = boxCount(actual);
 			const unshared = remaining.reduce((n, a) => n + a.was.length, 0);
 			return {
@@ -95,7 +98,7 @@ export const evaluateEyeLabels = (
 				split,
 				status: remaining.length === 0 ? ("pass" as const) : ("fail" as const),
 				remaining,
-				expectedBoxes: boxCount(label.expected),
+				expectedBoxes: boxCount(expected),
 				matcherBoxes,
 				sharedBoxes: matcherBoxes - unshared
 			};

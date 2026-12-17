@@ -164,6 +164,28 @@ export const layoutAdjustments = (
 export const layoutsMatch = (a: MatchLayout, b: MatchLayout): boolean =>
 	layoutAdjustments(a, b).length === 0;
 
+// Each repetition of a repeated progression is its own box, the way a
+// musician clusters chords: "I-V ×2" over four chords becomes two "I-V"
+// boxes. Applied to every layout the labels read or write, so a box the
+// matcher draws as one run and one a musician draws as two compare equal
+// once both are split. A span that doesn't divide evenly is left alone.
+export const splitRepeatedSpans = (layout: MatchLayout): MatchLayout => ({
+	sections: layout.sections.map((section) => ({
+		spans: section.spans.flatMap((span): MatchSpan[] => {
+			if (span.repeatCount <= 1 || span.length % span.repeatCount !== 0)
+				return [span];
+			const length = span.length / span.repeatCount;
+			return Array.from({ length: span.repeatCount }, (_, i) => ({
+				start: span.start + i * length,
+				length,
+				unit: span.unit,
+				repeatCount: 1,
+				...(span.coreName ? { coreName: span.coreName } : {})
+			}));
+		})
+	}))
+});
+
 const overlaps = (
 	a: { section: number; start: number; length: number },
 	b: { section: number; start: number; length: number }

@@ -5,31 +5,54 @@
 			{
 				"spans": [
 					{
-						"coreName": "free fallin",
-						"length": 8,
-						"repeatCount": 2,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"IV",
 							"I",
 							"V"
-						]
+						],
+						"repeatCount": 1,
+						"coreName": "free fallin"
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						],
+						"repeatCount": 1,
+						"coreName": "free fallin"
 					}
 				]
 			},
 			{
 				"spans": [
 					{
-						"length": 8,
-						"repeatCount": 2,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 4,
@@ -80,30 +103,74 @@
 			{
 				"spans": [
 					{
-						"length": 16,
-						"repeatCount": 4,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 8,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 12,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					}
 				]
 			},
 			{
 				"spans": [
 					{
-						"length": 8,
-						"repeatCount": 2,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 4,
@@ -117,15 +184,26 @@
 						]
 					},
 					{
-						"length": 8,
-						"repeatCount": 2,
 						"start": 12,
+						"length": 4,
 						"unit": [
 							"V",
 							"I",
 							"ii",
 							"IV"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 16,
+						"length": 4,
+						"unit": [
+							"V",
+							"I",
+							"ii",
+							"IV"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 5,
@@ -143,15 +221,48 @@
 			{
 				"spans": [
 					{
-						"length": 16,
-						"repeatCount": 4,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 8,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 12,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					}
 				]
 			},
@@ -184,15 +295,48 @@
 			{
 				"spans": [
 					{
-						"length": 16,
-						"repeatCount": 4,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 8,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 12,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					}
 				]
 			},
@@ -221,31 +365,54 @@
 			{
 				"spans": [
 					{
-						"coreName": "free fallin",
-						"length": 8,
-						"repeatCount": 2,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"IV",
 							"I",
 							"V"
-						]
+						],
+						"repeatCount": 1,
+						"coreName": "free fallin"
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						],
+						"repeatCount": 1,
+						"coreName": "free fallin"
 					}
 				]
 			},
 			{
 				"spans": [
 					{
-						"length": 8,
-						"repeatCount": 2,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 4,
@@ -286,30 +453,74 @@
 			{
 				"spans": [
 					{
-						"length": 16,
-						"repeatCount": 4,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 8,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 12,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					}
 				]
 			},
 			{
 				"spans": [
 					{
-						"length": 8,
-						"repeatCount": 2,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 4,
@@ -323,15 +534,26 @@
 						]
 					},
 					{
-						"length": 8,
-						"repeatCount": 2,
 						"start": 12,
+						"length": 4,
 						"unit": [
 							"V",
 							"I",
 							"ii",
 							"IV"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 16,
+						"length": 4,
+						"unit": [
+							"V",
+							"I",
+							"ii",
+							"IV"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 5,
@@ -349,15 +571,48 @@
 			{
 				"spans": [
 					{
-						"length": 16,
-						"repeatCount": 4,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 8,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 12,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					}
 				]
 			},
@@ -390,15 +645,48 @@
 			{
 				"spans": [
 					{
-						"length": 16,
-						"repeatCount": 4,
 						"start": 0,
+						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 4,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 8,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 12,
+						"length": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						],
+						"repeatCount": 1
 					}
 				]
 			},

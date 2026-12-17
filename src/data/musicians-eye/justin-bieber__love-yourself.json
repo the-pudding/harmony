@@ -97,14 +97,34 @@
 			{
 				"spans": [
 					{
-						"length": 9,
-						"repeatCount": 3,
 						"start": 0,
+						"length": 3,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 3,
+						"length": 3,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 6,
+						"length": 3,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 4,
@@ -253,14 +273,34 @@
 			{
 				"spans": [
 					{
-						"length": 9,
-						"repeatCount": 3,
 						"start": 0,
+						"length": 3,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						]
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 3,
+						"length": 3,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						],
+						"repeatCount": 1
+					},
+					{
+						"start": 6,
+						"length": 3,
+						"unit": [
+							"vi",
+							"IV",
+							"I"
+						],
+						"repeatCount": 1
 					},
 					{
 						"length": 4,

@@ -28,6 +28,7 @@
 		layoutAdjustments,
 		layoutsMatch,
 		sectionNotesForSaving,
+		splitRepeatedSpans,
 		withComment,
 		withSectionNote,
 		type EyeAdjustment,
@@ -108,9 +109,22 @@
 		songKey ? findGroupedSongByKey(coverage.songs, songKey) : null
 	);
 	const fingerprint = $derived(song ? songChordsFingerprint(song) : "");
-	const autoLayout = $derived(song ? autoLayoutOf(song) : null);
+	const autoLayout = $derived(
+		song ? splitRepeatedSpans(autoLayoutOf(song)) : null
+	);
 
-	const savedLabel = $derived(songKey ? (labels.get(songKey) ?? null) : null);
+	// Labels saved before repeats were split still hold merged boxes; read them
+	// the way they are now drawn.
+	const savedLabel = $derived.by(() => {
+		const label = songKey ? labels.get(songKey) : undefined;
+		return label
+			? {
+					...label,
+					auto: splitRepeatedSpans(label.auto),
+					expected: splitRepeatedSpans(label.expected)
+				}
+			: null;
+	});
 	// The saved label, while it still lines up with the song's chords.
 	const freshLabel = $derived(
 		savedLabel && savedLabel.chordsFingerprint === fingerprint
@@ -549,9 +563,7 @@
 				<section class="panel">
 					<MatchEditor
 						{song}
-						bind:layout={
-							() => activeDraft, (layout) => (layoutDraft = layout)
-						}
+						bind:layout={() => activeDraft, (layout) => (layoutDraft = layout)}
 						coreProgressions={coreProgressionsData}
 						autoLayout={baseline ?? undefined}
 						compareLayout={baseline ?? undefined}
@@ -621,19 +633,27 @@
 											placeholder="Why did you change this? (optional)"
 											value={commentOn(commentsDraft, adjustment)?.text ?? ""}
 											oninput={(e) =>
-												(commentsDraft = withComment(commentsDraft, adjustment, {
-													text: e.currentTarget.value
-												}))}
+												(commentsDraft = withComment(
+													commentsDraft,
+													adjustment,
+													{
+														text: e.currentTarget.value
+													}
+												))}
 										/>
 										<select
 											aria-label="Kind of correction"
 											value={commentOn(commentsDraft, adjustment)?.kind ?? ""}
 											onchange={(e) =>
-												(commentsDraft = withComment(commentsDraft, adjustment, {
-													kind:
-														(e.currentTarget.value as EyeCorrectionKind) ||
-														undefined
-												}))}
+												(commentsDraft = withComment(
+													commentsDraft,
+													adjustment,
+													{
+														kind:
+															(e.currentTarget.value as EyeCorrectionKind) ||
+															undefined
+													}
+												))}
 										>
 											<option value="">Kind of correction (optional)</option>
 											{#each EYE_CORRECTION_KINDS as option (option.value)}

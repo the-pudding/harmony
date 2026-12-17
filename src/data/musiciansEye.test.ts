@@ -6,6 +6,7 @@ import {
 	commentsForSaving,
 	layoutAdjustments,
 	layoutsMatch,
+	splitRepeatedSpans,
 	withComment
 } from "./musiciansEye.js";
 import { eyeLabels } from "./musiciansEyeLabels.js";
@@ -198,5 +199,48 @@ describe("matcher vs Musician's Eye labels", () => {
 			.filter((result) => result.status === "fail")
 			.map((result) => result.label.songKey);
 		expect(regressed).toEqual([]);
+	});
+});
+
+describe("splitRepeatedSpans", () => {
+	it("boxes each repetition on its own", () => {
+		const repeated: MatchSpan = {
+			start: 2,
+			length: 4,
+			unit: ["I", "V"],
+			repeatCount: 2,
+			coreName: "I-V"
+		};
+		expect(splitRepeatedSpans(layout([repeated]))).toEqual(
+			layout([
+				{
+					start: 2,
+					length: 2,
+					unit: ["I", "V"],
+					repeatCount: 1,
+					coreName: "I-V"
+				},
+				{
+					start: 4,
+					length: 2,
+					unit: ["I", "V"],
+					repeatCount: 1,
+					coreName: "I-V"
+				}
+			])
+		);
+	});
+
+	it("leaves single boxes and uneven spans alone", () => {
+		const single = span(0, 4);
+		const uneven: MatchSpan = {
+			start: 0,
+			length: 5,
+			unit: ["I"],
+			repeatCount: 2
+		};
+		expect(splitRepeatedSpans(layout([single, uneven]))).toEqual(
+			layout([single, uneven])
+		);
 	});
 });
