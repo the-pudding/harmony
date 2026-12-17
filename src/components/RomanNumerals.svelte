@@ -29,8 +29,15 @@
 		progression = ["I", "V", "vi", "IV"],
 		// a click on a chord flips it between its name and numeral
 		flippable = true,
+		// a key (e.g. "C") whose progression button has this note
+		// under it, until any progression button is first played
+		beckonKey = null,
+		beckonNote = "",
 		arrivingForward = false
 	} = $props();
+
+	let beckonPlayed = $state(false);
+	const beckons = (key) => key === beckonKey && !beckonPlayed;
 
 	// copy.ts passes "false" as a string
 	const showHome = $derived(labelHome !== false && labelHome !== "false");
@@ -311,20 +318,28 @@
 					? clipFor(songId(key)).chordTimes
 					: null}
 			/>
-			<button
-				class="progression chords"
-				aria-pressed={playingKey === key}
-				onclick={() => toggle(key)}
-			>
-				<svg class="icon" viewBox="0 0 10 10" aria-hidden="true">
-					{#if playingKey === key}
-						<rect x="1.5" y="1.5" width="7" height="7" />
-					{:else}
-						<path d="M2 1 L9 5 L2 9 Z" />
-					{/if}
-				</svg>
-				{chordsInKey(key)}
-			</button>
+			<div class="progression-slot">
+				<button
+					class="progression chords"
+					aria-pressed={playingKey === key}
+					onclick={() => {
+						beckonPlayed = true;
+						toggle(key);
+					}}
+				>
+					<svg class="icon" viewBox="0 0 10 10" aria-hidden="true">
+						{#if playingKey === key}
+							<rect x="1.5" y="1.5" width="7" height="7" />
+						{:else}
+							<path d="M2 1 L9 5 L2 9 Z" />
+						{/if}
+					</svg>
+					{chordsInKey(key)}
+				</button>
+				{#if beckons(key) && beckonNote}
+					<p class="beckon-note" out:fade={{ duration: 200 }}>{beckonNote}</p>
+				{/if}
+			</div>
 		</div>
 	{/each}
 </figure>
@@ -388,6 +403,36 @@
 		display: flex;
 		align-items: center;
 		width: 100%;
+	}
+
+	/* the note hangs under its button, so the circles don't move for it */
+	.progression-slot {
+		position: relative;
+	}
+
+	.beckon-note {
+		position: absolute;
+		top: calc(100% + 0.5rem);
+		left: 50%;
+		translate: -50% 0;
+		margin: 0;
+		width: max-content;
+		max-width: 16rem;
+		text-align: center;
+		text-wrap: balance;
+		font-family: var(--font-sans);
+		font-size: var(--12px);
+		line-height: 1.3;
+		color: #fff;
+		opacity: 0.8;
+		pointer-events: none;
+	}
+
+	/* on a phone, kept to its circle's column */
+	@media (max-width: 600px) {
+		.beckon-note {
+			max-width: 10rem;
+		}
 	}
 
 	.icon {

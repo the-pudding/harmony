@@ -23,6 +23,8 @@
 		size = "full",
 		playing = false,
 		onPlay = null,
+		// the speaker's label (e.g. an artist's count of examples)
+		playLabel = "play examples",
 		onPrev = null,
 		onNext = null,
 		playable = false,
@@ -66,9 +68,9 @@
 		>
 			{title ?? cluster}
 			{#if showPlay}
-				<button class="play" aria-label="Play examples" onclick={onPlay}>
+				<button class="play" aria-label={playLabel} onclick={onPlay}>
 					<span class="speaker" aria-hidden="true">🔊</span>
-					<span class="label" aria-hidden="true">play examples</span>
+					<span class="label" aria-hidden="true">{playLabel}</span>
 				</button>
 			{:else if playable && !playing}
 				<span class="play" aria-hidden="true">
@@ -201,7 +203,7 @@
 		display: inline-block;
 		font-size: 1.75rem;
 		line-height: 1;
-		animation: pulse 1.6s ease-in-out infinite;
+		animation: pulse 0.8s ease-in-out infinite;
 	}
 
 	@keyframes pulse {
@@ -211,7 +213,7 @@
 			opacity: 0.85;
 		}
 		50% {
-			transform: scale(1.12);
+			transform: scale(1.18);
 			opacity: 1;
 		}
 	}

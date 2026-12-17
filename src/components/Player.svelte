@@ -196,6 +196,9 @@
 			{currentTime}
 			playing={currentSong !== undefined}
 			onPlay={songs.length > 0 ? playExamples : null}
+			playLabel={title === undefined
+				? undefined
+				: `play ${songs.length} example${songs.length === 1 ? "" : "s"}`}
 			onPrev={songs.length > 1 ? playPrev : null}
 			onNext={songs.length > 1 ? playNext : null}
 			reserveChords={title === undefined || songs.length > 0}

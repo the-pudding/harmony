@@ -1176,10 +1176,13 @@
 		padding-bottom: 1rem;
 	}
 
-	/* the artist player, clear of the screen's bottom edge */
+	/* the artist player, clear of the screen's bottom edge. The map frames
+	   down into its empty chords room, so clicks and drags there go through
+	   to the map; its buttons still take them (article's rule above). */
 	.panel.artist {
 		min-height: 0;
 		padding-bottom: 1.75rem;
+		pointer-events: none;
 	}
 
 	@media (max-width: 600px) {

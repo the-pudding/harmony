@@ -391,6 +391,11 @@ const copy: Copy = {
 						{
 							type: "text",
 							value: "Can you spot the similarity?"
+						},
+						{
+							type: "text",
+							value:
+								"<span class=small>Click the dots to hear a snippet of each song.</span>"
 						}
 					],
 					stage: {
@@ -398,6 +403,8 @@ const copy: Copy = {
 						keys: ["C", "E", "A"],
 						symbols: "chords",
 						labelHome: "false",
+						beckonKey: "C",
+						beckonNote: "Click to hear the chords in isolation.",
 						sameRotation: "true"
 					}
 				},
@@ -631,7 +638,7 @@ const copy: Copy = {
 								"So far, visiting the biggest clusters, we've only seen the chords <span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span>"
 						}
 					],
-					textArrives: "firstBlockNow",
+					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						focusCluster: "free fallin"
