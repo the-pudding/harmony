@@ -4,34 +4,34 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-		<link href="../_app/immutable/entry/start.mdea7uGt.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/Do1iT8Wr.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CinoMcuR.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/ButH2rlZ.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DHUnr2MC.js" rel="modulepreload">
-		<link href="../_app/immutable/entry/app.C7BEUkLO.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/start.DI36YFWz.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CsatSneC.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BOwYVEbd.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CW9CPEbK.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Bw4Iw1ne.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CWf8kGyj.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/PPVm8Dsz.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/C_wBcFd6.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BxFM4ScY.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/QgqgmcAc.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D7N9kSSM.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DsnmJJEf.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BURg-UUO.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DSRn0t61.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/Bz4j4CNr.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CV4fLJMz.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/FLYVmRY4.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/0.DkEXuAEF.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DooF_vPB.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BO-OVCEc.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/2.CdSf4Yy6.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/4.BW7aqTYo.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/0Qx2BB4k.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/pi5WxvzP.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BIB6q1G8.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Ddj4l4Pe.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Bdrye-pO.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DsX6hnQG.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/rZqrSiGR.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DA3GWde0.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/IF__7FSI.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CEevxyl3.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/2.bcaB4bP6.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/4.DF7XmrQ2.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BRlMhN6V.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/tt-9__N8.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BGGTUj09.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BYBCPD1N.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BACY8LmD.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/u82TdWHX.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DoYzK6f_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CuUaDOpB.js" rel="modulepreload">
 		
-		<link href="../_app/immutable/assets/0.FJOrsLZX.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/0.CL3Rm_Wi.css" rel="stylesheet">
 		<link href="../_app/immutable/assets/4.CIT-TZ7i.css" rel="stylesheet">
 		<script
 			data-goatcounter="https://thepudding.goatcounter.com/count"
@@ -66,6 +66,9 @@ export type CopyMap = {
  // songs; the Signatures stage picks the progression and the decade it
  // highlights).
  layout?: string;
+ // progressionOverTime: years marked with a rule and a note, faded in
+ // once the chart settles, each "YYYY: note".
+ chartAnnotations?: CopyList;
  // "text" (default) sits below the story text; "full" fills the screen.
  frame?: string;
  // Zoom in on this cluster (by name), or on this one song (by key).
@@ -83,6 +86,11 @@ export type CopyMap = {
  // Consecutive "whole" slides otherwise keep the text box at their
  // tallest text's height, so the map doesn't move between them.
  holdView?: string;
+ // "true" when the map is just a backdrop to a lot of text: the whole map
+ // fades to 20% before the text shows, and back up before the slide is
+ // left. "withText": the map first comes to rest (e.g. zooms out), then
+ // fades, more slowly, to 30% as the text shows.
+ backdrop?: string;
  // Everyone else fades out.
  onlySongs?: CopyList;
  // Drawn enlarged and labeled, but not playable.
@@ -98,10 +106,18 @@ export type CopyMap = {
  emphasizeProgressions?: CopyList;
  // A CSS color the emphasized songs' dots are filled with (e.g. "#ffffff").
  emphasizeColor?: string;
- // A CSS color for just the emphasized dots that would otherwise be gray.
- emphasizeGrayColor?: string;
+ // Color every hex by the share of its songs that use any of these
+ // progressions (by name): gray at 0, hexDensityColor at 1. Nothing is
+ // dimmed and the hexes stay on.
+ hexDensityProgressions?: CopyList;
+ // A CSS color for full density; omitted: the first progression's cluster
+ // color.
+ hexDensityColor?: string;
  // "true" keeps the map as dots when zoomed out, instead of hexes.
  dots?: string;
+ // "true": zooming out to hexes, they fade in during the zoom (once it
+ // reaches hex range) instead of after it.
+ hexesDuringZoom?: string;
  // Only these clusters (comma-separated names) keep their color; the
  // rest of the map goes grayscale.
  colorClusters?: CopyList;
@@ -114,12 +130,30 @@ export type CopyMap = {
  followVideo?: string;
  // A video's id whose songs start out already lit.
  litVideoSongs?: string;
+ // A video's id whose songs gather in a clump below the text, the sky's
+ // other stars making room (sky layout only).
+ gatherVideoSongs?: string;
  hideLabels?: string;
  // Only label these clusters (comma-separated names).
  showLabels?: CopyList;
  rotateLabels?: string;
+ // "true" shows each labeled cluster's chords (e.g. I-V-vi-IV) under its
+ // name on the zoomed-out map.
+ labelChords?: string;
+ // With labelChords: these clusters' chords go in one column beside them,
+ // each with a dashed line to its cluster (for clusters too close
+ // together to label one by one).
+ stackLabels?: string;
+ // With labelChords: "true" always shows each label's name above its
+ // chords, even where names would otherwise only show on hover
+ // (pickClusters).
+ labelChordNames?: string;
  movable?: string;
  hoverable?: string;
+ // "true" on a map that isn't explorable: clicking a cluster (one of
+ // colorClusters, when set) focuses the map on it, its player open, as
+ // the text's cluster buttons do; clicking anything else goes back.
+ pickClusters?: string;
  // "full" (default), "basic" (title, year, artist, the bar of
  // progressions and the song's effective progressions, without the rest
  // of the summary or the click hint), or "label"
@@ -135,6 +169,9 @@ export type CopyMap = {
  // order, then everyone else; the slide's stage waits until they're in.
  // Not when going back.
  revealClusters?: CopyList;
+ // "true" arriving from another layout: the map first moves the songs to
+ // their places zoomed out, then zooms in on focusCluster / focusSong.
+ zoomAfterMove?: string;
 };
 
 // A slide's `{.stage}` block: a component and its props, all text or
@@ -144,15 +181,33 @@ export type CopyStage = {
  hed?: string;
  byline?: string;
  videoId?: string;
+ // Video: HTML faded in under the video once it has played to the end.
+ afterEnd?: string;
  [prop: string]: string | string[] | undefined;
 };
 
+// A block of slide text: a paragraph of HTML ("text"), or a component's
+// props, e.g. { type: "NerdNote", value: { summary, content } } for a
+// "🤓 {summary}" aside that opens to show content (HTML, small).
 export type CopyTextBlock =
  | { type: "text"; value: string }
  | { type: string; value: Record&lt;string, unknown> };
 
 export type CopySlide = {
  text: CopyTextBlock[];
+ // When the text comes in. By default, once the slide's map and stage have
+ // stopped moving.
+ textArrives?: // All of it right away.
+  | "atOnce"
+  // The first block before the map moves, and the rest after (stepping
+  // forward from the slide before; otherwise as by default).
+  | "firstBlockFirst"
+  // The first block now, with the map already moving, and the rest once
+  // the map has come to rest.
+  | "firstBlockNow"
+  // Also once the stage's autoplaying video ends or is paused, or should
+  // have ended (see slideText.svelte.ts).
+  | "afterVideo";
  // Without one, the map keeps only the songs its stage anchors.
  map?: CopyMap;
  stage?: CopyStage;
@@ -163,8 +218,17 @@ export type CopySection = { title?: string; slides: CopySlide[] };
 
 // A percentage as the text quotes it: "3%".
 const percent = (value: number) => `${Math.round(value)}%`;
-// A ratio as the text quotes it: "3x".
-const times = (value: number) => `${Math.round(value)}x`;
+// A percentage rounded up to the next ten, for "less than 10%".
+const upToTen = (value: number) => `${Math.ceil(value / 10) * 10}%`;
+// A ratio as the text quotes it: "3x", or with a decimal, "2.1x".
+const times = (value: number, decimals = 0) => `${value.toFixed(decimals)}x`;
+// A count as the text quotes it: "7,260".
+const count = (value: number) => value.toLocaleString("en-US");
+// A percentage as odds: "1 in 10".
+const oneIn = (sharePercent: number) =>
+ `1 in ${Math.round(100 / sharePercent)}`;
+
+const oneProgression = stats.oneProgressionSharePercentByDecade;
 
 // The three beliefs about pop that the story tests, one per chapter.
 const BELIEFS = {
@@ -177,10 +241,6 @@ export type Copy = {
  meta: { title: string; description: string };
  sections: CopySection[];
 };
-
-// A keyboard arrow key, for text that says the arrow keys step through.
-const arrowKey = (direction: "left" | "right") =>
- `&lt;span class=key role=img aria-label="${direction} arrow key">&lt;svg viewBox="0 0 24 24" aria-hidden="true">&lt;path d="${direction === "left" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}"/>&lt;/svg>&lt;/span>`;
 
 const copy: Copy = {
  meta: {
@@ -213,19 +273,15 @@ const copy: Copy = {
       {
        type: "text",
        value: "This is one pop hit, represented with a dot."
-      },
-      {
-       type: "text",
-       value: `&lt;span class=small>Click the arrows to advance, or use the keyboard ${arrowKey("left")} ${arrowKey("right")}&lt;/span>`
       }
      ],
      map: {
       visible: "true",
       layout: "sky",
-      focusSong: "journey__dont-stop-believin",
-      onlySongs: ["journey__dont-stop-believin"],
-      playableSongs: ["journey__dont-stop-believin"],
-      beckonSong: "journey__dont-stop-believin",
+      focusSong: "journey__don-t-stop-believin",
+      onlySongs: ["journey__don-t-stop-believin"],
+      playableSongs: ["journey__don-t-stop-believin"],
+      beckonSong: "journey__don-t-stop-believin",
       movable: "false",
       hoverable: "false",
       tooltip: "label"
@@ -235,14 +291,13 @@ const copy: Copy = {
      text: [
       {
        type: "text",
-       value:
-        "Here it is alongside all [7,260] Billboard top-20 hits from 1958 to 2026."
+       value: `Here it is alongside ${count(stats.songCount)} Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
       }
      ],
      map: {
       visible: "true",
       layout: "sky",
-      playableSongs: ["journey__dont-stop-believin"],
+      playableSongs: ["journey__don-t-stop-believin"],
       movable: "false",
       tooltip: "label"
      }
@@ -267,7 +322,8 @@ const copy: Copy = {
       component: "Video",
       videoId: "dead-simple",
       autoplay: "true"
-     }
+     },
+     textArrives: "afterVideo"
     },
     {
      text: [
@@ -275,11 +331,6 @@ const copy: Copy = {
        type: "text",
        value:
         "People cite this video as proof that all pop music is formulaic and sounds the same. The sheer volume of songs built on this foundation makes a compelling case."
-      },
-      {
-       type: "text",
-       value:
-        "&lt;span class=small>Note: Not every song in their medley reached the top 20 on the Billboard charts, which is what these dots represent.&lt;/span>"
       }
      ],
      map: {
@@ -293,7 +344,9 @@ const copy: Copy = {
      stage: {
       component: "Video",
       videoId: "examples",
-      autoplay: "true"
+      autoplay: "true",
+      afterEnd:
+       "&lt;span class=small>Watch the rest of the medley &lt;a href=https://youtu.be/5pidokakU4I?si=T-SO4b4jSc0JWtl_ target=_blank>here.&lt;/a>&lt;/span>"
      }
     },
     {
@@ -307,26 +360,27 @@ const copy: Copy = {
        type: "ol",
        value: {
         li: [
-         `${BELIEFS.oneProgression} &lt;span class=motif>progression-names&lt;/span>`,
-         `${BELIEFS.looped} &lt;span class=motif>loop&lt;/span>`,
-         `${BELIEFS.recycled} &lt;span class=motif>timeline&lt;/span>`
+         `${BELIEFS.oneProgression}`,
+         `${BELIEFS.looped}`,
+         `${BELIEFS.recycled}`
         ]
        }
       },
       {
        type: "text",
-       value:
-        "Axis of Awesome cited [21] examples. What about the other [7,239]? Do these claims hold up?"
+       value: `Of the 38 songs in Axis of Awesome's medley, ${count(stats.axisExampleCount)} are in our galaxy of top-20 hits. What about the rest of the galaxy? Do these claims hold up?`
       }
      ],
      map: {
       visible: "true",
       layout: "sky",
       litVideoSongs: "examples",
+      gatherVideoSongs: "examples",
       dimmed: "true",
       movable: "false",
       tooltip: "label"
-     }
+     },
+     textArrives: "atOnce"
     }
    ]
   },
@@ -337,8 +391,7 @@ const copy: Copy = {
      text: [
       {
        type: "text",
-       value:
-        "To find out, we gathered every Billboard top-20 hit since 1958, [7,300] songs, and found their chords on popular online chord sites."
+       value: `To find out, we gathered the chords for ${count(stats.songCount)} of the Billboard top-20 hits since ${stats.firstYear} from a popular online chord site.`
       },
       {
        type: "text",
@@ -349,7 +402,8 @@ const copy: Copy = {
      stage: {
       component: "UltimateGuitar",
       songs: "3"
-     }
+     },
+     textArrives: "atOnce"
     },
     {
      text: [
@@ -368,7 +422,8 @@ const copy: Copy = {
       component: "UltimateGuitar",
       songs: "3",
       highlightChords: "true"
-     }
+     },
+     textArrives: "atOnce"
     },
     {
      text: [
@@ -380,6 +435,11 @@ const copy: Copy = {
       {
        type: "text",
        value: "Can you spot the similarity?"
+      },
+      {
+       type: "text",
+       value:
+        "&lt;span class=small>Click the dots to hear a snippet of each song.&lt;/span>"
       }
      ],
      stage: {
@@ -387,6 +447,8 @@ const copy: Copy = {
       keys: ["C", "E", "A"],
       symbols: "chords",
       labelHome: "false",
+      beckonKey: "C",
+      beckonNote: "Click to hear the chords in isolation.",
       sameRotation: "true"
      }
     },
@@ -436,7 +498,7 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "Because they share this shape, you could sing any one of these songs over another's chords, and it would sound right."
+        "Because they share this shape, you could sing any one of these songs over another's chords, the trick Axis of Awesome built their &lt;a href=https://www.youtube.com/watch?v=5pidokakU4I target=_blank>sketch&lt;/a> around."
       },
       {
        type: "text",
@@ -455,13 +517,13 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "Songs also differ in how much they lean on a progression. Some are 100% one progression on repeat. Others use it as one ingredient in a more varied harmonic recipe."
+        "Songs differ in how much they lean on a progression. Some are 100% one progression on repeat. Others use it as one ingredient in a more varied harmonic recipe."
       }
      ],
      stage: {
       component: "EffectiveProgressions",
       songs: [
-       "journey__dont-stop-believin",
+       "journey__don-t-stop-believin",
        "justin-bieber-featuring-chance-the-rapper__holy"
       ],
       showEffective: "false"
@@ -490,7 +552,7 @@ const copy: Copy = {
       focusCluster: "axis of awesome",
       hidePlayer: "true",
       highlightSongs: [
-       "journey__dont-stop-believin",
+       "journey__don-t-stop-believin",
        "justin-bieber-featuring-chance-the-rapper__holy"
       ],
       revealClusters: ["axis of awesome"]
@@ -500,7 +562,7 @@ const copy: Copy = {
      text: [
       {
        type: "text",
-       value: `They were onto something, lots of songs rely heavily on this progression, but this only makes up about ${percent(stats.axisOfAwesomeSongSharePercent)} of songs in the dataset.`
+       value: `They were onto something: lots of songs rely heavily on this progression. That said, what you see here is just ${percent(stats.axisOfAwesomeClusterSharePercent)} of the songs on the map.`
       },
       {
        type: "text",
@@ -517,15 +579,15 @@ const copy: Copy = {
      text: [
       {
        type: "text",
-       value:
-        "Let's zoom out. Here are all [7,000] Billboard top-20 hits going back to 1958."
+       value: `Let's zoom out to the full map: ${count(stats.songCount)} top-20 hits going back to ${stats.firstYear}.`
       },
       {
        type: "text",
        value:
-        "Each color is a cluster, a concentration of similar songs. Songs in grey don't have enough close neighbors to belong to any cluster; their mix of progressions is too unusual."
+        "Similar songs gather into clusters, each colored by the chord progression most of its songs lean on. Songs in grey don't belong to any cluster; there aren't enough songs like them nearby."
       }
      ],
+     textArrives: "firstBlockFirst",
      map: {
       visible: "true",
       fit: "edge",
@@ -541,12 +603,7 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "To make the clusters easier to see, we'll draw the map as hexagons, each colored by the songs inside it."
-      },
-      {
-       type: "text",
-       value:
-        "Each cluster is labeled by its main chord progression, the one most of its songs lean on."
+        "To make the clusters easier to see, we'll merge nearby songs into larger hexagons and label each one with that cluster's main progression."
       }
      ],
      map: {
@@ -561,12 +618,17 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "The map has no axes, so being at the top or on the left doesn't mean anything. What matters is what's nearby: songs that sit close together use similar progressions. Two clusters on opposite sides of the map aren't necessarily more different than two that are a little apart."
+        "The map has no axes, so top, bottom, left and right don't mean anything. What matters is what's nearby: songs with similar progressions sit close together. The map doesn't have a concept of which progressions are musically similar, so two clusters on opposite sides of the map aren't necessarily more different than two that are close together."
       },
       {
        type: "text",
        value:
-        "&lt;span class=small>Learn more about how we matched chord progressions and made the map in the &lt;a href=#methods>methods&lt;/a>.&lt;/span>"
+        "Our data comes from crowdsourced chord charts, so it isn't perfect. But the big trends still come through clearly in form of these clusters."
+      },
+      {
+       type: "text",
+       value:
+        "&lt;span class=small>Read more about the data and how we made the map in the &lt;a href=#methods>methods&lt;/a>.&lt;/span>"
       }
      ],
      map: {
@@ -588,6 +650,7 @@ const copy: Copy = {
         '[Down here], we find the &lt;strong class=progression>imagine&lt;/strong> cluster, with lots of songs that use &lt;span class=chords>I-IV-I-IV&lt;/span>, like "Imagine" or "Walk On The Wild Side."'
       }
      ],
+     textArrives: "atOnce",
      map: {
       visible: "true",
       focusCluster: "imagine"
@@ -598,9 +661,10 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "Over here is another large cluster, &lt;strong class=progression>la bamba&lt;/strong>."
+        "Over here is another large cluster: &lt;strong class=progression>la bamba&lt;/strong>."
       }
      ],
+     textArrives: "atOnce",
      map: {
       visible: "true",
       focusCluster: "la bamba"
@@ -615,9 +679,10 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "So far, visiting the biggest clusters, we've only seen the chords &lt;span class=chord>I&lt;/span>, &lt;span class=chord>IV&lt;/span>, and &lt;span class=chord>V&lt;/span>."
+        "So far, visiting the biggest clusters, we've only seen the chords &lt;span class=chord>I&lt;/span>, &lt;span class=chord>IV&lt;/span>, and &lt;span class=chord>V&lt;/span>"
       }
      ],
+     textArrives: "atOnce",
      map: {
       visible: "true",
       focusCluster: "free fallin"
@@ -627,11 +692,11 @@ const copy: Copy = {
      text: [
       {
        type: "text",
-       value: `&lt;span class=chord>I&lt;/span>, &lt;span class=chord>IV&lt;/span>, and &lt;span class=chord>V&lt;/span> are the most common in these hits, making up ${percent(stats.primaryChordsSharePercent)} of all chords across all songs.`
+       value: `&lt;span class=chord>I&lt;/span>, &lt;span class=chord>IV&lt;/span>, and &lt;span class=chord>V&lt;/span> dominate the major clusters, and the dataset as whole.`
       },
       {
        type: "text",
-       value: "If you're gonna learn 3 chords, learn those."
+       value: `Together, they make up ${percent(stats.primaryChordsSharePercent)} of all chords. If you're gonna learn 3 chords, learn those.`
       },
       {
        type: "ChordShares",
@@ -643,7 +708,9 @@ const copy: Copy = {
       fit: "edge",
       movable: "false",
       hoverable: "false",
-      hideLabels: "true"
+      hideLabels: "true",
+      hexesDuringZoom: "true",
+      backdrop: "withText"
      }
     },
     {
@@ -685,7 +752,8 @@ const copy: Copy = {
       fit: "edge",
       movable: "false",
       hoverable: "false",
-      hideLabels: "true"
+      hideLabels: "true",
+      backdrop: "withText"
      }
     },
     {
@@ -693,17 +761,31 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "&lt;strong class=progression>axis of awesome&lt;/strong> throws the &lt;span class=chord>vi&lt;/span> in there too, which shares two of its three notes with the &lt;span class=chord>I&lt;/span>. So when the &lt;span class=chord>V&lt;/span> sets you up to go home, you land somewhere that almost feels like home, and the loop continues."
+        "&lt;strong class=progression>axis of awesome&lt;/strong> uses these 3 most common chords, and throws the &lt;span class=chord>vi&lt;/span> in there too, which has a very similar sound to the &lt;span class=chord>I&lt;/span>."
+      },
+      {
+       type: "NerdNote",
+       value: {
+        summary: "Why are they similar?",
+        content:
+         "They have 2/3 notes in common, and serve a similar harmonic function. When the &lt;span class=chord>V&lt;/span> sets us up to go home, we land somewhere that feels &lt;i>almost&lt;/i> like home, and that near miss propels us forward as the loop continues."
+       }
       },
       {
        type: "text",
        value:
-        'These four chords (&lt;i>the&lt;/i> "four chords") show up again and again on this map, just sometimes in a different order.'
+        'These four chords (the "four chords") show up again and again on this map, just sometimes in a different order.'
       }
      ],
+     textArrives: "atOnce",
      map: {
       visible: "true",
-      focusCluster: "axis of awesome"
+      fit: "whole",
+      movable: "false",
+      hoverable: "false",
+      colorClusters: "axis of awesome",
+      showLabels: "axis of awesome",
+      labelChords: "true"
      }
     },
     {
@@ -711,14 +793,27 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "For example, &lt;strong class=progression>shivers&lt;/strong> takes the four chords (&lt;span class=chords>I-V-vi-IV&lt;/span>) and starts halfway through."
+        "For example, &lt;strong class=progression>shivers&lt;/strong> uses the same &lt;strong class=progression>axis of awesome&lt;/strong> &lt;span class=chords>I-V-vi-IV&lt;/span> 4-chord loop, but just starts the loop on &lt;span class=chord>vi&lt;/span>."
       },
       {
-       type: "text",
-       value:
-        'Notice when "Africa" and "If I Were A Boy" enter in the &lt;a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&amp;t=200 target=_blank>Axis of Awesome medley.&lt;/a> They start staggered from the other songs so that they line up properly.'
+       type: "NerdNote",
+       value: {
+        summary:
+         "Some of these songs are in the Axis of Awesome medley. How?",
+        content: [
+         {
+          value:
+           "This progression is essentially &lt;span class=chords>I-V-vi-IV&lt;/span>, but starting halfway through and looping back around, so &lt;span class=chords>vi-IV-I-V&lt;/span>."
+         },
+         {
+          value:
+           'Now that you know this, go back and &lt;a href=https://youtu.be/5pidokakU4I?si=Ok_bLed7HrtG7njH&amp;t=200 target=_blank>listen&lt;/a> for when "If I Were A Boy" or "Africa" come in. They start slightly staggered from the other songs so that the loops line up.'
+         }
+        ]
+       }
       }
      ],
+     textArrives: "atOnce",
      map: {
       visible: "true",
       focusCluster: "shivers"
@@ -729,12 +824,22 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "&lt;button>&lt;strong class=progression>whatcha say&lt;/strong>&lt;/button>, &lt;button>&lt;strong class=progression>viva la vida&lt;/strong>&lt;/button>, &lt;button>&lt;strong class=progression>mr. brightside&lt;/strong>&lt;/button>, &lt;button>&lt;strong class=progression>never getting back together&lt;/strong>&lt;/button>, and &lt;button>&lt;strong class=progression>doo wop&lt;/strong>&lt;/button> all use the same four chords (&lt;span class=chords>I-V-vi-IV&lt;/span>), just rearranged."
+        "A full six clusters simply rearrange the four chords from &lt;strong class=progression>axis of awesome&lt;/strong>."
       }
      ],
      map: {
       visible: "true",
-      focusCluster: "whatcha say"
+      fit: "whole",
+      movable: "false",
+      hexesDuringZoom: "true",
+      colorClusters:
+       "whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
+      showLabels:
+       "whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
+      labelChords: "true",
+      stackLabels: "whatcha say, mr. brightside, shivers",
+      labelChordNames: "true",
+      pickClusters: "true"
      }
     },
     {
@@ -748,10 +853,10 @@ const copy: Copy = {
       visible: "true",
       fit: "whole",
       movable: "false",
-      dots: "true",
-      emphasizeProgressions: FOUR_CHORDS_FAMILY,
-      emphasizeGrayColor: "#c4c4c8",
-      hidePlayer: "true"
+      hoverable: "false",
+      hidePlayer: "true",
+      hideLabels: "true",
+      hexDensityProgressions: FOUR_CHORDS_FAMILY
      }
     },
     {
@@ -759,9 +864,10 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "So, no, pop isn't all &lt;strong class=progression>axis of awesome&lt;/strong>. But there are some dominant patterns that operate in the same way."
+        "So, no, pop isn't all &lt;strong class=progression>axis of awesome&lt;/strong>. But it is mostly the same handful of chords, rearranged slightly."
       }
      ],
+     textArrives: "atOnce",
      map: {
       visible: "true",
       fit: "whole",
@@ -785,9 +891,9 @@ const copy: Copy = {
        type: "ol",
        value: {
         li: [
-         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.oneProgression} &lt;span class=motif>progression&lt;/span>&lt;/s>`,
-         `${BELIEFS.looped} &lt;span class=motif>loop&lt;/span>`,
-         `${BELIEFS.recycled} &lt;span class=motif>timeline&lt;/span>`
+         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.oneProgression}&lt;/s>`,
+         `${BELIEFS.looped}`,
+         `&lt;span class=dim>${BELIEFS.recycled}&lt;/span>`
         ]
        }
       }
@@ -796,10 +902,9 @@ const copy: Copy = {
       visible: "true",
       fit: "whole",
       holdView: "true",
+      backdrop: "true",
       movable: "false",
-      hoverable: "false",
-      colorClusters: FOUR_CHORDS_FAMILY,
-      showLabels: FOUR_CHORDS_FAMILY
+      hoverable: "false"
      }
     },
     {
@@ -824,7 +929,13 @@ const copy: Copy = {
      }
     },
     {
+     textArrives: "firstBlockNow",
      text: [
+      {
+       type: "text",
+       value:
+        "Let's sort all songs by how many effective progressions they contain."
+      },
       {
        type: "text",
        value:
@@ -843,6 +954,7 @@ const copy: Copy = {
      }
     },
     {
+     textArrives: "firstBlockNow",
      text: [
       {
        type: "text",
@@ -850,20 +962,17 @@ const copy: Copy = {
       },
       {
        type: "text",
-       value:
-        "The median song went from 4.4 effective progressions in the 1970s (the most diverse decade) to 1.9 in the 2010s (the most homogenous)."
+       value: `From the 1960s through the 1980s, under ${upToTen(Math.max(oneProgression["1960s"], oneProgression["1970s"], oneProgression["1980s"]))} of songs were composed of effectively 1 progression. That shot up to ${Math.round(oneProgression["2010s"])}% of songs by the 2010s.`
       },
       {
        type: "text",
        value:
-        "So even though it's not the case that most songs are just 1 loop, songs are getting loopier. The Axis of Awesome boys had their finger on something real."
+        "So, while most songs are not a single loop, songs are getting loopier over time. The Axis of Awesome boys had their finger on something real."
       }
      ],
      map: {
       visible: "true",
       layout: "effectiveProgressionsByDecade",
-      highlightSongs:
-       "olivia-rodrigo__drop-dead, olivia-rodrigo__drivers-license",
       movable: "false",
       tooltip: "basic"
      }
@@ -878,19 +987,29 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "What about the final claim, that progressions are deployed ubiquitously across time?"
+        "What about the final idea, that progressions are deployed ubiquitously across time?"
       },
       {
        type: "ol",
        value: {
         li: [
-         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.oneProgression} &lt;span class=motif>progression&lt;/span>&lt;/s>`,
-         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.looped} &lt;span class=motif>loop&lt;/span>&lt;/s>`,
-         `${BELIEFS.recycled} &lt;span class=motif>timeline&lt;/span>`
+         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.oneProgression}&lt;/s>`,
+         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.looped}&lt;/s>`,
+         `${BELIEFS.recycled}`
         ]
        }
       }
-     ]
+     ],
+     map: {
+      visible: "true",
+      frame: "full",
+      backdrop: "true",
+      dots: "true",
+      hideLabels: "true",
+      hidePlayer: "true",
+      movable: "false",
+      hoverable: "false"
+     }
     },
     {
      text: [
@@ -901,7 +1020,7 @@ const copy: Copy = {
       },
       {
        type: "text",
-       value: `This progression is ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades. It's in ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of the decade's songs, and a full ${percent(stats.axisOfAwesomeIn2000s.peakYearSharePercent)} in its peak year, ${stats.axisOfAwesomeIn2000s.peakYear}.`
+       value: `This progression was ${times(stats.axisOfAwesomeIn2000s.timesOtherDecades)} more common in the 2000s compared to other decades. It's in ${percent(stats.axisOfAwesomeIn2000s.sharePercent)} of the decade's songs, and a full ${percent(stats.axisOfAwesomeIn2000s.peakYearSharePercent)} in its peak year, ${stats.axisOfAwesomeIn2000s.peakYear}.`
       },
       {
        type: "text",
@@ -917,6 +1036,7 @@ const copy: Copy = {
      map: {
       visible: "true",
       layout: "progressionOverTime",
+      chartAnnotations: "2009: Axis of Awesome video released",
       movable: "false",
       tooltip: "basic"
      }
@@ -932,6 +1052,10 @@ const copy: Copy = {
        type: "text",
        value:
         "Here is every decade's &lt;strong>signature progression&lt;/strong>, which we chose based on a combination of its prevalence and uniqueness to that decade."
+      },
+      {
+       type: "text",
+       value: "The lines are all pretty flat..."
       }
      ],
      stage: {
@@ -949,12 +1073,11 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "The lines are all pretty flat... with one huge exception: the 50s and 60s was dominated by &lt;strong class=progression>doo wop&lt;/strong>."
+        "...with one huge exception: the 50s and 60s was dominated by &lt;strong class=progression>doo wop&lt;/strong>."
       },
       {
        type: "text",
-       value:
-        "[1 in 9] songs during that period included a &lt;strong class=progression>doo wop&lt;/strong> progression. It was [2.6x] more common then than overall in the dataset."
+       value: `${oneIn(stats.dooWopIn50sAnd60s.sharePercent)} songs during that period included a &lt;strong class=progression>doo wop&lt;/strong> progression. It was ${times(stats.dooWopIn50sAnd60s.timesOverall, 1)} more common in the 50s and 60s than overall.`
       }
      ],
      stage: {
@@ -973,7 +1096,7 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "It's the predecessor to &lt;strong class=progression>axis of awesome&lt;/strong> (&lt;span class=chords>I-V-vi-IV&lt;/span>), using the same chords in a slightly different order for a slightly different sound."
+        "It's the predecessor to &lt;strong class=progression>axis of awesome&lt;/strong> &lt;span class=chords>I-V-vi-IV&lt;/span>, using the same chords in a slightly different order for a slightly different sound."
       },
       {
        type: "text",
@@ -983,7 +1106,9 @@ const copy: Copy = {
      ],
      map: {
       visible: "true",
-      focusCluster: "doo wop"
+      focusCluster: "doo wop",
+      hideLabels: "true",
+      zoomAfterMove: "true"
      }
     },
     {
@@ -991,36 +1116,33 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "\"The four chords\" joke works because it's not true, but it's also not &lt;i>not&lt;/i> true."
+        "The Axis of Awesome were joking, but the joke works because it's kind of true. Pop does lean on the same few chords, it is getting loopier, and it often recycles the same progressions over time."
       },
       {
        type: "text",
        value:
-        "&lt;span class=chords>I-V-vi-IV&lt;/span> on repeat works for a reason, and you can hear it and similar sounds across pop music going way back."
-      },
-      {
-       type: "text",
-       value: "*WIP*"
+        "But pop is also more varied than the joke lets on. Beyond the big clusters is a whole galaxy of smaller ones, and many songs that don't belong to one."
       },
       {
        type: "text",
        value:
-        "Curious what the next generation's &lt;strong class=progression>axis of awesome&lt;/strong> progression will be? It's probably a tiny dot on our map right now, or maybe not even a cluster yet..."
+        "So what will the next generation's Axis of Awesome be singing about? Right now, it might be a tiny dot on our map, or not even a cluster yet..."
       },
       {
        type: "ol",
        value: {
         li: [
-         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.oneProgression} &lt;span class=motif>progression&lt;/span>&lt;/s>`,
-         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.looped} &lt;span class=motif>loop&lt;/span>&lt;/s>`,
-         `&lt;s>${BELIEFS.recycled} &lt;span class=motif>timeline&lt;/span>&lt;/s>`
+         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.oneProgression}&lt;/s>`,
+         `&lt;s>&lt;span class="sr-only">crossed out: &lt;/span>${BELIEFS.looped}&lt;/s>`,
+         `&lt;s>${BELIEFS.recycled}&lt;/s>`
         ]
        }
       }
      ],
      map: {
       visible: "true",
-      focusCluster: "doo wop"
+      fit: "edge",
+      hideLabels: "true"
      }
     }
    ]
@@ -1056,15 +1178,15 @@ export default copy;
 			
 			<script>
 				{
-					__sveltekit_17mmue2 = {
+					__sveltekit_195rn02 = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.mdea7uGt.js"),
-						import("../_app/immutable/entry/app.C7BEUkLO.js")
+						import("../_app/immutable/entry/start.DI36YFWz.js"),
+						import("../_app/immutable/entry/app.CWf8kGyj.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 2, 4],
