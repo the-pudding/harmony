@@ -1,58 +1,58 @@
 {
-	"at": "2026-12-17T16:01:52.211Z",
+	"at": "2026-12-17T16:29:24.672Z",
 	"auto": {
 		"sections": [
 			{
 				"spans": [
 					{
-						"start": 0,
+						"coreName": "free fallin",
 						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"I",
 							"IV",
 							"I",
 							"V"
-						],
-						"repeatCount": 1,
-						"coreName": "free fallin"
+						]
 					},
 					{
-						"start": 4,
+						"coreName": "free fallin",
 						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"I",
 							"IV",
 							"I",
 							"V"
-						],
-						"repeatCount": 1,
-						"coreName": "free fallin"
+						]
 					}
 				]
 			},
 			{
 				"spans": [
 					{
-						"start": 0,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 4,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
 						"length": 4,
@@ -103,74 +103,74 @@
 			{
 				"spans": [
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 0,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 4,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 8,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 12,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					}
 				]
 			},
 			{
 				"spans": [
 					{
-						"start": 0,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 4,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
 						"length": 4,
@@ -184,26 +184,26 @@
 						]
 					},
 					{
-						"start": 12,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
 						"unit": [
 							"V",
 							"I",
 							"ii",
 							"IV"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 16,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
 						"unit": [
 							"V",
 							"I",
 							"ii",
 							"IV"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
 						"length": 5,
@@ -221,48 +221,48 @@
 			{
 				"spans": [
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 0,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 4,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 8,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 12,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					}
 				]
 			},
@@ -295,48 +295,48 @@
 			{
 				"spans": [
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 0,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 4,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 8,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 12,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					}
 				]
 			},
@@ -359,60 +359,82 @@
 	},
 	"by": "David",
 	"chordsFingerprint": "bca364dc",
-	"comments": [],
+	"comments": [
+		{
+			"kind": "generalizable",
+			"length": 19,
+			"section": 1,
+			"start": 8,
+			"text": "Generelizable, or slightly too tricky? Basically, a musician would quickly intuit: \"Oh the verse is basically the progression I ii IV V with some passing chords and an outro\" eg the passing chords ii between the 2nd and 3rd instance (this feels like its the algorithm should pick up), or the passing chords I in the fourth instance (I ii IV I V, this feels trickier to pick up without hearing the song, although the fact that another exact I ii IV V appears right after it suggests that perhaps those 5 chords to represent a coherent chunk). The deeper lesson: a musician \"squints\" to see a core progression with variations."
+		},
+		{
+			"kind": "generalizable",
+			"length": 18,
+			"section": 3,
+			"start": 8,
+			"text": "Verse 2 is a bit easier than verse 1: it just has a passing chord between otherwise internally consistent progressions (no passing chords within the 4 chord pattern added)"
+		},
+		{
+			"kind": "generalizable",
+			"length": 11,
+			"section": 5,
+			"start": 0,
+			"text": "Here's an instance where a more flexible \"vamp\" matching would help match what a musician sees: IV-I x3. For the second half, as a musician what I read this is as a harmonic \"walk down\" from Dm to Dm/A to Bb (ie 6,5,4) then a pop up to end on the tension of V (I is just a passing chord). This coheres the progression in a musicians mind, the same way the vamp is clearly all related (and you can see a harmonic bass movement of a half step within them, ie Bb root to third of F ie A, so Bb-A in the bass."
+		}
+	],
 	"expected": {
 		"sections": [
 			{
 				"spans": [
 					{
-						"start": 0,
+						"coreName": "free fallin",
 						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"I",
 							"IV",
 							"I",
 							"V"
-						],
-						"repeatCount": 1,
-						"coreName": "free fallin"
+						]
 					},
 					{
-						"start": 4,
+						"coreName": "free fallin",
 						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"I",
 							"IV",
 							"I",
 							"V"
-						],
-						"repeatCount": 1,
-						"coreName": "free fallin"
+						]
 					}
 				]
 			},
 			{
 				"spans": [
 					{
-						"start": 0,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 4,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
 						"length": 4,
@@ -422,6 +444,18 @@
 							"I",
 							"ii",
 							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 13,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"I",
 							"V"
 						]
 					},
@@ -453,117 +487,47 @@
 			{
 				"spans": [
 					{
-						"start": 0,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 4,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 8,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 12,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					}
-				]
-			},
-			{
-				"spans": [
-					{
-						"start": 0,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 4,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 8,
+						"start": 0,
 						"unit": [
-							"ii",
 							"I",
 							"ii",
-							"IV"
+							"IV",
+							"V"
 						]
 					},
 					{
-						"start": 12,
 						"length": 4,
-						"unit": [
-							"V",
-							"I",
-							"ii",
-							"IV"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 16,
-						"length": 4,
-						"unit": [
-							"V",
-							"I",
-							"ii",
-							"IV"
-						],
-						"repeatCount": 1
-					},
-					{
-						"length": 5,
 						"repeatCount": 1,
-						"start": 20,
+						"start": 4,
 						"unit": [
-							"V",
-							"vi",
+							"I",
+							"ii",
 							"IV",
-							"I"
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
 						]
 					}
 				]
@@ -571,73 +535,70 @@
 			{
 				"spans": [
 					{
-						"start": 0,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 4,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 8,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					},
-					{
-						"start": 12,
-						"length": 4,
-						"unit": [
-							"I",
-							"ii",
-							"IV",
-							"V"
-						],
-						"repeatCount": 1
-					}
-				]
-			},
-			{
-				"spans": [
-					{
 						"length": 4,
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"IV",
 							"I",
+							"ii",
 							"IV",
-							"I"
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 13,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 17,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
 						]
 					},
 					{
 						"length": 5,
 						"repeatCount": 1,
-						"start": 4,
+						"start": 21,
 						"unit": [
+							"vi",
+							"vi",
 							"IV",
 							"I",
-							"vi",
-							"IV"
+							"V"
 						]
 					}
 				]
@@ -645,48 +606,121 @@
 			{
 				"spans": [
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 0,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 4,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 4,
+						"repeatCount": 1,
 						"start": 8,
-						"length": 4,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 12,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
 						"unit": [
 							"I",
 							"ii",
 							"IV",
 							"V"
-						],
-						"repeatCount": 1
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 6,
+						"repeatCount": 3,
+						"start": 0,
+						"unit": [
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"vi",
+							"vi",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
 					}
 				]
 			},
@@ -707,7 +741,7 @@
 			}
 		]
 	},
-	"note": "",
+	"note": "This song is a good exploration of how we can match vamps better, as well as identify passing chords outside and within progressions. Decent matching by default, though I think we could really dial it in with some specific algorithm fixes.",
 	"sectionNotes": [],
 	"songKey": "take-that__back-for-good",
 	"source": "random",
