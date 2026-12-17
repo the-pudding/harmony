@@ -1,0 +1,427 @@
+{
+	"at": "2026-12-17T16:01:52.211Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "free fallin",
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"I",
+							"V",
+							"I",
+							"ii"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"IV",
+							"V",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 16,
+						"repeatCount": 4,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"V",
+							"vi",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 16,
+						"repeatCount": 4,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"IV",
+							"I",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 16,
+						"repeatCount": 4,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "bca364dc",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "free fallin",
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"vi",
+							"vi",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 16,
+						"repeatCount": 4,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 8,
+						"repeatCount": 2,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"ii",
+							"IV"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"V",
+							"vi",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 16,
+						"repeatCount": 4,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"IV",
+							"I",
+							"vi",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 16,
+						"repeatCount": 4,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "take-that__back-for-good",
+	"source": "random",
+	"verdict": "corrected"
+}
