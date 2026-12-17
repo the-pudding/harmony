@@ -1,0 +1,606 @@
+{
+	"at": "2026-12-17T20:29:01.258Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "la bamba",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 19,
+						"unit": [
+							"IV",
+							"I",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 23,
+						"unit": [
+							"V",
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 27,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 31,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 35,
+						"unit": [
+							"IV",
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 39,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 43,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 47,
+						"unit": [
+							"IV",
+							"I",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 51,
+						"unit": [
+							"V",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 54,
+						"unit": [
+							"V",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 57,
+						"unit": [
+							"V",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 60,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "happy walk down",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 63,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 66,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 70,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 74,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 78,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "happy walk down",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 82,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 85,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "happy walk down",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 89,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "abd8cbd2",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "la bamba",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 19,
+						"unit": [
+							"IV",
+							"I",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 23,
+						"unit": [
+							"V",
+							"ii",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 27,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 31,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 35,
+						"unit": [
+							"IV",
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 39,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 43,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 47,
+						"unit": [
+							"IV",
+							"I",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 51,
+						"unit": [
+							"V",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 54,
+						"unit": [
+							"V",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 57,
+						"unit": [
+							"V",
+							"ii",
+							"I"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 60,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "happy walk down",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 63,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 66,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 70,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 74,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 78,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "happy walk down",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 82,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 85,
+						"unit": [
+							"IV",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "happy walk down",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 89,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "Chords seem right. It's all just one giant section, which is hard to match (ideally we fix this upstream problem first)",
+	"sectionNotes": [],
+	"skipReason": "see-note",
+	"songKey": "bob-seger__understanding",
+	"source": "picked",
+	"verdict": "skip"
+}
