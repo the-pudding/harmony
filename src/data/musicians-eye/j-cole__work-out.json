@@ -1,0 +1,582 @@
+{
+	"at": "2026-12-17T18:35:32.162Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 25,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "170e25c7",
+	"comments": [
+		{
+			"kind": "generalizable",
+			"length": 5,
+			"section": 4,
+			"start": 0,
+			"text": "(same commentary as bridge)"
+		},
+		{
+			"kind": "generalizable",
+			"length": 5,
+			"section": 5,
+			"start": 0,
+			"text": "Maybe the algo is biasing toward 4 chord progressions here, rather than just arbitrarily putting the entire section into one. A reasonable choice, except for the fact that both the hook and bridge consist of just 1 five chord progression -- the exact same one that makes up the majority of the rest of the song! As a musician, I'd quickly spot and recognize such a dominant progression, and not miss it when it stands alone taking up a full section."
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 25,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"VI",
+							"v"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "j-cole__work-out",
+	"source": "picked",
+	"verdict": "corrected"
+}
