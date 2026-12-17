@@ -1,0 +1,1029 @@
+{
+	"at": "2026-12-17T20:12:20.368Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"IV",
+							"V",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"I",
+							"II",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"II",
+							"V",
+							"vi",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"II",
+							"V",
+							"vi",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"bv",
+							"VII",
+							"II",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"III",
+							"bv",
+							"VII",
+							"bv"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"VII",
+							"II",
+							"VI",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"bv",
+							"VII",
+							"II",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"II",
+							"V",
+							"vi",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"II",
+							"ii",
+							"V",
+							"vi"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "4ae4daa2",
+	"comments": [
+		{
+			"kind": "needs-playing",
+			"length": 14,
+			"section": 1,
+			"start": 0,
+			"text": "The current algo sort discourages this kind of giant matching. This one is tricky: what's actually happening in the song is there is these two big sections, and within the sections we have 2-chord quick hits and then no harmony, eg the opening V-vi, where the musical effect is that the entire line (hits + pause) implies the vi. So a boiled down version could be: vi, II, V, vi, repeated twice. There's yet another complication: in a way unused to UG, the trascriber actually helpfully notes the V twice back to back, in two pairs: IV-V and then the followig V-vi. This is exactly how a musician would want it notated, yet somewhere in our pipeline we collapse IV V V vi to just IV V vi, which isn't helpful here. A side issue to consider (how common is this?)"
+		},
+		{
+			"kind": "generalizable",
+			"length": 11,
+			"section": 2,
+			"start": 4,
+			"text": "Possibly the algo could catch this, certainly a musician would look (and listen) and see: oh ok there's a motif starting off of \"V vi I X\" twice, then we have the pattern of \"vi I (II) V\" twice. It's possible you have to hear the song, though. Lets not over-index on trying to get the algo to handle this one..."
+		},
+		{
+			"length": 7,
+			"section": 5,
+			"start": 0,
+			"text": "(verse 1 comment explains this one, too)"
+		},
+		{
+			"kind": "generalizable",
+			"length": 24,
+			"section": 9,
+			"start": 0,
+			"text": "Tricky. Kinda have to hear the song. But also: at the very least the IV-V seems pretty clear, if you're able to understand that the progression starts there (and not on another chord). The first two identical chunks are clear, but trickier: generally we don't match huge sections like this. Though as a musician I can see all the slash chords which often signal quick, connected, passing chords. Lets not over-index on matching this, could be too hard..."
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 7,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II",
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 7,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II",
+							"IV",
+							"V",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"I",
+							"II",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 7,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II",
+							"IV",
+							"V",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"I",
+							"II",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 7,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"bv",
+							"VII",
+							"II",
+							"VI",
+							"III",
+							"bv",
+							"VII"
+						]
+					},
+					{
+						"length": 7,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"bv",
+							"VII",
+							"II",
+							"VI",
+							"III",
+							"bv",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"IV",
+							"V",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 19,
+						"unit": [
+							"IV",
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 7,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II",
+							"IV",
+							"V",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"I",
+							"II",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"vi",
+							"IV",
+							"V",
+							"iii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"II",
+							"ii",
+							"V",
+							"vi"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "This song was really well notated for musicians to read. But this is an elecric guitar lead rock song, which introduces some challenges: the verses consist of quick 2 chord pairs eg \"V iv\" which harmonically really boils down to \"iv\" (ie the second chord). So I just matched on these larger progressions, which repeat. We may be able to match this song better, though it's generally a bit tricky.",
+	"sectionNotes": [],
+	"songKey": "genesis__land-of-confusion",
+	"source": "picked",
+	"verdict": "corrected"
+}
