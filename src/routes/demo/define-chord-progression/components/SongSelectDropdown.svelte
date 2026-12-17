@@ -9,13 +9,17 @@
 		selectedSong,
 		selectedKey,
 		searchQuery = $bindable(""),
-		onSelectedKeyChange
+		onSelectedKeyChange,
+		tagOf
 	}: {
 		songs: GroupedSong[];
 		selectedSong: GroupedSong | null;
 		selectedKey: string;
 		searchQuery?: string;
 		onSelectedKeyChange: (songKey: string) => void;
+		// Optional short tag shown beside a song (e.g. "labelled"). Tagged
+		// songs are listed before untagged ones.
+		tagOf?: (song: GroupedSong) => string | undefined;
 	} = $props();
 
 	let isOpen = $state(false);
@@ -32,7 +36,13 @@
 						)
 				)
 			: songs;
-		const limited = matching.slice(0, SONG_SELECT_DROPDOWN_OPTION_LIMIT);
+		const ordered = tagOf
+			? [
+					...matching.filter((song) => tagOf(song)),
+					...matching.filter((song) => !tagOf(song))
+				]
+			: matching;
+		const limited = ordered.slice(0, SONG_SELECT_DROPDOWN_OPTION_LIMIT);
 		if (
 			selectedSong &&
 			!limited.some((song) => song.songKey === selectedSong.songKey)
@@ -112,6 +122,9 @@
 						onclick={() => selectSong(song.songKey)}
 					>
 						{songLabel(song)}
+						{#if tagOf?.(song)}
+							<span class="song-tag">{tagOf(song)}</span>
+						{/if}
 					</button>
 				</li>
 			{/each}
@@ -184,6 +197,16 @@
 	.song-option.selected {
 		background: rgba(67, 56, 202, 0.25);
 		color: #fff;
+	}
+
+	.song-tag {
+		margin-left: 0.5rem;
+		padding: 0.05rem 0.4rem;
+		border-radius: 0.25rem;
+		background: rgba(99, 102, 241, 0.2);
+		color: #a5b4fc;
+		font-size: 0.6875rem;
+		white-space: nowrap;
 	}
 
 	.song-empty {

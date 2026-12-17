@@ -233,6 +233,18 @@
 			?.chordMatchingChallenges
 	);
 
+	// Marks songs already in a hand-made list in search results; any other
+	// song can still be opened and labelled (saved with source "picked").
+	const flaggedKeys = new Set(flagged.map((s) => s.songKey));
+	const problematicKeys = new Set(problematicSongs.map((s) => s.id));
+	const searchTag = (s: { songKey: string }): string | undefined => {
+		const label = labels.get(s.songKey);
+		if (label) return `labelled: ${label.verdict}`;
+		if (flaggedKeys.has(s.songKey)) return "flagged";
+		if (problematicKeys.has(s.songKey)) return "known issue";
+		return undefined;
+	};
+
 	const confirmLeave = (): boolean =>
 		!dirty ||
 		confirm("You have unsaved changes on this song. Leave without saving?");
@@ -477,6 +489,7 @@
 					selectedKey={songKey ?? ""}
 					bind:searchQuery
 					onSelectedKeyChange={pickSong}
+					tagOf={searchTag}
 				/>
 			</div>
 		</div>
@@ -485,7 +498,9 @@
 			covers the songs readers know. Likely wrong finds problems fastest{coverage.allSongsCoverageResult
 				? ""
 				: " (still working out which songs those are; known issues come first)"}.
-			Flagged are songs noted as tricky before this page existed.
+			Flagged are songs noted as tricky before this page existed. Search finds
+			any song in the dataset; songs already labelled or on a hand-made list
+			are tagged and listed first.
 		</p>
 
 		{#if actionError || coverage.loadError}
