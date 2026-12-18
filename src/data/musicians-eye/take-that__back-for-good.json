@@ -1,5 +1,5 @@
 {
-	"at": "2026-12-17T16:29:24.672Z",
+	"at": "2026-12-18T02:09:40.061Z",
 	"auto": {
 		"sections": [
 			{
@@ -389,9 +389,20 @@
 				"bass-line"
 			],
 			"kind": "generalizable",
-			"length": 11,
+			"length": 4,
 			"section": 5,
 			"start": 0,
+			"text": "Here's an instance where a more flexible \"vamp\" matching would help match what a musician sees: IV-I x3. For the second half, as a musician what I read this is as a harmonic \"walk down\" from Dm to Dm/A to Bb (ie 6,5,4) then a pop up to end on the tension of V (I is just a passing chord). This coheres the progression in a musicians mind, the same way the vamp is clearly all related (and you can see a harmonic bass movement of a half step within them, ie Bb root to third of F ie A, so Bb-A in the bass."
+		},
+		{
+			"cues": [
+				"repeats",
+				"bass-line"
+			],
+			"kind": "generalizable",
+			"length": 7,
+			"section": 5,
+			"start": 4,
 			"text": "Here's an instance where a more flexible \"vamp\" matching would help match what a musician sees: IV-I x3. For the second half, as a musician what I read this is as a harmonic \"walk down\" from Dm to Dm/A to Bb (ie 6,5,4) then a pop up to end on the tension of V (I is just a passing chord). This coheres the progression in a musicians mind, the same way the vamp is clearly all related (and you can see a harmonic bass movement of a half step within them, ie Bb root to third of F ie A, so Bb-A in the bass."
 		}
 	],
@@ -667,9 +678,27 @@
 			{
 				"spans": [
 					{
-						"length": 6,
-						"repeatCount": 3,
+						"length": 2,
+						"repeatCount": 1,
 						"start": 0,
+						"unit": [
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 2,
+						"unit": [
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"IV",
 							"I"
