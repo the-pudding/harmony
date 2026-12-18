@@ -96,14 +96,14 @@ describe("correction kinds", () => {
 	const [adjustment] = layoutAdjustments(was, layout([span(0, 8)]));
 
 	it("are saved with or without a comment, and can be cleared", () => {
-		const kind = withComment([], adjustment, { kind: "needs-playing" });
+		const kind = withComment([], adjustment, { kind: "understandable" });
 		expect(commentsForSaving(kind, [adjustment])).toEqual([
-			{ section: 0, start: 0, length: 8, text: "", kind: "needs-playing" }
+			{ section: 0, start: 0, length: 8, text: "", kind: "understandable" }
 		]);
 		const both = withComment(kind, adjustment, { text: "pickup bar" });
 		expect(commentOn(both, adjustment)).toMatchObject({
 			text: "pickup bar",
-			kind: "needs-playing"
+			kind: "understandable"
 		});
 		const cleared = withComment(kind, adjustment, { kind: undefined });
 		expect(commentsForSaving(cleared, [adjustment])).toEqual([]);
@@ -118,7 +118,7 @@ describe("correction details", () => {
 		const ticked = withComment(
 			withComment([], adjustment, { cues: ["cadence", "repeats"] }),
 			adjustment,
-			{ autoAcceptable: true, variationOf: " I-V-vi-IV " }
+			{ autoAcceptable: true }
 		);
 		expect(commentsForSaving(ticked, [adjustment])).toEqual([
 			{
@@ -127,12 +127,11 @@ describe("correction details", () => {
 				length: 8,
 				text: "",
 				autoAcceptable: true,
-				cues: ["repeats", "cadence"],
-				variationOf: "I-V-vi-IV"
+				cues: ["repeats", "cadence"]
 			}
 		]);
 		const cleared = withComment(
-			withComment(ticked, adjustment, { cues: [], variationOf: "" }),
+			withComment(ticked, adjustment, { cues: [] }),
 			adjustment,
 			{ autoAcceptable: false }
 		);

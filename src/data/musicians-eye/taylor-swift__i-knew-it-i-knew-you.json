@@ -235,7 +235,6 @@
 			"cues": [
 				"bass-line"
 			],
-			"kind": "needs-playing",
 			"length": 8,
 			"listeningChanged": true,
 			"section": 1,

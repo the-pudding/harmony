@@ -11,7 +11,6 @@ import {
 	describeSpans,
 	EYE_CHORD_ISSUES,
 	EYE_CUES,
-	EYE_EFFECTS,
 	EYE_UNBOXED_REASONS,
 	eyeSplit,
 	layoutAdjustments,
@@ -226,13 +225,11 @@ const detailTally = (labels: readonly EyeLabel[]): string[] => {
 		});
 	const rows = [
 		...group("Cue", EYE_CUES, (d, v) => d.cues?.includes(v)),
-		...group("Effect", EYE_EFFECTS, (d, v) => d.effect === v),
 		...group("Left unboxed", EYE_UNBOXED_REASONS, (d, v) => d.unboxed === v),
 		...group("Chord issue", EYE_CHORD_ISSUES, (d, v) => d.chordIssue === v),
 		...[
-			["Listening changed the boxing", count((d) => d.listeningChanged)],
-			["Matcher's version also acceptable", count((d) => d.autoAcceptable)],
-			["Variation of another progression", count((d) => !!d.variationOf)]
+			["Had to hear the song to box this", count((d) => d.listeningChanged)],
+			["Matcher's version also acceptable", count((d) => d.autoAcceptable)]
 		].flatMap(([label, n]) => (n ? [`| Other | ${label} | ${n} |`] : []))
 	];
 	return rows.length

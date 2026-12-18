@@ -22,16 +22,13 @@ Labels never feed the map or the charts. They are separate from `src/data/review
 - **Matcher is right**: the label records the matcher's layout as the expected one.
 - **Corrected**: the label records the musician's boxes and a note on the song. Each correction can carry a comment and a kind:
   - Suggests generalizable fix
-  - Hard to know without playing through the song
   - Understandable, but not quite right
   - The issue is really with the chords themselves
 - Each correction can also record (all optional; section notes take the same fields):
   - **The matcher's version is also acceptable**: the musician's boxes are a preference, not a fix. The report's "Pass or acceptable" column counts a song whose only differences are marked this way, as long as the matcher still boxes them as it did when labelled.
-  - **Listening changed my boxing**: the boxes come from hearing the song, so the matcher can't be expected to find them from the chords.
+  - **Had to hear the song to box this**: the boxes come from hearing the song, so the matcher can't be expected to find them from the chords. (This replaced the old kind "Hard to know without playing through the song"; a checkbox can go with any kind.)
   - **What I went by**: repeats, boxes start on the same chord, starts on the tonic, ends on a cadence, bass line or slash chords. Each is a feature the matcher could use.
-  - **Effect**: the matcher names a progression the song doesn't have, or has the right progression with the wrong edges.
   - **Why left unboxed**: passing chord, pickup, turnaround into the next section, or a shared chord written once.
-  - **Variation of**: the progression this box varies (`I-ii-IV-V` for a box of `I-ii-IV-I-V`).
   - **Chord issue**: a repeated chord is missing, one giant section, or plain wrong. Also settable for the whole song.
 - **Repeated sections are only annotated once.** To save time, David usually fills in the comment, kind and details on the first instance of a section (say Verse 1), then only fixes the boxes on later identical sections (Verse 2, Verse 3) without annotating them. So a correction with no comment or details on a later section is not a separate, unexplained issue: read it as the same issue as the first instance with the same chords. The "What the corrections say" counts are therefore per distinct issue, not per section.
 - **Doubled numerals.** A numeral shown twice in a row (in amber, with its bass note: `I` then `I/7`) means the transcriber wrote two different chords there, almost always the same chord over a different bass note (`C` then `C/B`). Two identical chords in a row never reach the page: the scrape drops the repeat, and so does the build for chords that differ only by an extension (`C` then `C7`). So a missing repeat can't be seen from the page.
@@ -51,7 +48,7 @@ Labels never feed the map or the charts. They are separate from `src/data/review
 2. **Run `npm run eye:eval`** and commit the labels and the report.
 3. **Analyse**. An agent reads the "Still wrong, dev set" part of the report and groups the failures into patterns. For each pattern it says how many songs it covers, what rule would fix it, and what that rule risks. It uses each correction's kind:
    - "Suggests generalizable fix" corrections are the candidates for rules.
-   - "Hard to know without playing" and "understandable, but not quite right" corrections are set aside unless many share a pattern.
+   - "Had to hear the song" and "understandable, but not quite right" corrections are set aside unless many share a pattern.
    - "The issue is really with the chords" corrections go to `/demo/review` for chord fixes, not to the matcher.
    - Patterns with one or two songs are set aside.
    - The report's "What the corrections say" table counts the cues, effects and other details across the dev labels: the most-ticked cues are the features to build first, and "listening changed the boxing" is the share out of reach.

@@ -21,15 +21,12 @@ Across 10 commented corrections in 9 dev labels (stale and skipped ones included
 | Cue | Starts on the tonic | 1 |
 | Cue | Ends on a cadence (ii-V-I, ends on V) | 2 |
 | Cue | Bass line or slash chords | 3 |
-| Effect | Wrong progression (changes its name) | 1 |
-| Effect | Right progression, wrong edges | 1 |
 | Left unboxed | Passing chord | 2 |
 | Left unboxed | Turnaround into the next section | 1 |
 | Left unboxed | Shared chord, written once | 1 |
 | Chord issue | A repeated chord is missing | 1 |
 | Chord issue | Plain wrong chords | 1 |
-| Other | Listening changed the boxing | 4 |
-| Other | Variation of another progression | 2 |
+| Other | Had to hear the song to box this | 4 |
 
 ## Regressions (0)
 
@@ -51,7 +48,6 @@ None.
 - chords 1–5: matcher i-VII-iv-VI (chords 1–4) → musician i-VII-iv-VI-v (chords 1–5)
   - Kind: Suggests generalizable fix
   - Cues: Repeats, here or elsewhere in the song
-  - Effect: Right progression, wrong edges
   - Comment: Maybe the algo is biasing toward 4 chord progressions here, rather than just arbitrarily putting the entire section into one. A reasonable choice, except for the fact that both the hook and bridge consist of just 1 five chord progression -- the exact same one that makes up the majority of the rest of the song! As a musician, I'd quickly spot and recognize such a dominant progression, and not miss it when it stands alone taking up a full section.
 
 **Bridge** (minor): `i VII iv VI v`
@@ -65,16 +61,14 @@ Note: Great job on the verse's identifying the repeating 2 3-chord progressions 
 
 **Pre-Chorus** (major): `vi IV I vi IV I vi IV I V vi IV V`
 - chords 7–13: matcher vi-IV-I (chords 7–9) + V-vi-IV-V (chords 10–13) → musician vi-IV-I-V (chords 7–10) + vi-IV-V (chords 11–13)
-  - Kind: Hard to know without playing through the song
-  - Listening changed the boxing
+  - Had to hear the song to box this
   - Cues: Ends on a cadence (ii-V-I, ends on V)
-  - Variation of: vi-IV-I
   - Comment: The pattern is "3 chord pattern twice, then same pattern but with extended to a four chord pattern, then built into chorus". I think the matcher should have gotten the first two vi VI I patterns. The rest of the matching is kinda impossible without listening to the song (eg why not a third vi IV I pattern, why include the V? Only from listening)
 
 **Chorus** (major): `I V vi IV I IV I V vi IV I IV I`
 - chords 5–13: matcher free fallin (chords 5–8) + vi-IV-I-IV (chords 9–12) → musician I-V-vi-IV (chords 7–10) + I-IV-I (chords 11–13)
   - Kind: The issue is really with the chords themselves
-  - Listening changed the boxing
+  - Had to hear the song to box this
   - Left unboxed: Shared chord, written once
   - Chord issue: A repeated chord is missing
   - Comment: hard to know without listening. but this is a classic case of Ultimate Guitar not repeating a chord if it appears, even though a musician would think of the same chord as "happening twice": The I VI I is one progression, then the next progression starts on I again (ie "I V vi IV"). So for matching purposes, it'd been ideal if the I was written twice, to go in each of the two progresions. My solution, short of editing the chords, here was to just to match the main progression (I V vi IV) and then just not match the "I IV I" so that I could leave the I free to be used to start the next "I V vi IV". This is a decent solution, but one that's hard to identify as the best option without hearing the song.
@@ -99,7 +93,6 @@ Note: Identical verses were all wrong, I feel we could really do a better job of
 - chords 1–11: matcher silly love songs (chords 1–3) + V-I-vi-IV (chords 4–7) + V-I-IV-iv (chords 8–11) → musician I-iii-IV-V (chords 1–4) + I-vi-IV-V (chords 5–8) + I-IV-iv (chords 9–11)
   - Kind: Suggests generalizable fix
   - Cues: Starts on the tonic; Ends on a cadence (ii-V-I, ends on V)
-  - Effect: Wrong progression (changes its name)
   - Comment: As a musician, progressions often start on I, but also you can see a pattern of "I X IV V" in the first two progressions. Ends on a ii V I which is pretty classic. The third progression is actually (in the song) I I7 IV iv which is more obviously a progression (TODO: was the V7 ignored by the algorithm, cuz it contains useful data on a clear 4 chord progression with V7-I (ie I7-IV here) turn)
 
 **Verse 2** (major): `I iii IV V I vi IV V I IV iv ii V I`
@@ -122,7 +115,6 @@ Note: This song is a good exploration of how we can match vamps better, as well 
   - Kind: Suggests generalizable fix
   - Cues: Repeats, here or elsewhere in the song
   - Left unboxed: Passing chord
-  - Variation of: I-ii-IV-V
   - Comment: Generelizable, or slightly too tricky? Basically, a musician would quickly intuit: "Oh the verse is basically the progression I ii IV V with some passing chords and an outro" eg the passing chords ii between the 2nd and 3rd instance (this feels like its the algorithm should pick up), or the passing chords I in the fourth instance (I ii IV I V, this feels trickier to pick up without hearing the song, although the fact that another exact I ii IV V appears right after it suggests that perhaps those 5 chords to represent a coherent chunk). The deeper lesson: a musician "squints" to see a core progression with variations.
 
 **Verse 2** (major): `I ii IV V I ii IV V ii I ii IV V I ii IV V I ii IV V vi vi IV I V`
@@ -150,8 +142,7 @@ Note: The chorus matched correctly, technically: it found a vamp that is a two c
 
 **Verse 1** (major): `I IV I IV iii IV V I bVII vi VI ii V`
 - chords 5–12: matcher iii-IV-V-I (chords 5–8) + bVII-vi-VI-ii (chords 9–12) → musician iii-IV-V (chords 5–7) + I-bVII-vi-VI (chords 8–11)
-  - Kind: Hard to know without playing through the song
-  - Listening changed the boxing
+  - Had to hear the song to box this
   - Cues: Bass line or slash chords
   - Left unboxed: Turnaround into the next section
   - Comment: Tricky to know without listening, but I do feel like there's a clear harmonic through-line portrayed in the I bVII vi that a musician might recognize (certainly would hear/feel). Also the last 2 chrods (unmathced) are really the first 2 chords of a "ii V I" but the "I" is in the chorus.
@@ -162,7 +153,7 @@ Note: The chorus matched correctly, technically: it found a vamp that is a two c
 **Chorus** (major): `I V vi V IV I ii IV I ii IV I ii I IV`
 - chords 1–15: matcher (mini)axis of awesome (chords 1–3) + sweet home alabama (chords 4–6) + ii-IV-I (chords 7–9) + ii-IV-I (chords 10–12) + ii-I-IV (chords 13–15) → musician I-V-vi-V (chords 1–4) + IV-I-ii (chords 5–7) + IV-I-ii (chords 8–10) + IV-I-ii (chords 11–13)
   - Kind: Suggests generalizable fix
-  - Listening changed the boxing
+  - Had to hear the song to box this
   - Cues: Repeats, here or elsewhere in the song
   - Comment: Sorta had to hear the song, but there is this very clear IV I ii motif repeating 3 times in a row, which I feel we should be sensitive to picking up
 

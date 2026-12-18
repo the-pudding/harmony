@@ -369,8 +369,7 @@
 			"section": 1,
 			"start": 8,
 			"text": "Generelizable, or slightly too tricky? Basically, a musician would quickly intuit: \"Oh the verse is basically the progression I ii IV V with some passing chords and an outro\" eg the passing chords ii between the 2nd and 3rd instance (this feels like its the algorithm should pick up), or the passing chords I in the fourth instance (I ii IV I V, this feels trickier to pick up without hearing the song, although the fact that another exact I ii IV V appears right after it suggests that perhaps those 5 chords to represent a coherent chunk). The deeper lesson: a musician \"squints\" to see a core progression with variations.",
-			"unboxed": "passing",
-			"variationOf": "I-ii-IV-V"
+			"unboxed": "passing"
 		},
 		{
 			"cues": [

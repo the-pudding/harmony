@@ -26,7 +26,6 @@
 		describeSpans,
 		EYE_CHORD_ISSUES,
 		EYE_CUES,
-		EYE_EFFECTS,
 		EYE_UNBOXED_REASONS,
 		leavesChordsUnboxed,
 		eyeSampleRank,
@@ -42,7 +41,6 @@
 		type EyeCorrectionKind,
 		type EyeCue,
 		type EyeDetails,
-		type EyeEffect,
 		type EyeUnboxedReason,
 		type EyeLabel,
 		type EyeSectionNote,
@@ -849,7 +847,7 @@
 														listeningChanged: e.currentTarget.checked
 													})}
 											/>
-											Listening changed my boxing
+											Had to hear the song to box this
 										</label>
 										<span class="cues">
 											<span class="muted">What I went by:</span>
@@ -865,19 +863,6 @@
 												</label>
 											{/each}
 										</span>
-										<select
-											aria-label="Effect (optional)"
-											value={comment?.effect ?? ""}
-											onchange={(e) =>
-												setDetail(adjustment, {
-													effect: (e.currentTarget.value as EyeEffect) || undefined
-												})}
-										>
-											<option value="">Effect (optional)</option>
-											{#each EYE_EFFECTS as option (option.value)}
-												<option value={option.value}>{option.label}</option>
-											{/each}
-										</select>
 										{#if leavesChordsUnboxed(adjustment) || comment?.unboxed}
 											<select
 												aria-label="Why left unboxed (optional)"
@@ -895,16 +880,6 @@
 												{/each}
 											</select>
 										{/if}
-										<input
-											type="text"
-											class="variation"
-											placeholder="Variation of (e.g. I-ii-IV-V)"
-											value={comment?.variationOf ?? ""}
-											oninput={(e) =>
-												setDetail(adjustment, {
-													variationOf: e.currentTarget.value || undefined
-												})}
-										/>
 										{#if comment?.kind === "chords" || comment?.chordIssue}
 											<select
 												aria-label="Chord issue (optional)"
@@ -1244,11 +1219,6 @@
 	.cues {
 		flex-wrap: wrap;
 		gap: 0.25rem 0.5rem;
-	}
-
-	.details .variation {
-		flex: 1;
-		min-width: 12rem;
 	}
 
 	.field {

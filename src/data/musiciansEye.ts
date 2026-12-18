@@ -22,26 +22,19 @@ export type EyeVerdict = "correct" | "corrected" | "skip";
 
 export type EyeSkipReason = "bad-chords" | "ambiguous" | "see-note";
 
-// The reviewer's read on one correction (optional):
+// The reviewer's read on one correction (optional). "Hard to know without
+// hearing the song" used to be a kind; it is the `listeningChanged` detail
+// now, so it can go with any kind.
 // - generalizable: suggests a fix the matcher could learn.
-// - needs-playing: hard to know without playing through the song.
 // - understandable: what the matcher did makes sense, but isn't quite right.
 // - chords: the issue is really with the chords themselves, not the matcher.
-export type EyeCorrectionKind =
-	| "generalizable"
-	| "needs-playing"
-	| "understandable"
-	| "chords";
+export type EyeCorrectionKind = "generalizable" | "understandable" | "chords";
 
 export const EYE_CORRECTION_KINDS: {
 	value: EyeCorrectionKind;
 	label: string;
 }[] = [
 	{ value: "generalizable", label: "Suggests generalizable fix" },
-	{
-		value: "needs-playing",
-		label: "Hard to know without playing through the song"
-	},
 	{ value: "understandable", label: "Understandable, but not quite right" },
 	{ value: "chords", label: "The issue is really with the chords themselves" }
 ];
@@ -85,16 +78,6 @@ export const EYE_UNBOXED_REASONS: {
 	{ value: "shared-chord", label: "Shared chord, written once" }
 ];
 
-// What the matcher's version gets wrong for the piece.
-// name: it credits the song with a progression it doesn't have.
-// edges: the progressions are right, only where they start or end is off.
-export type EyeEffect = "name" | "edges";
-
-export const EYE_EFFECTS: { value: EyeEffect; label: string }[] = [
-	{ value: "name", label: "Wrong progression (changes its name)" },
-	{ value: "edges", label: "Right progression, wrong edges" }
-];
-
 // What is wrong with the chords, when they are the problem.
 // missing-repeat: a chord that belongs to two progressions, or is played
 // twice, shows once. Whether the transcriber wrote it once or we dropped
@@ -117,16 +100,12 @@ const labelIn = <T extends string>(
 //   a preference, not a fix.
 // - listeningChanged: the boxes come from hearing the song; from the chords
 //   alone the reviewer would have boxed it differently.
-// - variationOf: the progression this box is a variation of ("I-ii-IV-V"
-//   for a box of I-ii-IV-I-V).
 export type EyeDetails = {
 	kind?: EyeCorrectionKind;
 	autoAcceptable?: boolean;
 	listeningChanged?: boolean;
 	cues?: EyeCue[];
 	unboxed?: EyeUnboxedReason;
-	variationOf?: string;
-	effect?: EyeEffect;
 	chordIssue?: EyeChordIssue;
 };
 
@@ -135,15 +114,12 @@ export const detailsForSaving = (details: EyeDetails): EyeDetails => {
 	const cues = EYE_CUES.map((cue) => cue.value).filter((cue) =>
 		details.cues?.includes(cue)
 	);
-	const variationOf = details.variationOf?.trim();
 	return {
 		...(details.kind ? { kind: details.kind } : {}),
 		...(details.autoAcceptable ? { autoAcceptable: true } : {}),
 		...(details.listeningChanged ? { listeningChanged: true } : {}),
 		...(cues.length ? { cues } : {}),
 		...(details.unboxed ? { unboxed: details.unboxed } : {}),
-		...(variationOf ? { variationOf } : {}),
-		...(details.effect ? { effect: details.effect } : {}),
 		...(details.chordIssue ? { chordIssue: details.chordIssue } : {})
 	};
 };
@@ -157,15 +133,13 @@ export const describeDetails = (details: EyeDetails): string[] => {
 	return [
 		...(d.kind ? [`Kind: ${correctionKindLabel(d.kind)}`] : []),
 		...(d.autoAcceptable ? ["The matcher's version is also acceptable"] : []),
-		...(d.listeningChanged ? ["Listening changed the boxing"] : []),
+		...(d.listeningChanged ? ["Had to hear the song to box this"] : []),
 		...(d.cues
 			? [`Cues: ${d.cues.map((cue) => labelIn(EYE_CUES, cue)).join("; ")}`]
 			: []),
 		...(d.unboxed
 			? [`Left unboxed: ${labelIn(EYE_UNBOXED_REASONS, d.unboxed)}`]
 			: []),
-		...(d.variationOf ? [`Variation of: ${d.variationOf}`] : []),
-		...(d.effect ? [`Effect: ${labelIn(EYE_EFFECTS, d.effect)}`] : []),
 		...(d.chordIssue
 			? [`Chord issue: ${labelIn(EYE_CHORD_ISSUES, d.chordIssue)}`]
 			: [])
