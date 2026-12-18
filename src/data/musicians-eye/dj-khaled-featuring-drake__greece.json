@@ -1,0 +1,603 @@
+{
+	"at": "2026-12-18T03:21:12.056Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VI",
+							"V",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VI",
+							"V",
+							"iv",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"VI",
+							"V",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"iv",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"VI",
+							"V",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"iv",
+							"VI",
+							"V",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"V",
+							"VI",
+							"V",
+							"iv"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"VI",
+							"V",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 32,
+						"unit": [
+							"VI",
+							"V",
+							"iv",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 36,
+						"unit": [
+							"V",
+							"VI",
+							"V",
+							"VI"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 40,
+						"unit": [
+							"V",
+							"iv",
+							"i"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "2502f543",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"coreName": "hit the road jack",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"VI",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VI",
+							"V",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VI",
+							"V",
+							"iv",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"VI",
+							"V",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"iv",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"VI",
+							"V",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"iv",
+							"VI",
+							"V",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"V",
+							"VI",
+							"V",
+							"iv"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"VI",
+							"V",
+							"VI",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 32,
+						"unit": [
+							"VI",
+							"V",
+							"iv",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 36,
+						"unit": [
+							"V",
+							"VI",
+							"V",
+							"VI"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 40,
+						"unit": [
+							"V",
+							"iv",
+							"i"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "dj-khaled-featuring-drake__greece",
+	"source": "random",
+	"verdict": "correct"
+}
