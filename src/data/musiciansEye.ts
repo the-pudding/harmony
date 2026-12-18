@@ -96,18 +96,13 @@ export const EYE_EFFECTS: { value: EyeEffect; label: string }[] = [
 ];
 
 // What is wrong with the chords, when they are the problem.
-export type EyeChordIssue =
-	| "missing-repeat"
-	| "collapsed-duplicate"
-	| "giant-section"
-	| "wrong";
+// missing-repeat: a chord that belongs to two progressions, or is played
+// twice, shows once. Whether the transcriber wrote it once or we dropped
+// the repeat can't be told from the page, so it's one option.
+export type EyeChordIssue = "missing-repeat" | "giant-section" | "wrong";
 
 export const EYE_CHORD_ISSUES: { value: EyeChordIssue; label: string }[] = [
-	{ value: "missing-repeat", label: "A repeated chord is written once" },
-	{
-		value: "collapsed-duplicate",
-		label: "We collapsed a chord written twice"
-	},
+	{ value: "missing-repeat", label: "A repeated chord is missing" },
 	{ value: "giant-section", label: "One giant section" },
 	{ value: "wrong", label: "Plain wrong chords" }
 ];

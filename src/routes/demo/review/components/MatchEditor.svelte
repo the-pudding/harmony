@@ -17,6 +17,10 @@
 	import type { GroupedSong } from "../../../../data/songBrowser.js";
 	import type { MatchLayout, MatchSpan } from "../../../../data/songReview.js";
 	import { matchLabels } from "../matchLabels.js";
+	import {
+		displayRomanToken,
+		isDoubledChord
+	} from "../../../../data/doubledChords.js";
 	import { boxAt } from "../boxNaming.js";
 
 	let {
@@ -366,7 +370,14 @@
 					>
 						{#each section.romanTokens as token, ci (ci)}
 							<div class="cell" style="left: {ci * CELL}px;">
-								<span class="roman">{token}</span>
+								<!-- a numeral doubled with its neighbour says how the two differ -->
+								<span
+									class="roman"
+									class:doubled={isDoubledChord(section, ci)}
+									title={isDoubledChord(section, ci)
+										? `${token}: written as ${section.chords[ci]}`
+										: undefined}>{displayRomanToken(section, ci)}</span
+								>
 								<span class="chord">{section.chords[ci]}</span>
 							</div>
 						{/each}
@@ -560,6 +571,11 @@
 	.roman {
 		font-size: 0.75rem;
 		color: #f4f4f5;
+	}
+
+	.roman.doubled {
+		color: #fbbf24;
+		white-space: nowrap;
 	}
 
 	.chord {
