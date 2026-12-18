@@ -1,0 +1,409 @@
+{
+	"at": "2026-12-18T02:52:16.627Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"bV",
+							"III",
+							"VII",
+							"bV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"III",
+							"bV",
+							"VII",
+							"bV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"VII",
+							"bV",
+							"III",
+							"bV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"bii",
+							"bV",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VII",
+							"III",
+							"bV",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"bii",
+							"VII",
+							"III",
+							"bii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"bV",
+							"VII",
+							"V",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "roxanne",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"ii",
+							"V",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "mmmbop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"V",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "la bamba",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"ii",
+							"V",
+							"III",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iv",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "b7a002c1",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"bV",
+							"III",
+							"VII",
+							"bV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"III",
+							"bV",
+							"VII",
+							"bV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"VII",
+							"bV",
+							"III",
+							"bV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"bii",
+							"bV",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VII",
+							"III",
+							"bV",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"bii",
+							"VII",
+							"III",
+							"bii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"bV",
+							"VII",
+							"V",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "roxanne",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"ii",
+							"V",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "mmmbop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"V",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz ii-V-I",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "la bamba",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"ii",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"ii",
+							"V",
+							"III",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iv",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "For first two sections: Key is Eb, marked as E, though; confusion likely because the second half of the song is in fact a modulation to E major.",
+	"sectionNotes": [
+		{
+			"kind": "chords",
+			"section": 1,
+			"text": "Key is Eb, marked as E"
+		},
+		{
+			"kind": "chords",
+			"section": 2,
+			"text": "Key is Eb, marked as E"
+		}
+	],
+	"skipReason": "see-note",
+	"songKey": "pat-boone__if-dreams-came-true",
+	"source": "random",
+	"verdict": "skip"
+}
