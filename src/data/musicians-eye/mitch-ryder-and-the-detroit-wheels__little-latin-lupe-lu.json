@@ -1,0 +1,375 @@
+{
+	"at": "2026-12-18T02:47:04.679Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"bVII",
+							"IV"
+						]
+					},
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"bVII",
+							"IV"
+						]
+					},
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"bVII",
+							"IV"
+						]
+					},
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"V",
+							"I",
+							"IV"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordIssue": "missing-repeat",
+	"chordsFingerprint": "f978189b",
+	"comments": [
+		{
+			"kind": "understandable",
+			"length": 8,
+			"listeningChanged": true,
+			"section": 0,
+			"start": 0,
+			"text": "This is a blues form: I-IV-I-VI-I. Basically the song does these 3 chord hits for each, rocking from the effective chord up to its fourth, eg I-IV-I or V-I-V to imply I an V respectively. Hard to know without hearing the song. To make matters more complicated (and maybe a future fix?) the scraper itself has collapsed UG's \"I IV I \\n I IV I\" into just \"I IV I IV I\", further obscuring the nature of the progressions. My best representation is to highlight IV I as a two chord progression, but we don't even count two chord progressions in our matching :shrug:"
+		},
+		{
+			"kind": "understandable",
+			"length": 9,
+			"section": 0,
+			"start": 8,
+			"text": ""
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"IV",
+							"bVII",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"IV",
+							"bVII",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"IV",
+							"bVII",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "This is hard song to match without hearing, and the scrapers collapsing of chords makes it even hard to actually notate by hand clearly.",
+	"sectionNotes": [],
+	"songKey": "mitch-ryder-and-the-detroit-wheels__little-latin-lupe-lu",
+	"source": "picked",
+	"verdict": "corrected"
+}
