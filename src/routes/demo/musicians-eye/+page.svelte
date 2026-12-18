@@ -2,6 +2,11 @@
 	import "../review/review.css";
 	import { onMount, tick } from "svelte";
 	import { goto } from "$app/navigation";
+	import ClusterYearBeeswarm from "$components/charts/ClusterYearBeeswarm.svelte";
+	import {
+		datedBeeswarmSongs,
+		yearDomainOf
+	} from "$components/charts/beeswarmSongs.js";
 	import { page } from "$app/state";
 	import coreProgressionsData from "$data/core-progressions.js";
 	import TopNavBar from "../../../chord-search-demo/top-nav-bar/TopNavBar.svelte";
@@ -83,6 +88,7 @@
 	let labelsLoaded = $state(false);
 	let busy = $state(false);
 	let actionError = $state("");
+	let view = $state<"label" | "labelled">("label");
 	let searchQuery = $state("");
 	// The queue the current song was opened from.
 	let openedFrom = $state<{ songKey: string; pool: Pool } | null>(null);
@@ -480,6 +486,39 @@
 	const recentLabels = $derived(
 		[...labels.values()].sort((a, b) => b.at.localeCompare(a.at))
 	);
+	// Each verdict's color, shared by the timeline dots and the columns.
+	const LABEL_COLUMNS = [
+		{ verdict: "correct", title: "Matcher right", color: "#4ade80" },
+		{ verdict: "corrected", title: "Corrected", color: "#fbbf24" },
+		{ verdict: "skip", title: "Skipped", color: "#71717a" }
+	] as const;
+	const verdictColor = (verdict: string): string =>
+		LABEL_COLUMNS.find((c) => c.verdict === verdict)?.color ?? "#71717a";
+	// Spans every song in the dataset, so trends read against the whole range.
+	const datasetYears = $derived(
+		yearDomainOf(coverage.songs.map((s) => s.year))
+	);
+	const songsByKey = $derived(
+		new Map(coverage.songs.map((s) => [s.songKey, s]))
+	);
+	const labelledTimeline = $derived(
+		datedBeeswarmSongs(
+			recentLabels.map((label) => label.songKey),
+			(key) => songsByKey.get(key),
+			(key) => verdictColor(labels.get(key)?.verdict ?? "")
+		)
+	);
+	const labelsByVerdict = $derived(
+		LABEL_COLUMNS.map((column) => ({
+			...column,
+			labels: recentLabels.filter((label) => label.verdict === column.verdict)
+		}))
+	);
+	const openLabelled = (key: string) => {
+		if (key !== songKey && !confirmLeave()) return;
+		view = "label";
+		openSong(key);
+	};
 
 	const compareRegions = $derived(
 		adjustments.map(({ section, start, length, was }) => ({
@@ -565,487 +604,562 @@
 			{/if}
 		</section>
 
-		<div class="picker">
-			<label class="as">
-				Labelling as
-				<select
-					value={reviewer ?? ""}
-					onchange={(e) => chooseReviewer(e.currentTarget.value)}
-				>
-					<option value="" disabled>choose…</option>
-					{#each REVIEWERS as name (name)}
-						<option value={name}>{name}</option>
-					{/each}
-				</select>
-			</label>
-			{#each POOLS as pool (pool)}
-				<button
-					type="button"
-					disabled={coverage.songs.length === 0 || !labelsLoaded}
-					onclick={() => goNext(pool)}
-					>Next {POOL_NAMES[pool]}{pool === "flagged" && labelsLoaded
-						? ` (${flaggedLeft})`
-						: ""}</button
-				>
-			{/each}
-			<div class="search">
-				<SongSelectDropdown
-					songs={coverage.baseList}
-					selectedSong={song}
-					selectedKey={songKey ?? ""}
-					bind:searchQuery
-					onSelectedKeyChange={pickSong}
-					tagOf={searchTag}
-				/>
+		<nav class="tabs" aria-label="View">
+			<button
+				type="button"
+				class:active={view === "label"}
+				aria-current={view === "label" ? "page" : undefined}
+				onclick={() => (view = "label")}>Label</button
+			>
+			<button
+				type="button"
+				class:active={view === "labelled"}
+				aria-current={view === "labelled" ? "page" : undefined}
+				onclick={() => (view = "labelled")}
+				>Labelled songs{labelsLoaded ? ` (${tally.total})` : ""}</button
+			>
+		</nav>
+
+		{#if view === "label"}
+			<div class="picker">
+				<label class="as">
+					Labelling as
+					<select
+						value={reviewer ?? ""}
+						onchange={(e) => chooseReviewer(e.currentTarget.value)}
+					>
+						<option value="" disabled>choose…</option>
+						{#each REVIEWERS as name (name)}
+							<option value={name}>{name}</option>
+						{/each}
+					</select>
+				</label>
+				{#each POOLS as pool (pool)}
+					<button
+						type="button"
+						disabled={coverage.songs.length === 0 || !labelsLoaded}
+						onclick={() => goNext(pool)}
+						>Next {POOL_NAMES[pool]}{pool === "flagged" && labelsLoaded
+							? ` (${flaggedLeft})`
+							: ""}</button
+					>
+				{/each}
+				<div class="search">
+					<SongSelectDropdown
+						songs={coverage.baseList}
+						selectedSong={song}
+						selectedKey={songKey ?? ""}
+						bind:searchQuery
+						onSelectedKeyChange={pickSong}
+						tagOf={searchTag}
+					/>
+				</div>
 			</div>
-		</div>
-		<p class="muted small">
-			Random gives an honest measure of how often the matcher is right. Popular
-			covers the songs readers know. Likely wrong finds problems fastest{coverage.allSongsCoverageResult
-				? ""
-				: " (still working out which songs those are; known issues come first)"}.
-			Flagged are songs noted as tricky before this page existed. Search finds
-			any song in the dataset; songs already labelled or on a hand-made list are
-			tagged and listed first.
-		</p>
+			<p class="muted small">
+				Random gives an honest measure of how often the matcher is right.
+				Popular covers the songs readers know. Likely wrong finds problems
+				fastest{coverage.allSongsCoverageResult
+					? ""
+					: " (still working out which songs those are; known issues come first)"}.
+				Flagged are songs noted as tricky before this page existed. Search finds
+				any song in the dataset; songs already labelled or on a hand-made list
+				are tagged and listed first.
+			</p>
 
-		{#if actionError || coverage.loadError}
-			<p class="error">{actionError || coverage.loadError}</p>
-		{/if}
+			{#if actionError || coverage.loadError}
+				<p class="error">{actionError || coverage.loadError}</p>
+			{/if}
 
-		{#if !songKey}
-			<p class="muted">Pick a queue, or search for a song.</p>
-		{:else if coverage.loading || !labelsLoaded}
-			<p class="muted">Loading song…</p>
-		{:else if !song || !autoLayout}
-			<p class="error">No song "{songKey}" in songs.json.</p>
-		{:else if !activeDraft}
-			<p class="muted">Loading song…</p>
-		{:else}
-			<article class="song">
-				<header class="song-header">
-					<div class="title-row">
-						<h2>{song.title}</h2>
-						{#if chartedKey}
-							<label class="key-select muted">
-								Key
-								<select
-									value={keyDraft || chartedKey}
-									onchange={(e) => (keyDraft = e.currentTarget.value)}
-								>
-									{#each keyOptions as option (option)}
-										<option value={option}
-											>{option}{option === chartedKey
-												? " (charted)"
-												: ""}</option
-										>
-									{/each}
-								</select>
-							</label>
-						{/if}
-					</div>
-					<p class="muted">
-						{song.artists.join(", ")}{song.year
-							? ` · ${Math.floor(song.year)}`
-							: ""} · <code>{songKey}</code> ·
-						<a href={listenUrl} target="_blank" rel="noreferrer">listen</a> ·
-						<a href="/demo/review/?song={encodeURIComponent(songKey)}"
-							>fix chords</a
-						>
-					</p>
-					<p class="pills">
-						{#if freshLabel}
-							<span
-								class="pill"
-								class:approved={freshLabel.verdict === "correct"}
-								class:edited={freshLabel.verdict === "corrected"}
-								>{freshLabel.verdict === "correct"
-									? "matcher right"
-									: freshLabel.verdict === "corrected"
-										? "corrected"
-										: `skipped: ${freshLabel.skipReason === "bad-chords" ? "chords wrong" : freshLabel.skipReason === "see-note" ? "see note" : "can't tell"}`}
-								· {freshLabel.by}</span
+			{#if !songKey}
+				<p class="muted">Pick a queue, or search for a song.</p>
+			{:else if coverage.loading || !labelsLoaded}
+				<p class="muted">Loading song…</p>
+			{:else if !song || !autoLayout}
+				<p class="error">No song "{songKey}" in songs.json.</p>
+			{:else if !activeDraft}
+				<p class="muted">Loading song…</p>
+			{:else}
+				<article class="song">
+					<header class="song-header">
+						<div class="title-row">
+							<h2>{song.title}</h2>
+							{#if chartedKey}
+								<label class="key-select muted">
+									Key
+									<select
+										value={keyDraft || chartedKey}
+										onchange={(e) => (keyDraft = e.currentTarget.value)}
+									>
+										{#each keyOptions as option (option)}
+											<option value={option}
+												>{option}{option === chartedKey
+													? " (charted)"
+													: ""}</option
+											>
+										{/each}
+									</select>
+								</label>
+							{/if}
+						</div>
+						<p class="muted">
+							{song.artists.join(", ")}{song.year
+								? ` · ${Math.floor(song.year)}`
+								: ""} · <code>{songKey}</code> ·
+							<a href={listenUrl} target="_blank" rel="noreferrer">listen</a> ·
+							<a href="/demo/review/?song={encodeURIComponent(songKey)}"
+								>fix chords</a
 							>
-							{#if freshLabel.verdict === "corrected" && matcherNowRight}
-								<span class="pill approved">matcher now gets this right</span>
-							{:else if freshLabel.verdict === "correct" && matcherNowRight === false}
-								<span class="pill stale">matcher no longer gets this right</span
+						</p>
+						<p class="pills">
+							{#if freshLabel}
+								<span
+									class="pill"
+									class:approved={freshLabel.verdict === "correct"}
+									class:edited={freshLabel.verdict === "corrected"}
+									>{freshLabel.verdict === "correct"
+										? "matcher right"
+										: freshLabel.verdict === "corrected"
+											? "corrected"
+											: `skipped: ${freshLabel.skipReason === "bad-chords" ? "chords wrong" : freshLabel.skipReason === "see-note" ? "see note" : "can't tell"}`}
+									· {freshLabel.by}</span
+								>
+								{#if freshLabel.verdict === "corrected" && matcherNowRight}
+									<span class="pill approved">matcher now gets this right</span>
+								{:else if freshLabel.verdict === "correct" && matcherNowRight === false}
+									<span class="pill stale"
+										>matcher no longer gets this right</span
+									>
+								{/if}
+							{:else if savedLabel}
+								<span class="pill stale"
+									>chords changed since this was labelled; label again</span
+								>
+							{:else}
+								<span class="pill">not labelled</span>
+							{/if}
+							{#if dirty}<span class="unsaved">unsaved changes</span>{/if}
+						</p>
+						<div class="share-bars">
+							{#each shareBars as bar (bar.label)}
+								<div class="share-bar">
+									{#if shareBars.length > 1}<span class="share-label muted"
+											>{bar.label}</span
+										>{/if}
+									<ProgressionShareBar segments={bar.segments} />
+								</div>
+							{/each}
+						</div>
+					</header>
+					{#if flaggedNote}
+						<p class="issue">
+							Flagged earlier (may be out of date): {flaggedNote}
+							{#if !noteDraft.trim()}
+								<button
+									type="button"
+									class="link"
+									onclick={() => (noteDraft = flaggedNote)}
+									>use as my note</button
 								>
 							{/if}
-						{:else if savedLabel}
-							<span class="pill stale"
-								>chords changed since this was labelled; label again</span
-							>
-						{:else}
-							<span class="pill">not labelled</span>
-						{/if}
-						{#if dirty}<span class="unsaved">unsaved changes</span>{/if}
-					</p>
-					<div class="share-bars">
-						{#each shareBars as bar (bar.label)}
-							<div class="share-bar">
-								{#if shareBars.length > 1}<span class="share-label muted"
-										>{bar.label}</span
-									>{/if}
-								<ProgressionShareBar segments={bar.segments} />
-							</div>
-						{/each}
-					</div>
-				</header>
-				{#if flaggedNote}
-					<p class="issue">
-						Flagged earlier (may be out of date): {flaggedNote}
-						{#if !noteDraft.trim()}
-							<button
-								type="button"
-								class="link"
-								onclick={() => (noteDraft = flaggedNote)}>use as my note</button
-							>
-						{/if}
-					</p>
-				{/if}
-				{#if handCorrection}
-					<details class="issue">
-						<summary>
-							Hand-corrected earlier (not applied; the data uses UG's chords){handCorrection.technicalNotes
-								? `: ${handCorrection.technicalNotes}`
-								: ""}
-						</summary>
-						{#if handCorrection.keyAdjustment}
-							<p>
-								Key: chords are relative to {handCorrection.keyAdjustment
-									.chordsRelativeToKey}{handCorrection.keyAdjustment
-									.transposeToKey
-									? `, transposed to ${handCorrection.keyAdjustment.transposeToKey}`
-									: ""}{handCorrection.keyAdjustment.scale
-									? ` ${handCorrection.keyAdjustment.scale}`
+						</p>
+					{/if}
+					{#if handCorrection}
+						<details class="issue">
+							<summary>
+								Hand-corrected earlier (not applied; the data uses UG's chords){handCorrection.technicalNotes
+									? `: ${handCorrection.technicalNotes}`
 									: ""}
-							</p>
-						{/if}
-						{#if handCorrection.correctedSongContents}
-							<ul class="hand-sections">
-								{#each handCorrection.correctedSongContents.sections as section, i (i)}
-									<li>
-										<span class="muted"
-											>{section.name} ({section.key} {section.scale}):</span
-										>
-										<code>{section.romanTokens.join(" ")}</code>
-									</li>
-								{/each}
-							</ul>
-						{/if}
-					</details>
-				{/if}
-				{#if knownIssue}
-					<p class="issue">Known issue: {knownIssue.chordProgressionIssues}</p>
-				{:else if poolReason && !flaggedNote}
-					<p class="muted small">Why this song: {poolReason}</p>
-				{/if}
+							</summary>
+							{#if handCorrection.keyAdjustment}
+								<p>
+									Key: chords are relative to {handCorrection.keyAdjustment
+										.chordsRelativeToKey}{handCorrection.keyAdjustment
+										.transposeToKey
+										? `, transposed to ${handCorrection.keyAdjustment.transposeToKey}`
+										: ""}{handCorrection.keyAdjustment.scale
+										? ` ${handCorrection.keyAdjustment.scale}`
+										: ""}
+								</p>
+							{/if}
+							{#if handCorrection.correctedSongContents}
+								<ul class="hand-sections">
+									{#each handCorrection.correctedSongContents.sections as section, i (i)}
+										<li>
+											<span class="muted"
+												>{section.name} ({section.key} {section.scale}):</span
+											>
+											<code>{section.romanTokens.join(" ")}</code>
+										</li>
+									{/each}
+								</ul>
+							{/if}
+						</details>
+					{/if}
+					{#if knownIssue}
+						<p class="issue">
+							Known issue: {knownIssue.chordProgressionIssues}
+						</p>
+					{:else if poolReason && !flaggedNote}
+						<p class="muted small">Why this song: {poolReason}</p>
+					{/if}
 
-				<section class="panel">
-					<MatchEditor
-						{song}
-						bind:layout={() => activeDraft, (layout) => (layoutDraft = layout)}
-						coreProgressions={coreProgressionsData}
-						{altChords}
-						autoLayout={baseline ?? undefined}
-						compareLayout={baseline ?? undefined}
-						{compareRegions}
-					>
-						{#snippet sectionActions(si)}
-							<button
-								type="button"
-								class="note-toggle"
-								class:active={openNotes.has(si)}
-								onclick={() => toggleNote(si)}
-								>{openNotes.has(si) ? "Remove note" : "Note"}</button
-							>
-						{/snippet}
-						{#snippet belowSection(si)}
-							{#if openNotes.has(si)}
-								<div class="adjustment section-note">
-									<p class="where">Note on this section</p>
-									<div class="why">
-										<input
-											id="section-note-{si}"
-											type="text"
-											placeholder="What's worth knowing here? (optional)"
-											value={sectionNoteOf(si)?.text ?? ""}
-											oninput={(e) =>
-												(sectionNotesDraft = withSectionNote(
-													sectionNotesDraft,
-													si,
-													{ text: e.currentTarget.value }
-												))}
-										/>
-										<select
-											aria-label="Kind"
-											value={sectionNoteOf(si)?.kind ?? ""}
-											onchange={(e) =>
-												(sectionNotesDraft = withSectionNote(
-													sectionNotesDraft,
-													si,
-													{
-														kind:
-															(e.currentTarget.value as EyeCorrectionKind) ||
-															undefined
-													}
-												))}
-										>
-											<option value="">Kind (optional)</option>
-											{#each EYE_CORRECTION_KINDS as option (option.value)}
-												<option value={option.value}>{option.label}</option>
-											{/each}
-										</select>
-										{#if sectionNoteOf(si)?.kind === "chords" || sectionNoteOf(si)?.chordIssue}
+					<section class="panel">
+						<MatchEditor
+							{song}
+							bind:layout={
+								() => activeDraft, (layout) => (layoutDraft = layout)
+							}
+							coreProgressions={coreProgressionsData}
+							{altChords}
+							autoLayout={baseline ?? undefined}
+							compareLayout={baseline ?? undefined}
+							{compareRegions}
+						>
+							{#snippet sectionActions(si)}
+								<button
+									type="button"
+									class="note-toggle"
+									class:active={openNotes.has(si)}
+									onclick={() => toggleNote(si)}
+									>{openNotes.has(si) ? "Remove note" : "Note"}</button
+								>
+							{/snippet}
+							{#snippet belowSection(si)}
+								{#if openNotes.has(si)}
+									<div class="adjustment section-note">
+										<p class="where">Note on this section</p>
+										<div class="why">
+											<input
+												id="section-note-{si}"
+												type="text"
+												placeholder="What's worth knowing here? (optional)"
+												value={sectionNoteOf(si)?.text ?? ""}
+												oninput={(e) =>
+													(sectionNotesDraft = withSectionNote(
+														sectionNotesDraft,
+														si,
+														{ text: e.currentTarget.value }
+													))}
+											/>
 											<select
-												aria-label="Chord issue"
-												value={sectionNoteOf(si)?.chordIssue ?? ""}
+												aria-label="Kind"
+												value={sectionNoteOf(si)?.kind ?? ""}
 												onchange={(e) =>
 													(sectionNotesDraft = withSectionNote(
 														sectionNotesDraft,
 														si,
 														{
-															chordIssue:
-																(e.currentTarget.value as EyeChordIssue) ||
+															kind:
+																(e.currentTarget.value as EyeCorrectionKind) ||
 																undefined
 														}
 													))}
 											>
-												<option value="">Chord issue (optional)</option>
-												{#each EYE_CHORD_ISSUES as option (option.value)}
+												<option value="">Kind (optional)</option>
+												{#each EYE_CORRECTION_KINDS as option (option.value)}
 													<option value={option.value}>{option.label}</option>
 												{/each}
 											</select>
-										{/if}
+											{#if sectionNoteOf(si)?.kind === "chords" || sectionNoteOf(si)?.chordIssue}
+												<select
+													aria-label="Chord issue"
+													value={sectionNoteOf(si)?.chordIssue ?? ""}
+													onchange={(e) =>
+														(sectionNotesDraft = withSectionNote(
+															sectionNotesDraft,
+															si,
+															{
+																chordIssue:
+																	(e.currentTarget.value as EyeChordIssue) ||
+																	undefined
+															}
+														))}
+												>
+													<option value="">Chord issue (optional)</option>
+													{#each EYE_CHORD_ISSUES as option (option.value)}
+														<option value={option.value}>{option.label}</option>
+													{/each}
+												</select>
+											{/if}
+										</div>
 									</div>
-								</div>
+								{/if}
+								{#each adjustments.filter((a) => a.section === si) as adjustment (`${adjustment.start}:${adjustment.length}`)}
+									{@const comment = commentOn(commentsDraft, adjustment)}
+									<div class="adjustment">
+										<p class="where">
+											Chords {adjustment.start + 1}–{adjustment.start +
+												adjustment.length}
+											<code>{chordsIn(adjustment)}</code>
+											<span class="muted"
+												>· matcher: {describeSpans(adjustment.was)}</span
+											>
+										</p>
+										<div class="why">
+											<input
+												type="text"
+												placeholder="Why did you change this? (optional)"
+												value={commentOn(commentsDraft, adjustment)?.text ?? ""}
+												oninput={(e) =>
+													(commentsDraft = withComment(
+														commentsDraft,
+														adjustment,
+														{
+															text: e.currentTarget.value
+														}
+													))}
+											/>
+											<select
+												aria-label="Kind of correction"
+												value={commentOn(commentsDraft, adjustment)?.kind ?? ""}
+												onchange={(e) =>
+													(commentsDraft = withComment(
+														commentsDraft,
+														adjustment,
+														{
+															kind:
+																(e.currentTarget.value as EyeCorrectionKind) ||
+																undefined
+														}
+													))}
+											>
+												<option value="">Kind of correction (optional)</option>
+												{#each EYE_CORRECTION_KINDS as option (option.value)}
+													<option value={option.value}>{option.label}</option>
+												{/each}
+											</select>
+										</div>
+										<div class="details">
+											<label>
+												<input
+													type="checkbox"
+													checked={comment?.autoAcceptable ?? false}
+													onchange={(e) =>
+														setDetail(adjustment, {
+															autoAcceptable: e.currentTarget.checked
+														})}
+												/>
+												Matcher's version is also acceptable
+											</label>
+											<label>
+												<input
+													type="checkbox"
+													checked={comment?.listeningChanged ?? false}
+													onchange={(e) =>
+														setDetail(adjustment, {
+															listeningChanged: e.currentTarget.checked
+														})}
+												/>
+												Had to hear the song to box this
+											</label>
+											<span class="cues">
+												<span class="muted">What I went by:</span>
+												{#each EYE_CUES as cue (cue.value)}
+													<label>
+														<input
+															type="checkbox"
+															checked={comment?.cues?.includes(cue.value) ??
+																false}
+															onchange={(e) =>
+																toggleCue(
+																	adjustment,
+																	cue.value,
+																	e.currentTarget.checked
+																)}
+														/>
+														{cue.label}
+													</label>
+												{/each}
+											</span>
+											{#if leavesChordsUnboxed(adjustment) || comment?.unboxed}
+												<select
+													aria-label="Why left unboxed (optional)"
+													value={comment?.unboxed ?? ""}
+													onchange={(e) =>
+														setDetail(adjustment, {
+															unboxed:
+																(e.currentTarget.value as EyeUnboxedReason) ||
+																undefined
+														})}
+												>
+													<option value="">Why left unboxed (optional)</option>
+													{#each EYE_UNBOXED_REASONS as option (option.value)}
+														<option value={option.value}>{option.label}</option>
+													{/each}
+												</select>
+											{/if}
+											{#if comment?.kind === "chords" || comment?.chordIssue}
+												<select
+													aria-label="Chord issue (optional)"
+													value={comment?.chordIssue ?? ""}
+													onchange={(e) =>
+														setDetail(adjustment, {
+															chordIssue:
+																(e.currentTarget.value as EyeChordIssue) ||
+																undefined
+														})}
+												>
+													<option value="">Chord issue (optional)</option>
+													{#each EYE_CHORD_ISSUES as option (option.value)}
+														<option value={option.value}>{option.label}</option>
+													{/each}
+												</select>
+											{/if}
+										</div>
+									</div>
+								{/each}
+							{/snippet}
+						</MatchEditor>
+					</section>
+
+					<section class="panel">
+						<label class="field column">
+							<span class="muted">Note on this song (optional)</span>
+							<textarea
+								id="song-note"
+								class="notes"
+								rows="2"
+								bind:value={noteDraft}
+								placeholder="What did the matcher miss, or what makes this song hard? If it's right but was close, say what else you'd accept."
+							></textarea>
+						</label>
+						<label class="field">
+							<span class="muted">Chord issue (optional)</span>
+							<select bind:value={chordIssueDraft}>
+								<option value="">None</option>
+								{#each EYE_CHORD_ISSUES as option (option.value)}
+									<option value={option.value}>{option.label}</option>
+								{/each}
+							</select>
+						</label>
+						<div class="actions">
+							<button
+								type="button"
+								class={adjustments.length > 0 ? "primary" : "approve"}
+								disabled={busy || !reviewer || (freshLabel !== null && !dirty)}
+								onclick={() => saveAndNext()}
+								>{adjustments.length > 0
+									? "Save correction"
+									: "Matcher is right"} · next {POOL_NAMES[lastPool]}</button
+							>
+							<button
+								type="button"
+								disabled={busy || !reviewer || (freshLabel !== null && !dirty)}
+								onclick={() => save()}>Save and stay</button
+							>
+							{#if adjustments.length > 0}
+								<button
+									type="button"
+									disabled={busy}
+									onclick={() => (layoutDraft = baseline)}
+									>Undo my corrections</button
+								>
 							{/if}
-							{#each adjustments.filter((a) => a.section === si) as adjustment (`${adjustment.start}:${adjustment.length}`)}
-								{@const comment = commentOn(commentsDraft, adjustment)}
-								<div class="adjustment">
-									<p class="where">
-										Chords {adjustment.start + 1}–{adjustment.start +
-											adjustment.length}
-										<code>{chordsIn(adjustment)}</code>
-										<span class="muted"
-											>· matcher: {describeSpans(adjustment.was)}</span
-										>
-									</p>
-									<div class="why">
-										<input
-											type="text"
-											placeholder="Why did you change this? (optional)"
-											value={commentOn(commentsDraft, adjustment)?.text ?? ""}
-											oninput={(e) =>
-												(commentsDraft = withComment(
-													commentsDraft,
-													adjustment,
-													{
-														text: e.currentTarget.value
-													}
-												))}
-										/>
-										<select
-											aria-label="Kind of correction"
-											value={commentOn(commentsDraft, adjustment)?.kind ?? ""}
-											onchange={(e) =>
-												(commentsDraft = withComment(
-													commentsDraft,
-													adjustment,
-													{
-														kind:
-															(e.currentTarget.value as EyeCorrectionKind) ||
-															undefined
-													}
-												))}
-										>
-											<option value="">Kind of correction (optional)</option>
-											{#each EYE_CORRECTION_KINDS as option (option.value)}
-												<option value={option.value}>{option.label}</option>
-											{/each}
-										</select>
-									</div>
-									<div class="details">
-										<label>
-											<input
-												type="checkbox"
-												checked={comment?.autoAcceptable ?? false}
-												onchange={(e) =>
-													setDetail(adjustment, {
-														autoAcceptable: e.currentTarget.checked
-													})}
-											/>
-											Matcher's version is also acceptable
-										</label>
-										<label>
-											<input
-												type="checkbox"
-												checked={comment?.listeningChanged ?? false}
-												onchange={(e) =>
-													setDetail(adjustment, {
-														listeningChanged: e.currentTarget.checked
-													})}
-											/>
-											Had to hear the song to box this
-										</label>
-										<span class="cues">
-											<span class="muted">What I went by:</span>
-											{#each EYE_CUES as cue (cue.value)}
-												<label>
-													<input
-														type="checkbox"
-														checked={comment?.cues?.includes(cue.value) ??
-															false}
-														onchange={(e) =>
-															toggleCue(
-																adjustment,
-																cue.value,
-																e.currentTarget.checked
-															)}
-													/>
-													{cue.label}
-												</label>
-											{/each}
-										</span>
-										{#if leavesChordsUnboxed(adjustment) || comment?.unboxed}
-											<select
-												aria-label="Why left unboxed (optional)"
-												value={comment?.unboxed ?? ""}
-												onchange={(e) =>
-													setDetail(adjustment, {
-														unboxed:
-															(e.currentTarget.value as EyeUnboxedReason) ||
-															undefined
-													})}
-											>
-												<option value="">Why left unboxed (optional)</option>
-												{#each EYE_UNBOXED_REASONS as option (option.value)}
-													<option value={option.value}>{option.label}</option>
-												{/each}
-											</select>
-										{/if}
-										{#if comment?.kind === "chords" || comment?.chordIssue}
-											<select
-												aria-label="Chord issue (optional)"
-												value={comment?.chordIssue ?? ""}
-												onchange={(e) =>
-													setDetail(adjustment, {
-														chordIssue:
-															(e.currentTarget.value as EyeChordIssue) ||
-															undefined
-													})}
-											>
-												<option value="">Chord issue (optional)</option>
-												{#each EYE_CHORD_ISSUES as option (option.value)}
-													<option value={option.value}>{option.label}</option>
-												{/each}
-											</select>
-										{/if}
-									</div>
-								</div>
-							{/each}
-						{/snippet}
-					</MatchEditor>
-				</section>
-
-				<section class="panel">
-					<label class="field column">
-						<span class="muted">Note on this song (optional)</span>
-						<textarea
-							id="song-note"
-							class="notes"
-							rows="2"
-							bind:value={noteDraft}
-							placeholder="What did the matcher miss, or what makes this song hard? If it's right but was close, say what else you'd accept."
-						></textarea>
-					</label>
-					<label class="field">
-						<span class="muted">Chord issue (optional)</span>
-						<select bind:value={chordIssueDraft}>
-							<option value="">None</option>
-							{#each EYE_CHORD_ISSUES as option (option.value)}
-								<option value={option.value}>{option.label}</option>
-							{/each}
-						</select>
-					</label>
-					<div class="actions">
-						<button
-							type="button"
-							class={adjustments.length > 0 ? "primary" : "approve"}
-							disabled={busy || !reviewer || (freshLabel !== null && !dirty)}
-							onclick={() => saveAndNext()}
-							>{adjustments.length > 0 ? "Save correction" : "Matcher is right"} ·
-							next {POOL_NAMES[lastPool]}</button
-						>
-						<button
-							type="button"
-							disabled={busy || !reviewer || (freshLabel !== null && !dirty)}
-							onclick={() => save()}>Save and stay</button
-						>
-						{#if adjustments.length > 0}
+							<span class="spacer"></span>
 							<button
 								type="button"
-								disabled={busy}
-								onclick={() => (layoutDraft = baseline)}
-								>Undo my corrections</button
+								disabled={busy || !reviewer}
+								title="The chords themselves are wrong, so the boxes can't be judged"
+								onclick={() => saveAndNext("bad-chords")}
+								>Skip: chords wrong</button
 							>
-						{/if}
-						<span class="spacer"></span>
-						<button
-							type="button"
-							disabled={busy || !reviewer}
-							title="The chords themselves are wrong, so the boxes can't be judged"
-							onclick={() => saveAndNext("bad-chords")}
-							>Skip: chords wrong</button
-						>
-						<button
-							type="button"
-							disabled={busy || !reviewer}
-							title="More than one boxing is fair, or you can't tell without hearing it"
-							onclick={() => saveAndNext("ambiguous")}>Skip: can't tell</button
-						>
-						<button
-							type="button"
-							disabled={busy || !reviewer}
-							title="Skip for a reason written in the song note"
-							onclick={skipWithNote}>Skip: see note</button
-						>
-						{#if savedLabel}
-							<button type="button" disabled={busy} onclick={removeLabel}
-								>Remove label</button
+							<button
+								type="button"
+								disabled={busy || !reviewer}
+								title="More than one boxing is fair, or you can't tell without hearing it"
+								onclick={() => saveAndNext("ambiguous")}
+								>Skip: can't tell</button
 							>
+							<button
+								type="button"
+								disabled={busy || !reviewer}
+								title="Skip for a reason written in the song note"
+								onclick={skipWithNote}>Skip: see note</button
+							>
+							{#if savedLabel}
+								<button type="button" disabled={busy} onclick={removeLabel}
+									>Remove label</button
+								>
+							{/if}
+						</div>
+						{#if !reviewer}
+							<p class="muted small">Choose who's labelling to save.</p>
 						{/if}
-					</div>
-					{#if !reviewer}
-						<p class="muted small">Choose who's labelling to save.</p>
-					{/if}
-				</section>
-			</article>
-		{/if}
-
-		{#if recentLabels.length > 0}
+					</section>
+				</article>
+			{/if}
+		{:else if !labelsLoaded}
+			<p class="muted">Loading labels…</p>
+		{:else if recentLabels.length === 0}
+			<p class="muted">No songs labelled yet.</p>
+		{:else}
 			<section class="panel">
-				<h3>Labelled songs</h3>
-				<ul class="labelled">
-					{#each recentLabels as label (label.songKey)}
-						<li>
+				<div class="timeline-head">
+					<h3>Labelled songs by release year</h3>
+					<span class="legend">
+						{#each labelsByVerdict as column (column.verdict)}
 							<span
-								class="pill"
-								class:approved={label.verdict === "correct"}
-								class:edited={label.verdict === "corrected"}
-								>{label.verdict}</span
+								><span class="swatch" style:background={column.color}
+								></span>{column.title}</span
 							>
-							<button
-								type="button"
-								class="link"
-								onclick={() => pickSong(label.songKey)}>{label.songKey}</button
-							>
-							<span class="muted note">{label.note}</span>
-						</li>
-					{/each}
-				</ul>
+						{/each}
+					</span>
+				</div>
+				{#if datasetYears && labelledTimeline.length > 0}
+					<ClusterYearBeeswarm
+						songs={labelledTimeline}
+						yearDomain={datasetYears}
+						maxSongCount={labelledTimeline.length}
+						onSelectSong={openLabelled}
+					/>
+					<p class="muted small">
+						Axis spans the whole dataset ({Math.floor(
+							datasetYears.min
+						)}–{Math.floor(datasetYears.max)}).
+						{#if labelledTimeline.length < recentLabels.length}
+							{recentLabels.length - labelledTimeline.length} labelled songs have
+							no release year and aren't shown.
+						{/if}
+						Click a dot to open the song.
+					</p>
+				{:else}
+					<p class="muted small">
+						{coverage.loading ? "Loading songs…" : "No release years to plot."}
+					</p>
+				{/if}
 			</section>
+			<div class="label-columns">
+				{#each labelsByVerdict as column (column.verdict)}
+					<section class="panel">
+						<header class="column-head" style:--verdict-color={column.color}>
+							<span class="column-count">{column.labels.length}</span>
+							<h3>{column.title}</h3>
+						</header>
+						{#if column.labels.length === 0}
+							<p class="muted small">None yet.</p>
+						{:else}
+							<ul class="labelled">
+								{#each column.labels as label (label.songKey)}
+									<li>
+										<button
+											type="button"
+											class="link"
+											onclick={() => openLabelled(label.songKey)}
+											>{label.songKey}</button
+										>
+										{#if label.skipReason}
+											<span class="pill">{label.skipReason}</span>
+										{/if}
+										{#if label.note}
+											<span class="muted note">{label.note}</span>
+										{/if}
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</section>
+				{/each}
+			</div>
 		{/if}
 	</div>
 </div>
@@ -1319,14 +1433,96 @@
 
 	.labelled li {
 		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+
+	.labelled button.link {
+		text-align: left;
+	}
+
+	.labelled li + li {
+		padding-top: 0.25rem;
+		border-top: 1px solid #1f1f23;
+	}
+
+	.column-head {
+		display: flex;
 		align-items: baseline;
+		gap: 0.5rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid #27272a;
+	}
+
+	.column-head {
+		border-bottom-color: var(--verdict-color);
+	}
+
+	.column-count {
+		font-size: 1.5rem;
+		font-weight: 600;
+		line-height: 1;
+		color: var(--verdict-color);
+	}
+
+	.timeline-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
 		gap: 0.5rem;
 	}
 
+	.legend {
+		display: flex;
+		gap: 0.75rem;
+		font-size: 0.7rem;
+		color: #a1a1aa;
+	}
+
+	.swatch {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		margin-right: 0.3rem;
+	}
+
+	.label-columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 0.75rem;
+		align-items: start;
+	}
+
+	.tabs {
+		display: flex;
+		gap: 0.25rem;
+		border-bottom: 1px solid #27272a;
+	}
+
+	.tabs button {
+		background: none;
+		border: none;
+		border-bottom: 2px solid transparent;
+		margin-bottom: -1px;
+		padding: 0.375rem 0.75rem;
+		color: #a1a1aa;
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+
+	.tabs button.active {
+		color: #e4e4e7;
+		border-bottom-color: #a5b4fc;
+	}
+
 	.note {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		max-width: 100%;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
 	}
 
 	:global(.review-page button.link) {
