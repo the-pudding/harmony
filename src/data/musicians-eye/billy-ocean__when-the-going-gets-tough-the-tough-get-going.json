@@ -1,5 +1,5 @@
 {
-	"at": "2026-12-17T17:02:49.841Z",
+	"at": "2026-12-18T00:54:45.193Z",
 	"auto": {
 		"sections": [
 			{
@@ -73,11 +73,15 @@
 							"vi",
 							"V"
 						]
-					},
+					}
+				]
+			},
+			{
+				"spans": [
 					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 18,
+						"start": 0,
 						"unit": [
 							"I",
 							"vi",
@@ -88,7 +92,7 @@
 					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 22,
+						"start": 4,
 						"unit": [
 							"I",
 							"vi",
@@ -99,7 +103,7 @@
 					{
 						"length": 3,
 						"repeatCount": 1,
-						"start": 26,
+						"start": 8,
 						"unit": [
 							"V",
 							"vi",
@@ -109,7 +113,7 @@
 					{
 						"length": 3,
 						"repeatCount": 1,
-						"start": 29,
+						"start": 11,
 						"unit": [
 							"V",
 							"vi",
@@ -285,11 +289,15 @@
 							"IV",
 							"V"
 						]
-					},
+					}
+				]
+			},
+			{
+				"spans": [
 					{
 						"length": 3,
 						"repeatCount": 1,
-						"start": 16,
+						"start": 0,
 						"unit": [
 							"I",
 							"vi",
@@ -299,7 +307,7 @@
 					{
 						"length": 3,
 						"repeatCount": 1,
-						"start": 19,
+						"start": 3,
 						"unit": [
 							"I",
 							"vi",
@@ -309,34 +317,27 @@
 					{
 						"length": 3,
 						"repeatCount": 1,
-						"start": 22,
+						"start": 6,
 						"unit": [
 							"I",
 							"vi",
 							"V"
 						]
-					},
+					}
+				]
+			},
+			{
+				"spans": [
 					{
-						"coreName": "hey there delilah (chorus)",
+						"coreName": "emo walk down",
 						"length": 4,
 						"repeatCount": 1,
-						"start": 25,
+						"start": 0,
 						"unit": [
 							"I",
 							"vi",
-							"I",
-							"vi"
-						]
-					},
-					{
-						"coreName": "sweet home alabama",
-						"length": 3,
-						"repeatCount": 1,
-						"start": 29,
-						"unit": [
 							"V",
-							"IV",
-							"I"
+							"IV"
 						]
 					}
 				]
@@ -344,16 +345,8 @@
 		]
 	},
 	"by": "David",
-	"chordsFingerprint": "cb62ba7d",
-	"comments": [
-		{
-			"kind": "needs-playing",
-			"length": 16,
-			"section": 4,
-			"start": 0,
-			"text": "matching 4 V vi VI V is a reasonable guess without hearing the song, which in fact repeats V vi IV 3 times and then the fourth (as is common) has sort of bridge/passing tone out of the effectively 4 repitition sequence: adds a V. I think a musician would see it as a passing chord, not a different progression."
-		}
-	],
+	"chordsFingerprint": "22ffd9fb",
+	"comments": [],
 	"expected": {
 		"sections": [
 			{
@@ -427,11 +420,15 @@
 							"vi",
 							"V"
 						]
-					},
+					}
+				]
+			},
+			{
+				"spans": [
 					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 18,
+						"start": 0,
 						"unit": [
 							"I",
 							"vi",
@@ -442,7 +439,7 @@
 					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 22,
+						"start": 4,
 						"unit": [
 							"I",
 							"vi",
@@ -453,7 +450,7 @@
 					{
 						"length": 3,
 						"repeatCount": 1,
-						"start": 26,
+						"start": 8,
 						"unit": [
 							"V",
 							"vi",
@@ -463,7 +460,7 @@
 					{
 						"length": 3,
 						"repeatCount": 1,
-						"start": 29,
+						"start": 11,
 						"unit": [
 							"V",
 							"vi",
@@ -586,13 +583,82 @@
 			{
 				"spans": [
 					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 13,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
 						"length": 3,
 						"repeatCount": 1,
 						"start": 3,
 						"unit": [
-							"V",
+							"I",
 							"vi",
-							"IV"
+							"V"
 						]
 					},
 					{
@@ -600,91 +666,34 @@
 						"repeatCount": 1,
 						"start": 6,
 						"unit": [
-							"V",
-							"vi",
-							"IV"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 9,
-						"unit": [
-							"V",
-							"vi",
-							"IV"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 12,
-						"unit": [
-							"V",
-							"vi",
-							"IV"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 16,
-						"unit": [
 							"I",
 							"vi",
 							"V"
 						]
-					},
+					}
+				]
+			},
+			{
+				"spans": [
 					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 19,
-						"unit": [
-							"I",
-							"vi",
-							"V"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 22,
-						"unit": [
-							"I",
-							"vi",
-							"V"
-						]
-					},
-					{
-						"coreName": "hey there delilah (chorus)",
+						"coreName": "emo walk down",
 						"length": 4,
 						"repeatCount": 1,
-						"start": 25,
+						"start": 0,
 						"unit": [
 							"I",
 							"vi",
-							"I",
-							"vi"
-						]
-					},
-					{
-						"coreName": "sweet home alabama",
-						"length": 3,
-						"repeatCount": 1,
-						"start": 29,
-						"unit": [
 							"V",
-							"IV",
-							"I"
+							"IV"
 						]
 					}
 				]
 			}
 		]
 	},
-	"note": "Great matching on the verse!",
+	"note": "",
 	"sectionNotes": [],
 	"songKey": "billy-ocean__when-the-going-gets-tough-the-tough-get-going",
 	"source": "picked",
-	"verdict": "corrected"
+	"verdict": "correct"
 }

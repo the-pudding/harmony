@@ -179,24 +179,24 @@
 						]
 					},
 					{
-						"start": 6,
 						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
 						"unit": [
 							"ii",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 9,
 						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
 						"unit": [
 							"ii",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
 						"length": 3,
@@ -232,15 +232,24 @@
 	"chordsFingerprint": "3f4d6803",
 	"comments": [
 		{
+			"cues": [
+				"bass-line"
+			],
 			"kind": "needs-playing",
 			"length": 8,
+			"listeningChanged": true,
 			"section": 1,
 			"start": 4,
-			"text": "Tricky to know without listening, but I do feel like there's a clear harmonic through-line portrayed in the I bVII vi that a musician might recognize (certainly would hear/feel). Also the last 2 chrods (unmathced) are really the first 2 chords of a \"ii V I\" but the \"I\" is in the chorus."
+			"text": "Tricky to know without listening, but I do feel like there's a clear harmonic through-line portrayed in the I bVII vi that a musician might recognize (certainly would hear/feel). Also the last 2 chrods (unmathced) are really the first 2 chords of a \"ii V I\" but the \"I\" is in the chorus.",
+			"unboxed": "turnaround"
 		},
 		{
+			"cues": [
+				"repeats"
+			],
 			"kind": "generalizable",
 			"length": 15,
+			"listeningChanged": true,
 			"section": 7,
 			"start": 0,
 			"text": "Sorta had to hear the song, but there is this very clear IV I ii motif repeating 3 times in a row, which I feel we should be sensitive to picking up"

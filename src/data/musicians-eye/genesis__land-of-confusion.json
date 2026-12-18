@@ -1,5 +1,5 @@
 {
-	"at": "2026-12-17T20:12:20.368Z",
+	"at": "2026-12-18T01:52:38.162Z",
 	"auto": {
 		"sections": [
 			{
@@ -12,321 +12,159 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 4,
-						"unit": [
-							"IV",
-							"V",
-							"vi",
-							"V"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 8,
-						"unit": [
-							"vi",
-							"I",
-							"II",
+							"VII",
+							"i",
+							"III",
 							"IV"
 						]
-					}
-				]
-			},
-			{
-				"spans": [
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 0,
-						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 4,
-						"unit": [
-							"V",
-							"vi",
-							"I"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 7,
-						"unit": [
-							"V",
-							"vi",
-							"I"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 10,
-						"unit": [
-							"II",
-							"V",
-							"vi",
-							"I"
-						]
-					}
-				]
-			},
-			{
-				"spans": [
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 0,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
 					},
 					{
 						"length": 4,
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 8,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 12,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					}
-				]
-			},
-			{
-				"spans": []
-			},
-			{
-				"spans": [
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 0,
-						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 4,
-						"unit": [
-							"IV",
-							"V",
-							"vi"
-						]
-					}
-				]
-			},
-			{
-				"spans": [
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 0,
-						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 4,
-						"unit": [
-							"V",
-							"vi",
-							"I"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 7,
-						"unit": [
-							"V",
-							"vi",
-							"I"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 10,
-						"unit": [
-							"II",
-							"V",
-							"vi",
-							"I"
-						]
-					}
-				]
-			},
-			{
-				"spans": [
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 0,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 4,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 8,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 12,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					}
-				]
-			},
-			{
-				"spans": []
-			},
-			{
-				"spans": [
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 0,
-						"unit": [
-							"bv",
+							"VI",
 							"VII",
-							"II",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "rising sun",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"III",
+							"IV",
 							"VI"
 						]
-					},
+					}
+				]
+			},
+			{
+				"spans": [
 					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 4,
+						"start": 0,
 						"unit": [
-							"III",
-							"bv",
 							"VII",
-							"bv"
+							"i",
+							"III",
+							"IV"
 						]
 					},
 					{
-						"length": 4,
+						"length": 3,
 						"repeatCount": 1,
-						"start": 8,
+						"start": 4,
 						"unit": [
 							"VII",
-							"II",
-							"VI",
+							"i",
+							"III"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VII",
+							"i",
 							"III"
 						]
 					},
 					{
 						"length": 4,
 						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"IV",
+							"VII",
+							"i",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"bv",
+							"i",
+							"VI",
 							"VII",
-							"II",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VII",
+							"i",
+							"III",
 							"IV"
 						]
 					},
 					{
-						"length": 4,
+						"length": 3,
 						"repeatCount": 1,
-						"start": 16,
+						"start": 4,
 						"unit": [
-							"V",
-							"IV",
-							"V",
-							"IV"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 20,
-						"unit": [
-							"V",
-							"IV",
-							"V",
-							"vi"
+							"VI",
+							"VII",
+							"i"
 						]
 					}
 				]
@@ -338,10 +176,10 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
+							"VII",
+							"i",
+							"III",
+							"IV"
 						]
 					},
 					{
@@ -349,34 +187,9 @@
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"IV",
-							"V",
-							"vi"
-						]
-					}
-				]
-			},
-			{
-				"spans": [
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 0,
-						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
-						]
-					},
-					{
-						"length": 3,
-						"repeatCount": 1,
-						"start": 4,
-						"unit": [
-							"V",
-							"vi",
-							"I"
+							"VII",
+							"i",
+							"III"
 						]
 					},
 					{
@@ -384,9 +197,9 @@
 						"repeatCount": 1,
 						"start": 7,
 						"unit": [
-							"V",
-							"vi",
-							"I"
+							"VII",
+							"i",
+							"III"
 						]
 					},
 					{
@@ -394,10 +207,90 @@
 						"repeatCount": 1,
 						"start": 10,
 						"unit": [
+							"IV",
+							"VII",
+							"i",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"#vi",
 							"II",
-							"V",
-							"vi",
+							"IV",
 							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"#vi",
+							"II"
 						]
 					}
 				]
@@ -409,10 +302,10 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"vi",
+							"#vi",
+							"II",
 							"IV",
-							"V",
-							"iii"
+							"I"
 						]
 					},
 					{
@@ -420,10 +313,10 @@
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"vi",
-							"IV",
 							"V",
-							"iii"
+							"#vi",
+							"II",
+							"IV"
 						]
 					},
 					{
@@ -431,10 +324,10 @@
 						"repeatCount": 1,
 						"start": 8,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"VI",
+							"VII",
+							"VI",
+							"VII"
 						]
 					},
 					{
@@ -442,54 +335,10 @@
 						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 16,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 20,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 24,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 28,
-						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"VI",
+							"VII",
+							"VI",
+							"VII"
 						]
 					}
 				]
@@ -501,10 +350,181 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"II",
-							"ii",
-							"V",
-							"vi"
+							"VII",
+							"i",
+							"III",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VI",
+							"VII",
+							"i"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VII",
+							"i",
+							"III",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VII",
+							"i",
+							"III"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VII",
+							"i",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"IV",
+							"VII",
+							"i",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					},
+					{
+						"coreName": "rockabye",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"i",
+							"VI",
+							"VII",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"iv",
+							"VII",
+							"i"
 						]
 					}
 				]
@@ -512,34 +532,58 @@
 		]
 	},
 	"by": "David",
-	"chordsFingerprint": "4ae4daa2",
+	"chordsFingerprint": "59065749",
 	"comments": [
 		{
 			"kind": "needs-playing",
 			"length": 14,
+			"listeningChanged": true,
 			"section": 1,
 			"start": 0,
 			"text": "The current algo sort discourages this kind of giant matching. This one is tricky: what's actually happening in the song is there is these two big sections, and within the sections we have 2-chord quick hits and then no harmony, eg the opening V-vi, where the musical effect is that the entire line (hits + pause) implies the vi. So a boiled down version could be: vi, II, V, vi, repeated twice. There's yet another complication: in a way unused to UG, the trascriber actually helpfully notes the V twice back to back, in two pairs: IV-V and then the followig V-vi. This is exactly how a musician would want it notated, yet somewhere in our pipeline we collapse IV V V vi to just IV V vi, which isn't helpful here. A side issue to consider (how common is this?)"
 		},
 		{
-			"kind": "generalizable",
-			"length": 11,
+			"autoAcceptable": true,
+			"kind": "needs-playing",
+			"length": 8,
+			"listeningChanged": true,
 			"section": 2,
-			"start": 4,
-			"text": "Possibly the algo could catch this, certainly a musician would look (and listen) and see: oh ok there's a motif starting off of \"V vi I X\" twice, then we have the pattern of \"vi I (II) V\" twice. It's possible you have to hear the song, though. Lets not over-index on trying to get the algo to handle this one..."
+			"start": 7,
+			"text": "Honestly this whole section musically contains an irregular measure within it, it's all just tricky to play and follow, so I'd kinda just mostly ignore this in terms of generalizing."
 		},
 		{
+			"autoAcceptable": true,
+			"cues": [
+				"repeats"
+			],
+			"kind": "needs-playing",
 			"length": 7,
+			"listeningChanged": true,
 			"section": 5,
 			"start": 0,
-			"text": "(verse 1 comment explains this one, too)"
+			"text": "same as verse 1, tricky to match"
 		},
 		{
-			"kind": "generalizable",
-			"length": 24,
+			"autoAcceptable": true,
+			"cues": [
+				"bass-line"
+			],
+			"length": 7,
+			"listeningChanged": true,
 			"section": 9,
 			"start": 0,
-			"text": "Tricky. Kinda have to hear the song. But also: at the very least the IV-V seems pretty clear, if you're able to understand that the progression starts there (and not on another chord). The first two identical chunks are clear, but trickier: generally we don't match huge sections like this. Though as a musician I can see all the slash chords which often signal quick, connected, passing chords. Lets not over-index on matching this, could be too hard..."
+			"text": ""
+		},
+		{
+			"autoAcceptable": true,
+			"cues": [
+				"bass-line"
+			],
+			"length": 8,
+			"listeningChanged": true,
+			"section": 10,
+			"start": 0,
+			"text": "Honestly tricky to match. That said, I do feel we should 100% be catching the VI VII vamp, which appears twice helping clearly show it's likely beginning on \"VI\" and ending on \"VII\">"
 		}
 	],
 	"expected": {
@@ -554,13 +598,13 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II",
+							"VII",
+							"i",
+							"III",
 							"IV",
-							"V",
-							"vi"
+							"VI",
+							"VII",
+							"i"
 						]
 					},
 					{
@@ -568,13 +612,13 @@
 						"repeatCount": 1,
 						"start": 7,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II",
+							"VII",
+							"i",
+							"III",
 							"IV",
-							"V",
-							"vi"
+							"VI",
+							"VII",
+							"i"
 						]
 					}
 				]
@@ -586,21 +630,20 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
+							"VII",
+							"i",
+							"III",
+							"IV"
 						]
 					},
 					{
-						"length": 4,
+						"length": 3,
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"V"
+							"VII",
+							"i",
+							"III"
 						]
 					},
 					{
@@ -608,10 +651,10 @@
 						"repeatCount": 1,
 						"start": 8,
 						"unit": [
-							"vi",
-							"I",
-							"II",
-							"V"
+							"i",
+							"III",
+							"IV",
+							"VII"
 						]
 					},
 					{
@@ -619,9 +662,9 @@
 						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"vi",
-							"I",
-							"V"
+							"i",
+							"III",
+							"VII"
 						]
 					}
 				]
@@ -629,47 +672,51 @@
 			{
 				"spans": [
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 8,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					}
 				]
@@ -684,13 +731,13 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II",
+							"VII",
+							"i",
+							"III",
 							"IV",
-							"V",
-							"vi"
+							"VI",
+							"VII",
+							"i"
 						]
 					}
 				]
@@ -702,21 +749,20 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"II"
+							"VII",
+							"i",
+							"III",
+							"IV"
 						]
 					},
 					{
-						"length": 4,
+						"length": 3,
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"V"
+							"VII",
+							"i",
+							"III"
 						]
 					},
 					{
@@ -724,10 +770,10 @@
 						"repeatCount": 1,
 						"start": 8,
 						"unit": [
-							"vi",
-							"I",
-							"II",
-							"V"
+							"i",
+							"III",
+							"IV",
+							"VII"
 						]
 					},
 					{
@@ -735,9 +781,9 @@
 						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"vi",
-							"I",
-							"V"
+							"i",
+							"III",
+							"VII"
 						]
 					}
 				]
@@ -745,47 +791,51 @@
 			{
 				"spans": [
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 8,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					}
 				]
@@ -796,53 +846,24 @@
 			{
 				"spans": [
 					{
-						"length": 7,
+						"length": 3,
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"bv",
-							"VII",
+							"#vi",
 							"II",
-							"VI",
-							"III",
-							"bv",
-							"VII"
-						]
-					},
-					{
-						"length": 7,
-						"repeatCount": 1,
-						"start": 7,
-						"unit": [
-							"bv",
-							"VII",
-							"II",
-							"VI",
-							"III",
-							"bv",
-							"VII"
+							"IV"
 						]
 					},
 					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 15,
+						"start": 3,
 						"unit": [
-							"IV",
+							"I",
 							"V",
-							"IV",
-							"V"
-						]
-					},
-					{
-						"length": 4,
-						"repeatCount": 1,
-						"start": 19,
-						"unit": [
-							"IV",
-							"V",
-							"IV",
-							"V"
+							"#vi",
+							"II"
 						]
 					}
 				]
@@ -850,43 +871,85 @@
 			{
 				"spans": [
 					{
-						"length": 7,
+						"length": 3,
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"V",
-							"vi",
-							"I",
+							"#vi",
 							"II",
-							"IV",
-							"V",
-							"vi"
+							"IV"
 						]
-					}
-				]
-			},
-			{
-				"spans": [
+					},
 					{
 						"length": 4,
 						"repeatCount": 1,
-						"start": 0,
+						"start": 3,
 						"unit": [
-							"V",
-							"vi",
 							"I",
+							"V",
+							"#vi",
 							"II"
 						]
 					},
 					{
 						"length": 4,
+						"repeatCount": 2,
+						"start": 8,
+						"unit": [
+							"VI",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 2,
+						"start": 12,
+						"unit": [
+							"VI",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 7,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VII",
+							"i",
+							"III",
+							"IV",
+							"VI",
+							"VII",
+							"i"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VII",
+							"i",
+							"III",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"V",
-							"vi",
-							"I",
-							"V"
+							"VII",
+							"i",
+							"III"
 						]
 					},
 					{
@@ -894,10 +957,10 @@
 						"repeatCount": 1,
 						"start": 8,
 						"unit": [
-							"vi",
-							"I",
-							"II",
-							"V"
+							"i",
+							"III",
+							"IV",
+							"VII"
 						]
 					},
 					{
@@ -905,9 +968,9 @@
 						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"vi",
-							"I",
-							"V"
+							"i",
+							"III",
+							"VII"
 						]
 					}
 				]
@@ -915,91 +978,99 @@
 			{
 				"spans": [
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 4,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 8,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 12,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 16,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 20,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 24,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					},
 					{
+						"coreName": "rockabye",
 						"length": 4,
 						"repeatCount": 1,
 						"start": 28,
 						"unit": [
-							"vi",
-							"IV",
-							"V",
-							"iii"
+							"i",
+							"VI",
+							"VII",
+							"v"
 						]
 					}
 				]
@@ -1011,10 +1082,10 @@
 						"repeatCount": 1,
 						"start": 0,
 						"unit": [
-							"II",
-							"ii",
-							"V",
-							"vi"
+							"IV",
+							"iv",
+							"VII",
+							"i"
 						]
 					}
 				]

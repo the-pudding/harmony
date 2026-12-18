@@ -249,6 +249,11 @@
 	"chordsFingerprint": "4ede8dcb",
 	"comments": [
 		{
+			"cues": [
+				"tonic-start",
+				"cadence"
+			],
+			"effect": "name",
 			"kind": "generalizable",
 			"length": 11,
 			"section": 1,

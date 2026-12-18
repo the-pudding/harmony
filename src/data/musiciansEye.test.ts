@@ -6,6 +6,7 @@ import {
 	commentsForSaving,
 	layoutAdjustments,
 	layoutsMatch,
+	leavesChordsUnboxed,
 	splitRepeatedSpans,
 	withComment
 } from "./musiciansEye.js";
@@ -109,6 +110,42 @@ describe("correction kinds", () => {
 	});
 });
 
+describe("correction details", () => {
+	const was = layout([span(0, 4), span(4, 4)]);
+	const [adjustment] = layoutAdjustments(was, layout([span(0, 8)]));
+
+	it("are saved alongside the kind, and cleared one at a time", () => {
+		const ticked = withComment(
+			withComment([], adjustment, { cues: ["cadence", "repeats"] }),
+			adjustment,
+			{ autoAcceptable: true, variationOf: " I-V-vi-IV " }
+		);
+		expect(commentsForSaving(ticked, [adjustment])).toEqual([
+			{
+				section: 0,
+				start: 0,
+				length: 8,
+				text: "",
+				autoAcceptable: true,
+				cues: ["repeats", "cadence"],
+				variationOf: "I-V-vi-IV"
+			}
+		]);
+		const cleared = withComment(
+			withComment(ticked, adjustment, { cues: [], variationOf: "" }),
+			adjustment,
+			{ autoAcceptable: false }
+		);
+		expect(commentsForSaving(cleared, [adjustment])).toEqual([]);
+	});
+
+	it("know when the musician left a chord unboxed", () => {
+		const [gap] = layoutAdjustments(was, layout([span(0, 4), span(5, 3)]));
+		expect(leavesChordsUnboxed(gap)).toBe(true);
+		expect(leavesChordsUnboxed(adjustment)).toBe(false);
+	});
+});
+
 describe("evaluateEyeLabels", () => {
 	const song = {
 		songKey: "a__b",
@@ -164,6 +201,24 @@ describe("evaluateEyeLabels", () => {
 		expect(report).toContain("## Regressions (1)");
 		expect(report).toContain("Comment: hear it as one");
 		expect(report).toContain("Kind: Suggests generalizable fix");
+	});
+
+	it("counts a failure as acceptable when the reviewer said so", () => {
+		const acceptable = label({
+			comments: [
+				{ section: 0, start: 0, length: 8, text: "", autoAcceptable: true }
+			]
+		});
+		const [stillSame] = evaluateEyeLabels([acceptable], songs, () => matcher);
+		expect(stillSame).toMatchObject({ status: "fail", acceptable: true });
+		// boxed some other way since: no longer what the reviewer accepted
+		const [moved] = evaluateEyeLabels([acceptable], songs, () =>
+			layout([span(0, 3), span(3, 5)])
+		);
+		expect(moved.acceptable).toBe(false);
+		expect(
+			evaluateEyeLabels([label({})], songs, () => matcher)[0].acceptable
+		).toBe(false);
 	});
 
 	it("sets aside labels whose chords changed, and skips", () => {

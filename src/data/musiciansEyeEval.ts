@@ -7,12 +7,17 @@ import { applyHandReviewedCorrections } from "./applyHandReviewedCorrections.js"
 import { groupSongs, type GroupedSong } from "./songBrowser.js";
 import { songChordsFingerprint, type MatchLayout } from "./songReview.js";
 import {
-	correctionKindLabel,
+	describeDetails,
 	describeSpans,
+	EYE_CHORD_ISSUES,
+	EYE_CUES,
+	EYE_EFFECTS,
+	EYE_UNBOXED_REASONS,
 	eyeSplit,
 	layoutAdjustments,
 	splitRepeatedSpans,
 	type EyeAdjustment,
+	type EyeDetails,
 	type EyeLabel,
 	type EyeSplit
 } from "./musiciansEye.js";
@@ -57,6 +62,9 @@ export type EyeResult = {
 	status: EyeStatus;
 	// Where the matcher's layout still differs from the label's.
 	remaining: EyeAdjustment[];
+	// Failing, but every difference is one the reviewer marked "the matcher's
+	// version is also acceptable", and the matcher still boxes it that way.
+	acceptable: boolean;
 	expectedBoxes: number;
 	matcherBoxes: number;
 	sharedBoxes: number;
@@ -64,6 +72,14 @@ export type EyeResult = {
 
 const boxCount = (layout: MatchLayout): number =>
 	layout.sections.reduce((n, section) => n + section.spans.length, 0);
+
+const commentsOn = (label: EyeLabel, adjustment: EyeAdjustment) =>
+	label.comments.filter(
+		(c) =>
+			c.section === adjustment.section &&
+			c.start < adjustment.start + adjustment.length &&
+			adjustment.start < c.start + c.length
+	);
 
 export const evaluateEyeLabels = (
 	labels: readonly EyeLabel[],
@@ -82,6 +98,7 @@ export const evaluateEyeLabels = (
 					split,
 					status: "stale" as const,
 					remaining: [],
+					acceptable: false,
 					expectedBoxes: 0,
 					matcherBoxes: 0,
 					sharedBoxes: 0
@@ -92,12 +109,27 @@ export const evaluateEyeLabels = (
 			const remaining = layoutAdjustments(actual, expected);
 			const matcherBoxes = boxCount(actual);
 			const unshared = remaining.reduce((n, a) => n + a.was.length, 0);
+			const labelled = splitRepeatedSpans(label.auto);
+			const stillAsLabelled = (adjustment: EyeAdjustment): boolean =>
+				adjustment.was.every((span) =>
+					(labelled.sections[adjustment.section]?.spans ?? []).some(
+						(s) => s.start === span.start && s.length === span.length
+					)
+				);
+			const acceptable =
+				remaining.length > 0 &&
+				remaining.every(
+					(adjustment) =>
+						stillAsLabelled(adjustment) &&
+						commentsOn(label, adjustment).some((c) => c.autoAcceptable)
+				);
 			return {
 				label,
 				song,
 				split,
 				status: remaining.length === 0 ? ("pass" as const) : ("fail" as const),
 				remaining,
+				acceptable,
 				expectedBoxes: boxCount(expected),
 				matcherBoxes,
 				sharedBoxes: matcherBoxes - unshared
@@ -125,7 +157,8 @@ const summaryRow = (name: string, results: readonly EyeResult[]): string => {
 		precision + recall === 0
 			? 0
 			: (2 * precision * recall) / (precision + recall);
-	return `| ${name} | ${judged.length} | ${passed.length} | ${percent(passed.length, judged.length)} | ${judged.length ? f1.toFixed(2) : "n/a"} |`;
+	const lenient = passed.length + judged.filter((r) => r.acceptable).length;
+	return `| ${name} | ${judged.length} | ${passed.length} | ${percent(passed.length, judged.length)} | ${percent(lenient, judged.length)} | ${judged.length ? f1.toFixed(2) : "n/a"} |`;
 };
 
 const songDetail = (result: EyeResult): string => {
@@ -136,6 +169,8 @@ const songDetail = (result: EyeResult): string => {
 		`\`${label.songKey}\` · labelled "${label.verdict}" by ${label.by} · from the ${label.source} queue`
 	];
 	if (label.note.trim()) lines.push("", `Note: ${label.note.trim()}`);
+	if (label.chordIssue)
+		lines.push("", ...describeDetails({ chordIssue: label.chordIssue }));
 	const sectionNotes = label.sectionNotes ?? [];
 	const sections = [
 		...new Set([
@@ -150,8 +185,8 @@ const songDetail = (result: EyeResult): string => {
 			`**${section?.label ?? `Section ${sectionIndex + 1}`}** (${section?.scale ?? "?"}): \`${section?.romanTokens.join(" ") ?? ""}\``
 		);
 		for (const note of sectionNotes.filter((n) => n.section === sectionIndex)) {
-			if (note.kind)
-				lines.push(`- Section kind: ${correctionKindLabel(note.kind)}`);
+			for (const line of describeDetails(note))
+				lines.push(`- Section: ${line}`);
 			if (note.text) lines.push(`- Section note: ${note.text}`);
 		}
 		for (const adjustment of remaining.filter(
@@ -160,19 +195,55 @@ const songDetail = (result: EyeResult): string => {
 			lines.push(
 				`- chords ${adjustment.start + 1}–${adjustment.start + adjustment.length}: matcher ${describeSpans(adjustment.was)} → musician ${describeSpans(adjustment.now)}`
 			);
-			for (const comment of label.comments.filter(
-				(c) =>
-					c.section === sectionIndex &&
-					c.start < adjustment.start + adjustment.length &&
-					adjustment.start < c.start + c.length
-			)) {
-				if (comment.kind)
-					lines.push(`  - Kind: ${correctionKindLabel(comment.kind)}`);
+			for (const comment of commentsOn(label, adjustment)) {
+				for (const line of describeDetails(comment)) lines.push(`  - ${line}`);
 				if (comment.text) lines.push(`  - Comment: ${comment.text}`);
 			}
 		}
 	}
 	return lines.join("\n");
+};
+
+// How often each detail was ticked across the labels' corrections and
+// section notes: what to build first, and how much is out of reach.
+const detailTally = (labels: readonly EyeLabel[]): string[] => {
+	const all: EyeDetails[] = labels.flatMap((label) => [
+		...label.comments,
+		...(label.sectionNotes ?? []),
+		...(label.chordIssue ? [{ chordIssue: label.chordIssue }] : [])
+	]);
+	const corrections = labels.reduce((n, l) => n + l.comments.length, 0);
+	const count = (test: (d: EyeDetails) => boolean | undefined): number =>
+		all.filter(test).length;
+	const group = <T extends string>(
+		title: string,
+		options: readonly { value: T; label: string }[],
+		has: (d: EyeDetails, value: T) => boolean | undefined
+	): string[] =>
+		options.flatMap(({ value, label }) => {
+			const n = count((d) => has(d, value));
+			return n ? [`| ${title} | ${label} | ${n} |`] : [];
+		});
+	const rows = [
+		...group("Cue", EYE_CUES, (d, v) => d.cues?.includes(v)),
+		...group("Effect", EYE_EFFECTS, (d, v) => d.effect === v),
+		...group("Left unboxed", EYE_UNBOXED_REASONS, (d, v) => d.unboxed === v),
+		...group("Chord issue", EYE_CHORD_ISSUES, (d, v) => d.chordIssue === v),
+		...[
+			["Listening changed the boxing", count((d) => d.listeningChanged)],
+			["Matcher's version also acceptable", count((d) => d.autoAcceptable)],
+			["Variation of another progression", count((d) => !!d.variationOf)]
+		].flatMap(([label, n]) => (n ? [`| Other | ${label} | ${n} |`] : []))
+	];
+	return rows.length
+		? [
+				`Across ${corrections} commented corrections in ${labels.length} dev labels (stale and skipped ones included).`,
+				"",
+				"| | Detail | Count |",
+				"| --- | --- | --- |",
+				...rows
+			]
+		: ["None recorded yet."];
 };
 
 const songLine = (result: EyeResult): string =>
@@ -182,7 +253,10 @@ const songLine = (result: EyeResult): string =>
 // matcher. Held-out songs appear as numbers only.
 export const eyeReportMarkdown = (
 	results: readonly EyeResult[],
-	previouslyPassing: readonly string[]
+	previouslyPassing: readonly string[],
+	// Every label, skips included, for the tally of details. Defaults to the
+	// results' own.
+	allLabels: readonly EyeLabel[] = results.map((r) => r.label)
 ): string => {
 	const dev = results.filter((r) => r.split === "dev");
 	const holdout = results.filter((r) => r.split === "holdout");
@@ -203,10 +277,10 @@ export const eyeReportMarkdown = (
 	return [
 		"# Musician's Eye: matcher vs hand labels",
 		"",
-		"Generated by `npm run eye:eval`. A song passes when the matcher boxes every section exactly as the musician did. Box F1 counts matching boxes across songs.",
+		'Generated by `npm run eye:eval`. A song passes when the matcher boxes every section exactly as the musician did. "Pass or acceptable" also counts songs whose only differences the reviewer marked as acceptable. Box F1 counts matching boxes across songs.',
 		"",
-		"| Set | Songs | Pass | Pass rate | Box F1 |",
-		"| --- | --- | --- | --- | --- |",
+		"| Set | Songs | Pass | Pass rate | Pass or acceptable | Box F1 |",
+		"| --- | --- | --- | --- | --- | --- |",
 		summaryRow("All", results),
 		summaryRow("Dev", dev),
 		summaryRow("Holdout (numbers only)", holdout),
@@ -219,6 +293,10 @@ export const eyeReportMarkdown = (
 			"Labelled corrected",
 			results.filter((r) => r.label.verdict === "corrected")
 		),
+		"",
+		"## What the corrections say",
+		"",
+		...detailTally(allLabels.filter((l) => eyeSplit(l.songKey) === "dev")),
 		"",
 		`## Regressions (${regressions.length})`,
 		"",

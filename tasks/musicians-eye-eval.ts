@@ -29,7 +29,10 @@ const songs = labelledSongs(
 const results = evaluateEyeLabels(eyeLabels, songs);
 
 fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
-fs.writeFileSync(REPORT_PATH, eyeReportMarkdown(results, previouslyPassing));
+fs.writeFileSync(
+	REPORT_PATH,
+	eyeReportMarkdown(results, previouslyPassing, eyeLabels)
+);
 
 const count = (status: string) =>
 	results.filter((result) => result.status === status).length;

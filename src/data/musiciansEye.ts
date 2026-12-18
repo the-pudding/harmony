@@ -49,6 +49,134 @@ export const EYE_CORRECTION_KINDS: {
 export const correctionKindLabel = (kind: EyeCorrectionKind): string =>
 	EYE_CORRECTION_KINDS.find((option) => option.value === kind)?.label ?? kind;
 
+// What the reviewer went by when boxing a stretch (any number). Each is
+// something the matcher could look for too.
+export type EyeCue =
+	| "repeats"
+	| "same-start"
+	| "tonic-start"
+	| "cadence"
+	| "bass-line";
+
+export const EYE_CUES: { value: EyeCue; label: string }[] = [
+	{ value: "repeats", label: "Repeats, here or elsewhere in the song" },
+	{ value: "same-start", label: "Boxes start on the same chord" },
+	{ value: "tonic-start", label: "Starts on the tonic" },
+	{ value: "cadence", label: "Ends on a cadence (ii-V-I, ends on V)" },
+	{ value: "bass-line", label: "Bass line or slash chords" }
+];
+
+// Why the musician left a chord outside every box.
+// shared-chord: it belongs to two progressions but is written once, so one
+// of them goes unboxed.
+export type EyeUnboxedReason =
+	| "passing"
+	| "pickup"
+	| "turnaround"
+	| "shared-chord";
+
+export const EYE_UNBOXED_REASONS: {
+	value: EyeUnboxedReason;
+	label: string;
+}[] = [
+	{ value: "passing", label: "Passing chord" },
+	{ value: "pickup", label: "Pickup into the progression" },
+	{ value: "turnaround", label: "Turnaround into the next section" },
+	{ value: "shared-chord", label: "Shared chord, written once" }
+];
+
+// What the matcher's version gets wrong for the piece.
+// name: it credits the song with a progression it doesn't have.
+// edges: the progressions are right, only where they start or end is off.
+export type EyeEffect = "name" | "edges";
+
+export const EYE_EFFECTS: { value: EyeEffect; label: string }[] = [
+	{ value: "name", label: "Wrong progression (changes its name)" },
+	{ value: "edges", label: "Right progression, wrong edges" }
+];
+
+// What is wrong with the chords, when they are the problem.
+export type EyeChordIssue =
+	| "missing-repeat"
+	| "collapsed-duplicate"
+	| "giant-section"
+	| "wrong";
+
+export const EYE_CHORD_ISSUES: { value: EyeChordIssue; label: string }[] = [
+	{ value: "missing-repeat", label: "A repeated chord is written once" },
+	{
+		value: "collapsed-duplicate",
+		label: "We collapsed a chord written twice"
+	},
+	{ value: "giant-section", label: "One giant section" },
+	{ value: "wrong", label: "Plain wrong chords" }
+];
+
+const labelIn = <T extends string>(
+	options: readonly { value: T; label: string }[],
+	value: T
+): string => options.find((option) => option.value === value)?.label ?? value;
+
+// The reviewer's read on a correction or a section, all optional:
+// - autoAcceptable: the matcher's version would also do; the musician's is
+//   a preference, not a fix.
+// - listeningChanged: the boxes come from hearing the song; from the chords
+//   alone the reviewer would have boxed it differently.
+// - variationOf: the progression this box is a variation of ("I-ii-IV-V"
+//   for a box of I-ii-IV-I-V).
+export type EyeDetails = {
+	kind?: EyeCorrectionKind;
+	autoAcceptable?: boolean;
+	listeningChanged?: boolean;
+	cues?: EyeCue[];
+	unboxed?: EyeUnboxedReason;
+	variationOf?: string;
+	effect?: EyeEffect;
+	chordIssue?: EyeChordIssue;
+};
+
+// Only the details that say something, in a fixed order.
+export const detailsForSaving = (details: EyeDetails): EyeDetails => {
+	const cues = EYE_CUES.map((cue) => cue.value).filter((cue) =>
+		details.cues?.includes(cue)
+	);
+	const variationOf = details.variationOf?.trim();
+	return {
+		...(details.kind ? { kind: details.kind } : {}),
+		...(details.autoAcceptable ? { autoAcceptable: true } : {}),
+		...(details.listeningChanged ? { listeningChanged: true } : {}),
+		...(cues.length ? { cues } : {}),
+		...(details.unboxed ? { unboxed: details.unboxed } : {}),
+		...(variationOf ? { variationOf } : {}),
+		...(details.effect ? { effect: details.effect } : {}),
+		...(details.chordIssue ? { chordIssue: details.chordIssue } : {})
+	};
+};
+
+export const hasDetails = (details: EyeDetails): boolean =>
+	Object.keys(detailsForSaving(details)).length > 0;
+
+// One line per detail, as the report lists them.
+export const describeDetails = (details: EyeDetails): string[] => {
+	const d = detailsForSaving(details);
+	return [
+		...(d.kind ? [`Kind: ${correctionKindLabel(d.kind)}`] : []),
+		...(d.autoAcceptable ? ["The matcher's version is also acceptable"] : []),
+		...(d.listeningChanged ? ["Listening changed the boxing"] : []),
+		...(d.cues
+			? [`Cues: ${d.cues.map((cue) => labelIn(EYE_CUES, cue)).join("; ")}`]
+			: []),
+		...(d.unboxed
+			? [`Left unboxed: ${labelIn(EYE_UNBOXED_REASONS, d.unboxed)}`]
+			: []),
+		...(d.variationOf ? [`Variation of: ${d.variationOf}`] : []),
+		...(d.effect ? [`Effect: ${labelIn(EYE_EFFECTS, d.effect)}`] : []),
+		...(d.chordIssue
+			? [`Chord issue: ${labelIn(EYE_CHORD_ISSUES, d.chordIssue)}`]
+			: [])
+	];
+};
+
 // Which queue the song came from. Only "random" songs give an unbiased
 // estimate of how often the matcher is right. "flagged": songs noted as
 // tricky before this tool existed (trickySongsToMatchCorrectly).
@@ -61,27 +189,27 @@ export type EyeSource =
 
 // What the reviewer said about one adjustment: the stretch of a section's
 // chords (indices as in MatchSpan) where their boxes differ from the
-// matcher's. Either a comment, a kind, or both.
+// matcher's. A comment, details, or both.
 export type EyeComment = {
 	section: number;
 	start: number;
 	length: number;
 	text: string;
-	kind?: EyeCorrectionKind;
-};
+} & EyeDetails;
 
 // What the reviewer said about a whole section, whether or not they changed
-// its boxes. Either a note, a kind, or both.
+// its boxes. A note, details, or both.
 export type EyeSectionNote = {
 	section: number;
 	text: string;
-	kind?: EyeCorrectionKind;
-};
+} & EyeDetails;
 
 export type EyeLabel = {
 	songKey: string;
 	verdict: EyeVerdict;
 	skipReason?: EyeSkipReason;
+	// What is wrong with the song's chords as a whole, if anything.
+	chordIssue?: EyeChordIssue;
 	// The chords the label was made against (songChordsFingerprint). When
 	// they change, the label no longer lines up and is left out.
 	chordsFingerprint: string;
@@ -200,31 +328,32 @@ export const commentOn = (
 	adjustment: EyeAdjustment
 ): EyeComment | undefined => comments.find((c) => overlaps(c, adjustment));
 
-// `kind: undefined` clears the kind.
+// A detail set to undefined (or false, or left empty) is cleared.
 export const withComment = (
 	comments: readonly EyeComment[],
 	adjustment: EyeAdjustment,
-	change: { text: string } | { kind: EyeCorrectionKind | undefined }
+	change: { text: string } | EyeDetails
 ): EyeComment[] => {
-	const { text, kind } = {
+	const { section, start, length, text, ...details } = {
 		text: "",
 		...commentOn(comments, adjustment),
-		...change
+		...change,
+		section: adjustment.section,
+		start: adjustment.start,
+		length: adjustment.length
 	};
 	return [
 		...comments.filter((c) => !overlaps(c, adjustment)),
-		{
-			section: adjustment.section,
-			start: adjustment.start,
-			length: adjustment.length,
-			text,
-			...(kind ? { kind } : {})
-		}
+		{ section, start, length, text, ...detailsForSaving(details) }
 	];
 };
 
-// What gets saved: one comment per adjustment that has a comment or a kind,
-// anchored to it. Comments on adjustments since undone are dropped.
+// Whether the musician's boxes leave any chord of the adjustment unboxed.
+export const leavesChordsUnboxed = (adjustment: EyeAdjustment): boolean =>
+	adjustment.now.reduce((n, span) => n + span.length, 0) < adjustment.length;
+
+// What gets saved: one comment per adjustment that has a comment or
+// details, anchored to it. Comments on adjustments since undone are dropped.
 export const commentsForSaving = (
 	comments: readonly EyeComment[],
 	adjustments: readonly EyeAdjustment[]
@@ -232,47 +361,54 @@ export const commentsForSaving = (
 	adjustments.flatMap((adjustment) => {
 		const comment = commentOn(comments, adjustment);
 		const text = comment?.text.trim() ?? "";
-		return text || comment?.kind
+		const details = detailsForSaving(comment ?? {});
+		return text || hasDetails(details)
 			? [
 					{
 						section: adjustment.section,
 						start: adjustment.start,
 						length: adjustment.length,
 						text,
-						...(comment?.kind ? { kind: comment.kind } : {})
+						...details
 					}
 				]
 			: [];
 	});
 
-// `kind: undefined` clears the kind.
+// A detail set to undefined (or false, or left empty) is cleared.
 export const withSectionNote = (
 	notes: readonly EyeSectionNote[],
 	section: number,
-	change: { text: string } | { kind: EyeCorrectionKind | undefined }
+	change: { text: string } | EyeDetails
 ): EyeSectionNote[] => {
-	const { text, kind } = {
+	const {
+		text,
+		section: _section,
+		...details
+	} = {
 		text: "",
 		...notes.find((n) => n.section === section),
 		...change
 	};
 	return [
 		...notes.filter((n) => n.section !== section),
-		{ section, text, ...(kind ? { kind } : {}) }
+		{ section, text, ...detailsForSaving(details) }
 	];
 };
 
-// What gets saved: the notes with a note or a kind, in section order.
+// What gets saved: the notes with a note or details, in section order.
 export const sectionNotesForSaving = (
 	notes: readonly EyeSectionNote[]
 ): EyeSectionNote[] =>
 	notes
-		.map(({ section, text, kind }) => ({
+		.map(({ section, text, ...details }) => ({
 			section,
 			text: text.trim(),
-			...(kind ? { kind } : {})
+			...detailsForSaving(details)
 		}))
-		.filter((n) => n.text || n.kind)
+		.filter(
+			({ section: _section, text, ...details }) => text || hasDetails(details)
+		)
 		.sort((a, b) => a.section - b.section);
 
 // "I-V-vi-IV ×2 (chords 1–8)"

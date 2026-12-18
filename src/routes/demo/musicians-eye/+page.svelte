@@ -24,6 +24,11 @@
 		EYE_CORRECTION_KINDS,
 		commentsForSaving,
 		describeSpans,
+		EYE_CHORD_ISSUES,
+		EYE_CUES,
+		EYE_EFFECTS,
+		EYE_UNBOXED_REASONS,
+		leavesChordsUnboxed,
 		eyeSampleRank,
 		layoutAdjustments,
 		layoutsMatch,
@@ -32,8 +37,13 @@
 		withComment,
 		withSectionNote,
 		type EyeAdjustment,
+		type EyeChordIssue,
 		type EyeComment,
 		type EyeCorrectionKind,
+		type EyeCue,
+		type EyeDetails,
+		type EyeEffect,
+		type EyeUnboxedReason,
 		type EyeLabel,
 		type EyeSectionNote,
 		type EyeSkipReason,
@@ -78,6 +88,7 @@
 	// Which song + chords the drafts are for; see `activeDraft`.
 	let layoutDraftKey = $state("");
 	let noteDraft = $state("");
+	let chordIssueDraft = $state<EyeChordIssue | "">("");
 	let commentsDraft = $state.raw<EyeComment[]>([]);
 	let sectionNotesDraft = $state.raw<EyeSectionNote[]>([]);
 	// Sections whose note form is open.
@@ -145,6 +156,7 @@
 	$effect(() => {
 		layoutDraft = freshLabel?.expected ?? autoLayout;
 		noteDraft = freshLabel?.note ?? "";
+		chordIssueDraft = freshLabel?.chordIssue ?? "";
 		commentsDraft = freshLabel?.comments ?? [];
 		const sectionNotes = freshLabel?.sectionNotes ?? [];
 		sectionNotesDraft = sectionNotes;
@@ -185,6 +197,16 @@
 		commentsForSaving(commentsDraft, adjustments)
 	);
 
+	const setDetail = (adjustment: EyeAdjustment, change: EyeDetails) =>
+		(commentsDraft = withComment(commentsDraft, adjustment, change));
+
+	const toggleCue = (adjustment: EyeAdjustment, cue: EyeCue, on: boolean) => {
+		const current = commentOn(commentsDraft, adjustment)?.cues ?? [];
+		setDetail(adjustment, {
+			cues: on ? [...current.filter((c) => c !== cue), cue] : current.filter((c) => c !== cue)
+		});
+	};
+
 	const sectionNotesToSave = $derived(sectionNotesForSaving(sectionNotesDraft));
 
 	const dirty = $derived.by(() => {
@@ -193,11 +215,13 @@
 			return (
 				!layoutsMatch(activeDraft, autoLayout) ||
 				noteDraft.trim() !== "" ||
+				chordIssueDraft !== "" ||
 				sectionNotesToSave.length > 0
 			);
 		return (
 			!layoutsMatch(activeDraft, freshLabel.expected) ||
 			noteDraft.trim() !== freshLabel.note ||
+			chordIssueDraft !== (freshLabel.chordIssue ?? "") ||
 			JSON.stringify(sectionNotesToSave) !==
 				JSON.stringify(freshLabel.sectionNotes ?? []) ||
 			(adjustments.length > 0 &&
@@ -323,6 +347,7 @@
 			auto: baseline,
 			expected: skipReason ? baseline : activeDraft,
 			note: noteDraft.trim(),
+			...(chordIssueDraft ? { chordIssue: chordIssueDraft } : {}),
 			comments: corrected ? commentsToSave : [],
 			sectionNotes: sectionNotesToSave,
 			source:
@@ -670,10 +695,32 @@
 												<option value={option.value}>{option.label}</option>
 											{/each}
 										</select>
+										{#if sectionNoteOf(si)?.kind === "chords" || sectionNoteOf(si)?.chordIssue}
+											<select
+												aria-label="Chord issue"
+												value={sectionNoteOf(si)?.chordIssue ?? ""}
+												onchange={(e) =>
+													(sectionNotesDraft = withSectionNote(
+														sectionNotesDraft,
+														si,
+														{
+															chordIssue:
+																(e.currentTarget.value as EyeChordIssue) ||
+																undefined
+														}
+													))}
+											>
+												<option value="">Chord issue (optional)</option>
+												{#each EYE_CHORD_ISSUES as option (option.value)}
+													<option value={option.value}>{option.label}</option>
+												{/each}
+											</select>
+										{/if}
 									</div>
 								</div>
 							{/if}
 							{#each adjustments.filter((a) => a.section === si) as adjustment (`${adjustment.start}:${adjustment.length}`)}
+								{@const comment = commentOn(commentsDraft, adjustment)}
 								<div class="adjustment">
 									<p class="where">
 										Chords {adjustment.start + 1}–{adjustment.start +
@@ -717,6 +764,101 @@
 											{/each}
 										</select>
 									</div>
+									<div class="details">
+										<label>
+											<input
+												type="checkbox"
+												checked={comment?.autoAcceptable ?? false}
+												onchange={(e) =>
+													setDetail(adjustment, {
+														autoAcceptable: e.currentTarget.checked
+													})}
+											/>
+											Matcher's version is also acceptable
+										</label>
+										<label>
+											<input
+												type="checkbox"
+												checked={comment?.listeningChanged ?? false}
+												onchange={(e) =>
+													setDetail(adjustment, {
+														listeningChanged: e.currentTarget.checked
+													})}
+											/>
+											Listening changed my boxing
+										</label>
+										<span class="cues">
+											<span class="muted">What I went by:</span>
+											{#each EYE_CUES as cue (cue.value)}
+												<label>
+													<input
+														type="checkbox"
+														checked={comment?.cues?.includes(cue.value) ?? false}
+														onchange={(e) =>
+															toggleCue(adjustment, cue.value, e.currentTarget.checked)}
+													/>
+													{cue.label}
+												</label>
+											{/each}
+										</span>
+										<select
+											aria-label="Effect (optional)"
+											value={comment?.effect ?? ""}
+											onchange={(e) =>
+												setDetail(adjustment, {
+													effect: (e.currentTarget.value as EyeEffect) || undefined
+												})}
+										>
+											<option value="">Effect (optional)</option>
+											{#each EYE_EFFECTS as option (option.value)}
+												<option value={option.value}>{option.label}</option>
+											{/each}
+										</select>
+										{#if leavesChordsUnboxed(adjustment) || comment?.unboxed}
+											<select
+												aria-label="Why left unboxed (optional)"
+												value={comment?.unboxed ?? ""}
+												onchange={(e) =>
+													setDetail(adjustment, {
+														unboxed:
+															(e.currentTarget.value as EyeUnboxedReason) ||
+															undefined
+													})}
+											>
+												<option value="">Why left unboxed (optional)</option>
+												{#each EYE_UNBOXED_REASONS as option (option.value)}
+													<option value={option.value}>{option.label}</option>
+												{/each}
+											</select>
+										{/if}
+										<input
+											type="text"
+											class="variation"
+											placeholder="Variation of (e.g. I-ii-IV-V)"
+											value={comment?.variationOf ?? ""}
+											oninput={(e) =>
+												setDetail(adjustment, {
+													variationOf: e.currentTarget.value || undefined
+												})}
+										/>
+										{#if comment?.kind === "chords" || comment?.chordIssue}
+											<select
+												aria-label="Chord issue (optional)"
+												value={comment?.chordIssue ?? ""}
+												onchange={(e) =>
+													setDetail(adjustment, {
+														chordIssue:
+															(e.currentTarget.value as EyeChordIssue) ||
+															undefined
+													})}
+											>
+												<option value="">Chord issue (optional)</option>
+												{#each EYE_CHORD_ISSUES as option (option.value)}
+													<option value={option.value}>{option.label}</option>
+												{/each}
+											</select>
+										{/if}
+									</div>
 								</div>
 							{/each}
 						{/snippet}
@@ -731,8 +873,17 @@
 							class="notes"
 							rows="2"
 							bind:value={noteDraft}
-							placeholder="What did the matcher miss, or what makes this song hard?"
+							placeholder="What did the matcher miss, or what makes this song hard? If it's right but was close, say what else you'd accept."
 						></textarea>
+					</label>
+					<label class="field">
+						<span class="muted">Chord issue (optional)</span>
+						<select bind:value={chordIssueDraft}>
+							<option value="">None</option>
+							{#each EYE_CHORD_ISSUES as option (option.value)}
+								<option value={option.value}>{option.label}</option>
+							{/each}
+						</select>
 					</label>
 					<div class="actions">
 						<button
@@ -995,6 +1146,32 @@
 	.why input {
 		flex: 1;
 		min-width: 14rem;
+	}
+
+	.details {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.75rem;
+		margin-top: 0.375rem;
+		font-size: 0.75rem;
+	}
+
+	.details label,
+	.cues {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.cues {
+		flex-wrap: wrap;
+		gap: 0.25rem 0.5rem;
+	}
+
+	.details .variation {
+		flex: 1;
+		min-width: 12rem;
 	}
 
 	.field {

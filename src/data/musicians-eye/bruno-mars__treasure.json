@@ -5,26 +5,26 @@
 			{
 				"spans": [
 					{
-						"start": 0,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"IV",
 							"ii",
 							"V",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 4,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"IV",
 							"ii",
 							"V",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					}
 				]
 			},
@@ -235,8 +235,9 @@
 			{
 				"spans": [
 					{
-						"start": 0,
 						"length": 6,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"IV",
 							"ii",
@@ -244,12 +245,12 @@
 							"ii",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 6,
 						"length": 6,
+						"repeatCount": 1,
+						"start": 6,
 						"unit": [
 							"IV",
 							"ii",
@@ -257,8 +258,7 @@
 							"ii",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					}
 				]
 			},
@@ -338,6 +338,7 @@
 		]
 	},
 	"by": "David",
+	"chordIssue": "wrong",
 	"chordsFingerprint": "be3490c0",
 	"comments": [],
 	"expected": {
@@ -345,26 +346,26 @@
 			{
 				"spans": [
 					{
-						"start": 0,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"IV",
 							"ii",
 							"V",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 4,
 						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
 						"unit": [
 							"IV",
 							"ii",
 							"V",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					}
 				]
 			},
@@ -575,8 +576,9 @@
 			{
 				"spans": [
 					{
-						"start": 0,
 						"length": 6,
+						"repeatCount": 1,
+						"start": 0,
 						"unit": [
 							"IV",
 							"ii",
@@ -584,12 +586,12 @@
 							"ii",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 6,
 						"length": 6,
+						"repeatCount": 1,
+						"start": 6,
 						"unit": [
 							"IV",
 							"ii",
@@ -597,8 +599,7 @@
 							"ii",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					}
 				]
 			},

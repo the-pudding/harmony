@@ -97,34 +97,34 @@
 			{
 				"spans": [
 					{
+						"length": 3,
+						"repeatCount": 1,
 						"start": 0,
-						"length": 3,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 3,
+						"repeatCount": 1,
 						"start": 3,
-						"length": 3,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 6,
 						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
 						"length": 4,
@@ -273,34 +273,34 @@
 			{
 				"spans": [
 					{
+						"length": 3,
+						"repeatCount": 1,
 						"start": 0,
-						"length": 3,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
+						"length": 3,
+						"repeatCount": 1,
 						"start": 3,
-						"length": 3,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
-						"start": 6,
 						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
 						"unit": [
 							"vi",
 							"IV",
 							"I"
-						],
-						"repeatCount": 1
+						]
 					},
 					{
 						"length": 4,
@@ -524,16 +524,21 @@
 		{
 			"kind": "needs-playing",
 			"length": 13,
+			"listeningChanged": true,
 			"section": 1,
 			"start": 0,
-			"text": "The pattern is \"3 chord pattern twice, then same pattern but with extended to a four chord pattern, then built into chorus\". I think the matcher should have gotten the first two vi VI I patterns. The rest of the matching is kinda impossible without listening to the song (eg why not a third vi IV I pattern, why include the V? Only from listening)"
+			"text": "The pattern is \"3 chord pattern twice, then same pattern but with extended to a four chord pattern, then built into chorus\". I think the matcher should have gotten the first two vi VI I patterns. The rest of the matching is kinda impossible without listening to the song (eg why not a third vi IV I pattern, why include the V? Only from listening)",
+			"variationOf": "vi-IV-I"
 		},
 		{
+			"chordIssue": "missing-repeat",
 			"kind": "chords",
 			"length": 9,
+			"listeningChanged": true,
 			"section": 2,
 			"start": 4,
-			"text": "hard to know without listening. but this is a classic case of Ultimate Guitar not repeating a chord if it appears, even though a musician would think of the same chord as \"happening twice\": The I VI I is one progression, then the next progression starts on I again (ie \"I V vi IV\"). So for matching purposes, it'd been ideal if the I was written twice, to go in each of the two progresions. My solution, short of editing the chords, here was to just to match the main progression (I V vi IV) and then just not match the \"I IV I\" so that I could leave the I free to be used to start the next \"I V vi IV\". This is a decent solution, but one that's hard to identify as the best option without hearing the song."
+			"text": "hard to know without listening. but this is a classic case of Ultimate Guitar not repeating a chord if it appears, even though a musician would think of the same chord as \"happening twice\": The I VI I is one progression, then the next progression starts on I again (ie \"I V vi IV\"). So for matching purposes, it'd been ideal if the I was written twice, to go in each of the two progresions. My solution, short of editing the chords, here was to just to match the main progression (I V vi IV) and then just not match the \"I IV I\" so that I could leave the I free to be used to start the next \"I V vi IV\". This is a decent solution, but one that's hard to identify as the best option without hearing the song.",
+			"unboxed": "shared-chord"
 		}
 	],
 	"expected": {
