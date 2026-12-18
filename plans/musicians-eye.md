@@ -33,6 +33,7 @@ Labels never feed the map or the charts. They are separate from `src/data/review
   - **Why left unboxed**: passing chord, pickup, turnaround into the next section, or a shared chord written once.
   - **Variation of**: the progression this box varies (`I-ii-IV-V` for a box of `I-ii-IV-I-V`).
   - **Chord issue**: a repeated chord written once, a doubled chord we collapsed, one giant section, or plain wrong. Also settable for the whole song.
+- **Repeated sections are only annotated once.** To save time, David usually fills in the comment, kind and details on the first instance of a section (say Verse 1), then only fixes the boxes on later identical sections (Verse 2, Verse 3) without annotating them. So a correction with no comment or details on a later section is not a separate, unexplained issue: read it as the same issue as the first instance with the same chords. The "What the corrections say" counts are therefore per distinct issue, not per section.
 - One comment per issue. On a "matcher is right" song that was close, say in the song note what else would be acceptable.
 - Fix a song's chords before labelling it, or relabel straight after: a chord change makes the label stale.
 - **Skip**: the chords are wrong, or the boxing can't be judged. Skipped songs are left out of the eval.

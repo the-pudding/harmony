@@ -1,5 +1,5 @@
 {
-	"at": "2026-12-15T16:59:50.558Z",
+	"at": "2026-12-18T02:07:06.326Z",
 	"auto": {
 		"sections": [
 			{
@@ -522,11 +522,14 @@
 	"chordsFingerprint": "fec6db7f",
 	"comments": [
 		{
+			"cues": [
+				"cadence"
+			],
 			"kind": "needs-playing",
-			"length": 13,
+			"length": 7,
 			"listeningChanged": true,
 			"section": 1,
-			"start": 0,
+			"start": 6,
 			"text": "The pattern is \"3 chord pattern twice, then same pattern but with extended to a four chord pattern, then built into chorus\". I think the matcher should have gotten the first two vi VI I patterns. The rest of the matching is kinda impossible without listening to the song (eg why not a third vi IV I pattern, why include the V? Only from listening)",
 			"variationOf": "vi-IV-I"
 		},
@@ -1042,6 +1045,7 @@
 		]
 	},
 	"note": "Great job on the verse's identifying the repeating 2 3-chord progressions (I V vi, ii I V).",
+	"sectionNotes": [],
 	"songKey": "justin-bieber__love-yourself",
 	"source": "picked",
 	"verdict": "corrected"
