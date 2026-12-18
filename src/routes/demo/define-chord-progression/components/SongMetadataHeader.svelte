@@ -9,7 +9,8 @@
 	import type { GroupedSong } from "../../../../data/songBrowser.js";
 	import SongIdentityLabel from "../../shared/SongIdentityLabel.svelte";
 
-	const HAND_CORRECTED_TITLE = "hand corrected";
+	const HAND_CORRECTED_TITLE =
+		"hand correction on file (not applied: chords are Ultimate Guitar's)";
 	const HAND_CORRECTED_EMOJI = "✏️";
 	const PROBLEMATIC_EMOJI = "🔴";
 	const KEY_TONALITY_EMOJI = "🎹";
@@ -23,14 +24,14 @@
 
 	let { song }: Props = $props();
 
-	const isHandCorrected = $derived(
-		HAND_CORRECTED_SONG_IDS.has(song.songKey)
-	);
+	const isHandCorrected = $derived(HAND_CORRECTED_SONG_IDS.has(song.songKey));
 	const chordProgressionIssues = $derived(
 		getChordProgressionIssues(song.songKey)
 	);
 	const isProblematic = $derived(chordProgressionIssues !== undefined);
-	const chordMatchingChallenges = $derived(getChordMatchingChallenges(song.songKey));
+	const chordMatchingChallenges = $derived(
+		getChordMatchingChallenges(song.songKey)
+	);
 	const keyTonalityIssues = $derived(getKeyTonalityIssues(song.songKey));
 </script>
 
@@ -40,7 +41,6 @@
 		artists={song.artists}
 		year={song.year}
 		source={song.source}
-		showSource={!isHandCorrected}
 	>
 		{#snippet beforeSource()}
 			{#if isHandCorrected}

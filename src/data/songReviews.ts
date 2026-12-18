@@ -2,7 +2,7 @@
 // it works in vite dev, the static build, vitest and the vite-node tasks)
 // and exposes what the rest of the data pipeline needs from them:
 // - reviewChordCorrections(): edited chords, applied by
-//   applyHandReviewedCorrections like hand-corrected-songs.ts entries.
+//   applyHandReviewedCorrections.
 // - matchOverrideFor(): a saved match layout, used by matchSongV2 in place of
 //   automatic tiling — unless the song's chords changed since it was saved.
 import type { HandCorrectedSong } from "./hand-corrected-songs.js";

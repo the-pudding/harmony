@@ -4,7 +4,6 @@ import {
 } from "../chord-processing/songIdentity.js";
 import type { SongInput } from "../chord-processing/types.js";
 import { romanTokensToProgressionInKey } from "../chord-processing/scales.js";
-import { handCorrectedSongs } from "./hand-corrected-songs.js";
 import type {
 	CorrectedSongContents,
 	SongKeyAdjustment
@@ -13,18 +12,18 @@ import { applySongKeyAdjustment } from "./applySongKeyAdjustment.js";
 import { reviewChordCorrections } from "./songReviews.js";
 import type { HandCorrectedSong } from "./hand-corrected-songs.js";
 
-// Hand-written corrections (hand-corrected-songs.ts) plus chord edits made in
-// the /demo/review tool (src/data/reviews/*.json). Review edits come last, so
-// a `new Map(...)` below keeps them as the winner over a hand-written entry
-// for the same songKey — the more recent decision wins. Review edits apply
-// only while APPLY_SONG_REVIEWS (songReviews.ts) is on.
+// Chord edits made in the /demo/review tool (src/data/reviews/*.json), which
+// apply only while APPLY_SONG_REVIEWS (songReviews.ts) is on. The songs in
+// hand-corrected-songs.ts are deliberately NOT applied: the dataset uses
+// Ultimate Guitar's chords as scraped, and that list is kept only as notes
+// shown when inspecting a song.
 export const applyHandReviewedCorrections = (songs: SongInput[]): SongInput[] =>
-	applyCorrections(songs, [...handCorrectedSongs, ...reviewChordCorrections()]);
+	applyCorrections(songs, reviewChordCorrections());
 
-// Only the hand-written corrections — the baseline the review tool shows as
-// a song's "before".
+// The baseline the review tool shows as a song's "before": songs.json as
+// scraped (hand corrections aren't applied; see above).
 export const applyHandCorrectionsOnly = (songs: SongInput[]): SongInput[] =>
-	applyCorrections(songs, handCorrectedSongs);
+	songs;
 
 // Song-level fields a corrected song keeps from its original rows, so a
 // correction doesn't drop its popularity or chart flags.

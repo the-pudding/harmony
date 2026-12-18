@@ -1,3 +1,11 @@
+// NOT APPLIED TO THE DATASET. The dataset uses Ultimate Guitar's chords as
+// scraped, with no overrides (a decision made to keep the data simple and
+// sourced). These are chord charts written by hand for songs whose UG chords
+// looked wrong. They're kept as a record: tools like /demo/musicians-eye show
+// a song's entry here so an issue found earlier isn't rediscovered from
+// scratch, and any of them could be entered on UG itself to fix the source.
+// The types are still used by the review tool (src/data/reviews/).
+
 export type CorrectedSongSection = {
 	name: string;
 	key: string;
@@ -55,32 +63,6 @@ export const handCorrectedSongs: HandCorrectedSong[] = [
 		}
 	},
 	{
-		id: "walker-hayes__fancy-like",
-		technicalNotes: "Original HT put just the chorus",
-		correctedSongContents: {
-			sections: [
-				...["Intro", "Verse 1", "Chorus", "Verse 2"].map((name) => ({
-					name,
-					key: "F#",
-					scale: "major",
-					romanTokens: ["I", "V", "I", "V"]
-				})),
-				{
-					name: "Pre-Chorus",
-					key: "F#",
-					scale: "major",
-					romanTokens: ["IV", "V"]
-				},
-				{
-					name: "Bridge",
-					key: "F#",
-					scale: "major",
-					romanTokens: ["I", "V", "I", "V", "IV", "V"]
-				}
-			]
-		}
-	},
-	{
 		id: "kanye-west__yikes",
 		technicalNotes: "Original chorus was right, but not verse",
 		correctedSongContents: {
@@ -97,79 +79,6 @@ export const handCorrectedSongs: HandCorrectedSong[] = [
 					scale: "minor",
 					romanTokens: repeatNTimes(["i", "III", "VI", "iv"], 2)
 				}
-			]
-		}
-	},
-	{
-		id: "olivia-rodrigo__good-4-u",
-		technicalNotes:
-			"Like other songs, the HT original is almost there, but misses several chords completely. This seem to happen a lot when the harmony is largely implied by a sparse bassline.",
-		correctedSongContents: {
-			sections: [
-				...["Verse 1", "Verse 2"].map((name) => ({
-					name,
-					key: "F#",
-					scale: "minor",
-					romanTokens: ["i", "VII", "i", "VII", "i", "VII", "VI", "V"]
-				})),
-				{
-					name: "Chorus",
-					key: "F#",
-					scale: "minor",
-					romanTokens: [
-						// 1
-						"VI",
-						"III",
-						"VII",
-						"i",
-						"VII",
-						// 2
-						"VI",
-						"III",
-						"VII",
-						"i",
-						"VII",
-						// 3
-						"VI",
-						"III",
-						"VII",
-						"i",
-						"VII",
-						// 4
-						"VI",
-						"III",
-						"VII",
-						"i",
-						"VII"
-					]
-				},
-				...["Interlude", "Bridge"].map((name) => ({
-					name,
-					key: "F#",
-					scale: "minor",
-					romanTokens: ["i", "VII", "IV", "i", "VII", "IV"]
-				}))
-			]
-		}
-	},
-	{
-		id: "travis-scott__stargazing",
-		technicalNotes:
-			"Good attempt from the original HT, but the harmony is subtle and bass-driven, and they didn't quite get it.",
-		correctedSongContents: {
-			sections: [
-				...[
-					"Intro",
-					"Chorus",
-					"Post-Chorus",
-					"Verse"
-					/* part 2 is basically just 1 chord, not a progression */
-				].map((name) => ({
-					name,
-					key: "G",
-					scale: "minor",
-					romanTokens: ["i", "VI", "V"]
-				}))
 			]
 		}
 	},
@@ -504,21 +413,6 @@ export const handCorrectedSongs: HandCorrectedSong[] = [
 		}
 	},
 	{
-		id: "sia-featuring-sean-paul__cheap-thrills",
-		technicalNotes:
-			"Originally from HT, which got it right, technically in terms of chords, but made a tiny mistake with sectioning: they included the two lead in chords as part of the verse (really, they are a 1 bar intro), which made the algo pick Axis of Awesome instead of the true *Minor* Axis of Awesome",
-		correctedSongContents: {
-			sections: [
-				...["Intro", "Chorus", "Post-Chorus", "Verse"].map((name) => ({
-					name,
-					key: "F#",
-					scale: "minor",
-					romanTokens: repeatNTimes(["i", "VI", "III", "VII"], 2)
-				}))
-			]
-		}
-	},
-	{
 		id: "alessia-cara__scars-to-your-beautiful",
 		correctedSongContents: {
 			sections: [
@@ -670,30 +564,6 @@ export const handCorrectedSongs: HandCorrectedSong[] = [
 				]),
 				vivaLaVidaSection("Chorus 3", vivaLaVidaChorus),
 				vivaLaVidaSection("Outro", repeatNTimes(vivaLaVidaTurnaround, 2))
-			]
-		}
-	},
-	{
-		id: "olivia-rodrigo__drivers-license",
-		technicalNotes:
-			"HT's Instrumental tab is the whole song minus melody, so it just repeats the other sections (and its imagine-like I-IV-I-IV chords landed the song in that cluster). Dropped it; the other sections are HT's, with extensions and inversions simplified to plain triads.",
-		correctedSongContents: {
-			sections: [
-				...[
-					["Intro", ["I", "vi", "IV", "I"]],
-					[
-						"Pre-Chorus",
-						repeatNTimes(["IV", "IV", "IV", "IV", "I", "I", "I"], 2)
-					],
-					["Chorus", ["vi", "I", "I", "iii", "IV", "ii", "V", "I"]],
-					["Bridge", repeatNTimes(["vi", "IV", "I", "V"], 2)],
-					["Outro", ["ii", "V", "I", "ii", "V", "vi"]]
-				].map(([name, romanTokens]) => ({
-					name: name as string,
-					key: "Bb",
-					scale: "major",
-					romanTokens: romanTokens as string[]
-				}))
 			]
 		}
 	}

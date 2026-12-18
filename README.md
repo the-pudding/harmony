@@ -29,7 +29,7 @@ This runs [`tasks/build-songs.js`](tasks/build-songs.js), which:
 - then runs `npm run hexmap` to rebuild the story map's data from it (see [Story map data](#story-map-data-npm-run-hexmap))
 - then runs `npm run charts` to rebuild the story's chart data (see [Chart data](#chart-data-npm-run-charts))
 
-Note: `src/data/hand-corrected-songs.ts` holds `handCorrectedSongs`; `src/data/hand-reviewed-songs.ts` holds `problematicSongs` and `trickySongsToMatchCorrectly` for reviewing song data before use in the UI. Hand corrections are applied at runtime when loading `songs.json`.
+Note: the dataset uses Ultimate Guitar's chords as scraped, with no overrides. `src/data/hand-corrected-songs.ts` holds `handCorrectedSongs`, hand-written chord charts for songs whose UG chords looked wrong; they are **not** applied, only shown as notes when inspecting a song (e.g. `/demo/musicians-eye`). `src/data/hand-reviewed-songs.ts` holds `problematicSongs` and `trickySongsToMatchCorrectly` for reviewing song data before use in the UI.
 
 When `harmony-data` is updated (e.g. after pulling fresh scrapes):
 
@@ -58,7 +58,7 @@ The map on the story pages (`/`, via `HexMap.svelte`) doesn't compute anything f
 
 `npm run songs` runs it for you. Run `npm run hexmap` on its own when the map's inputs change without the songs changing:
 
-- core progressions (`src/data/core-progressions.ts`) or song corrections (`hand-corrected-songs.ts`, review files in `src/data/reviews/`)
+- core progressions (`src/data/core-progressions.ts`) or song corrections (review files in `src/data/reviews/`)
 - the matching algorithm (e.g. `matchSongV2` or its weights)
 - the map layout: the vector options and UMAP `minDist` in [`hexMapLayout.ts`](src/components/hexmap/embedding/hexMapLayout.ts), or the vector/UMAP code
 - a fresh clone or new machine, since the files aren't committed
@@ -78,7 +78,7 @@ You don't need to rerun it for HexMap props (focus, labels, interaction, cluster
 - **Notes:** a free-text note per song for what went wrong.
 - **All changes** (`/demo/review/changes`) lists every edited or annotated song with its before and after.
 
-Each song's review is one file, `src/data/reviews/<songKey>.json`. It holds the before/after chords and matching, both approvals, the notes, and a history log. `applyHandReviewedCorrections` applies the chord edits everywhere songs are loaded, after `hand-corrected-songs.ts` (so a review wins), and `matchSongV2` uses a saved layout in place of automatic matching. To keep the page from reloading on every save, the dev server doesn't watch `src/data/reviews/`. Other dev pages pick up review edits the next time `npm run dev` starts.
+Each song's review is one file, `src/data/reviews/<songKey>.json`. It holds the before/after chords and matching, both approvals, the notes, and a history log. `applyHandReviewedCorrections` applies the chord edits everywhere songs are loaded (only while `APPLY_SONG_REVIEWS` is on), and `matchSongV2` uses a saved layout in place of automatic matching. To keep the page from reloading on every save, the dev server doesn't watch `src/data/reviews/`. Other dev pages pick up review edits the next time `npm run dev` starts.
 
 **Workflow:**
 
@@ -101,7 +101,7 @@ Section 3's effective-progression charts aren't among them: they're drawn by the
 
 `npm run songs` runs it for you. Run `npm run charts` on its own when the charts' inputs change without the songs changing:
 
-- core progressions (`src/data/core-progressions.ts`) or song corrections (`hand-corrected-songs.ts`, review files in `src/data/reviews/`)
+- core progressions (`src/data/core-progressions.ts`) or song corrections (review files in `src/data/reviews/`)
 - the matching algorithm (e.g. `matchSongV2` or its weights)
 
 To add a chart, write a function in `tasks/build-charts.ts` that returns an array of rows, and add `{ file, build }` to its `charts` array.
@@ -113,7 +113,7 @@ All `/demo/` pages that run the core-progression coverage algorithm (`define-cho
 The cache key is a SHA-256 fingerprint of:
 
 - **Core progression matching fields** — each progression's `name`, `chordProgression`, and `scale` (not group names, descriptions, or colors)
-- **Song corpus** — sorted `songKey` + section count + roman-token count per song, so re-running `npm run songs` or editing `hand-corrected-songs.ts` automatically invalidates the cache
+- **Song corpus** — sorted `songKey` + section count + roman-token count per song, so re-running `npm run songs` automatically invalidates the cache
 - **Reviewed match layouts** — any saved matching in `src/data/reviews/`
 - **Schema version** — `COVERAGE_CACHE_SCHEMA_VERSION` in `coverageCacheKey.ts`
 

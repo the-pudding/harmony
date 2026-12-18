@@ -14,14 +14,16 @@ const correctedInputs = applyHandReviewedCorrections(songInputs);
 const sections = buildMatchedSongSections(songInputs, coreProgressions);
 
 describe("buildMatchedSongSections", () => {
-	it("keeps hand-reviewed sections in song order, including repeated labels", () => {
+	it("keeps sections in song order", () => {
 		expect(sections.map((section) => section.name)).toEqual([
+			"Verse",
 			"Chorus",
-			"Verse 1",
-			"Bridge",
-			"Chorus",
+			"Chorus 2",
 			"Verse 2",
-			"Chorus"
+			"Verse 3",
+			"Verse 4",
+			"Verse 5",
+			"Verse 6"
 		]);
 	});
 

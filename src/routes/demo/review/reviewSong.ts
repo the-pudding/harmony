@@ -36,8 +36,7 @@ export const indexInputsBySong = (
 	return bySong;
 };
 
-// A song as the data has it before any review edit: songs.json plus the
-// hand-written corrections.
+// A song as the data has it before any review edit: songs.json as scraped.
 export const baselineSong = (
 	rawRows: SongInput[]
 ): { song: GroupedSong; meta: SongMeta } | null => {

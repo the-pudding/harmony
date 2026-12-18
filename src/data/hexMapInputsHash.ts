@@ -1,6 +1,6 @@
 // A fingerprint of the data hexmap.json is built from, stored in the snapshot
 // by tasks/build-hexmap.ts and checked by hexMapSnapshot.test.ts. If any of
-// these change (a new or renamed core progression, a song correction, a
+// these change (a new or renamed core progression, a review chord edit, a
 // rebuilt songs.json from a different harmony-data), the committed snapshot
 // is stale and `npm run hexmap` needs to run. Node-only (build and tests).
 //
@@ -12,7 +12,7 @@ import type { SongInput } from "../chord-processing/types.js";
 import { matchOverridesFingerprint } from "./songReviews.js";
 
 // `correctedInputs` is songs.json after applyHandReviewedCorrections, so the
-// hash covers songs.json, hand corrections and review chord edits; the
+// hash covers songs.json and review chord edits; the
 // review match layouts (src/data/reviews/) are added separately.
 export const hexMapInputsHash = (correctedInputs: SongInput[]): string =>
 	createHash("sha256")

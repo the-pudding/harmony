@@ -9,6 +9,7 @@
 	import { createAllSongsCoverageState } from "../define-chord-progression/compute-coverage-of-all-songs/createAllSongsCoverageState.svelte.js";
 	import SongSelectDropdown from "../define-chord-progression/components/SongSelectDropdown.svelte";
 	import { findGroupedSongByKey } from "../../../data/songBrowserData.js";
+	import { handCorrectedSongs } from "../../../data/hand-corrected-songs.js";
 	import {
 		problematicSongs,
 		trickySongsToMatchCorrectly
@@ -181,9 +182,7 @@
 		song?.sections.find((section) => section.keyLabel)?.keyLabel ?? null
 	);
 	const chartedTonic = $derived(chartedKey?.split(" ")[0] ?? null);
-	const chartedMode = $derived(
-		chartedKey?.split(" ").slice(1).join(" ") ?? ""
-	);
+	const chartedMode = $derived(chartedKey?.split(" ").slice(1).join(" ") ?? "");
 	// Every key in the charted mode, for the key dropdown.
 	const keyOptions = $derived(
 		chartedKey ? NOTE_NAMES.map((note) => `${note} ${chartedMode}`) : []
@@ -244,7 +243,9 @@
 	const toggleCue = (adjustment: EyeAdjustment, cue: EyeCue, on: boolean) => {
 		const current = commentOn(commentsDraft, adjustment)?.cues ?? [];
 		setDetail(adjustment, {
-			cues: on ? [...current.filter((c) => c !== cue), cue] : current.filter((c) => c !== cue)
+			cues: on
+				? [...current.filter((c) => c !== cue), cue]
+				: current.filter((c) => c !== cue)
 		});
 	};
 
@@ -317,6 +318,11 @@
 			: undefined
 	);
 	const knownIssue = $derived(problematicSongs.find((s) => s.id === songKey));
+	// A hand-written chart from before the dataset went UG-only. Not applied;
+	// shown so an issue found earlier isn't rediscovered from scratch.
+	const handCorrection = $derived(
+		handCorrectedSongs.find((s) => s.id === songKey)
+	);
 	const flaggedNote = $derived(
 		trickySongsToMatchCorrectly.find((s) => s.id === songKey)
 			?.chordMatchingChallenges
@@ -599,8 +605,8 @@
 				? ""
 				: " (still working out which songs those are; known issues come first)"}.
 			Flagged are songs noted as tricky before this page existed. Search finds
-			any song in the dataset; songs already labelled or on a hand-made list
-			are tagged and listed first.
+			any song in the dataset; songs already labelled or on a hand-made list are
+			tagged and listed first.
 		</p>
 
 		{#if actionError || coverage.loadError}
@@ -629,7 +635,9 @@
 								>
 									{#each keyOptions as option (option)}
 										<option value={option}
-											>{option}{option === chartedKey ? " (charted)" : ""}</option
+											>{option}{option === chartedKey
+												? " (charted)"
+												: ""}</option
 										>
 									{/each}
 								</select>
@@ -695,6 +703,38 @@
 							>
 						{/if}
 					</p>
+				{/if}
+				{#if handCorrection}
+					<details class="issue">
+						<summary>
+							Hand-corrected earlier (not applied; the data uses UG's chords){handCorrection.technicalNotes
+								? `: ${handCorrection.technicalNotes}`
+								: ""}
+						</summary>
+						{#if handCorrection.keyAdjustment}
+							<p>
+								Key: chords are relative to {handCorrection.keyAdjustment
+									.chordsRelativeToKey}{handCorrection.keyAdjustment
+									.transposeToKey
+									? `, transposed to ${handCorrection.keyAdjustment.transposeToKey}`
+									: ""}{handCorrection.keyAdjustment.scale
+									? ` ${handCorrection.keyAdjustment.scale}`
+									: ""}
+							</p>
+						{/if}
+						{#if handCorrection.correctedSongContents}
+							<ul class="hand-sections">
+								{#each handCorrection.correctedSongContents.sections as section, i (i)}
+									<li>
+										<span class="muted"
+											>{section.name} ({section.key} {section.scale}):</span
+										>
+										<code>{section.romanTokens.join(" ")}</code>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</details>
 				{/if}
 				{#if knownIssue}
 					<p class="issue">Known issue: {knownIssue.chordProgressionIssues}</p>
@@ -855,9 +895,14 @@
 												<label>
 													<input
 														type="checkbox"
-														checked={comment?.cues?.includes(cue.value) ?? false}
+														checked={comment?.cues?.includes(cue.value) ??
+															false}
 														onchange={(e) =>
-															toggleCue(adjustment, cue.value, e.currentTarget.checked)}
+															toggleCue(
+																adjustment,
+																cue.value,
+																e.currentTarget.checked
+															)}
 													/>
 													{cue.label}
 												</label>
@@ -1153,6 +1198,18 @@
 		background: #1c1408;
 		font-size: 0.75rem;
 		color: #fde68a;
+	}
+
+	.issue summary {
+		cursor: pointer;
+	}
+
+	.hand-sections {
+		margin: 0.375rem 0 0;
+		padding-left: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
 	}
 
 	.panel {

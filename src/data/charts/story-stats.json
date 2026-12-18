@@ -3,13 +3,13 @@
 	"firstYear": 1958,
 	"lastYear": 2026,
 	"axisExampleCount": 21,
-	"axisOfAwesomeSongSharePercent": 3.209,
-	"axisOfAwesomeClusterSharePercent": 1.939,
-	"fourChordsFamilySongSharePercent": 12.737,
-	"primaryChordsSharePercent": 50.756,
+	"axisOfAwesomeSongSharePercent": 3.223,
+	"axisOfAwesomeClusterSharePercent": 1.953,
+	"fourChordsFamilySongSharePercent": 12.723,
+	"primaryChordsSharePercent": 50.719,
 	"axisOfAwesomeIn2000s": {
 		"sharePercent": 8.571,
-		"timesOtherDecades": 3.261,
+		"timesOtherDecades": 3.242,
 		"peakYear": 2007,
 		"peakYearSharePercent": 13.924
 	},
@@ -19,12 +19,12 @@
 	},
 	"oneProgressionSharePercentByDecade": {
 		"1950s": 9.551,
-		"1960s": 7.652,
+		"1960s": 7.588,
 		"1970s": 6.593,
 		"1980s": 7.556,
 		"1990s": 17.331,
-		"2000s": 27.155,
-		"2010s": 39.611,
-		"2020s": 33.884
+		"2000s": 27.011,
+		"2010s": 39.247,
+		"2020s": 33.444
 	}
 }
