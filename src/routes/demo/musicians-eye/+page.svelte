@@ -50,6 +50,11 @@
 		type EyeSource
 	} from "../../../data/musiciansEye.js";
 	import { autoLayoutOf } from "../../../data/musiciansEyeEval.js";
+	import {
+		formatChordName,
+		noteNameToPitchClass
+	} from "../../../chord-processing/index.js";
+	import { NOTE_NAMES } from "../../../chord-processing/chord-classifier/notes.js";
 	import MatchEditor from "../review/components/MatchEditor.svelte";
 	import { matchLabels } from "../review/matchLabels.js";
 	import ProgressionShareBar from "$components/hexmap/components/ProgressionShareBar.svelte";
@@ -89,6 +94,8 @@
 	let layoutDraftKey = $state("");
 	let noteDraft = $state("");
 	let chordIssueDraft = $state<EyeChordIssue | "">("");
+	// The key the reviewer hears the song in; "" keeps the charted key.
+	let keyDraft = $state("");
 	let commentsDraft = $state.raw<EyeComment[]>([]);
 	let sectionNotesDraft = $state.raw<EyeSectionNote[]>([]);
 	// Sections whose note form is open.
@@ -157,6 +164,7 @@
 		layoutDraft = freshLabel?.expected ?? autoLayout;
 		noteDraft = freshLabel?.note ?? "";
 		chordIssueDraft = freshLabel?.chordIssue ?? "";
+		keyDraft = freshLabel?.key ?? "";
 		commentsDraft = freshLabel?.comments ?? [];
 		const sectionNotes = freshLabel?.sectionNotes ?? [];
 		sectionNotesDraft = sectionNotes;
@@ -169,6 +177,41 @@
 	const activeDraft = $derived(
 		layoutDraftKey === draftKey ? layoutDraft : null
 	);
+
+	// The charted key ("A major"), from the first section that has one.
+	const chartedKey = $derived(
+		song?.sections.find((section) => section.keyLabel)?.keyLabel ?? null
+	);
+	const chartedTonic = $derived(chartedKey?.split(" ")[0] ?? null);
+	const chartedMode = $derived(
+		chartedKey?.split(" ").slice(1).join(" ") ?? ""
+	);
+	// Every key in the charted mode, for the key dropdown.
+	const keyOptions = $derived(
+		chartedKey ? NOTE_NAMES.map((note) => `${note} ${chartedMode}`) : []
+	);
+	const keyToSave = $derived(
+		keyDraft && keyDraft !== chartedKey ? keyDraft : ""
+	);
+	// The song's chords moved into the chosen key, section by section.
+	const altChords = $derived.by(() => {
+		if (!song || !chartedTonic || !keyToSave) return undefined;
+		const shift =
+			noteNameToPitchClass(keyToSave.split(" ")[0]) -
+			noteNameToPitchClass(chartedTonic);
+		const move = (pitchClass: number) => (pitchClass + shift + 12) % 12;
+		return song.sections.map((section) =>
+			section.parsedProgression.map((chord) =>
+				formatChordName({
+					...chord,
+					rootPitchClass: move(chord.rootPitchClass),
+					...(chord.bassPitchClass !== undefined
+						? { bassPitchClass: move(chord.bassPitchClass) }
+						: {})
+				})
+			)
+		);
+	});
 
 	const adjustments = $derived<EyeAdjustment[]>(
 		baseline && activeDraft ? layoutAdjustments(baseline, activeDraft) : []
@@ -216,12 +259,14 @@
 				!layoutsMatch(activeDraft, autoLayout) ||
 				noteDraft.trim() !== "" ||
 				chordIssueDraft !== "" ||
+				keyToSave !== "" ||
 				sectionNotesToSave.length > 0
 			);
 		return (
 			!layoutsMatch(activeDraft, freshLabel.expected) ||
 			noteDraft.trim() !== freshLabel.note ||
 			chordIssueDraft !== (freshLabel.chordIssue ?? "") ||
+			keyToSave !== (freshLabel.key ?? "") ||
 			JSON.stringify(sectionNotesToSave) !==
 				JSON.stringify(freshLabel.sectionNotes ?? []) ||
 			(adjustments.length > 0 &&
@@ -348,6 +393,7 @@
 			expected: skipReason ? baseline : activeDraft,
 			note: noteDraft.trim(),
 			...(chordIssueDraft ? { chordIssue: chordIssueDraft } : {}),
+			...(keyToSave ? { key: keyToSave } : {}),
 			comments: corrected ? commentsToSave : [],
 			sectionNotes: sectionNotesToSave,
 			source:
@@ -574,7 +620,24 @@
 		{:else}
 			<article class="song">
 				<header class="song-header">
-					<h2>{song.title}</h2>
+					<div class="title-row">
+						<h2>{song.title}</h2>
+						{#if chartedKey}
+							<label class="key-select muted">
+								Key
+								<select
+									value={keyDraft || chartedKey}
+									onchange={(e) => (keyDraft = e.currentTarget.value)}
+								>
+									{#each keyOptions as option (option)}
+										<option value={option}
+											>{option}{option === chartedKey ? " (charted)" : ""}</option
+										>
+									{/each}
+								</select>
+							</label>
+						{/if}
+					</div>
 					<p class="muted">
 						{song.artists.join(", ")}{song.year
 							? ` · ${Math.floor(song.year)}`
@@ -646,6 +709,7 @@
 						{song}
 						bind:layout={() => activeDraft, (layout) => (layoutDraft = layout)}
 						coreProgressions={coreProgressionsData}
+						{altChords}
 						autoLayout={baseline ?? undefined}
 						compareLayout={baseline ?? undefined}
 						{compareRegions}
@@ -1001,6 +1065,19 @@
 
 	a {
 		color: #a5b4fc;
+	}
+
+	.title-row {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	.key-select {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
 	}
 
 	.page-header,

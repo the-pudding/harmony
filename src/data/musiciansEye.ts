@@ -216,6 +216,9 @@ export type EyeLabel = {
 	comments: EyeComment[];
 	// Missing in labels saved before section notes existed.
 	sectionNotes?: EyeSectionNote[];
+	// The key the reviewer hears the song in (e.g. "E major"), when it
+	// differs from the charted key. Left out when unchanged.
+	key?: string;
 	source: EyeSource;
 	by: Reviewer;
 	at: string;
@@ -470,6 +473,8 @@ export const eyeLabelError = (value: unknown): string => {
 		return "Bad note or comments";
 	if (label.sectionNotes !== undefined && !Array.isArray(label.sectionNotes))
 		return "Bad section notes";
+	if (label.key !== undefined && typeof label.key !== "string")
+		return "Bad key";
 	if (typeof label.by !== "string" || typeof label.source !== "string")
 		return "Missing reviewer or source";
 	return "";

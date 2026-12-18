@@ -33,7 +33,8 @@
 		compareLayout,
 		compareRegions = [],
 		belowSection,
-		sectionActions
+		sectionActions,
+		altChords
 	}: {
 		song: GroupedSong;
 		layout: MatchLayout;
@@ -50,6 +51,8 @@
 		belowSection?: Snippet<[number]>;
 		// Extra buttons in each section's header, given its index.
 		sectionActions?: Snippet<[number]>;
+		// A third row of chord names per section (e.g. in another key).
+		altChords?: string[][];
 	} = $props();
 
 	const CELL = 54;
@@ -287,7 +290,7 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<div class="match-editor" class:readonly>
+<div class="match-editor" class:readonly class:has-alt={altChords}>
 	{#if !readonly}
 		<p class="hint">
 			Drag across chords to add a box · drag a box to shift it · drag its edges
@@ -379,6 +382,9 @@
 										: undefined}>{displayRomanToken(section, ci)}</span
 								>
 								<span class="chord">{section.chords[ci]}</span>
+								{#if altChords?.[si]}
+									<span class="chord alt">{altChords[si][ci]}</span>
+								{/if}
 							</div>
 						{/each}
 						{#each displaySpans(si) as { span, index } (index)}
@@ -456,7 +462,7 @@
 	.match-editor {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
+		gap: 1.5rem;
 	}
 
 	.hint {
@@ -508,6 +514,14 @@
 	.readonly .strip {
 		cursor: default;
 		height: 3.75rem;
+	}
+
+	.has-alt .strip {
+		height: 5rem;
+	}
+
+	.has-alt.readonly .strip {
+		height: 4.5rem;
 	}
 
 	.compare-strip {
@@ -584,6 +598,10 @@
 		white-space: nowrap;
 		overflow: hidden;
 		max-width: 100%;
+	}
+
+	.chord.alt {
+		color: #a5b4fc;
 	}
 
 	.box {
