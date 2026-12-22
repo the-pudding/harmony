@@ -22,10 +22,10 @@ npm run songs
 
 This runs [`tasks/build-songs.js`](tasks/build-songs.js), which:
 
-- reads corrected Top-10 songs from `../harmony-data/songs/corrected/`
-- joins Billboard flags and chart year from `../harmony-data/data/tracker.csv` and `billboard.csv`
+- reads corrected Top-20 songs from `../harmony-data/songs/corrected/`
+- joins Billboard flags and chart year from `../harmony-data/data/tracker.csv`, `hot100-clean.csv` and `slug-year-aliases.csv` (the build fails if any is missing, or if any song ends up without a year or tier flags)
 - converts chord data into the format used by the chord-search matcher
-- writes `static/data/songs.json` (full corrected Top-10 corpus, used by all `/demo/` pages)
+- writes `static/data/songs.json` (full corrected Top-20 corpus, used by all `/demo/` pages)
 - then runs `npm run hexmap` to rebuild the story map's data from it (see [Story map data](#story-map-data-npm-run-hexmap))
 - then runs `npm run charts` to rebuild the story's chart data (see [Chart data](#chart-data-npm-run-charts))
 

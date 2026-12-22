@@ -584,13 +584,17 @@ const readSongFiles = (dirPath) => {
 		.map((fileName) => path.join(dirPath, fileName));
 };
 
-const loadTrackerIndex = () => {
-	if (!fs.existsSync(TRACKER_PATH)) {
-		console.warn(
-			`Tracker not found at ${TRACKER_PATH}; skipping Billboard flags`
+const assertInputExists = (filePath, description) => {
+	if (!fs.existsSync(filePath)) {
+		throw new Error(
+			`Required input missing: ${description} not found at ${filePath}. ` +
+				"Check that ../harmony-data is checked out and up to date."
 		);
-		return new Map();
 	}
+};
+
+const loadTrackerIndex = () => {
+	assertInputExists(TRACKER_PATH, "tracker.csv (Billboard tier flags)");
 
 	return csvParse(fs.readFileSync(TRACKER_PATH, "utf-8")).reduce(
 		(index, row) => {
@@ -642,7 +646,7 @@ const accumulateBillboardEntry = (map, key, rank, points, chartYear) => {
 // chart only ever credited the "Featuring ..." version). See the file's
 // header comment in harmony-data for the full rationale.
 const loadSlugYearAliases = () => {
-	if (!fs.existsSync(SLUG_YEAR_ALIASES_PATH)) return new Map();
+	assertInputExists(SLUG_YEAR_ALIASES_PATH, "slug-year-aliases.csv (years)");
 	return csvParse(fs.readFileSync(SLUG_YEAR_ALIASES_PATH, "utf-8")).reduce(
 		(index, row) =>
 			row.slug && row.borrowYearFromSlug
@@ -653,12 +657,7 @@ const loadSlugYearAliases = () => {
 };
 
 const loadBillboardIndex = (trackerIndex = new Map()) => {
-	if (!fs.existsSync(BILLBOARD_PATH)) {
-		console.warn(
-			`Billboard not found at ${BILLBOARD_PATH}; skipping popularity scores`
-		);
-		return new Map();
-	}
+	assertInputExists(BILLBOARD_PATH, "hot100-clean.csv (years, popularity)");
 
 	const byHumanKey = new Map();
 	const bySlug = new Map();
@@ -933,6 +932,18 @@ const buildMainDataset = () => {
 	};
 };
 
+const findIncompleteSongs = (songs) => {
+	const bySongKey = new Map();
+	for (const song of songs) {
+		const missing = [];
+		if (song.year === undefined) missing.push("year");
+		if (song.inTop20 === undefined) missing.push("tier flags");
+		if (missing.length === 0) continue;
+		bySongKey.set(song.songKey, missing.join(" + "));
+	}
+	return [...bySongKey].map(([songKey, missing]) => `${songKey} (${missing})`);
+};
+
 const main = () => {
 	const {
 		trackerIndex,
@@ -958,6 +969,15 @@ const main = () => {
 	fs.writeFileSync(POPULAR_UG_OUTPUT_PATH, JSON.stringify(popularUgSongs));
 	logSummary(popularUgStats);
 	console.log(`Output: ${POPULAR_UG_OUTPUT_PATH}`);
+
+	const incomplete = findIncompleteSongs(keyReview.songs);
+	if (incomplete.length > 0) {
+		console.error(
+			`Build failed: ${incomplete.length} songs lack a year or tier flags:\n` +
+				incomplete.map((entry) => `  ${entry}`).join("\n")
+		);
+		process.exitCode = 1;
+	}
 };
 
 export {
