@@ -8,23 +8,23 @@
 	"fourChordsFamilySongSharePercent": 12.747,
 	"primaryChordsSharePercent": 50.735,
 	"axisOfAwesomeIn2000s": {
-		"sharePercent": 8.571,
-		"timesOtherDecades": 3.21,
-		"peakYear": 2007,
-		"peakYearSharePercent": 13.924
+		"sharePercent": 8.677,
+		"timesOtherDecades": 3.267,
+		"peakYear": 2009,
+		"peakYearSharePercent": 13.187
 	},
 	"dooWopIn50sAnd60s": {
-		"sharePercent": 10.151,
-		"timesOverall": 2.088
+		"sharePercent": 10.12,
+		"timesOverall": 2.081
 	},
 	"oneProgressionSharePercentByDecade": {
-		"1950s": 9.551,
-		"1960s": 7.583,
-		"1970s": 6.593,
-		"1980s": 7.562,
-		"1990s": 17.331,
-		"2000s": 27.011,
-		"2010s": 39.247,
-		"2020s": 33.225
+		"1950s": 9.184,
+		"1960s": 7.548,
+		"1970s": 6.615,
+		"1980s": 7.764,
+		"1990s": 17.194,
+		"2000s": 27.754,
+		"2010s": 38.969,
+		"2020s": 33.741
 	}
 }

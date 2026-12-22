@@ -509,7 +509,9 @@ const sectionToSongInputCore = (
 	const abstractProgression = toPrecomputedAbstractProgression(progression);
 	const sectionId = section.id ?? section.name ?? title;
 	const popularityScore = billboardEntry?.popularityScore;
-	const year = billboardEntry?.year;
+	const year = trackerEntry?.year
+		? trackerYear(trackerEntry)
+		: billboardEntry?.year;
 
 	return {
 		id: `${idPrefix}__${sectionId}`,
@@ -626,17 +628,39 @@ const parseBillboardChartYear = (date) => {
 	);
 };
 
+// A song's year is the year of its Hot 100 debut (its first chart week), as a
+// decimal year. tracker.csv's `debut` and `year` are the authority: harmony-data
+// writes them (migrate-tracker-to-hot100.js, the rule is in its chart-peaks.js)
+// and `npm run check:data` checks them. A `year` that differs from the debut's
+// is a person's override in slug-year-aliases.csv; it has no date, so the song
+// sits at the start of that year. Songs without a tracker row (album versions,
+// popular-UG extras) use the same debut rule on the chart directly, below.
+const trackerYear = (trackerEntry) => {
+	const debutYear = trackerEntry.debut
+		? parseBillboardChartYear(trackerEntry.debut)
+		: undefined;
+	return debutYear !== undefined &&
+		Math.floor(debutYear) === Number(trackerEntry.year)
+		? debutYear
+		: Number(trackerEntry.year);
+};
+
+// `year` is the debut: the earliest chart week the song appears in at any
+// rank, not the week of its best rank (a re-entry decades later, like
+// Thriller's 2026 run, must not move a 1984 record to 2026).
 const accumulateBillboardEntry = (map, key, rank, points, chartYear) => {
 	const prev = map.get(key) ?? {
 		popularityScore: 0,
 		bestRank: Infinity,
 		year: undefined
 	};
-	const isBestRank = rank < prev.bestRank;
 	map.set(key, {
 		popularityScore: prev.popularityScore + points,
-		bestRank: isBestRank ? rank : prev.bestRank,
-		year: isBestRank && chartYear !== undefined ? chartYear : prev.year
+		bestRank: Math.min(rank, prev.bestRank),
+		year:
+			chartYear !== undefined && !(prev.year <= chartYear)
+				? chartYear
+				: prev.year
 	});
 };
 

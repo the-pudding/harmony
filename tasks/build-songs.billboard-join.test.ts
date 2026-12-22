@@ -9,9 +9,7 @@ const BILLBOARD_JOIN_TEST_TIMEOUT_MS = 15_000;
 
 describe("build-songs Billboard join", () => {
 	it("diverges from tracker.slug when kebabCase strips punctuation from slug fields", () => {
-		expect(trackerKey("10cc", "i-m-not-in-love")).toBe(
-			"10cc__i-m-not-in-love"
-		);
+		expect(trackerKey("10cc", "i-m-not-in-love")).toBe("10cc__i-m-not-in-love");
 		expect(trackerKey("10cc", "I'm Not In Love")).toBe("10cc__im-not-in-love");
 		expect(trackerKey("10cc", "i-m-not-in-love")).not.toBe(
 			trackerKey("10cc", "I'm Not In Love")
@@ -48,6 +46,21 @@ describe("build-songs Billboard join", () => {
 			expect(billboardIndex.get("3oh-3__don-t-trust-me")?.year).toBeTypeOf(
 				"number"
 			);
+		},
+		BILLBOARD_JOIN_TEST_TIMEOUT_MS
+	);
+
+	it(
+		"dates a song by its chart debut, not its peak or a later re-entry",
+		() => {
+			// Thriller debuted in February 1984 and peaked at #2 in its 2026
+			// re-entry; its tracker row says 1984 too.
+			const trackerIndex = loadTrackerIndex();
+			const billboardIndex = loadBillboardIndex(trackerIndex);
+			const year = billboardIndex.get("michael-jackson__thriller")?.year;
+
+			expect(Math.floor(year ?? 0)).toBe(1984);
+			expect(trackerIndex.get("michael-jackson__thriller")?.year).toBe("1984");
 		},
 		BILLBOARD_JOIN_TEST_TIMEOUT_MS
 	);
