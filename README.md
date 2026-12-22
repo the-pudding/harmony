@@ -14,6 +14,8 @@ npm run dev
 
 Chord data lives in the sibling [`harmony-data`](../harmony-data) repo and is **not** committed to this project. The app reads `static/data/songs.json` (gitignored).
 
+The Billboard Hot 100 that `harmony-data` holds (`data/hot100.csv`, `hot100-clean.csv`) is received from the `foundational-billboard-hits-data` repo, which procures, repairs and updates it. To take new chart weeks or report a chart error, see `harmony-data`'s README, "Data sources"; do not patch the chart here or there.
+
 To build or refresh the dataset from `harmony-data`:
 
 ```bash
