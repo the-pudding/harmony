@@ -169,7 +169,10 @@ const server = http.createServer((req, res) => {
 			});
 			fs.createReadStream(videoPath, { start, end }).pipe(res);
 		} else {
-			res.writeHead(200, { "Content-Length": size, "Content-Type": "video/mp4" });
+			res.writeHead(200, {
+				"Content-Length": size,
+				"Content-Type": "video/mp4"
+			});
 			fs.createReadStream(videoPath).pipe(res);
 		}
 	} else {
@@ -178,4 +181,6 @@ const server = http.createServer((req, res) => {
 	}
 });
 
-server.listen(PORT, "127.0.0.1", () => console.log(`VTT timer for ${name}: http://localhost:${PORT}`));
+server.listen(PORT, "127.0.0.1", () =>
+	console.log(`VTT timer for ${name}: http://localhost:${PORT}`)
+);

@@ -44,8 +44,7 @@ const songMatchesProgressions = (
 ): boolean =>
 	song.matchingProgressions.some((progression) =>
 		progressionSet.has(progression)
-	) ||
-	song.progressionCounts.some((count) => progressionSet.has(count.name));
+	) || song.progressionCounts.some((count) => progressionSet.has(count.name));
 
 export const filterCoverageResultForProgressions = (
 	result: AllSongsCoverageResult,

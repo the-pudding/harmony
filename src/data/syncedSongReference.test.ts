@@ -22,7 +22,13 @@ describe("parseReferenceRows", () => {
 	it("reads visible, treating a missing column as visible", () => {
 		const rows = parseReferenceRows([
 			{ cluster: "a", songKey: "x__y", startSeconds: "1.5", endSeconds: "3" },
-			{ cluster: "a", songKey: "z__w", startSeconds: "0", endSeconds: "1", visible: "false" }
+			{
+				cluster: "a",
+				songKey: "z__w",
+				startSeconds: "0",
+				endSeconds: "1",
+				visible: "false"
+			}
 		]);
 		expect(rows.map((r) => [r.startSeconds, r.visible])).toEqual([
 			[1.5, true],
@@ -41,7 +47,11 @@ describe("upsertReferenceRow", () => {
 			startSeconds: 5,
 			endSeconds: 6
 		});
-		expect(next[1]).toEqual({ ...row("a", "2", false), startSeconds: 5, endSeconds: 6 });
+		expect(next[1]).toEqual({
+			...row("a", "2", false),
+			startSeconds: 5,
+			endSeconds: 6
+		});
 	});
 
 	it("adds new or moved songs visible at the end of their cluster", () => {
@@ -75,7 +85,9 @@ describe("reorderClusterRows", () => {
 	});
 
 	it("refuses a list that doesn't match the cluster", () => {
-		expect(reorderClusterRows(rows, "a", [{ songKey: "1", visible: true }])).toBeNull();
+		expect(
+			reorderClusterRows(rows, "a", [{ songKey: "1", visible: true }])
+		).toBeNull();
 		expect(
 			reorderClusterRows(rows, "a", [
 				{ songKey: "1", visible: true },

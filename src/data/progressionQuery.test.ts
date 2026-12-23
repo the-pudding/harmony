@@ -15,12 +15,17 @@ const codesOf = (text: string): number[] => {
 };
 
 describe("detectQuery", () => {
-	it.each(["taylor swift", "Am I Blue", "I Will Survive", "Hello", "V", "Em", "C C"])(
-		"reads %s as a song/artist search",
-		(text) => {
-			expect(detectQuery(text).kind).toBe("text");
-		}
-	);
+	it.each([
+		"taylor swift",
+		"Am I Blue",
+		"I Will Survive",
+		"Hello",
+		"V",
+		"Em",
+		"C C"
+	])("reads %s as a song/artist search", (text) => {
+		expect(detectQuery(text).kind).toBe("text");
+	});
 
 	it("reads roman numerals", () => {
 		expect(detectQuery("ii V I")).toMatchObject({

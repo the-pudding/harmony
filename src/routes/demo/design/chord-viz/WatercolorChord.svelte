@@ -46,7 +46,8 @@
 		/>
 	</g>
 	<path class="pencil" d={appearance.path} filter="url(#{ids.pencil})" />
-	<text class="label" fill={appearance.colors.text}>{label ?? chord.roman}</text>
+	<text class="label" fill={appearance.colors.text}>{label ?? chord.roman}</text
+	>
 </svg>
 
 <style>

@@ -28,7 +28,11 @@ const chordsFrom = (names: string): AbsoluteChord[] =>
 		isMinor: name.endsWith("m")
 	}));
 
-const trustedSong = (key: string, scale: string, progressions: string[]): TrustedSong => ({
+const trustedSong = (
+	key: string,
+	scale: string,
+	progressions: string[]
+): TrustedSong => ({
 	primary: tonalityOf(key, scale),
 	sections: progressions.map((names) => ({
 		chords: chordsFrom(names),
@@ -68,22 +72,36 @@ const section = (
 
 describe("classifyChange", () => {
 	it("returns null for the same tonality", () => {
-		expect(classifyChange(tonalityOf("C", "major"), tonalityOf("C", "major"))).toBeNull();
+		expect(
+			classifyChange(tonalityOf("C", "major"), tonalityOf("C", "major"))
+		).toBeNull();
 	});
 
 	it("classifies same-tonic mode shift as 'mode'", () => {
-		expect(classifyChange(tonalityOf("G", "major"), tonalityOf("G", "mixolydian"))).toBe("mode");
-		expect(classifyChange(tonalityOf("E", "minor"), tonalityOf("E", "major"))).toBe("mode");
+		expect(
+			classifyChange(tonalityOf("G", "major"), tonalityOf("G", "mixolydian"))
+		).toBe("mode");
+		expect(
+			classifyChange(tonalityOf("E", "minor"), tonalityOf("E", "major"))
+		).toBe("mode");
 	});
 
 	it("classifies relative-key shift as 'relative'", () => {
-		expect(classifyChange(tonalityOf("C", "major"), tonalityOf("A", "minor"))).toBe("relative");
-		expect(classifyChange(tonalityOf("G", "major"), tonalityOf("E", "minor"))).toBe("relative");
+		expect(
+			classifyChange(tonalityOf("C", "major"), tonalityOf("A", "minor"))
+		).toBe("relative");
+		expect(
+			classifyChange(tonalityOf("G", "major"), tonalityOf("E", "minor"))
+		).toBe("relative");
 	});
 
 	it("classifies true pitch-collection change as 'modulation'", () => {
-		expect(classifyChange(tonalityOf("C", "major"), tonalityOf("G", "major"))).toBe("modulation");
-		expect(classifyChange(tonalityOf("C", "major"), tonalityOf("Eb", "major"))).toBe("modulation");
+		expect(
+			classifyChange(tonalityOf("C", "major"), tonalityOf("G", "major"))
+		).toBe("modulation");
+		expect(
+			classifyChange(tonalityOf("C", "major"), tonalityOf("Eb", "major"))
+		).toBe("modulation");
 	});
 });
 
@@ -91,15 +109,21 @@ describe("classifyChange", () => {
 
 describe("sameCollection", () => {
 	it("returns true for C major and A minor", () => {
-		expect(sameCollection(tonalityOf("C", "major"), tonalityOf("A", "minor"))).toBe(true);
+		expect(
+			sameCollection(tonalityOf("C", "major"), tonalityOf("A", "minor"))
+		).toBe(true);
 	});
 
 	it("returns false for C major and G major", () => {
-		expect(sameCollection(tonalityOf("C", "major"), tonalityOf("G", "major"))).toBe(false);
+		expect(
+			sameCollection(tonalityOf("C", "major"), tonalityOf("G", "major"))
+		).toBe(false);
 	});
 
 	it("returns false for G major and G mixolydian", () => {
-		expect(sameCollection(tonalityOf("G", "major"), tonalityOf("G", "mixolydian"))).toBe(false);
+		expect(
+			sameCollection(tonalityOf("G", "major"), tonalityOf("G", "mixolydian"))
+		).toBe(false);
 	});
 });
 
@@ -215,7 +239,11 @@ describe("segmentSectionKeys: modulating songs", () => {
 // ── findSectionKeyConflicts ──────────────────────────────────────────────────
 
 describe("findSectionKeyConflicts", () => {
-	const snapshot = (songKey: string, key: string, scale: string): SongKeySnapshot => ({
+	const snapshot = (
+		songKey: string,
+		key: string,
+		scale: string
+	): SongKeySnapshot => ({
 		songKey,
 		labeledKey: key,
 		labeledScale: scale,
@@ -226,7 +254,13 @@ describe("findSectionKeyConflicts", () => {
 		artist: "Artist"
 	});
 
-	const songInput = (id: string, songKey: string, key: string, scale: string, names: string): SongInput => ({
+	const songInput = (
+		id: string,
+		songKey: string,
+		key: string,
+		scale: string,
+		names: string
+	): SongInput => ({
 		id,
 		songKey,
 		title: "Song",
@@ -247,20 +281,48 @@ describe("findSectionKeyConflicts", () => {
 
 	it("returns empty array for all single-key songs", () => {
 		const songs = [
-			songInput("artist__song__verse", "artist__song", "C", "major", "C F G C C F G C"),
-			songInput("artist__song__chorus", "artist__song", "C", "major", "C Am F G C Am F G")
+			songInput(
+				"artist__song__verse",
+				"artist__song",
+				"C",
+				"major",
+				"C F G C C F G C"
+			),
+			songInput(
+				"artist__song__chorus",
+				"artist__song",
+				"C",
+				"major",
+				"C Am F G C Am F G"
+			)
 		];
-		const snapshots = new Map([["artist__song", snapshot("artist__song", "C", "major")]]);
+		const snapshots = new Map([
+			["artist__song", snapshot("artist__song", "C", "major")]
+		]);
 		const result = findSectionKeyConflicts(model, songs, snapshots);
 		expect(result).toHaveLength(0);
 	});
 
 	it("finds section conflicts for a modulating song", () => {
 		const songs = [
-			songInput("artist__song__verse", "artist__song", "C", "major", "C Am F G C Am F G"),
-			songInput("artist__song__chorus", "artist__song", "C", "major", "G D Em C G D Em C")
+			songInput(
+				"artist__song__verse",
+				"artist__song",
+				"C",
+				"major",
+				"C Am F G C Am F G"
+			),
+			songInput(
+				"artist__song__chorus",
+				"artist__song",
+				"C",
+				"major",
+				"G D Em C G D Em C"
+			)
 		];
-		const snapshots = new Map([["artist__song", snapshot("artist__song", "C", "major")]]);
+		const snapshots = new Map([
+			["artist__song", snapshot("artist__song", "C", "major")]
+		]);
 		const result = findSectionKeyConflicts(model, songs, snapshots);
 		expect(result.length).toBeGreaterThanOrEqual(0);
 	});

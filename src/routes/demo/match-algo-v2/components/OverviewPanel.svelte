@@ -108,17 +108,23 @@
 			</article>
 			<article class="card">
 				<h3>Section starts</h3>
-				<p class="stat">{formatPercent(comparison.stats.meanSectionStartRate)}</p>
+				<p class="stat">
+					{formatPercent(comparison.stats.meanSectionStartRate)}
+				</p>
 				<p class="stat-note">
-					opening aligned {formatPercent(comparison.stats.meanOpeningPrefixAlignRate)}
+					opening aligned {formatPercent(
+						comparison.stats.meanOpeningPrefixAlignRate
+					)}
 				</p>
 			</article>
 			<article class="card">
 				<h3>Interior holes</h3>
-				<p class="stat">{formatCount(comparison.stats.meanInteriorSingletons)}</p>
+				<p class="stat">
+					{formatCount(comparison.stats.meanInteriorSingletons)}
+				</p>
 				<p class="stat-note">
-					{formatCount(comparison.stats.meanInteriorUncoveredRuns)} interior
-					uncovered runs / song
+					{formatCount(comparison.stats.meanInteriorUncoveredRuns)} interior uncovered
+					runs / song
 				</p>
 			</article>
 			<article class="card">
@@ -237,7 +243,8 @@
 		<div>
 			<h2 class="heading">Lowest coverage</h2>
 			<p class="lede">
-				Tiling can leave a prefix leftover uncounted, or miss a mid-section grab.
+				Tiling can leave a prefix leftover uncounted, or miss a mid-section
+				grab.
 			</p>
 			<ul class="song-list">
 				{#each comparison.lowestCoverage as row (row.songKey)}
@@ -253,7 +260,9 @@
 								onclick={() => onSelectSong(row.songKey)}
 							>
 								<span class="song-link">{row.title}</span>
-								<span class="down">{formatPercent(row.metrics.coveragePercent)}</span>
+								<span class="down"
+									>{formatPercent(row.metrics.coveragePercent)}</span
+								>
 							</button>
 						</SongCompareHover>
 					</li>
@@ -280,7 +289,9 @@
 								onclick={() => onSelectSong(row.songKey)}
 							>
 								<span class="song-link">{row.title}</span>
-								<span class="up">{formatPercent(row.metrics.coveragePercent)}</span>
+								<span class="up"
+									>{formatPercent(row.metrics.coveragePercent)}</span
+								>
 							</button>
 						</SongCompareHover>
 					</li>

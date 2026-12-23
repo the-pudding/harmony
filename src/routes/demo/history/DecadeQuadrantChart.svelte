@@ -29,7 +29,12 @@
 	let hoveredName = $state<string | null>(null);
 	let tooltipPosition = $state<{ x: number; y: number } | null>(null);
 
-	type Point = { name: string; volumePercent: number; distinctiveness: number; count: number };
+	type Point = {
+		name: string;
+		volumePercent: number;
+		distinctiveness: number;
+		count: number;
+	};
 
 	const points = $derived(
 		signatures.map(
@@ -42,7 +47,9 @@
 		)
 	);
 
-	const plotWidth = $derived(Math.max(containerWidth - MARGIN_LEFT - MARGIN_RIGHT, 0));
+	const plotWidth = $derived(
+		Math.max(containerWidth - MARGIN_LEFT - MARGIN_RIGHT, 0)
+	);
 	const plotHeight = CHART_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM;
 
 	const xMax = $derived(
@@ -52,23 +59,33 @@
 		Math.max(...points.map((p) => p.distinctiveness), Y_MAX_BASELINE) * 1.15
 	);
 
-	const xScale = $derived(scaleLinear().domain([0, xMax]).range([0, plotWidth]));
-	const yScale = $derived(scaleLinear().domain([0, yMax]).range([plotHeight, 0]));
+	const xScale = $derived(
+		scaleLinear().domain([0, xMax]).range([0, plotWidth])
+	);
+	const yScale = $derived(
+		scaleLinear().domain([0, yMax]).range([plotHeight, 0])
+	);
 
 	// A data-driven "typical volume" reference for this decade's own top 10 —
 	// separate from the fixed distinctiveness=1x baseline, since what counts
 	// as "high volume" varies decade to decade.
 	const medianVolumePercent = $derived.by(() => {
 		if (points.length === 0) return 0;
-		const sorted = [...points.map((p) => p.volumePercent)].sort((a, b) => a - b);
+		const sorted = [...points.map((p) => p.volumePercent)].sort(
+			(a, b) => a - b
+		);
 		const mid = Math.floor(sorted.length / 2);
-		return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+		return sorted.length % 2 === 0
+			? (sorted[mid - 1] + sorted[mid]) / 2
+			: sorted[mid];
 	});
 
 	const xTicks = $derived(xScale.ticks(5));
 	const yTicks = $derived(yScale.ticks(5));
 
-	const hoveredPoint = $derived(points.find((p) => p.name === hoveredName) ?? null);
+	const hoveredPoint = $derived(
+		points.find((p) => p.name === hoveredName) ?? null
+	);
 
 	const HOVER_RADIUS_PX = 16;
 
@@ -91,7 +108,8 @@
 			}
 		}
 
-		hoveredName = closest && closestDistance <= HOVER_RADIUS_PX ? closest.name : null;
+		hoveredName =
+			closest && closestDistance <= HOVER_RADIUS_PX ? closest.name : null;
 		tooltipPosition = hoveredName
 			? { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
 			: null;
@@ -200,8 +218,12 @@
 					<p class="tooltip-row">
 						{hoveredPoint.volumePercent.toFixed(1)}% of decade's matches
 					</p>
-					<p class="tooltip-row">{hoveredPoint.distinctiveness.toFixed(2)}x more common here</p>
-					<p class="tooltip-row">{hoveredPoint.count.toLocaleString()} matches</p>
+					<p class="tooltip-row">
+						{hoveredPoint.distinctiveness.toFixed(2)}x more common here
+					</p>
+					<p class="tooltip-row">
+						{hoveredPoint.count.toLocaleString()} matches
+					</p>
 				</div>
 			{/if}
 		{/if}

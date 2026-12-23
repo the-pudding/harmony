@@ -122,7 +122,10 @@ export const progressionGroupShareVector = (
 	progressions: readonly WeightedProgression[]
 ): number[] => {
 	const totalsByGroup = groupMatchTotals(progressions);
-	const total = [...totalsByGroup.values()].reduce((sum, count) => sum + count, 0);
+	const total = [...totalsByGroup.values()].reduce(
+		(sum, count) => sum + count,
+		0
+	);
 	if (total === 0) return allProgressionGroups.map(() => 0);
 
 	return allProgressionGroups.map(

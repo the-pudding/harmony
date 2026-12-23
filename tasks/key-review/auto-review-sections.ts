@@ -16,13 +16,16 @@
 import fs from "fs";
 import path from "path";
 import { SCALE_INTERVALS } from "../../src/chord-processing/scale-intervals.js";
-import { NOTES_PER_OCTAVE, pitchClass } from "../../src/chord-processing/chord-classifier/notes.js";
+import {
+	NOTES_PER_OCTAVE,
+	pitchClass
+} from "../../src/chord-processing/chord-classifier/notes.js";
 import { toPitchClass, parsePitchClass } from "./pitchClasses.js";
 import { SECTION_DECISIONS_DIR, SECTION_QUEUE_DIR } from "./keyReviewPaths.js";
 import type { SongSectionDecisions, SectionDecision } from "./sectionLedger.js";
 
-const MODULATION_LABELED_OOK_THRESHOLD = 0.50;
-const MODULATION_SUGGESTED_OOK_THRESHOLD = 0.30;
+const MODULATION_LABELED_OOK_THRESHOLD = 0.5;
+const MODULATION_SUGGESTED_OOK_THRESHOLD = 0.3;
 const HIGH_CONFIDENCE_MARGIN = 2.5;
 
 // ── pitch-class helpers ───────────────────────────────────────────────────────
@@ -43,7 +46,11 @@ const chordListToPcs = (chords: string): number[] =>
 		.map(parseChordRootPc)
 		.filter((pc): pc is number => pc !== null);
 
-const outOfKeyShare = (chordPcs: number[], tonicPc: number, scale: string): number => {
+const outOfKeyShare = (
+	chordPcs: number[],
+	tonicPc: number,
+	scale: string
+): number => {
 	const intervals = SCALE_INTERVALS[scale] ?? SCALE_INTERVALS.major;
 	const scalePcs = new Set(intervals.map((i) => pitchClass(tonicPc + i)));
 	const total = chordPcs.length;
@@ -54,7 +61,9 @@ const outOfKeyShare = (chordPcs: number[], tonicPc: number, scale: string): numb
 
 // ── decision logic ────────────────────────────────────────────────────────────
 
-const parseSuggestedKey = (suggestedKey: string): { tonicPc: number; scale: string } | null => {
+const parseSuggestedKey = (
+	suggestedKey: string
+): { tonicPc: number; scale: string } | null => {
 	const [noteName, scale] = suggestedKey.split(" ");
 	if (!noteName || !scale) return null;
 	const tonicPc = parsePitchClass(noteName);
@@ -74,11 +83,19 @@ type FlagDecision = {
 };
 
 const decideFlag = (
-	flag: { sectionId: string; kind: string; suggestedKey: string; margin: number | null },
+	flag: {
+		sectionId: string;
+		kind: string;
+		suggestedKey: string;
+		margin: number | null;
+	},
 	section: { labeledKey: string; labeledScale: string; chords: string }
 ): FlagDecision => {
 	const labeledKey = `${section.labeledKey} ${section.labeledScale}`;
-	const confirmed = (note: string, confidence: "high" | "medium" | "low" = "medium"): FlagDecision => ({
+	const confirmed = (
+		note: string,
+		confidence: "high" | "medium" | "low" = "medium"
+	): FlagDecision => ({
 		sectionId: flag.sectionId,
 		labeled: labeledKey,
 		verdict: "confirmed",
@@ -110,15 +127,25 @@ const decideFlag = (
 	const labeledTonicPc = parsePitchClass(section.labeledKey);
 	if (labeledTonicPc === null) return confirmed("Could not parse labeled key");
 
-	const labeledOok = outOfKeyShare(chordPcs, labeledTonicPc, section.labeledScale);
-	const suggestedOok = outOfKeyShare(chordPcs, suggested.tonicPc, suggested.scale);
+	const labeledOok = outOfKeyShare(
+		chordPcs,
+		labeledTonicPc,
+		section.labeledScale
+	);
+	const suggestedOok = outOfKeyShare(
+		chordPcs,
+		suggested.tonicPc,
+		suggested.scale
+	);
 
 	if (
 		labeledOok > MODULATION_LABELED_OOK_THRESHOLD &&
 		suggestedOok < MODULATION_SUGGESTED_OOK_THRESHOLD
 	) {
 		const confidence =
-			flag.margin > HIGH_CONFIDENCE_MARGIN && suggestedOok < 0.1 ? "high" : "medium";
+			flag.margin > HIGH_CONFIDENCE_MARGIN && suggestedOok < 0.1
+				? "high"
+				: "medium";
 		const [noteName] = flag.suggestedKey.split(" ");
 		return {
 			sectionId: flag.sectionId,
@@ -141,7 +168,9 @@ const decideFlag = (
 
 const cliArgs = process.argv.slice(2);
 const batchFilter = cliArgs.includes("--batch")
-	? cliArgs.slice(cliArgs.indexOf("--batch") + 1).filter((a) => !a.startsWith("--"))
+	? cliArgs
+			.slice(cliArgs.indexOf("--batch") + 1)
+			.filter((a) => !a.startsWith("--"))
 	: null;
 
 if (!fs.existsSync(SECTION_QUEUE_DIR)) {
@@ -168,7 +197,9 @@ for (const file of queueFiles) {
 		continue;
 	}
 
-	const queueEntries = JSON.parse(fs.readFileSync(path.join(SECTION_QUEUE_DIR, file), "utf-8"));
+	const queueEntries = JSON.parse(
+		fs.readFileSync(path.join(SECTION_QUEUE_DIR, file), "utf-8")
+	);
 	const decisions: SongSectionDecisions[] = [];
 
 	for (const entry of queueEntries) {
@@ -180,12 +211,14 @@ for (const file of queueFiles) {
 			suggestedKey: string;
 			margin: number | null;
 		}>) {
-			const section = (entry.sections as Array<{
-				sectionId: string;
-				labeledKey: string;
-				labeledScale: string;
-				chords: string;
-			}>).find((s) => s.sectionId === flag.sectionId);
+			const section = (
+				entry.sections as Array<{
+					sectionId: string;
+					labeledKey: string;
+					labeledScale: string;
+					chords: string;
+				}>
+			).find((s) => s.sectionId === flag.sectionId);
 
 			if (!section) continue;
 
@@ -201,8 +234,12 @@ for (const file of queueFiles) {
 	}
 
 	fs.writeFileSync(outputPath, `${JSON.stringify(decisions, null, "\t")}\n`);
-	const corrected = decisions.flatMap((d) => d.sections).filter((s) => s.verdict === "corrected").length;
-	console.log(`${file}: ${decisions.length} songs, ${corrected} sections corrected`);
+	const corrected = decisions
+		.flatMap((d) => d.sections)
+		.filter((s) => s.verdict === "corrected").length;
+	console.log(
+		`${file}: ${decisions.length} songs, ${corrected} sections corrected`
+	);
 }
 
 console.log(

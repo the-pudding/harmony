@@ -62,7 +62,9 @@
 		return buildPotentialCoreProgressions(coverage.allSongsCoverageResult);
 	});
 
-	const totalSongs = $derived(coverage.allSongsCoverageResult?.songCoverages.length ?? 0);
+	const totalSongs = $derived(
+		coverage.allSongsCoverageResult?.songCoverages.length ?? 0
+	);
 
 	let pinnedProgression = $state<string | null>(null);
 	let selectedSongKey = $state("");
@@ -133,7 +135,7 @@
 		{#if activeTab === "core"}
 			<ProgressionGroupsOverTimeChart
 				coverageResult={coverage.allSongsCoverageResult}
-				songByKey={songByKey}
+				{songByKey}
 			/>
 
 			<div class="groups">
@@ -141,8 +143,8 @@
 					<ProgressionGroupSection
 						{group}
 						coverageResult={coverage.allSongsCoverageResult}
-						songByKey={songByKey}
-						yearDomain={yearDomain}
+						{songByKey}
+						{yearDomain}
 						{pinnedProgression}
 						{selectedSongKey}
 						onSelectProgression={handleSelectProgression}

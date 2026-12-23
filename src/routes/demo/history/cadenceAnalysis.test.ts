@@ -233,7 +233,9 @@ describe("computeProgressionCadenceHistory", () => {
 		const entries: SongCoverageEntry[] = [
 			makeCoverageEntry("with-year", [makeProgressionCount("IV-V-I", 1, true)]),
 			makeCoverageEntry("no-year", [makeProgressionCount("IV-V-I", 1, true)]),
-			makeCoverageEntry("unknown-song", [makeProgressionCount("IV-V-I", 1, true)])
+			makeCoverageEntry("unknown-song", [
+				makeProgressionCount("IV-V-I", 1, true)
+			])
 		];
 
 		const history = computeProgressionCadenceHistory(entries, songByKey);

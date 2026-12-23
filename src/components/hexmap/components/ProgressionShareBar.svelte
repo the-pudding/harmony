@@ -138,7 +138,9 @@
 			<div
 				class="segment"
 				class:faded={fadedName(segment.name)}
-				onpointerenter={onHoverName ? () => onHoverName(segment.name) : undefined}
+				onpointerenter={onHoverName
+					? () => onHoverName(segment.name)
+					: undefined}
 				onpointerleave={onHoverName ? () => onHoverName(null) : undefined}
 				style:width="{segment.percent}%"
 				style:background={segment.color ?? UNCOLORED_PROGRESSION_COLOR}
@@ -158,7 +160,9 @@
 					class="label"
 					class:hoverable={onHoverName !== null}
 					class:faded={fadedName(label.name)}
-					onpointerenter={onHoverName ? () => onHoverName(label.name) : undefined}
+					onpointerenter={onHoverName
+						? () => onHoverName(label.name)
+						: undefined}
 					onpointerleave={onHoverName ? () => onHoverName(null) : undefined}
 					style:left="{label.left}px"
 					style:--row={label.row}

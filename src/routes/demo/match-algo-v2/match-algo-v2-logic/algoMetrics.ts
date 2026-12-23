@@ -81,8 +81,7 @@ const contiguousRunsFromPositions = (positions: number[]): PositionRun[] =>
 const NEIGHBOR_OFFSET = 1;
 
 const isInteriorRun = (run: PositionRun, sectionLength: number): boolean =>
-	run.start > FIRST_SECTION_POSITION &&
-	run.start + run.length < sectionLength;
+	run.start > FIRST_SECTION_POSITION && run.start + run.length < sectionLength;
 
 const claimedAt = (
 	claimedBySection: Set<number>[],
@@ -144,9 +143,7 @@ const coveringProgressionAt = (
 	)?.chordProgression;
 
 const unitTokensOf = (chordProgression: string | undefined): string[] =>
-	chordProgression
-		? chordProgression.split(PROGRESSION_TOKEN_SEPARATOR)
-		: [];
+	chordProgression ? chordProgression.split(PROGRESSION_TOKEN_SEPARATOR) : [];
 
 const isExactUnitPrefix = (
 	leftoverTokens: string[],
@@ -311,8 +308,7 @@ export const computeSongAlgoMetrics = (
 				const unitLength = unitLengthOf(annotation.chordProgression);
 				if (claimedHere === 0 || unitLength === 0) return accumulator;
 				return {
-					weightedLength:
-						accumulator.weightedLength + unitLength * claimedHere,
+					weightedLength: accumulator.weightedLength + unitLength * claimedHere,
 					length3:
 						accumulator.length3 +
 						(unitLength === UNIT_LENGTH_3 ? claimedHere : 0),
@@ -352,7 +348,10 @@ export const computeSongAlgoMetrics = (
 		};
 	});
 
-	const coveredChords = perSection.reduce((sum, section) => sum + section.covered, 0);
+	const coveredChords = perSection.reduce(
+		(sum, section) => sum + section.covered,
+		0
+	);
 	const coreCoveredChords = perSection.reduce(
 		(sum, section) => sum + section.coreCovered,
 		0

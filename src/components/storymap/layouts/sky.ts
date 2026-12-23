@@ -97,10 +97,7 @@ export const gatherCenter = (
 	const radius = GATHER_SCALE * Math.sqrt(count);
 	const belowText = height - textBottom - GATHER_TEXT_GAP - radius;
 	const aboveEdge = GATHER_BOTTOM_GAP + radius;
-	const y = Math.max(
-		aboveEdge,
-		Math.min(GATHER_CENTER[1] * height, belowText)
-	);
+	const y = Math.max(aboveEdge, Math.min(GATHER_CENTER[1] * height, belowText));
 	return [GATHER_CENTER[0], y / height];
 };
 
@@ -240,10 +237,10 @@ export const skyLayout: Layout<SkyParams> = {
 					bands.length > 1
 						? OPENING_SPOT
 						: [
-							0.5,
-							CORNER_CLEARANCE.height / Math.max(frame.height, 1) +
-								PHONE_OPENING_HEIGHT
-						];
+								0.5,
+								CORNER_CLEARANCE.height / Math.max(frame.height, 1) +
+									PHONE_OPENING_HEIGHT
+							];
 				continue;
 			}
 			if (SKY_PINNED_SONGS.has(songKey)) {

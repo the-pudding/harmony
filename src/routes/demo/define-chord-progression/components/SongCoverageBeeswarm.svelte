@@ -85,7 +85,9 @@
 
 	const isHighlighted = (song: SongEntry): boolean =>
 		activeHighlightProgressions !== null &&
-		song.matchingProgressions.some((p) => activeHighlightProgressions!.includes(p));
+		song.matchingProgressions.some((p) =>
+			activeHighlightProgressions!.includes(p)
+		);
 
 	const dodgedNodes = $derived.by((): DodgedNode[] => {
 		if (plotWidth <= 0 || songs === null) return [];
@@ -244,40 +246,41 @@
 					>{tick}%</text
 				>
 			{/each}
-		{#each [false, true] as renderHighlighted}
-			{#each dodgedNodes.filter((n) => isHighlighted(n) === renderHighlighted) as node}
-				{@const isSelected = node.songKey === selectedSongKey}
-				{@const isHovered = node.songKey === hoveredSongKey}
-				{@const hasIssues = node.chordProgressionIssues !== undefined}
-				{@const isTricky = node.chordMatchingChallenges !== undefined}
-				{@const isDimmed = activeHighlightProgressions !== null && !isHighlighted(node)}
-				{@const r = isSelected ? SELECTED_DOT_RADIUS : DOT_RADIUS}
-				{@const cy = AXIS_Y - DOT_RADIUS - node.y}
-				<circle
-					cx={node.x}
-					{cy}
-					{r}
-					fill={dotFillFor(node, isHovered)}
-					class="dot"
-					class:selected={isSelected}
-					class:dimmed={isDimmed}
-					class:hovered={isHovered}
-					class:has-issues={hasIssues}
-					class:tricky={isTricky && !hasIssues}
-					onmouseenter={() => (hoveredSongKey = node.songKey)}
-					onmouseleave={() => (hoveredSongKey = null)}
-					onclick={() => selectSong(node.songKey)}
-					onkeydown={(e) => {
-						if (e.key === "Enter" || e.key === " ") selectSong(node.songKey);
-					}}
-					role="button"
-					tabindex={0}
-					aria-label="{node.title} — {Math.round(
-						node.coveragePercent
-					)}% explained"
-				/>
+			{#each [false, true] as renderHighlighted}
+				{#each dodgedNodes.filter((n) => isHighlighted(n) === renderHighlighted) as node}
+					{@const isSelected = node.songKey === selectedSongKey}
+					{@const isHovered = node.songKey === hoveredSongKey}
+					{@const hasIssues = node.chordProgressionIssues !== undefined}
+					{@const isTricky = node.chordMatchingChallenges !== undefined}
+					{@const isDimmed =
+						activeHighlightProgressions !== null && !isHighlighted(node)}
+					{@const r = isSelected ? SELECTED_DOT_RADIUS : DOT_RADIUS}
+					{@const cy = AXIS_Y - DOT_RADIUS - node.y}
+					<circle
+						cx={node.x}
+						{cy}
+						{r}
+						fill={dotFillFor(node, isHovered)}
+						class="dot"
+						class:selected={isSelected}
+						class:dimmed={isDimmed}
+						class:hovered={isHovered}
+						class:has-issues={hasIssues}
+						class:tricky={isTricky && !hasIssues}
+						onmouseenter={() => (hoveredSongKey = node.songKey)}
+						onmouseleave={() => (hoveredSongKey = null)}
+						onclick={() => selectSong(node.songKey)}
+						onkeydown={(e) => {
+							if (e.key === "Enter" || e.key === " ") selectSong(node.songKey);
+						}}
+						role="button"
+						tabindex={0}
+						aria-label="{node.title} — {Math.round(
+							node.coveragePercent
+						)}% explained"
+					/>
+				{/each}
 			{/each}
-		{/each}
 		</svg>
 
 		{#if hoveredNode && hoveredSong}

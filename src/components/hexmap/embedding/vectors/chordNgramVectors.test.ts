@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildChordNgramVocabulary, type NgramSongInput } from "./chordNgramVocabulary.js";
+import {
+	buildChordNgramVocabulary,
+	type NgramSongInput
+} from "./chordNgramVocabulary.js";
 import { buildChordNgramVectors } from "./chordNgramVectors.js";
 
 const song = (songKey: string, romanTokens: string[]): NgramSongInput => ({

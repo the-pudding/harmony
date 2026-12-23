@@ -56,9 +56,7 @@
 	);
 
 	const timelineSongByKey = $derived(
-		showFullCatalog && catalogState
-			? catalogState.songByKey
-			: songByKey
+		showFullCatalog && catalogState ? catalogState.songByKey : songByKey
 	);
 </script>
 

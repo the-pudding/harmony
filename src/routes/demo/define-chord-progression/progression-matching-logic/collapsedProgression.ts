@@ -64,15 +64,18 @@ export const toCanonicalMatchingChord = (
 // Bare triad → match liberally (ignore song extensions/bass).
 // Any specified extension → require that suffix exactly. Slash bass is always
 // ignored for matching (but preserved in the UI display).
-export const isLiberalMatchingChord = (chord: ParsedProgressionChord): boolean =>
-	BASE_TRIAD_SUFFIXES.has(chord.suffix);
+export const isLiberalMatchingChord = (
+	chord: ParsedProgressionChord
+): boolean => BASE_TRIAD_SUFFIXES.has(chord.suffix);
 
 export type MatchingTemplate = {
 	chord: ParsedProgressionChord;
 	mode: "liberal" | "exact";
 };
 
-export const toMatchingTemplate = (chord: ParsedProgressionChord): MatchingTemplate =>
+export const toMatchingTemplate = (
+	chord: ParsedProgressionChord
+): MatchingTemplate =>
 	isLiberalMatchingChord(chord)
 		? { chord: toCanonicalMatchingChord(chord), mode: "liberal" }
 		: {

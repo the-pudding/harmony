@@ -41,7 +41,9 @@ describe("computeChordComplexityHistory", () => {
 				makeSong(`a-${i}`, 1975, [makeSection(["I", "IV", "V", "I"])])
 			), // 3 distinct chords each
 			...Array.from({ length: 10 }, (_, i) =>
-				makeSong(`b-${i}`, 1975, [makeSection(["I", "ii", "IV", "V", "vi", "I"])])
+				makeSong(`b-${i}`, 1975, [
+					makeSection(["I", "ii", "IV", "V", "vi", "I"])
+				])
 			) // 5 distinct chords each
 		];
 
@@ -94,7 +96,9 @@ describe("computeChordComplexityHistory", () => {
 	});
 });
 
-const makeProgressionCount = (chordProgression: string): SongProgressionCount => ({
+const makeProgressionCount = (
+	chordProgression: string
+): SongProgressionCount => ({
 	chordProgression,
 	name: chordProgression,
 	scale: "major",
@@ -138,7 +142,9 @@ describe("computeProgressionCountHistory", () => {
 		const twoThousands = history.find((row) => row.decade === 2000);
 		expect(twoThousands).toBeDefined();
 		expect(twoThousands!.songCount).toBe(25);
-		expect(twoThousands!.avgDistinctProgressions).toBeCloseTo((15 * 2 + 10 * 4) / 25);
+		expect(twoThousands!.avgDistinctProgressions).toBeCloseTo(
+			(15 * 2 + 10 * 4) / 25
+		);
 	});
 
 	it("skips decades below the minimum song-count threshold", () => {

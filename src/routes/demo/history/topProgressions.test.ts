@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { ScaleName } from "../../../chord-processing/scales.js";
-import type { SongCoverageEntry, SongProgressionCount } from "../define-chord-progression/compute-coverage-of-all-songs/index.js";
+import type {
+	SongCoverageEntry,
+	SongProgressionCount
+} from "../define-chord-progression/compute-coverage-of-all-songs/index.js";
 import { computeTopProgressions } from "./topProgressions.js";
 
 const AXIS = "I-V-vi-IV";

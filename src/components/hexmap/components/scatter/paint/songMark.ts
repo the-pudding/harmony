@@ -72,7 +72,8 @@ export const drawSongDot = (
 	context.fill();
 
 	const ink = iconInkFor(fill);
-	if (icon.kind === "play") drawPlayIcon(context, x, y, r, icon.alpha ?? 1, ink);
+	if (icon.kind === "play")
+		drawPlayIcon(context, x, y, r, icon.alpha ?? 1, ink);
 	if (icon.kind === "playing") {
 		drawPlaybackRing(context, x, y, r, icon.emphasis, icon.playback, ink);
 	}

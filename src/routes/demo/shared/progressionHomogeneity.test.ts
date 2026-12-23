@@ -8,7 +8,10 @@ import {
 	homogeneityBandFor
 } from "./progressionHomogeneity.js";
 
-const makeCount = (name: string, coveragePercent: number): SongProgressionCount => ({
+const makeCount = (
+	name: string,
+	coveragePercent: number
+): SongProgressionCount => ({
 	chordProgression: name,
 	name,
 	scale: "major",
@@ -30,18 +33,29 @@ describe("computeSongHomogeneity", () => {
 		expect(
 			effectiveProgressionCountFor([makeCount("a", 50), makeCount("b", 50)])
 		).toBeCloseTo(2);
-		const uneven = effectiveProgressionCountFor([makeCount("a", 90), makeCount("b", 10)]);
+		const uneven = effectiveProgressionCountFor([
+			makeCount("a", 90),
+			makeCount("b", 10)
+		]);
 		expect(uneven).toBeCloseTo(1 / (0.9 ** 2 + 0.1 ** 2));
 	});
 
 	it("normalizes over matched chords only, ignoring unmatched coverage", () => {
-		const result = computeSongHomogeneity([makeCount("a", 30), makeCount("b", 30)]);
+		const result = computeSongHomogeneity([
+			makeCount("a", 30),
+			makeCount("b", 30)
+		]);
 		expect(result?.effectiveProgressionCount).toBeCloseTo(2);
-		expect(result?.progressionShares.map((share) => share.share)).toEqual([0.5, 0.5]);
+		expect(result?.progressionShares.map((share) => share.share)).toEqual([
+			0.5, 0.5
+		]);
 	});
 
 	it("merges repeated entries for the same canonical name", () => {
-		const result = computeSongHomogeneity([makeCount("a", 40), makeCount("a", 40)]);
+		const result = computeSongHomogeneity([
+			makeCount("a", 40),
+			makeCount("a", 40)
+		]);
 		expect(result?.distinctProgressionCount).toBe(1);
 		expect(result?.effectiveProgressionCount).toBeCloseTo(1);
 	});
@@ -73,6 +87,8 @@ describe("buildHomogeneityBandShares", () => {
 	it("returns every band with shares summing to 100%", () => {
 		const shares = buildHomogeneityBandShares([1, 1, 2, 7]);
 		expect(shares.map((share) => share.songCount)).toEqual([2, 1, 0, 0, 1]);
-		expect(shares.reduce((total, share) => total + share.sharePercent, 0)).toBeCloseTo(100);
+		expect(
+			shares.reduce((total, share) => total + share.sharePercent, 0)
+		).toBeCloseTo(100);
 	});
 });

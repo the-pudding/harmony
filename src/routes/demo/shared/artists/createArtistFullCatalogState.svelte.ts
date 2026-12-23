@@ -3,7 +3,10 @@ import { computeSongCoverage } from "../../define-chord-progression/compute-cove
 import { fetchArtistCatalogSongs } from "./fetchArtistCatalog.js";
 import { buildArtistSummaries, type ArtistSummary } from "./artistStats.js";
 
-export const createArtistFullCatalogState = (slug: string, artistName: string) => {
+export const createArtistFullCatalogState = (
+	slug: string,
+	artistName: string
+) => {
 	let summary = $state<ArtistSummary | null>(null);
 	let songByKey = $state<Map<string, GroupedSong>>(new Map());
 	let loading = $state(false);
@@ -17,13 +20,19 @@ export const createArtistFullCatalogState = (slug: string, artistName: string) =
 		try {
 			const songs = await fetchArtistCatalogSongs(slug);
 			const byKey = new Map(songs.map((song) => [song.songKey, song]));
-			const summaries = buildArtistSummaries(songs.map(computeSongCoverage), byKey);
+			const summaries = buildArtistSummaries(
+				songs.map(computeSongCoverage),
+				byKey
+			);
 			songByKey = byKey;
 			summary =
-				summaries.find((s) => s.artistName === artistName) ?? summaries[0] ?? null;
+				summaries.find((s) => s.artistName === artistName) ??
+				summaries[0] ??
+				null;
 			loaded = true;
 		} catch (err) {
-			error = err instanceof Error ? err.message : "Failed to load full catalog";
+			error =
+				err instanceof Error ? err.message : "Failed to load full catalog";
 		} finally {
 			loading = false;
 		}

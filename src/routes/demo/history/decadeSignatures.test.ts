@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { ScaleName } from "../../../chord-processing/scales.js";
 import type { GroupedSong } from "../../../data/songBrowser.js";
-import type { SongCoverageEntry, SongProgressionCount } from "../define-chord-progression/compute-coverage-of-all-songs/index.js";
+import type {
+	SongCoverageEntry,
+	SongProgressionCount
+} from "../define-chord-progression/compute-coverage-of-all-songs/index.js";
 import { computeDecadeHistory, decadeOf } from "./decadeSignatures.js";
 
 const AXIS = "I-V-vi-IV";
@@ -40,7 +43,9 @@ const makeSong = (
 		title: songKey,
 		artists: ["Someone"],
 		coveragePercent: 50,
-		matchingProgressions: counts.filter((c) => c.isCore).map((c) => c.chordProgression),
+		matchingProgressions: counts
+			.filter((c) => c.isCore)
+			.map((c) => c.chordProgression),
 		progressionCounts: counts,
 		biasOverrides: []
 	}
@@ -110,8 +115,9 @@ describe("computeDecadeHistory", () => {
 			...Array.from({ length: 20 }, (_, i) =>
 				makeSong(`s-${i}`, 1975, [makeCount(AXIS, 5)])
 			),
-			...Array.from({ length: 8 }, (_, i) =>
-				makeSong(`s-doowop-${i}`, 1975, [makeCount(DOO_WOP, 5)]) // 40 total
+			...Array.from(
+				{ length: 8 },
+				(_, i) => makeSong(`s-doowop-${i}`, 1975, [makeCount(DOO_WOP, 5)]) // 40 total
 			)
 		];
 		const songByKey = new Map(pairs.map(({ song }) => [song.songKey, song]));
@@ -144,7 +150,9 @@ describe("computeDecadeHistory", () => {
 		const NAME = "sweet home alabama";
 		const pairs = [
 			...Array.from({ length: 15 }, (_, i) =>
-				makeSong(`s70-authored-${i}`, 1975, [makeCount("V-IV-I", 5, true, NAME)])
+				makeSong(`s70-authored-${i}`, 1975, [
+					makeCount("V-IV-I", 5, true, NAME)
+				])
 			),
 			...Array.from({ length: 15 }, (_, i) =>
 				makeSong(`s70-rotated-${i}`, 1975, [
@@ -212,7 +220,9 @@ describe("computeDecadeHistory", () => {
 		expect(combined.signatures[0].count).toBe(200);
 
 		// The combined row sorts between the two real decades it pools.
-		const combinedIndex = history.findIndex((d) => d.decadeLabel === "1950s-60s");
+		const combinedIndex = history.findIndex(
+			(d) => d.decadeLabel === "1950s-60s"
+		);
 		const fiftiesIndex = history.findIndex((d) => d.decadeLabel === "1950s");
 		const sixtiesIndex = history.findIndex((d) => d.decadeLabel === "1960s");
 		expect(combinedIndex).toBeGreaterThan(fiftiesIndex);
@@ -220,7 +230,9 @@ describe("computeDecadeHistory", () => {
 	});
 
 	it("omits the combined 1950s-60s row when there isn't enough pooled data", () => {
-		const { song, entry } = makeSong("lonely-50s-song", 1958, [makeCount(AXIS, 5)]);
+		const { song, entry } = makeSong("lonely-50s-song", 1958, [
+			makeCount(AXIS, 5)
+		]);
 		const songByKey = new Map([[song.songKey, song]]);
 
 		const history = computeDecadeHistory([entry], songByKey);

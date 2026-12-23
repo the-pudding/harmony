@@ -22,7 +22,11 @@ const goldenIds = [
 ];
 
 const { songs, metaBySongKey } = buildMainDataset();
-const { songs: correctedSongs, snapshots, model } = runKeyReview(songs, metaBySongKey);
+const {
+	songs: correctedSongs,
+	snapshots,
+	model
+} = runKeyReview(songs, metaBySongKey);
 
 const goldenSections = correctedSongs.filter((s: SongInput) =>
 	goldenIds.some((id) => s.songKey === id)
@@ -41,13 +45,17 @@ const conflicts = findSectionKeyConflicts(
 	PERMISSIVE_VITERBI_PARAMS
 );
 
-console.log(`Checked ${goldenIds.length} golden songs, found conflicts in ${conflicts.length}:`);
+console.log(
+	`Checked ${goldenIds.length} golden songs, found conflicts in ${conflicts.length}:`
+);
 goldenIds.forEach((id) => {
 	const c = conflicts.find((x) => x.songKey === id);
 	if (c) {
 		console.log(`  ✓ ${id}`);
 		c.flags.forEach((f) =>
-			console.log(`      ${f.kind}(margin=${f.margin.toFixed(3)}) section=${f.sectionId}`)
+			console.log(
+				`      ${f.kind}(margin=${f.margin.toFixed(3)}) section=${f.sectionId}`
+			)
 		);
 	} else {
 		console.log(`  ✗ MISSED: ${id}`);

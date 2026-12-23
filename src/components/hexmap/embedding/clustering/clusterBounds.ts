@@ -172,7 +172,9 @@ export const pointInsideClusterEllipse2D = (
 	return normalizedX * normalizedX + normalizedY * normalizedY <= 1;
 };
 
-export const clusterEllipseBoundingRadius = (ellipse: ClusterEllipse2D): number => {
+export const clusterEllipseBoundingRadius = (
+	ellipse: ClusterEllipse2D
+): number => {
 	const cos = Math.cos(ellipse.rotationRadians);
 	const sin = Math.sin(ellipse.rotationRadians);
 	const extentX = Math.hypot(ellipse.semiAxisX * cos, ellipse.semiAxisX * sin);
@@ -310,11 +312,7 @@ const semiAxesAlongBasis3D = (
 	basis: readonly [THREE.Vector3, THREE.Vector3, THREE.Vector3],
 	padding: number
 ): THREE.Vector3 => {
-	const axisExtents = [
-		[] as number[],
-		[] as number[],
-		[] as number[]
-	] as const;
+	const axisExtents = [[] as number[], [] as number[], [] as number[]] as const;
 
 	for (const position of positions) {
 		const offset = position.clone().sub(centroid);
@@ -346,10 +344,7 @@ export const fitClusterEllipsoid3D = (
 	if (positions.length === 0) return null;
 
 	const centroid = positions
-		.reduce(
-			(sum, position) => sum.add(position),
-			new THREE.Vector3(0, 0, 0)
-		)
+		.reduce((sum, position) => sum.add(position), new THREE.Vector3(0, 0, 0))
 		.divideScalar(positions.length);
 
 	if (positions.length === 1) {
@@ -363,8 +358,14 @@ export const fitClusterEllipsoid3D = (
 	const covariance = covariance3D(positions, centroid);
 	const basis = orthonormalBasis3D(covariance);
 	const semiAxes = semiAxesAlongBasis3D(positions, centroid, basis, padding);
-	const rotationMatrix = new THREE.Matrix4().makeBasis(basis[0], basis[1], basis[2]);
-	const quaternion = new THREE.Quaternion().setFromRotationMatrix(rotationMatrix);
+	const rotationMatrix = new THREE.Matrix4().makeBasis(
+		basis[0],
+		basis[1],
+		basis[2]
+	);
+	const quaternion = new THREE.Quaternion().setFromRotationMatrix(
+		rotationMatrix
+	);
 
 	return { centroid, semiAxes, quaternion };
 };

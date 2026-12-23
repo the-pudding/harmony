@@ -36,13 +36,17 @@ const gramsForSection = (section: NgramSongSection): string[] => {
 	const grams: string[] = [];
 	for (let length = NGRAM_MIN_LENGTH; length <= NGRAM_MAX_LENGTH; length++) {
 		for (let start = 0; start + length <= romanTokens.length; start++) {
-			grams.push(`${scale}:${romanTokens.slice(start, start + length).join("-")}`);
+			grams.push(
+				`${scale}:${romanTokens.slice(start, start + length).join("-")}`
+			);
 		}
 	}
 	return grams;
 };
 
-export const countGramsForSong = (song: NgramSongInput): Map<string, number> => {
+export const countGramsForSong = (
+	song: NgramSongInput
+): Map<string, number> => {
 	const counts = new Map<string, number>();
 	for (const section of song.sections) {
 		for (const gram of gramsForSection(section)) {
@@ -66,7 +70,8 @@ export const buildChordNgramVocabulary = (
 	const entries = [...documentFrequency.entries()]
 		.filter(([, frequency]) => frequency >= minDocumentFrequency)
 		.sort(
-			(first, second) => second[1] - first[1] || first[0].localeCompare(second[0])
+			(first, second) =>
+				second[1] - first[1] || first[0].localeCompare(second[0])
 		)
 		.map(([gram, frequency], index) => ({
 			gram,

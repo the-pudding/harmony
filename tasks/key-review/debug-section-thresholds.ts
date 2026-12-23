@@ -8,7 +8,11 @@ import {
 } from "./segmentSectionKeys.js";
 
 const { songs, metaBySongKey } = buildMainDataset();
-const { songs: correctedSongs, snapshots, model } = runKeyReview(songs, metaBySongKey);
+const {
+	songs: correctedSongs,
+	snapshots,
+	model
+} = runKeyReview(songs, metaBySongKey);
 
 const goldenIds = [
 	"el-debarge__who-s-johnny-short-circuit-theme",
@@ -22,11 +26,27 @@ const goldenIds = [
 
 const testParams: Array<{ label: string } & ViterbiParams> = [
 	{ label: "PERMISSIVE margin=0.15", ...PERMISSIVE_VITERBI_PARAMS },
-	{ label: "PERMISSIVE margin=0.30", ...PERMISSIVE_VITERBI_PARAMS, minFlagMargin: 0.3 },
+	{
+		label: "PERMISSIVE margin=0.30",
+		...PERMISSIVE_VITERBI_PARAMS,
+		minFlagMargin: 0.3
+	},
 	{ label: "DEFAULT  margin=0.15", ...DEFAULT_VITERBI_PARAMS },
-	{ label: "DEFAULT  margin=0.50", ...DEFAULT_VITERBI_PARAMS, minFlagMargin: 0.5 },
-	{ label: "DEFAULT  margin=0.80", ...DEFAULT_VITERBI_PARAMS, minFlagMargin: 0.8 },
-	{ label: "DEFAULT  margin=1.00", ...DEFAULT_VITERBI_PARAMS, minFlagMargin: 1.0 },
+	{
+		label: "DEFAULT  margin=0.50",
+		...DEFAULT_VITERBI_PARAMS,
+		minFlagMargin: 0.5
+	},
+	{
+		label: "DEFAULT  margin=0.80",
+		...DEFAULT_VITERBI_PARAMS,
+		minFlagMargin: 0.8
+	},
+	{
+		label: "DEFAULT  margin=1.00",
+		...DEFAULT_VITERBI_PARAMS,
+		minFlagMargin: 1.0
+	},
 	{
 		label: "STRICT   mod=-3.5 margin=1.0",
 		...DEFAULT_VITERBI_PARAMS,
@@ -46,8 +66,15 @@ const testParams: Array<{ label: string } & ViterbiParams> = [
 ];
 
 for (const { label, ...vparams } of testParams) {
-	const conflicts = findSectionKeyConflicts(model, correctedSongs, snapshots, vparams);
-	const goldenHit = goldenIds.filter((id) => conflicts.some((c) => c.songKey === id));
+	const conflicts = findSectionKeyConflicts(
+		model,
+		correctedSongs,
+		snapshots,
+		vparams
+	);
+	const goldenHit = goldenIds.filter((id) =>
+		conflicts.some((c) => c.songKey === id)
+	);
 	const byKind = conflicts
 		.flatMap((c) => c.flags)
 		.reduce(
@@ -60,7 +87,9 @@ for (const { label, ...vparams } of testParams) {
 	);
 	goldenHit.forEach((id) => {
 		const c = conflicts.find((x) => x.songKey === id)!;
-		console.log(`  ✓ ${id}: ${c.flags.map((f) => `${f.kind}(${f.margin.toFixed(2)})`).join(", ")}`);
+		console.log(
+			`  ✓ ${id}: ${c.flags.map((f) => `${f.kind}(${f.margin.toFixed(2)})`).join(", ")}`
+		);
 	});
 	goldenIds
 		.filter((id) => !goldenHit.includes(id))

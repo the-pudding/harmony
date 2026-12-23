@@ -32,14 +32,7 @@
 				{
 					"key": "G",
 					"name": "Verse 1",
-					"romanTokens": [
-						"I",
-						"IV",
-						"bVI",
-						"I",
-						"IV",
-						"bVI"
-					],
+					"romanTokens": ["I", "IV", "bVI", "I", "IV", "bVI"],
 					"scale": "major"
 				},
 				{
@@ -64,14 +57,7 @@
 				{
 					"key": "G",
 					"name": "Verse 2",
-					"romanTokens": [
-						"I",
-						"IV",
-						"bVI",
-						"I",
-						"IV",
-						"bVI"
-					],
+					"romanTokens": ["I", "IV", "bVI", "I", "IV", "bVI"],
 					"scale": "major"
 				},
 				{
@@ -112,11 +98,7 @@
 				{
 					"key": "G",
 					"name": "Verse 3",
-					"romanTokens": [
-						"I",
-						"IV",
-						"bVI"
-					],
+					"romanTokens": ["I", "IV", "bVI"],
 					"scale": "major"
 				},
 				{
@@ -186,14 +168,7 @@
 				{
 					"key": "G",
 					"name": "Verse",
-					"romanTokens": [
-						"I",
-						"IV",
-						"IVmaj7/3",
-						"I",
-						"IV",
-						"IVmaj7/3"
-					],
+					"romanTokens": ["I", "IV", "IVmaj7/3", "I", "IV", "IVmaj7/3"],
 					"scale": "major"
 				},
 				{
@@ -217,25 +192,13 @@
 				{
 					"key": "G",
 					"name": "Bridge",
-					"romanTokens": [
-						"vi/V",
-						"IV/3",
-						"I/5",
-						"ii7/V",
-						"V7sus4",
-						"V7"
-					],
+					"romanTokens": ["vi/V", "IV/3", "I/5", "ii7/V", "V7sus4", "V7"],
 					"scale": "major"
 				},
 				{
 					"key": "G",
 					"name": "Outro",
-					"romanTokens": [
-						"I",
-						"vi",
-						"ii",
-						"V"
-					],
+					"romanTokens": ["I", "vi", "ii", "V"],
 					"scale": "major"
 				}
 			]
@@ -308,34 +271,19 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"Imaj7",
-								"vi9",
-								"IVsus2",
-								"V"
-							]
+							"unit": ["Imaj7", "vi9", "IVsus2", "V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 12,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 16,
-							"unit": [
-								"I",
-								"vi7",
-								"IV",
-								"V"
-							]
+							"unit": ["I", "vi7", "IV", "V"]
 						}
 					]
 				},
@@ -345,11 +293,7 @@
 							"length": 6,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"I",
-								"IV",
-								"bVI"
-							]
+							"unit": ["I", "IV", "bVI"]
 						}
 					]
 				},
@@ -359,35 +303,20 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"III7",
-								"vi",
-								"iv/bVI"
-							]
+							"unit": ["I", "III7", "vi", "iv/bVI"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						},
 						{
 							"coreName": "jazz doo wop",
 							"length": 4,
 							"repeatCount": 1,
 							"start": 8,
-							"unit": [
-								"I",
-								"vi",
-								"ii",
-								"V"
-							]
+							"unit": ["I", "vi", "ii", "V"]
 						}
 					]
 				},
@@ -397,11 +326,7 @@
 							"length": 6,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"I",
-								"IV",
-								"bVI"
-							]
+							"unit": ["I", "IV", "bVI"]
 						}
 					]
 				},
@@ -411,35 +336,20 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"III7",
-								"vi",
-								"iv/bVI"
-							]
+							"unit": ["I", "III7", "vi", "iv/bVI"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						},
 						{
 							"coreName": "jazz doo wop",
 							"length": 4,
 							"repeatCount": 1,
 							"start": 8,
-							"unit": [
-								"I",
-								"vi",
-								"ii",
-								"V"
-							]
+							"unit": ["I", "vi", "ii", "V"]
 						}
 					]
 				},
@@ -449,21 +359,13 @@
 							"length": 4,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"III7",
-								"vi7"
-							]
+							"unit": ["III7", "vi7"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 5,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						}
 					]
 				},
@@ -473,11 +375,7 @@
 							"length": 3,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"IV",
-								"bVI"
-							]
+							"unit": ["I", "IV", "bVI"]
 						}
 					]
 				},
@@ -487,23 +385,13 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"III7",
-								"vi",
-								"iv/bVI"
-							]
+							"unit": ["I", "III7", "vi", "iv/bVI"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						}
 					]
 				},
@@ -514,12 +402,7 @@
 							"length": 12,
 							"repeatCount": 3,
 							"start": 0,
-							"unit": [
-								"I",
-								"vi",
-								"ii",
-								"V"
-							]
+							"unit": ["I", "vi", "ii", "V"]
 						}
 					]
 				}
@@ -534,56 +417,32 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"Imaj7",
-								"vi9",
-								"IVsus2",
-								"V"
-							]
+							"unit": ["Imaj7", "vi9", "IVsus2", "V"]
 						},
 						{
 							"length": 5,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"I",
-								"IV",
-								"ii7/bVI",
-								"I/V"
-							]
+							"unit": ["I", "IV", "ii7/bVI", "I/V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 9,
-							"unit": [
-								"III7",
-								"vi7",
-								"ii7/bVI",
-								"I/V"
-							]
+							"unit": ["III7", "vi7", "ii7/bVI", "I/V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 13,
-							"unit": [
-								"VI7",
-								"ii7",
-								"V7",
-								"I"
-							]
+							"unit": ["VI7", "ii7", "V7", "I"]
 						},
 						{
 							"coreName": "go your own way",
 							"length": 3,
 							"repeatCount": 1,
 							"start": 17,
-							"unit": [
-								"vi7",
-								"IV",
-								"V"
-							]
+							"unit": ["vi7", "IV", "V"]
 						}
 					]
 				},
@@ -593,11 +452,7 @@
 							"length": 6,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"I",
-								"IV",
-								"bVI"
-							]
+							"unit": ["I", "IV", "bVI"]
 						}
 					]
 				},
@@ -607,35 +462,20 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"III7",
-								"vi",
-								"iv/bVI"
-							]
+							"unit": ["I", "III7", "vi", "iv/bVI"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						},
 						{
 							"coreName": "jazz doo wop",
 							"length": 4,
 							"repeatCount": 1,
 							"start": 8,
-							"unit": [
-								"I",
-								"vi",
-								"ii",
-								"V"
-							]
+							"unit": ["I", "vi", "ii", "V"]
 						}
 					]
 				},
@@ -645,11 +485,7 @@
 							"length": 6,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"I",
-								"IV",
-								"bVI"
-							]
+							"unit": ["I", "IV", "bVI"]
 						}
 					]
 				},
@@ -659,35 +495,20 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"III7",
-								"vi",
-								"iv/bVI"
-							]
+							"unit": ["I", "III7", "vi", "iv/bVI"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						},
 						{
 							"coreName": "jazz doo wop",
 							"length": 4,
 							"repeatCount": 1,
 							"start": 8,
-							"unit": [
-								"I",
-								"vi",
-								"ii",
-								"V"
-							]
+							"unit": ["I", "vi", "ii", "V"]
 						}
 					]
 				},
@@ -697,22 +518,13 @@
 							"length": 3,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"III7",
-								"vi7",
-								"III7"
-							]
+							"unit": ["III7", "vi7", "III7"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 3,
-							"unit": [
-								"vi7",
-								"iv/bVI",
-								"I/V",
-								"VI7"
-							]
+							"unit": ["vi7", "iv/bVI", "I/V", "VI7"]
 						}
 					]
 				},
@@ -722,11 +534,7 @@
 							"length": 3,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"IV",
-								"bVI"
-							]
+							"unit": ["I", "IV", "bVI"]
 						}
 					]
 				},
@@ -736,23 +544,13 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"I",
-								"III7",
-								"vi",
-								"iv/bVI"
-							]
+							"unit": ["I", "III7", "vi", "iv/bVI"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"I/V",
-								"VI7",
-								"ii7",
-								"V7"
-							]
+							"unit": ["I/V", "VI7", "ii7", "V7"]
 						}
 					]
 				},
@@ -763,12 +561,7 @@
 							"length": 12,
 							"repeatCount": 3,
 							"start": 0,
-							"unit": [
-								"I",
-								"vi",
-								"ii",
-								"V"
-							]
+							"unit": ["I", "vi", "ii", "V"]
 						}
 					]
 				}

@@ -48,9 +48,9 @@
 				<code>src/data/syncedSongs.ts</code>.
 			</li>
 			<li>
-				Record it like a synced song (see the <em>Record audio</em> tab): check the key,
-				set the region, and play along on a MIDI keyboard. Chord times are
-				seconds into the video.
+				Record it like a synced song (see the <em>Record audio</em> tab): check the
+				key, set the region, and play along on a MIDI keyboard. Chord times are seconds
+				into the video.
 			</li>
 			<li>
 				<strong>Save</strong> writes

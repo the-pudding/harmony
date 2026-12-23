@@ -71,8 +71,10 @@ export const writeSectionLedger = (
 	ledgerPath: string,
 	ledger: SectionLedger
 ): void => {
-	const rows = [...ledger.values()].sort((a, b) =>
-		a.songKey.localeCompare(b.songKey) || a.sectionId.localeCompare(b.sectionId)
+	const rows = [...ledger.values()].sort(
+		(a, b) =>
+			a.songKey.localeCompare(b.songKey) ||
+			a.sectionId.localeCompare(b.sectionId)
 	);
 	fs.writeFileSync(
 		ledgerPath,
@@ -87,7 +89,8 @@ export const isSectionRowFresh = (
 	row: SectionLedgerRow,
 	section: SongInput
 ): boolean =>
-	toPitchClass(row.labeledKey) === toPitchClass(section.key ?? row.labeledKey) &&
+	toPitchClass(row.labeledKey) ===
+		toPitchClass(section.key ?? row.labeledKey) &&
 	row.labeledScale === (section.scale ?? row.labeledScale);
 
 export const sectionLedgerRowChangesSong = (row: SectionLedgerRow): boolean =>
@@ -139,7 +142,8 @@ export const validateSectionDecision = (
 	if (!Object.values(VERDICTS).includes(decision.verdict))
 		errors.push(`verdict must be one of ${Object.values(VERDICTS).join(", ")}`);
 
-	if (!isValidNote(decision.key)) errors.push(`key "${decision.key}" is not a note name`);
+	if (!isValidNote(decision.key))
+		errors.push(`key "${decision.key}" is not a note name`);
 
 	if (decision.recordedKey && !isValidNote(decision.recordedKey))
 		errors.push(`recordedKey "${decision.recordedKey}" is not a note name`);
@@ -148,7 +152,9 @@ export const validateSectionDecision = (
 		errors.push(`scale "${decision.scale}" is unknown`);
 
 	if (!commonModes.includes(decision.scale) && !decision.note?.trim())
-		errors.push(`scale "${decision.scale}" is not a common mode; justify in note`);
+		errors.push(
+			`scale "${decision.scale}" is not a common mode; justify in note`
+		);
 
 	if (!(CONFIDENCE_LEVELS as readonly string[]).includes(decision.confidence))
 		errors.push(`confidence must be one of ${CONFIDENCE_LEVELS.join(", ")}`);

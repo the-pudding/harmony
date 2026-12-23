@@ -58,7 +58,9 @@ const traceBlob = (
 		const offset = radius * BLOB_IRREGULARITY * unitHash(`${cell.key}o${lobe}`);
 		const lobeRadius =
 			radius *
-			(1 - BLOB_IRREGULARITY / 2 + BLOB_IRREGULARITY * unitHash(`${cell.key}r${lobe}`));
+			(1 -
+				BLOB_IRREGULARITY / 2 +
+				BLOB_IRREGULARITY * unitHash(`${cell.key}r${lobe}`));
 		const centerX = cell.x + offset * Math.cos(angle);
 		const centerY = cell.y + offset * Math.sin(angle);
 		context.moveTo(centerX + lobeRadius, centerY);
@@ -67,7 +69,10 @@ const traceBlob = (
 	context.fill();
 };
 
-const matchLayerSize = (layer: HTMLCanvasElement, target: HTMLCanvasElement) => {
+const matchLayerSize = (
+	layer: HTMLCanvasElement,
+	target: HTMLCanvasElement
+) => {
 	if (layer.width !== target.width) layer.width = target.width;
 	if (layer.height !== target.height) layer.height = target.height;
 };

@@ -106,7 +106,10 @@ const calibrate = (
 		const snapshot = snapshots.get(songKey);
 		if (!snapshot) continue;
 
-		const primaryTonality = tonalityOf(snapshot.labeledKey, snapshot.labeledScale);
+		const primaryTonality = tonalityOf(
+			snapshot.labeledKey,
+			snapshot.labeledScale
+		);
 		const groundTruth = buildGroundTruth(sections, primaryTonality);
 		if (groundTruth.size === 0) continue;
 
@@ -114,7 +117,13 @@ const calibrate = (
 		const sectionInputs = sections.map((s) =>
 			toSectionForSegmentation(s, snapshot.labeledKey, snapshot.labeledScale)
 		);
-		const { flags } = segmentSectionKeys(model, songKey, sectionInputs, primaryTonality, params);
+		const { flags } = segmentSectionKeys(
+			model,
+			songKey,
+			sectionInputs,
+			primaryTonality,
+			params
+		);
 		const songMetrics = evaluateSong(flags, groundTruth);
 
 		totalFlagged += flags.length;
@@ -138,7 +147,11 @@ const formatMetrics = (m: ChangeKindMetrics): string => {
 // ── main ──────────────────────────────────────────────────────────────────────
 
 const { songs, metaBySongKey } = buildMainDataset();
-const { model, snapshots, songs: correctedSongs } = runKeyReview(songs, metaBySongKey);
+const {
+	model,
+	snapshots,
+	songs: correctedSongs
+} = runKeyReview(songs, metaBySongKey);
 
 const htSongs = new Map(
 	[...groupSectionsBySongKey(correctedSongs)].filter(
@@ -154,7 +167,10 @@ const htMultiSection = new Map(
 		if (!snapshot) return false;
 		const primary = tonalityOf(snapshot.labeledKey, snapshot.labeledScale);
 		return sections.some((s) => {
-			const t = { tonicPc: toPitchClass(s.key ?? "C"), scale: s.scale ?? "major" };
+			const t = {
+				tonicPc: toPitchClass(s.key ?? "C"),
+				scale: s.scale ?? "major"
+			};
 			return classifyChange(primary, t) !== null;
 		});
 	})

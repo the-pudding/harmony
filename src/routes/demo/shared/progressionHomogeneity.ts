@@ -29,7 +29,12 @@ const BAND_DEFINITIONS: readonly Omit<HomogeneityBand, "color">[] = [
 	{ id: "single", label: "≈1 progression", shortLabel: "≈1", upperBound: 1.5 },
 	{ id: "pair", label: "≈2 progressions", shortLabel: "≈2", upperBound: 2.5 },
 	{ id: "trio", label: "≈3 progressions", shortLabel: "≈3", upperBound: 3.5 },
-	{ id: "several", label: "4–5 progressions", shortLabel: "4–5", upperBound: 5.5 },
+	{
+		id: "several",
+		label: "4–5 progressions",
+		shortLabel: "4–5",
+		upperBound: 5.5
+	},
 	{
 		id: "many",
 		label: "6+ progressions",
@@ -49,12 +54,12 @@ const BAND_COLORS: Record<HomogeneityBandId, string> = {
 	many: variables.color["accent-5"]
 };
 
-export const HOMOGENEITY_BANDS: readonly HomogeneityBand[] = BAND_DEFINITIONS.map(
-	(band) => ({ ...band, color: BAND_COLORS[band.id] })
-);
+export const HOMOGENEITY_BANDS: readonly HomogeneityBand[] =
+	BAND_DEFINITIONS.map((band) => ({ ...band, color: BAND_COLORS[band.id] }));
 
 export const MOST_HOMOGENEOUS_BAND = HOMOGENEITY_BANDS[0];
-export const MOST_DIVERSE_BAND = HOMOGENEITY_BANDS[HOMOGENEITY_BANDS.length - 1];
+export const MOST_DIVERSE_BAND =
+	HOMOGENEITY_BANDS[HOMOGENEITY_BANDS.length - 1];
 
 export const HOMOGENEITY_MEASURE_NAME = "effective progressions";
 
@@ -64,7 +69,10 @@ export const HOMOGENEITY_MEASURE_EXPLANATION =
 const sumOf = (values: readonly number[]): number =>
 	values.reduce((total, value) => total + value, 0);
 
-export type ProgressionCoverage = Pick<SongProgressionCount, "name" | "coveragePercent">;
+export type ProgressionCoverage = Pick<
+	SongProgressionCount,
+	"name" | "coveragePercent"
+>;
 
 const EFFECTIVE_COUNT_DECIMAL_PLACES = 1;
 
@@ -76,7 +84,10 @@ const coverageByProgressionName = (
 ): Map<string, number> =>
 	progressionCounts.reduce(
 		(totals, count) =>
-			new Map(totals).set(count.name, (totals.get(count.name) ?? 0) + count.coveragePercent),
+			new Map(totals).set(
+				count.name,
+				(totals.get(count.name) ?? 0) + count.coveragePercent
+			),
 		new Map<string, number>()
 	);
 
@@ -89,9 +100,9 @@ export const effectiveCountForShares = (shares: readonly number[]): number =>
 export const computeSongHomogeneity = (
 	progressionCounts: readonly ProgressionCoverage[]
 ): SongHomogeneity | null => {
-	const coverageByName = [...coverageByProgressionName(progressionCounts)].filter(
-		([, coverage]) => coverage > 0
-	);
+	const coverageByName = [
+		...coverageByProgressionName(progressionCounts)
+	].filter(([, coverage]) => coverage > 0);
 	const totalCoverage = sumOf(coverageByName.map(([, coverage]) => coverage));
 	if (totalCoverage === 0) return null;
 
@@ -114,11 +125,15 @@ export const computeSongHomogeneity = (
 
 export const effectiveProgressionCountFor = (
 	progressionCounts: readonly ProgressionCoverage[]
-): number | null => computeSongHomogeneity(progressionCounts)?.effectiveProgressionCount ?? null;
+): number | null =>
+	computeSongHomogeneity(progressionCounts)?.effectiveProgressionCount ?? null;
 
-export const homogeneityBandFor = (effectiveProgressionCount: number): HomogeneityBand =>
-	HOMOGENEITY_BANDS.find((band) => effectiveProgressionCount < band.upperBound) ??
-	MOST_DIVERSE_BAND;
+export const homogeneityBandFor = (
+	effectiveProgressionCount: number
+): HomogeneityBand =>
+	HOMOGENEITY_BANDS.find(
+		(band) => effectiveProgressionCount < band.upperBound
+	) ?? MOST_DIVERSE_BAND;
 
 export type HomogeneityBandShare = {
 	band: HomogeneityBand;
@@ -131,7 +146,9 @@ const PERCENT_SCALE = 100;
 export const buildHomogeneityBandShares = (
 	effectiveProgressionCounts: readonly number[]
 ): HomogeneityBandShare[] => {
-	const bandIds = effectiveProgressionCounts.map((count) => homogeneityBandFor(count).id);
+	const bandIds = effectiveProgressionCounts.map(
+		(count) => homogeneityBandFor(count).id
+	);
 	return HOMOGENEITY_BANDS.map((band) => {
 		const songCount = bandIds.filter((id) => id === band.id).length;
 		return {

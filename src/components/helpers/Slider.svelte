@@ -101,11 +101,7 @@ Usage:
 	});
 </script>
 
-<section
-	aria-label="carousel"
-	class="slider {direction}"
-	bind:this={sliderEl}
->
+<section aria-label="carousel" class="slider {direction}" bind:this={sliderEl}>
 	<div
 		class="slides"
 		bind:this={translateEl}

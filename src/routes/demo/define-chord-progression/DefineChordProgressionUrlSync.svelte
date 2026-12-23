@@ -73,7 +73,8 @@
 		if (areDefineChordProgressionUrlStatesEqual(desiredState, currentUrlState))
 			return;
 
-		const queryString = defineChordProgressionUrlStateToQueryString(desiredState);
+		const queryString =
+			defineChordProgressionUrlStateToQueryString(desiredState);
 		const nextUrl = queryString
 			? `${page.url.pathname}?${queryString}`
 			: page.url.pathname;

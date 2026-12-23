@@ -110,13 +110,17 @@ export const computeProgressionCountHistory = (
 	songCoverages: readonly SongCoverageEntry[],
 	songByKey: ReadonlyMap<string, GroupedSong>
 ): ProgressionCountDecadeRow[] => {
-	const byDecade = new Map<number, { songCount: number; progressionSum: number }>();
+	const byDecade = new Map<
+		number,
+		{ songCount: number; progressionSum: number }
+	>();
 
 	for (const entry of songCoverages) {
 		const song = songByKey.get(entry.songKey);
 		if (!song || song.year === undefined) continue;
 		const decade = decadeOf(song.year);
-		if (!byDecade.has(decade)) byDecade.set(decade, { songCount: 0, progressionSum: 0 });
+		if (!byDecade.has(decade))
+			byDecade.set(decade, { songCount: 0, progressionSum: 0 });
 		const bucket = byDecade.get(decade)!;
 		bucket.songCount++;
 		bucket.progressionSum += entry.progressionCounts.length;

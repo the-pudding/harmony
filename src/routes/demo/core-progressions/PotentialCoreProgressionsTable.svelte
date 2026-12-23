@@ -16,11 +16,13 @@
 
 <div class="table-wrap">
 	{#if rows.length === 0}
-		<p class="empty">No results yet — waiting for corpus analysis to complete.</p>
+		<p class="empty">
+			No results yet — waiting for corpus analysis to complete.
+		</p>
 	{:else}
 		<p class="subtitle">
-			Gap-discovered progressions appearing in ≥0.5% of the {totalSongs.toLocaleString()} songs analyzed,
-			ordered by prevalence.
+			Gap-discovered progressions appearing in ≥0.5% of the {totalSongs.toLocaleString()}
+			songs analyzed, ordered by prevalence.
 		</p>
 		<table class="table">
 			<thead>
@@ -53,7 +55,9 @@
 											target="_blank"
 											rel="noopener"
 											class="song-link"
-											title="{song.title} — {song.coveragePercent.toFixed(0)}% covered"
+											title="{song.title} — {song.coveragePercent.toFixed(
+												0
+											)}% covered"
 										>
 											{song.title}
 										</a>

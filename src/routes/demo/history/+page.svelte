@@ -45,9 +45,9 @@
 	const AXIS_COLOR = "#38bdf8";
 
 	const AXIS_FAMILY_NAMES = new Set(
-		allProgressionGroups.find((g) => g.name === "Axis of awesome")!.progressions.map(
-			(p) => p.name
-		)
+		allProgressionGroups
+			.find((g) => g.name === "Axis of awesome")!
+			.progressions.map((p) => p.name)
 	);
 
 	const coverage = createAllSongsCoverageState();
@@ -86,7 +86,8 @@
 	// One "% of songs per year" panel per ranked progression, in table
 	// order, colored by its progression group.
 	const topProgressionMultiples = $derived.by((): ProgressionMultiple[] => {
-		if (!coverage.allSongsCoverageResult || topProgressions.length === 0) return [];
+		if (!coverage.allSongsCoverageResult || topProgressions.length === 0)
+			return [];
 		const histories = computeProgressionYearHistories(
 			coverage.allSongsCoverageResult.songCoverages,
 			songByKey,
@@ -353,7 +354,10 @@
 		{
 			label,
 			color,
-			points: rows.map((row) => ({ decade: row.decade, value: row.matchedPercent }))
+			points: rows.map((row) => ({
+				decade: row.decade,
+				value: row.matchedPercent
+			}))
 		}
 	];
 
@@ -391,7 +395,9 @@
 	<div class="content">
 		<div class="page-header">
 			<h1 class="page-title">History</h1>
-			<p class="page-subtitle">How chord progressions have shifted, decade by decade</p>
+			<p class="page-subtitle">
+				How chord progressions have shifted, decade by decade
+			</p>
 		</div>
 
 		<div class="controls">
@@ -412,13 +418,13 @@
 			<div class="section-header">
 				<h2 class="section-title">Most common progressions</h2>
 				<p class="section-description">
-					Ranked by average share of a song's chords across the whole
-					corpus — every song counts, 0% when a progression doesn't appear
-					at all — so a progression that dominates the songs it's in
-					outranks one that only ever makes a brief appearance. Not raw
-					occurrence count (which lets one heavily-repeated song skew the
-					number) and not plain song presence (which treats a passing
-					instance the same as a song built almost entirely on it).
+					Ranked by average share of a song's chords across the whole corpus —
+					every song counts, 0% when a progression doesn't appear at all — so a
+					progression that dominates the songs it's in outranks one that only
+					ever makes a brief appearance. Not raw occurrence count (which lets
+					one heavily-repeated song skew the number) and not plain song presence
+					(which treats a passing instance the same as a song built almost
+					entirely on it).
 				</p>
 			</div>
 
@@ -444,7 +450,9 @@
 									<td class="rank-cell">{i + 1}</td>
 									<td class="name-cell">{row.name}</td>
 									<td class="chords-cell">{row.chordProgression}</td>
-									<td class="numeric-cell">{row.avgCoveragePercent.toFixed(2)}%</td>
+									<td class="numeric-cell"
+										>{row.avgCoveragePercent.toFixed(2)}%</td
+									>
 									<td class="numeric-cell"
 										>{row.songCount.toLocaleString()} songs ({row.songSharePercent.toFixed(
 											1
@@ -460,11 +468,11 @@
 			{#if topProgressionMultiples.length > 0}
 				<h3 class="subsection-title">Prevalence over time</h3>
 				<p class="subsection-description">
-					% of each year's songs that contain the progression at all (plain
-					song presence, not the table's density ranking), in table order.
-					Every panel shares the same y-axis max so heights compare
-					directly. Years have roughly 50–175 songs each, so expect some
-					year-to-year jitter; 1958 is the thinnest.
+					% of each year's songs that contain the progression at all (plain song
+					presence, not the table's density ranking), in table order. Every
+					panel shares the same y-axis max so heights compare directly. Years
+					have roughly 50–175 songs each, so expect some year-to-year jitter;
+					1958 is the thinnest.
 				</p>
 				<ProgressionSmallMultiples multiples={topProgressionMultiples} />
 			{/if}
@@ -474,18 +482,20 @@
 			<div class="section-header">
 				<h2 class="section-title">Signature progressions by decade</h2>
 				<p class="section-description">
-					The three core progressions each decade leans on more than any
-					other — ranked by how over-represented they are in that decade
-					compared to their share across the whole corpus. Requires at least
-					20 core-progression matches in a decade and 50 for an individual
-					progression to qualify — small decades like the 2020s were
-					otherwise throwing up 10x+ "signatures" on as few as 17 matches,
-					noise rather than a real pattern.
+					The three core progressions each decade leans on more than any other —
+					ranked by how over-represented they are in that decade compared to
+					their share across the whole corpus. Requires at least 20
+					core-progression matches in a decade and 50 for an individual
+					progression to qualify — small decades like the 2020s were otherwise
+					throwing up 10x+ "signatures" on as few as 17 matches, noise rather
+					than a real pattern.
 				</p>
 			</div>
 
 			{#if decadeHistory.length === 0 && coverage.allSongsCoverageResult}
-				<p class="empty">Not enough dated songs to compute decade signatures.</p>
+				<p class="empty">
+					Not enough dated songs to compute decade signatures.
+				</p>
 			{/if}
 
 			<div class="decades">
@@ -509,68 +519,68 @@
 						</button>
 
 						{#if isExpanded}
-						<div class="signatures">
-							{#each decadeEntry.signatures as signature (signature.chordProgression)}
-								<div class="signature-card">
-									<div class="signature-head">
-										<span class="signature-name"
-											>{signature.name}</span
-										>
-										<span class="signature-chords"
-											>{signature.chordProgression}</span
-										>
-										<span class="signature-stats-row">
-											<span class="signature-distinctiveness"
-												>{signature.distinctiveness.toFixed(1)}x more common
-												here</span
+							<div class="signatures">
+								{#each decadeEntry.signatures as signature (signature.chordProgression)}
+									<div class="signature-card">
+										<div class="signature-head">
+											<span class="signature-name">{signature.name}</span>
+											<span class="signature-chords"
+												>{signature.chordProgression}</span
 											>
-											<span class="signature-count"
-												>{signature.count.toLocaleString()} matches</span
-											>
-										</span>
-									</div>
+											<span class="signature-stats-row">
+												<span class="signature-distinctiveness"
+													>{signature.distinctiveness.toFixed(1)}x more common
+													here</span
+												>
+												<span class="signature-count"
+													>{signature.count.toLocaleString()} matches</span
+												>
+											</span>
+										</div>
 
-									{#if signature.description}
-										<p class="signature-description">{signature.description}</p>
-									{/if}
+										{#if signature.description}
+											<p class="signature-description">
+												{signature.description}
+											</p>
+										{/if}
 
-									{#if signature.emblematicSongs.length > 0}
-										<ul class="emblematic-songs">
-											{#each signature.emblematicSongs as song (song.songKey)}
-												<li>
-													<button
-														type="button"
-														class="emblematic-song-button"
-														onclick={() =>
-															openDefineChordProgressionSong(song.songKey)}
-													>
-														<span class="song-title">{song.title}</span>
-														<span class="song-artist"
-															>— {song.artists.join(", ")}</span
+										{#if signature.emblematicSongs.length > 0}
+											<ul class="emblematic-songs">
+												{#each signature.emblematicSongs as song (song.songKey)}
+													<li>
+														<button
+															type="button"
+															class="emblematic-song-button"
+															onclick={() =>
+																openDefineChordProgressionSong(song.songKey)}
 														>
-													</button>
-												</li>
-											{/each}
-										</ul>
-									{/if}
+															<span class="song-title">{song.title}</span>
+															<span class="song-artist"
+																>— {song.artists.join(", ")}</span
+															>
+														</button>
+													</li>
+												{/each}
+											</ul>
+										{/if}
 
-									<div class="signature-chart">
-										<CorpusMatchRateOverTimeChart
-											corpusSongs={coverage.allSongsCoverageResult?.songCoverages ??
-												null}
-											{songByKey}
-											matchProgressions={[signature.name]}
-											filtered={true}
-											{yearDomain}
-										/>
+										<div class="signature-chart">
+											<CorpusMatchRateOverTimeChart
+												corpusSongs={coverage.allSongsCoverageResult
+													?.songCoverages ?? null}
+												{songByKey}
+												matchProgressions={[signature.name]}
+												filtered={true}
+												{yearDomain}
+											/>
+										</div>
 									</div>
-								</div>
-							{/each}
-						</div>
+								{/each}
+							</div>
 
-						<div class="quadrant-wrap">
-							<DecadeQuadrantChart signatures={decadeEntry.topSignatures} />
-						</div>
+							<div class="quadrant-wrap">
+								<DecadeQuadrantChart signatures={decadeEntry.topSignatures} />
+							</div>
 						{/if}
 					</div>
 				{/each}
@@ -581,10 +591,10 @@
 			<div class="section-header">
 				<h2 class="section-title">Perfect vs. plagal cadences</h2>
 				<p class="section-description">
-					How each section ends: a perfect (authentic) cadence resolves V→I,
-					a plagal ("amen") cadence resolves IV→I. Both require landing on a
-					genuine, unaltered tonic — not a borrowed chord. Decades need at
-					least 20 dated, classifiable sections to appear.
+					How each section ends: a perfect (authentic) cadence resolves V→I, a
+					plagal ("amen") cadence resolves IV→I. Both require landing on a
+					genuine, unaltered tonic — not a borrowed chord. Decades need at least
+					20 dated, classifiable sections to appear.
 				</p>
 			</div>
 
@@ -613,16 +623,17 @@
 			<h3 class="subsection-title">By chord progression</h3>
 			<p class="subsection-description">
 				Looking instead at how each distinct matched chord progression ends —
-				every progression the matcher finds, named or not, counted once per
-				song regardless of how many times it repeats within that song (so a
-				12x-looped chorus doesn't outweigh a progression stated twice).
-				Cadence is classified from the literal shape each song actually
-				matched, not the canonical display spelling — songs sharing a core
-				name can still end on different degrees when they matched different
-				authored variants.
+				every progression the matcher finds, named or not, counted once per song
+				regardless of how many times it repeats within that song (so a
+				12x-looped chorus doesn't outweigh a progression stated twice). Cadence
+				is classified from the literal shape each song actually matched, not the
+				canonical display spelling — songs sharing a core name can still end on
+				different degrees when they matched different authored variants.
 			</p>
 			{#if progressionCadenceHistory.length === 0 && coverage.allSongsCoverageResult}
-				<p class="empty">Not enough dated progression matches to compute cadence trends.</p>
+				<p class="empty">
+					Not enough dated progression matches to compute cadence trends.
+				</p>
 			{/if}
 			<div class="cadence-charts">
 				<DecadeLineChart
@@ -643,14 +654,16 @@
 				<h2 class="section-title">Harmonic complexity over time</h2>
 				<p class="section-description">
 					Has music gotten more complex? Four different angles: how many
-					distinct chords a song uses, how many distinct progressions it
-					uses, how often a section actually resolves to the tonic, and how
-					often a chord is borrowed from outside the home scale.
+					distinct chords a song uses, how many distinct progressions it uses,
+					how often a section actually resolves to the tonic, and how often a
+					chord is borrowed from outside the home scale.
 				</p>
 			</div>
 
 			{#if chordComplexityHistory.length === 0 && !coverage.loading}
-				<p class="empty">Not enough dated songs to compute complexity trends.</p>
+				<p class="empty">
+					Not enough dated songs to compute complexity trends.
+				</p>
 			{/if}
 
 			<div class="cadence-charts">
@@ -683,7 +696,9 @@
 
 		<section class="section">
 			<div class="section-header">
-				<h2 class="section-title">Do these "eras" actually dominate their decade?</h2>
+				<h2 class="section-title">
+					Do these "eras" actually dominate their decade?
+				</h2>
 				<p class="section-description">
 					Three anecdotal chord-progression eras, checked against the corpus:
 					blues (songs built on nothing but major I/IV/V), doo-wop (I-vi-IV-V),

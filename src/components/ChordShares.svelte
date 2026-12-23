@@ -54,7 +54,10 @@
 
 <figure id="chord-shares">
 	<div class="chart-title">
-		{Math.round(featuredPercent)}% of all chords used are <span class="title-chord"><Chord chord="I" /></span>, <span class="title-chord"><Chord chord="IV" /></span> or <span class="title-chord"><Chord chord="V" /></span>
+		{Math.round(featuredPercent)}% of all chords used are
+		<span class="title-chord"><Chord chord="I" /></span>,
+		<span class="title-chord"><Chord chord="IV" /></span>
+		or <span class="title-chord"><Chord chord="V" /></span>
 	</div>
 
 	<div class="bar">

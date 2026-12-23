@@ -16,7 +16,11 @@
 
 	const { coverageResult, songByKey }: Props = $props();
 
-	type DecadePoint = { decade: number; sharePercent: number; songCount: number };
+	type DecadePoint = {
+		decade: number;
+		sharePercent: number;
+		songCount: number;
+	};
 	type GroupSeries = { label: string; color: string; points: DecadePoint[] };
 
 	const MARGIN_LEFT = 34;
@@ -97,7 +101,9 @@
 	});
 
 	const xScale = $derived(scaleLinear().domain(domain).range([0, plotWidth]));
-	const yScale = $derived(scaleLinear().domain([0, 100]).range([plotHeight, 0]));
+	const yScale = $derived(
+		scaleLinear().domain([0, 100]).range([plotHeight, 0])
+	);
 
 	const pointX = (decade: number) => xScale(decade + DECADE_SPAN / 2);
 
@@ -145,7 +151,9 @@
 		hoveredDecade = decades.reduce((closest, decade) => {
 			const mid = decade + DECADE_SPAN / 2;
 			const closestMid = closest + DECADE_SPAN / 2;
-			return Math.abs(mid - year) < Math.abs(closestMid - year) ? decade : closest;
+			return Math.abs(mid - year) < Math.abs(closestMid - year)
+				? decade
+				: closest;
 		}, decades[0]);
 	}
 
@@ -245,7 +253,8 @@
 						{#each linePaths as path (path.label)}
 							<path
 								class="series-line"
-								class:dimmed={selectedLabel !== null && selectedLabel !== path.label}
+								class:dimmed={selectedLabel !== null &&
+									selectedLabel !== path.label}
 								class:selected={selectedLabel === path.label}
 								d={path.d}
 								stroke={path.color}
@@ -263,7 +272,8 @@
 										: DOT_RADIUS}
 									fill={s.color}
 									class="series-dot"
-									class:dimmed={selectedLabel !== null && selectedLabel !== s.label}
+									class:dimmed={selectedLabel !== null &&
+										selectedLabel !== s.label}
 								/>
 							{/each}
 						{/each}
@@ -304,7 +314,8 @@
 								<span class="tooltip-dot" style:background={row.color}></span>
 								<span class="tooltip-label">{row.label}</span>
 								<span class="tooltip-value"
-									>{Math.round(row.point.sharePercent)}% ({row.point.songCount})</span
+									>{Math.round(row.point.sharePercent)}% ({row.point
+										.songCount})</span
 								>
 							</p>
 						{/each}

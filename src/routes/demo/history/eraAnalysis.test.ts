@@ -36,7 +36,9 @@ describe("computeBluesEraHistory", () => {
 	it("counts a song as pure blues only if every chord is major I, IV, or V", () => {
 		const songs = [
 			...Array.from({ length: 10 }, (_, i) =>
-				makeSong(`blues-${i}`, 1955, [makeSection(["I", "IV", "I", "V", "IV", "I"])])
+				makeSong(`blues-${i}`, 1955, [
+					makeSection(["I", "IV", "I", "V", "IV", "I"])
+				])
 			),
 			...Array.from({ length: 10 }, (_, i) =>
 				makeSong(`not-blues-${i}`, 1955, [makeSection(["I", "IV", "vi", "V"])])
@@ -149,7 +151,11 @@ describe("computeNamedProgressionEraHistory", () => {
 		const history = computeNamedProgressionEraHistory(
 			entries,
 			songByKey,
-			new Set(["axis of awesome", "(mini)axis of awesome", "never getting back together"])
+			new Set([
+				"axis of awesome",
+				"(mini)axis of awesome",
+				"never getting back together"
+			])
 		);
 		const twoThousands = history.find((row) => row.decade === 2000);
 		expect(twoThousands!.matchedPercent).toBeCloseTo(50);
@@ -178,7 +184,11 @@ describe("computeNamedProgressionEraHistory", () => {
 			makeCoverageEntry("unknown-song", ["doo wop"])
 		];
 		expect(
-			computeNamedProgressionEraHistory(entries, songByKey, new Set(["doo wop"]))
+			computeNamedProgressionEraHistory(
+				entries,
+				songByKey,
+				new Set(["doo wop"])
+			)
 		).toHaveLength(0);
 	});
 });
@@ -195,14 +205,18 @@ describe("computeProgressionYearHistories", () => {
 		for (let i = 0; i < 20; i++) {
 			const songKey = `y2007-${i}`;
 			songByKey.set(songKey, makeSong(songKey, 2007, []));
-			entries.push(makeCoverageEntry(songKey, i < 5 ? ["axis of awesome"] : []));
+			entries.push(
+				makeCoverageEntry(songKey, i < 5 ? ["axis of awesome"] : [])
+			);
 		}
 
 		const histories = computeProgressionYearHistories(entries, songByKey, [
 			"doo wop",
 			"axis of awesome"
 		]);
-		expect(histories.get("doo wop")!.map((row) => row.year)).toEqual([1959, 2007]);
+		expect(histories.get("doo wop")!.map((row) => row.year)).toEqual([
+			1959, 2007
+		]);
 		expect(histories.get("doo wop")!.map((row) => row.matchedPercent)).toEqual([
 			50, 0
 		]);
@@ -217,9 +231,13 @@ describe("computeProgressionYearHistories", () => {
 		for (let i = 0; i < 20; i++) {
 			const songKey = `s-${i}`;
 			songByKey.set(songKey, makeSong(songKey, 1985, []));
-			entries.push(makeCoverageEntry(songKey, i === 0 ? ["doo wop", "doo wop"] : []));
+			entries.push(
+				makeCoverageEntry(songKey, i === 0 ? ["doo wop", "doo wop"] : [])
+			);
 		}
-		const histories = computeProgressionYearHistories(entries, songByKey, ["doo wop"]);
+		const histories = computeProgressionYearHistories(entries, songByKey, [
+			"doo wop"
+		]);
 		expect(histories.get("doo wop")![0].matchedPercent).toBeCloseTo(5);
 	});
 

@@ -33,12 +33,16 @@ const isPureBluesShape = (song: GroupedSong): boolean => {
 export const computeBluesEraHistory = (
 	songs: readonly GroupedSong[]
 ): EraDecadeRow[] => {
-	const byDecade = new Map<number, { songCount: number; pureBluesCount: number }>();
+	const byDecade = new Map<
+		number,
+		{ songCount: number; pureBluesCount: number }
+	>();
 
 	for (const song of songs) {
 		if (song.year === undefined) continue;
 		const decade = decadeOf(song.year);
-		if (!byDecade.has(decade)) byDecade.set(decade, { songCount: 0, pureBluesCount: 0 });
+		if (!byDecade.has(decade))
+			byDecade.set(decade, { songCount: 0, pureBluesCount: 0 });
 		const bucket = byDecade.get(decade)!;
 		bucket.songCount++;
 		if (isPureBluesShape(song)) bucket.pureBluesCount++;
@@ -66,13 +70,17 @@ export const computeNamedProgressionEraHistory = (
 	songByKey: ReadonlyMap<string, GroupedSong>,
 	progressionNames: ReadonlySet<string>
 ): EraDecadeRow[] => {
-	const byDecade = new Map<number, { songCount: number; matchedCount: number }>();
+	const byDecade = new Map<
+		number,
+		{ songCount: number; matchedCount: number }
+	>();
 
 	for (const entry of songCoverages) {
 		const song = songByKey.get(entry.songKey);
 		if (!song || song.year === undefined) continue;
 		const decade = decadeOf(song.year);
-		if (!byDecade.has(decade)) byDecade.set(decade, { songCount: 0, matchedCount: 0 });
+		if (!byDecade.has(decade))
+			byDecade.set(decade, { songCount: 0, matchedCount: 0 });
 		const bucket = byDecade.get(decade)!;
 		bucket.songCount++;
 		if (entry.matchingProgressions.some((name) => progressionNames.has(name))) {

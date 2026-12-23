@@ -1,4 +1,7 @@
-import { NOTES_PER_OCTAVE, pitchClass } from "../../src/chord-processing/chord-classifier/notes.js";
+import {
+	NOTES_PER_OCTAVE,
+	pitchClass
+} from "../../src/chord-processing/chord-classifier/notes.js";
 import { SCALE_INTERVALS } from "../../src/chord-processing/scale-intervals.js";
 import type { SongInput } from "../../src/chord-processing/types.js";
 import type { SongKeySnapshot } from "./ledger.js";
@@ -15,9 +18,14 @@ import {
 
 // ── pitch-collection helpers ─────────────────────────────────────────────────
 
-const sortedPitchCollection = (tonicPc: number, scale: string): readonly number[] => {
+const sortedPitchCollection = (
+	tonicPc: number,
+	scale: string
+): readonly number[] => {
 	const intervals = SCALE_INTERVALS[scale] ?? [];
-	return [...intervals.map((i) => pitchClass(tonicPc + i))].sort((a, b) => a - b);
+	return [...intervals.map((i) => pitchClass(tonicPc + i))].sort(
+		(a, b) => a - b
+	);
 };
 
 export const sameCollection = (a: Tonality, b: Tonality): boolean => {
@@ -109,7 +117,11 @@ const allStates = (model: TonalityModel): Tonality[] =>
 		model.modes.map((scale) => ({ tonicPc, scale }))
 	).flat();
 
-const transitionScore = (from: Tonality, to: Tonality, params: ViterbiParams): number => {
+const transitionScore = (
+	from: Tonality,
+	to: Tonality,
+	params: ViterbiParams
+): number => {
 	const kind = classifyChange(from, to);
 	if (kind === null) return 0;
 	if (kind === "mode") return params.modePenalty;
@@ -211,11 +223,22 @@ const independentFlag = (
 	const kind = classifyChange(section.labeledTonality, best);
 	if (kind === null) return null;
 
-	const labeledScore = scoreTonality(model, [section.chords], section.labeledTonality);
+	const labeledScore = scoreTonality(
+		model,
+		[section.chords],
+		section.labeledTonality
+	);
 	const margin = best.score - labeledScore;
-	if (!Number.isFinite(margin) || margin < MIN_INDEPENDENT_FLAG_MARGIN) return null;
+	if (!Number.isFinite(margin) || margin < MIN_INDEPENDENT_FLAG_MARGIN)
+		return null;
 
-	return { sectionId: section.id, labeled: section.labeledTonality, suggested: best, kind, margin };
+	return {
+		sectionId: section.id,
+		labeled: section.labeledTonality,
+		suggested: best,
+		kind,
+		margin
+	};
 };
 
 export const segmentSectionKeys = (
@@ -225,7 +248,9 @@ export const segmentSectionKeys = (
 	songLabeledTonality: Tonality,
 	params: ViterbiParams = DEFAULT_VITERBI_PARAMS
 ): SongSectionAssessment => {
-	const qualifying = sections.filter((s) => s.chords.length >= MIN_SECTION_CHORDS);
+	const qualifying = sections.filter(
+		(s) => s.chords.length >= MIN_SECTION_CHORDS
+	);
 	if (qualifying.length === 0) return { songKey, flags: [] };
 
 	const decoded = decodeViterbi(model, qualifying, songLabeledTonality, params);
@@ -242,12 +267,22 @@ export const segmentSectionKeys = (
 		// meaningful (labeled score = -∞). Skip Viterbi flag too.
 		if (!model.modes.includes(section.labeledTonality.scale)) continue;
 
-		const labeledScore = scoreTonality(model, [section.chords], section.labeledTonality);
+		const labeledScore = scoreTonality(
+			model,
+			[section.chords],
+			section.labeledTonality
+		);
 		const suggestedScore = scoreTonality(model, [section.chords], suggested);
 		const margin = suggestedScore - labeledScore;
 
 		if (Number.isFinite(margin) && margin >= params.minFlagMargin) {
-			viterbiFlags.set(section.id, { sectionId: section.id, labeled: section.labeledTonality, suggested, kind, margin });
+			viterbiFlags.set(section.id, {
+				sectionId: section.id,
+				labeled: section.labeledTonality,
+				suggested,
+				kind,
+				margin
+			});
 		}
 	}
 
@@ -278,7 +313,10 @@ export const findSectionKeyConflicts = (
 		const snapshot = snapshots.get(songKey);
 		if (!snapshot) return [];
 
-		const songLabeledTonality = tonalityOf(snapshot.labeledKey, snapshot.labeledScale);
+		const songLabeledTonality = tonalityOf(
+			snapshot.labeledKey,
+			snapshot.labeledScale
+		);
 		const sectionInputs = sections.map((s) =>
 			toSectionForSegmentation(s, snapshot.labeledKey, snapshot.labeledScale)
 		);

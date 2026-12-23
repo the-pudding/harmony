@@ -214,7 +214,6 @@
 						onselect={handleProgressionSelect}
 					/>
 				</section>
-
 			{/if}
 		{/if}
 	</div>

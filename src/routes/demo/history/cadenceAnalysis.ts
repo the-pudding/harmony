@@ -7,7 +7,11 @@ import type { SongCoverageEntry } from "../define-chord-progression/compute-cove
 // real sample size before charting a decade's cadence mix.
 const MIN_DECADE_UNIT_COUNT = 20;
 
-export type CadenceType = "perfect" | "plagal" | "other-resolving" | "non-resolving";
+export type CadenceType =
+	| "perfect"
+	| "plagal"
+	| "other-resolving"
+	| "non-resolving";
 
 const isUnalteredTonic = (token: string): boolean => {
 	const parsed = parseRomanToken(token);
@@ -17,7 +21,9 @@ const isUnalteredTonic = (token: string): boolean => {
 // Perfect (authentic) cadence: unaltered V/v resolving to the tonic.
 // Plagal cadence: unaltered IV/iv resolving to the tonic ("amen" cadence).
 // Both require landing on a genuine, unaltered tonic — not a borrowed chord.
-export const classifyCadence = (tokens: readonly string[]): CadenceType | null => {
+export const classifyCadence = (
+	tokens: readonly string[]
+): CadenceType | null => {
 	if (tokens.length < 2) return null;
 	const last = tokens[tokens.length - 1];
 	if (!isUnalteredTonic(last)) return "non-resolving";
@@ -42,7 +48,10 @@ const emptyCadenceCounts = (): CadenceCounts => ({
 	nonResolving: 0
 });
 
-const addCadenceOutcome = (counts: CadenceCounts, cadence: CadenceType): void => {
+const addCadenceOutcome = (
+	counts: CadenceCounts,
+	cadence: CadenceType
+): void => {
 	if (cadence === "perfect") counts.perfect++;
 	else if (cadence === "plagal") counts.plagal++;
 	else if (cadence === "other-resolving") counts.other++;
@@ -95,7 +104,8 @@ export const computeCadenceHistory = (
 	for (const song of songs) {
 		if (song.year === undefined) continue;
 		const decade = decadeOf(song.year);
-		if (!countsByDecade.has(decade)) countsByDecade.set(decade, emptyCadenceCounts());
+		if (!countsByDecade.has(decade))
+			countsByDecade.set(decade, emptyCadenceCounts());
 		const counts = countsByDecade.get(decade)!;
 
 		for (const section of song.sections) {
@@ -111,7 +121,9 @@ export const computeCadenceHistory = (
 			const sectionCount =
 				counts.perfect + counts.plagal + counts.other + counts.nonResolving;
 			if (sectionCount < MIN_DECADE_UNIT_COUNT) return [];
-			return [{ decade, sectionCount, ...percentagesFromCounts(counts, sectionCount) }];
+			return [
+				{ decade, sectionCount, ...percentagesFromCounts(counts, sectionCount) }
+			];
 		});
 };
 
@@ -146,7 +158,8 @@ export const computeProgressionCadenceHistory = (
 		const song = songByKey.get(entry.songKey);
 		if (!song || song.year === undefined) continue;
 		const decade = decadeOf(song.year);
-		if (!countsByDecade.has(decade)) countsByDecade.set(decade, emptyCadenceCounts());
+		if (!countsByDecade.has(decade))
+			countsByDecade.set(decade, emptyCadenceCounts());
 		const counts = countsByDecade.get(decade)!;
 
 		for (const progression of entry.progressionCounts) {

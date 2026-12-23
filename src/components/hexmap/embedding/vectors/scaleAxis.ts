@@ -1,6 +1,9 @@
 import type { ScaleName } from "../../../../chord-processing/scales.js";
 
-export type ScaleAxisSection = { scale: ScaleName; romanTokens: readonly string[] };
+export type ScaleAxisSection = {
+	scale: ScaleName;
+	romanTokens: readonly string[];
+};
 export type ScaleAxisSong = { sections: readonly ScaleAxisSection[] };
 
 // +1 = entirely major, -1 = entirely minor, 0 = evenly split, unmatched, or

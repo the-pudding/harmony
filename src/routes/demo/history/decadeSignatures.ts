@@ -198,6 +198,8 @@ export const computeDecadeHistory = (
 		COMBINED_EARLY_DECADES
 	);
 
-	const allEntries = combinedEntry ? [...normalEntries, combinedEntry] : normalEntries;
+	const allEntries = combinedEntry
+		? [...normalEntries, combinedEntry]
+		: normalEntries;
 	return allEntries.sort((a, b) => a.decade - b.decade);
 };

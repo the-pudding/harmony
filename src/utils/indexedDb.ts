@@ -22,7 +22,10 @@ export const openStore = (
 		request.onerror = () => reject(request.error);
 	});
 
-export const getJson = <T>(store: IdbStore, key: string): Promise<T | undefined> =>
+export const getJson = <T>(
+	store: IdbStore,
+	key: string
+): Promise<T | undefined> =>
 	new Promise((resolve, reject) => {
 		const request = store.db
 			.transaction(store.storeName, "readonly")
@@ -32,7 +35,11 @@ export const getJson = <T>(store: IdbStore, key: string): Promise<T | undefined>
 		request.onerror = () => reject(request.error);
 	});
 
-export const setJson = <T>(store: IdbStore, key: string, value: T): Promise<void> =>
+export const setJson = <T>(
+	store: IdbStore,
+	key: string,
+	value: T
+): Promise<void> =>
 	new Promise((resolve, reject) => {
 		const request = store.db
 			.transaction(store.storeName, "readwrite")

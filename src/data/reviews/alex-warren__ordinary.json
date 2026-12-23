@@ -9,30 +9,19 @@
 				{
 					"key": "D",
 					"name": "Intro",
-					"romanTokens": [
-						"ii",
-						"I"
-					],
+					"romanTokens": ["ii", "I"],
 					"scale": "major"
 				},
 				{
 					"key": "D",
 					"name": "Verse 1",
-					"romanTokens": [
-						"ii",
-						"I",
-						"ii",
-						"I"
-					],
+					"romanTokens": ["ii", "I", "ii", "I"],
 					"scale": "major"
 				},
 				{
 					"key": "D",
 					"name": "Pre-Chorus",
-					"romanTokens": [
-						"ii",
-						"I"
-					],
+					"romanTokens": ["ii", "I"],
 					"scale": "major"
 				},
 				{
@@ -62,14 +51,7 @@
 				{
 					"key": "D",
 					"name": "Verse 2",
-					"romanTokens": [
-						"ii",
-						"I",
-						"ii",
-						"I",
-						"ii",
-						"I"
-					],
+					"romanTokens": ["ii", "I", "ii", "I", "ii", "I"],
 					"scale": "major"
 				},
 				{
@@ -187,10 +169,7 @@
 							"length": 2,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I"
-							]
+							"unit": ["ii", "I"]
 						}
 					]
 				},
@@ -200,10 +179,7 @@
 							"length": 4,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I"
-							]
+							"unit": ["ii", "I"]
 						}
 					]
 				},
@@ -213,10 +189,7 @@
 							"length": 2,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I"
-							]
+							"unit": ["ii", "I"]
 						}
 					]
 				},
@@ -226,36 +199,19 @@
 							"length": 4,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I"
-							]
+							"unit": ["ii", "I"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 11,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						}
 					]
 				},
@@ -265,10 +221,7 @@
 							"length": 6,
 							"repeatCount": 3,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I"
-							]
+							"unit": ["ii", "I"]
 						}
 					]
 				},
@@ -278,53 +231,25 @@
 							"length": 6,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 7,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 13,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 20,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						}
 					]
 				},
@@ -334,27 +259,13 @@
 							"length": 6,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 7,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						}
 					]
 				},
@@ -364,36 +275,19 @@
 							"length": 2,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I"
-							]
+							"unit": ["ii", "I"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 2,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						},
 						{
 							"length": 6,
 							"repeatCount": 1,
 							"start": 15,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V", "vi", "V"]
 						}
 					]
 				}
@@ -414,11 +308,7 @@
 							"length": 3,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"ii"
-							]
+							"unit": ["ii", "I", "ii"]
 						}
 					]
 				},
@@ -431,44 +321,25 @@
 							"length": 3,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"ii"
-							]
+							"unit": ["ii", "I", "ii"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 3,
-							"unit": [
-								"I",
-								"ii",
-								"I",
-								"IV"
-							]
+							"unit": ["I", "ii", "I", "IV"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 7,
-							"unit": [
-								"V",
-								"vi",
-								"V",
-								"I"
-							]
+							"unit": ["V", "vi", "V", "I"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 11,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V"]
 						}
 					]
 				},
@@ -478,21 +349,13 @@
 							"length": 3,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"ii"
-							]
+							"unit": ["ii", "I", "ii"]
 						},
 						{
 							"length": 3,
 							"repeatCount": 1,
 							"start": 3,
-							"unit": [
-								"I",
-								"ii",
-								"I"
-							]
+							"unit": ["I", "ii", "I"]
 						}
 					]
 				},
@@ -502,77 +365,44 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"vi",
-								"V",
-								"I",
-								"ii"
-							]
+							"unit": ["vi", "V", "I", "ii"]
 						},
 						{
 							"coreName": "la bamba",
 							"length": 3,
 							"repeatCount": 1,
 							"start": 8,
-							"unit": [
-								"I",
-								"IV",
-								"V"
-							]
+							"unit": ["I", "IV", "V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 11,
-							"unit": [
-								"vi",
-								"V",
-								"ii",
-								"I"
-							]
+							"unit": ["vi", "V", "ii", "I"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 15,
-							"unit": [
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["IV", "V", "vi", "V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 19,
-							"unit": [
-								"I",
-								"ii",
-								"I",
-								"IV"
-							]
+							"unit": ["I", "ii", "I", "IV"]
 						},
 						{
 							"length": 3,
 							"repeatCount": 1,
 							"start": 23,
-							"unit": [
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["V", "vi", "V"]
 						}
 					]
 				},
@@ -582,34 +412,20 @@
 							"length": 4,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"IV",
-								"V"
-							]
+							"unit": ["ii", "I", "IV", "V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 4,
-							"unit": [
-								"vi",
-								"V",
-								"I",
-								"ii"
-							]
+							"unit": ["vi", "V", "I", "ii"]
 						},
 						{
 							"coreName": "la bamba",
 							"length": 3,
 							"repeatCount": 1,
 							"start": 8,
-							"unit": [
-								"I",
-								"IV",
-								"V"
-							]
+							"unit": ["I", "IV", "V"]
 						}
 					]
 				},
@@ -619,65 +435,38 @@
 							"length": 3,
 							"repeatCount": 1,
 							"start": 0,
-							"unit": [
-								"ii",
-								"I",
-								"ii"
-							]
+							"unit": ["ii", "I", "ii"]
 						},
 						{
 							"coreName": "la bamba",
 							"length": 3,
 							"repeatCount": 1,
 							"start": 3,
-							"unit": [
-								"I",
-								"IV",
-								"V"
-							]
+							"unit": ["I", "IV", "V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 6,
-							"unit": [
-								"vi",
-								"V",
-								"ii",
-								"iii"
-							]
+							"unit": ["vi", "V", "ii", "iii"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 10,
-							"unit": [
-								"IV",
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["IV", "V", "vi", "V"]
 						},
 						{
 							"length": 4,
 							"repeatCount": 1,
 							"start": 14,
-							"unit": [
-								"I",
-								"ii",
-								"I",
-								"IV"
-							]
+							"unit": ["I", "ii", "I", "IV"]
 						},
 						{
 							"length": 3,
 							"repeatCount": 1,
 							"start": 18,
-							"unit": [
-								"V",
-								"vi",
-								"V"
-							]
+							"unit": ["V", "vi", "V"]
 						}
 					]
 				}

@@ -59,7 +59,9 @@ const commonModes = model.modes;
 // ── read and validate decision files ──────────────────────────────────────────
 
 if (!fs.existsSync(SECTION_DECISIONS_DIR)) {
-	console.log(`No decisions directory found at ${SECTION_DECISIONS_DIR}. Nothing to apply.`);
+	console.log(
+		`No decisions directory found at ${SECTION_DECISIONS_DIR}. Nothing to apply.`
+	);
 	process.exit(0);
 }
 
@@ -75,7 +77,10 @@ if (decisionFiles.length === 0) {
 
 const allErrors: string[] = [];
 const validRows: SectionLedgerRow[] = [];
-const songLevelRevisions: Array<{ songKey: string; decisions: SongSectionDecisions }> = [];
+const songLevelRevisions: Array<{
+	songKey: string;
+	decisions: SongSectionDecisions;
+}> = [];
 
 for (const file of decisionFiles) {
 	const filePath = path.join(SECTION_DECISIONS_DIR, file);
@@ -94,7 +99,8 @@ for (const file of decisionFiles) {
 			continue;
 		}
 
-		if (entry.song) songLevelRevisions.push({ songKey: entry.songKey, decisions: entry });
+		if (entry.song)
+			songLevelRevisions.push({ songKey: entry.songKey, decisions: entry });
 
 		for (const sd of entry.sections) {
 			const errors = validateSectionDecision(sd, commonModes);
@@ -134,7 +140,9 @@ for (const file of decisionFiles) {
 }
 
 if (allErrors.length > 0) {
-	console.error(`\n${allErrors.length} validation error(s):\n${allErrors.map((e) => `  ${e}`).join("\n")}`);
+	console.error(
+		`\n${allErrors.length} validation error(s):\n${allErrors.map((e) => `  ${e}`).join("\n")}`
+	);
 	process.exit(1);
 }
 

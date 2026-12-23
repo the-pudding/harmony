@@ -11,7 +11,8 @@ export const MATCH_ALGO_V2_TABS = [
 
 export type MatchAlgoV2Tab = (typeof MATCH_ALGO_V2_TABS)[number];
 
-export const DEFAULT_MATCH_ALGO_V2_TAB: MatchAlgoV2Tab = MATCH_ALGO_V2_TAB_TRICKY;
+export const DEFAULT_MATCH_ALGO_V2_TAB: MatchAlgoV2Tab =
+	MATCH_ALGO_V2_TAB_TRICKY;
 
 export const MATCH_ALGO_V2_TAB_LABELS: Record<MatchAlgoV2Tab, string> = {
 	[MATCH_ALGO_V2_TAB_TRICKY]: "Tricky songs",

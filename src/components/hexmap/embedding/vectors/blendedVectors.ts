@@ -27,7 +27,9 @@ const blendedRow = (
 	const content = l2Normalize(
 		contentVectors.vectorBySongKey.get(song.songKey)?.weighted ?? []
 	);
-	const groupShare = l2Normalize(groupShareVectorForSong(song.progressionCounts));
+	const groupShare = l2Normalize(
+		groupShareVectorForSong(song.progressionCounts)
+	);
 	const { x, y } = computeFeatureAxes(song);
 	const axes = l2Normalize([x, y]);
 

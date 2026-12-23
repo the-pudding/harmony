@@ -52,7 +52,8 @@
 	// folding — see canonicalChordProgressionByName).
 	const displayChordProgression = $derived(
 		match.isCoreProgression
-			? (canonicalChordProgressionByName.get(match.name) ?? match.chordProgression)
+			? (canonicalChordProgressionByName.get(match.name) ??
+					match.chordProgression)
 			: match.chordProgression
 	);
 
@@ -110,76 +111,75 @@
 		fillColor={usesPaletteFill ? match.highlightPalette.fill : undefined}
 	/>
 {:else}
-
-<button
-	class="prog-btn"
-	class:active
-	class:custom-border={borderColor !== undefined}
-	class:palette-fill={usesPaletteFill}
-	class:dashed
-	style:--prog-btn-border-color={borderColor}
-	style:--prog-btn-fill-color={match.highlightPalette.fill}
-	style:--palette-fill-hover-percent={PALETTE_FILL_HOVER_COLOR_PERCENT}
-	onclick={() => onselect(match.chordProgression)}
-	onmouseenter={() => onhover?.(match.chordProgression)}
-	onmouseleave={() => onunhover?.()}
-	title={otherVariantCount > 0 ? undefined : buttonTitle}
->
-	{#if match.name}
-		<span class="prog-name">{match.name}</span>
-	{/if}
-	{#if match.isCoreProgression}
-		<span class="prog-scale"
-			><span class="prog-scale-label">scale:</span>
-			{scaleName}</span
-		>
-	{/if}
-	<span class="prog-chords-row">
-		<span class="prog-chords">{displayChordProgression}</span>
-		{#if otherVariantCount > 0}
-			<span
-				bind:this={badgeElement}
-				class="variants-badge"
-				role="img"
-				aria-label="variants: {sortedTooltipRows
-					.map(
-						(row) => `${row.matchingSongCount} songs — ${row.chordProgression}`
-					)
-					.join('; ')}"
-				onmouseenter={showVariantTooltip}
-				onmouseleave={hideVariantTooltip}
-			>
-				+{otherVariantCount}
-			</span>
-		{/if}
-	</span>
-	{#if stats}
-		{@render stats({ active })}
-	{/if}
-</button>
-
-{#if tooltipVisible}
-	<div
-		class="progression-variant-tooltip"
-		role="tooltip"
-		style:left="{tooltipLeftPx}px"
-		style:top="{tooltipTopPx}px"
-		use:portalToBody
+	<button
+		class="prog-btn"
+		class:active
+		class:custom-border={borderColor !== undefined}
+		class:palette-fill={usesPaletteFill}
+		class:dashed
+		style:--prog-btn-border-color={borderColor}
+		style:--prog-btn-fill-color={match.highlightPalette.fill}
+		style:--palette-fill-hover-percent={PALETTE_FILL_HOVER_COLOR_PERCENT}
+		onclick={() => onselect(match.chordProgression)}
+		onmouseenter={() => onhover?.(match.chordProgression)}
+		onmouseleave={() => onunhover?.()}
+		title={otherVariantCount > 0 ? undefined : buttonTitle}
 	>
-		{#each sortedTooltipRows as row (row.chordProgression)}
-			<div class="progression-variant-tooltip-row">
-				<span class="progression-variant-tooltip-count"
-					>{row.matchingSongCount}</span
+		{#if match.name}
+			<span class="prog-name">{match.name}</span>
+		{/if}
+		{#if match.isCoreProgression}
+			<span class="prog-scale"
+				><span class="prog-scale-label">scale:</span>
+				{scaleName}</span
+			>
+		{/if}
+		<span class="prog-chords-row">
+			<span class="prog-chords">{displayChordProgression}</span>
+			{#if otherVariantCount > 0}
+				<span
+					bind:this={badgeElement}
+					class="variants-badge"
+					role="img"
+					aria-label="variants: {sortedTooltipRows
+						.map(
+							(row) =>
+								`${row.matchingSongCount} songs — ${row.chordProgression}`
+						)
+						.join('; ')}"
+					onmouseenter={showVariantTooltip}
+					onmouseleave={hideVariantTooltip}
 				>
-				<span class="progression-variant-tooltip-sep">-</span>
-				<span class="progression-variant-tooltip-progression"
-					>{row.chordProgression}</span
-				>
-			</div>
-		{/each}
-	</div>
-{/if}
+					+{otherVariantCount}
+				</span>
+			{/if}
+		</span>
+		{#if stats}
+			{@render stats({ active })}
+		{/if}
+	</button>
 
+	{#if tooltipVisible}
+		<div
+			class="progression-variant-tooltip"
+			role="tooltip"
+			style:left="{tooltipLeftPx}px"
+			style:top="{tooltipTopPx}px"
+			use:portalToBody
+		>
+			{#each sortedTooltipRows as row (row.chordProgression)}
+				<div class="progression-variant-tooltip-row">
+					<span class="progression-variant-tooltip-count"
+						>{row.matchingSongCount}</span
+					>
+					<span class="progression-variant-tooltip-sep">-</span>
+					<span class="progression-variant-tooltip-progression"
+						>{row.chordProgression}</span
+					>
+				</div>
+			{/each}
+		</div>
+	{/if}
 {/if}
 
 <style>

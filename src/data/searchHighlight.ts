@@ -9,7 +9,10 @@ export type Segment = { text: string; match: boolean };
 
 const normalizeChar = (char: string): string => {
 	if (/['’]/.test(char)) return "";
-	const folded = char.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+	const folded = char
+		.normalize("NFD")
+		.replace(/\p{Diacritic}/gu, "")
+		.toLowerCase();
 	return /^[\p{L}\p{N}]+$/u.test(folded) ? folded : " ";
 };
 
@@ -42,7 +45,9 @@ export const highlightSegments = (
 
 	// Characters search drops (apostrophes) join a match on both sides of
 	// them: "Don’t" for "dont".
-	const dropped = new Set(chars.flatMap((char, index) => (normalizeChar(char) ? [] : [index])));
+	const dropped = new Set(
+		chars.flatMap((char, index) => (normalizeChar(char) ? [] : [index]))
+	);
 	for (const index of dropped)
 		if (matched[index - 1] && matched[index + 1]) matched[index] = true;
 

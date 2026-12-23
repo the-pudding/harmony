@@ -84,8 +84,9 @@ describe("hiddenMatchesCoveragePercent", () => {
 
 describe("buildCompactMatchList", () => {
 	it("shows every match when there are at most nine", () => {
-		const matches = Array.from({ length: COMPACT_MATCH_LIST_SLOT_COUNT }, (_, i) =>
-			makeMatch(`p-${i}`, 10)
+		const matches = Array.from(
+			{ length: COMPACT_MATCH_LIST_SLOT_COUNT },
+			(_, i) => makeMatch(`p-${i}`, 10)
 		);
 		const list = buildCompactMatchList(matches, makeSong(10), []);
 

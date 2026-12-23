@@ -181,19 +181,24 @@
 			<WeightSliders {weights} onchange={handleWeightsChange} />
 			<div class="weight-legend">
 				<span class="legend-item"
-					><span class="legend-swatch" style="background:#76b7b2"></span>core</span
+					><span class="legend-swatch" style="background:#76b7b2"
+					></span>core</span
 				>
 				<span class="legend-item"
-					><span class="legend-swatch" style="background:#4e79a7"></span>length</span
+					><span class="legend-swatch" style="background:#4e79a7"
+					></span>length</span
 				>
 				<span class="legend-item"
-					><span class="legend-swatch" style="background:#59a14f"></span>start</span
+					><span class="legend-swatch" style="background:#59a14f"
+					></span>start</span
 				>
 				<span class="legend-item"
-					><span class="legend-swatch" style="background:#f28e2c"></span>end</span
+					><span class="legend-swatch" style="background:#f28e2c"
+					></span>end</span
 				>
 				<span class="legend-item"
-					><span class="legend-swatch" style="background:#b07aa1"></span>repeat</span
+					><span class="legend-swatch" style="background:#b07aa1"
+					></span>repeat</span
 				>
 			</div>
 		</section>

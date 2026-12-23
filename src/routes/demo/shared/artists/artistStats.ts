@@ -100,7 +100,8 @@ const progressionStatsFor = (
 		})
 		.sort(
 			(first, second) =>
-				second.songCount - first.songCount || first.name.localeCompare(second.name)
+				second.songCount - first.songCount ||
+				first.name.localeCompare(second.name)
 		);
 };
 

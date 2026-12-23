@@ -33,10 +33,10 @@ const collapseSectionRepeatedChords = (
 };
 
 export type TileSpan = {
-  sectionIndex: number;
-  tile: ScoredTile;
-  highlightPositions: number[];
-  rejectedAtSameStart: ScoredTile[];
+	sectionIndex: number;
+	tile: ScoredTile;
+	highlightPositions: number[];
+	rejectedAtSameStart: ScoredTile[];
 };
 
 export const tileSection = (

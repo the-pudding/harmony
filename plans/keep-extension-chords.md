@@ -16,12 +16,12 @@ Example: Oliver, "Jean", Verse 1.
 
 Three separate steps collapse repeated chords. Only the second is the subject of this plan.
 
-| # | Where | What it does | Recoverable? |
-| --- | --- | --- | --- |
-| 1 | `harmony-data/ug-scrape.js`, `parseTabContent` (the `deduped` filter) | Drops a chord symbol identical to the one before it, within a section | No. The repeat is not saved. Out of scope: we are not rescraping. |
-| 2a | `harmony-data/ug-scrape.js`, `chordToObject` | Saves every chord with `extension: null`, `adds: []`, `suspensions: []`. The original symbol survives only in `name` (`"C7"`). | Yes, from `name` |
-| 2b | `harmony/tasks/build-songs.js`, where `normalizedPairs` is built in the section builder | Drops a chord equal to the one before it (`progressionChordInputsAreEqual`: same note, suffix and bass). Because of 2a, `C` and `C7` both have suffix `major`, so `C7` is dropped. | Yes |
-| 3 | `harmony/src/routes/demo/match-algo-v2/match-algo-v2-logic/tileSection.ts` (`collapseAdjacentRepeatedChords`) | For matching only, treats neighbours with the same root and suffix as one chord. Both stay in the data and on screen. | Not a loss |
+| #   | Where                                                                                                         | What it does                                                                                                                                                                       | Recoverable?                                                      |
+| --- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1   | `harmony-data/ug-scrape.js`, `parseTabContent` (the `deduped` filter)                                         | Drops a chord symbol identical to the one before it, within a section                                                                                                              | No. The repeat is not saved. Out of scope: we are not rescraping. |
+| 2a  | `harmony-data/ug-scrape.js`, `chordToObject`                                                                  | Saves every chord with `extension: null`, `adds: []`, `suspensions: []`. The original symbol survives only in `name` (`"C7"`).                                                     | Yes, from `name`                                                  |
+| 2b  | `harmony/tasks/build-songs.js`, where `normalizedPairs` is built in the section builder                       | Drops a chord equal to the one before it (`progressionChordInputsAreEqual`: same note, suffix and bass). Because of 2a, `C` and `C7` both have suffix `major`, so `C7` is dropped. | Yes                                                               |
+| 3   | `harmony/src/routes/demo/match-algo-v2/match-algo-v2-logic/tileSection.ts` (`collapseAdjacentRepeatedChords`) | For matching only, treats neighbours with the same root and suffix as one chord. Both stay in the data and on screen.                                                              | Not a loss                                                        |
 
 Step 3 is why slash-chord pairs (`C  C/B`) already survive: they differ in bass, so 2b keeps them, the page shows both, and the matcher boxes them as one chord.
 
@@ -29,12 +29,12 @@ Step 3 is why slash-chord pairs (`C  C/B`) already survive: they differ in bass,
 
 Counted on 2026-12-17 over the 7,168 files in `harmony-data/songs/corrected` (all Ultimate Guitar sourced). These are adjacent chords in the same section with the same numeral:
 
-| How the two symbols differ | Pairs | Songs |
-| --- | --- | --- |
+| How the two symbols differ                           | Pairs  | Songs |
+| ---------------------------------------------------- | ------ | ----- |
 | Extension or suspension only (`E → E7`, `Csus4 → C`) | 22,508 | 2,197 |
-| Bass note only (`C → C/B`) | 5,913 | 718 |
-| Both (`C6 → C/D`) | 1,616 | 272 |
-| Identical symbol | 10 | 4 |
+| Bass note only (`C → C/B`)                           | 5,913  | 718   |
+| Both (`C6 → C/D`)                                    | 1,616  | 272   |
+| Identical symbol                                     | 10     | 4     |
 
 In the built data (`static/data/songs.json`) the same check finds 7,394 slash pairs, 12 identical pairs and 0 extension pairs. So about 22,500 chords in about 2,200 songs (roughly 30% of the corpus) are dropped by step 2.
 

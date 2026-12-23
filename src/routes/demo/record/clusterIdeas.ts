@@ -74,9 +74,7 @@ export const pickKeyGroup = (
 	const distinct = distinctByStrength(songs);
 
 	if (!spreadAcrossYears) {
-		return distinct
-			.slice(0, MAX_GROUP_SIZE)
-			.sort((a, b) => a.year - b.year);
+		return distinct.slice(0, MAX_GROUP_SIZE).sort((a, b) => a.year - b.year);
 	}
 
 	const bestPerDecade = new Map<number, ClusterIdeaSong>();

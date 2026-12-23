@@ -10,11 +10,7 @@
 	let settings = $state<WatercolorSettings>(DEFAULT_WATERCOLOR_SETTINGS);
 </script>
 
-<DiatonicChordsPanel
-	{settings}
-	filterable
-	appearance={PANEL_APPEARANCE_FLUSH}
->
+<DiatonicChordsPanel {settings} filterable appearance={PANEL_APPEARANCE_FLUSH}>
 	{#snippet controls()}
 		<WatercolorControls {settings} onChange={(next) => (settings = next)} />
 	{/snippet}

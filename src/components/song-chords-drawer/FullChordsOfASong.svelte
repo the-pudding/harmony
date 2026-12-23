@@ -101,7 +101,10 @@
 					</span>
 				{:else}
 					{#each segment.indices as position (position)}
-						<span class="chord unmatched" class:faded={highlightedName !== null}>
+						<span
+							class="chord unmatched"
+							class:faded={highlightedName !== null}
+						>
 							<Chord chord={romanAt(section, position)} {tonality} />
 						</span>
 					{/each}

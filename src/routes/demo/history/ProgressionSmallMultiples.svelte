@@ -38,7 +38,10 @@
 	// One y-axis max shared by every panel, so heights compare directly
 	// across progressions.
 	const yMax = $derived(
-		Math.max(1, ...multiples.flatMap((m) => m.rows.map((r) => r.matchedPercent)))
+		Math.max(
+			1,
+			...multiples.flatMap((m) => m.rows.map((r) => r.matchedPercent))
+		)
 	);
 
 	const plotWidth = $derived(Math.max(panelWidth - PAD_LEFT - PAD_RIGHT, 0));
@@ -51,7 +54,9 @@
 	);
 
 	const yScale = $derived(
-		scaleLinear().domain([0, yMax]).range([PAD_TOP + plotHeight, PAD_TOP])
+		scaleLinear()
+			.domain([0, yMax])
+			.range([PAD_TOP + plotHeight, PAD_TOP])
 	);
 
 	const formatPercent = (value: number): string =>
@@ -77,7 +82,8 @@
 
 	const peakOf = (rows: EraYearRow[]): EraYearRow | null =>
 		rows.reduce<EraYearRow | null>(
-			(best, r) => (best === null || r.matchedPercent > best.matchedPercent ? r : best),
+			(best, r) =>
+				best === null || r.matchedPercent > best.matchedPercent ? r : best,
 			null
 		);
 
@@ -85,10 +91,14 @@
 	// that year's value in all of them, so you can scan the whole grid.
 	function handlePointerMove(event: PointerEvent) {
 		if (plotWidth <= 0 || years.length === 0) return;
-		const bounds = (event.currentTarget as SVGSVGElement).getBoundingClientRect();
+		const bounds = (
+			event.currentTarget as SVGSVGElement
+		).getBoundingClientRect();
 		const year = Math.round(xScale.invert(event.clientX - bounds.left));
 		hoveredYear = years.reduce((closest, candidate) =>
-			Math.abs(candidate - year) < Math.abs(closest - year) ? candidate : closest
+			Math.abs(candidate - year) < Math.abs(closest - year)
+				? candidate
+				: closest
 		);
 	}
 </script>
@@ -105,7 +115,9 @@
 			{@const paths = pathsFor(m.rows)}
 			{@const peak = peakOf(m.rows)}
 			{@const hovered =
-				hoveredYear === null ? null : m.rows.find((r) => r.year === hoveredYear)}
+				hoveredYear === null
+					? null
+					: m.rows.find((r) => r.year === hoveredYear)}
 			<div class="panel">
 				<span class="panel-name" title={m.name}
 					><span class="panel-rank">{m.rank}</span>{m.name}</span
@@ -211,7 +223,6 @@
 		font-size: 0.7rem;
 		color: #a1a1aa;
 	}
-
 
 	.toolbar-hover {
 		margin-left: auto;

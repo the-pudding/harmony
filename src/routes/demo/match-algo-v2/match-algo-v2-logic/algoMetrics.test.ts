@@ -105,10 +105,7 @@ describe("computeSongAlgoMetrics", () => {
 			song,
 			resultFrom(
 				[match("I-vi-IV", true), match("V-I-vi", false)],
-				[
-					annotation("I-vi-IV", [[0, 1, 2]]),
-					annotation("V-I-vi", [[4, 5, 6]])
-				]
+				[annotation("I-vi-IV", [[0, 1, 2]]), annotation("V-I-vi", [[4, 5, 6]])]
 			)
 		);
 
@@ -143,11 +140,7 @@ describe("computeSongAlgoMetrics", () => {
 	it("counts a 3-chord leftover iv that sits between a match and the next section", () => {
 		const introTokens = ["i", "VII", "VI", "iv"];
 		const verseTokens = ["i", "VII", "VI", "iv", "i", "VII", "VI", "iv"];
-		const intro = makeSection(
-			[A_min, G, F, D_min],
-			introTokens,
-			"intro"
-		);
+		const intro = makeSection([A_min, G, F, D_min], introTokens, "intro");
 		const verse = makeSection(
 			[A_min, G, F, D_min, A_min, G, F, D_min],
 			verseTokens,
@@ -183,7 +176,12 @@ describe("computeSongAlgoMetrics", () => {
 			song,
 			resultFrom(
 				[match("I-ii-V", false)],
-				[annotation("I-ii-V", [[0, 1, 2, 3, 4, 5], [0, 1, 2]])]
+				[
+					annotation("I-ii-V", [
+						[0, 1, 2, 3, 4, 5],
+						[0, 1, 2]
+					])
+				]
 			)
 		);
 

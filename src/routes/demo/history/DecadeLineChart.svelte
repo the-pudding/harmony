@@ -68,7 +68,10 @@
 	);
 
 	const yMax = $derived(
-		Math.max(...series.flatMap((s) => s.points.map((p) => p.value)), yMaxBaseline)
+		Math.max(
+			...series.flatMap((s) => s.points.map((p) => p.value)),
+			yMaxBaseline
+		)
 	);
 
 	const plotWidth = $derived(
@@ -225,7 +228,9 @@
 							<circle
 								cx={xScale(point.decade)}
 								cy={yScale(point.value)}
-								r={hoveredDecade === point.decade ? HOVER_DOT_RADIUS : DOT_RADIUS}
+								r={hoveredDecade === point.decade
+									? HOVER_DOT_RADIUS
+									: DOT_RADIUS}
 								fill={s.color}
 								class="dot"
 							/>

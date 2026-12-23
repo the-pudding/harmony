@@ -154,7 +154,8 @@
 						{selectedSongKey}
 						onSelectProgression={togglePinnedProgression}
 						onSelectSong={selectSong}
-						catalogSlug={catalogSlugByArtistName.get(summary.artistName) ?? null}
+						catalogSlug={catalogSlugByArtistName.get(summary.artistName) ??
+							null}
 					/>
 				{/each}
 			</div>

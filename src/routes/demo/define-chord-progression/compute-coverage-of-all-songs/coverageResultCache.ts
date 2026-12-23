@@ -1,7 +1,12 @@
 import type { CoreProgression } from "$data/core-progressions.js";
 import type { GroupedSong } from "../../../../data/songBrowser.js";
 import type { AllSongsCoverageResult } from "./index.js";
-import { openStore, getJson, setJson, type IdbStore } from "../../../../utils/indexedDb.js";
+import {
+	openStore,
+	getJson,
+	setJson,
+	type IdbStore
+} from "../../../../utils/indexedDb.js";
 import { buildCoverageCacheKey } from "./coverageCacheKey.js";
 
 const DB_NAME = "harmony-coverage";

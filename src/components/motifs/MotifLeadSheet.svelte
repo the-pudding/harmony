@@ -48,7 +48,11 @@
 	</g>
 	<g class="label" class:compact fill="currentColor" text-anchor="middle">
 		{#each NAMES as name, i}
-			<text x={16.75 + i * MEASURE} y={compact ? 22 : 20.5} opacity={chordOpacity(i)}>{name}</text>
+			<text
+				x={16.75 + i * MEASURE}
+				y={compact ? 22 : 20.5}
+				opacity={chordOpacity(i)}>{name}</text
+			>
 		{/each}
 	</g>
 </svg>

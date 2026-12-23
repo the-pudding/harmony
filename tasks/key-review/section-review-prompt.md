@@ -17,20 +17,20 @@ Write `harmony-data/data/key-review-section-decisions/<same file name as your qu
 
 ```json
 [
-  {
-    "songKey": "artist__song",
-    "sections": [
-      {
-        "sectionId": "artist__song__ug-chorus-0",
-        "labeled": "Eb major",
-        "verdict": "corrected",
-        "key": "G",
-        "scale": "major",
-        "confidence": "high",
-        "note": "Chorus centres on G–C–D–G; Eb major reads this as III–VI–VII which is clearly wrong."
-      }
-    ]
-  }
+	{
+		"songKey": "artist__song",
+		"sections": [
+			{
+				"sectionId": "artist__song__ug-chorus-0",
+				"labeled": "Eb major",
+				"verdict": "corrected",
+				"key": "G",
+				"scale": "major",
+				"confidence": "high",
+				"note": "Chorus centres on G–C–D–G; Eb major reads this as III–VI–VII which is clearly wrong."
+			}
+		]
+	}
 ]
 ```
 

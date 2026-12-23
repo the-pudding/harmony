@@ -86,13 +86,7 @@
 		`translate(${blob.centerX} ${LANE_CENTER_Y}) scale(${blob.scaleX} ${blob.scaleY})`;
 </script>
 
-<ChordLane
-	{label}
-	heightPx={LANE_HEIGHT_PX}
-	bind:widthPx
-	{background}
-	{onSeek}
->
+<ChordLane {label} heightPx={LANE_HEIGHT_PX} bind:widthPx {background} {onSeek}>
 	<svg aria-hidden="true" style:--hover-stroke={hoverStroke}>
 		<defs>
 			<filter id={gooeyId} {...FILTER_REGION}>

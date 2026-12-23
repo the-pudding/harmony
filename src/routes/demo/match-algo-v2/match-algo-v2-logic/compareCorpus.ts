@@ -88,7 +88,10 @@ const computeCorpusStats = (rows: SongAlgoMetrics[]): CorpusStats => {
 	const coverages = rows.map((row) => row.coveragePercent);
 	const coveredChords = rows.reduce((sum, row) => sum + row.coveredChords, 0);
 	const length3 = rows.reduce((sum, row) => sum + row.coveredByLength3, 0);
-	const length4Plus = rows.reduce((sum, row) => sum + row.coveredByLength4Plus, 0);
+	const length4Plus = rows.reduce(
+		(sum, row) => sum + row.coveredByLength4Plus,
+		0
+	);
 	return {
 		songCount: rows.length,
 		meanCoverage: meanOf(coverages),
@@ -110,11 +113,14 @@ const computeCorpusStats = (rows: SongAlgoMetrics[]): CorpusStats => {
 		),
 		meanUnitLength: meanOf(rows.map((row) => row.meanUnitLength)),
 		length3ShareOfCovered: coveredChords > 0 ? length3 / coveredChords : 0,
-		length4PlusShareOfCovered: coveredChords > 0 ? length4Plus / coveredChords : 0
+		length4PlusShareOfCovered:
+			coveredChords > 0 ? length4Plus / coveredChords : 0
 	};
 };
 
-export const toComparedSongRow = (metrics: SongAlgoMetrics): ComparedSongRow => ({
+export const toComparedSongRow = (
+	metrics: SongAlgoMetrics
+): ComparedSongRow => ({
 	songKey: metrics.songKey,
 	title: metrics.title,
 	artists: metrics.artists,

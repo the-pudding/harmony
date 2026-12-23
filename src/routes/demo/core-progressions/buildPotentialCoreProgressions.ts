@@ -29,9 +29,9 @@ export const buildPotentialCoreProgressions = (
 		coveragePercents: number[];
 	};
 
-	const byProgression = result.songCoverages.reduce(
-		(acc, song) => {
-			song.progressionCounts.forEach(({ chordProgression, coveragePercent, isCore }) => {
+	const byProgression = result.songCoverages.reduce((acc, song) => {
+		song.progressionCounts.forEach(
+			({ chordProgression, coveragePercent, isCore }) => {
 				if (isCore) return;
 				const existing = acc.get(chordProgression);
 				const entry: PotentialCoreProgressionSong = {
@@ -52,11 +52,10 @@ export const buildPotentialCoreProgressions = (
 						coveragePercents: [coveragePercent]
 					});
 				}
-			});
-			return acc;
-		},
-		new Map<string, Accumulator>()
-	);
+			}
+		);
+		return acc;
+	}, new Map<string, Accumulator>());
 
 	const minSongCount = (MIN_POTENTIAL_CORE_SONG_PERCENT / 100) * totalSongs;
 

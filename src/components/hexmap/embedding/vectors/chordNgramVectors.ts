@@ -26,7 +26,9 @@ export const buildChordNgramVectors = (
 		const counts = vocabulary.entries.map(
 			(entry) => gramCounts.get(entry.gram) ?? 0
 		);
-		const scaled = counts.map((count, index) => count * inverseDocumentFrequencies[index]);
+		const scaled = counts.map(
+			(count, index) => count * inverseDocumentFrequencies[index]
+		);
 		return {
 			songKey: song.songKey,
 			counts,

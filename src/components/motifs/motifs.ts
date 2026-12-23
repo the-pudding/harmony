@@ -1,6 +1,11 @@
 import { MediaQuery } from "svelte/reactivity";
 
-export const MOTIF_NAMES = ["progression", "progression-names", "loop", "timeline"] as const;
+export const MOTIF_NAMES = [
+	"progression",
+	"progression-names",
+	"loop",
+	"timeline"
+] as const;
 export type MotifName = (typeof MOTIF_NAMES)[number];
 
 export const isMotifName = (name: string): name is MotifName =>

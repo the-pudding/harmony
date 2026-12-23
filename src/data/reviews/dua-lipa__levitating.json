@@ -5,16 +5,7 @@
 				{
 					"key": "B",
 					"name": "Intro",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -43,16 +34,7 @@
 				{
 					"key": "B",
 					"name": "Pre-Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -108,16 +90,7 @@
 				{
 					"key": "B",
 					"name": "Pre-Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -192,31 +165,13 @@
 				{
 					"key": "B",
 					"name": "Pre-Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
 					"key": "B",
 					"name": "Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -276,12 +231,7 @@
 				{
 					"key": "A",
 					"name": "Intro",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -307,15 +257,7 @@
 				{
 					"key": "A",
 					"name": "Pre-Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -364,15 +306,7 @@
 				{
 					"key": "A",
 					"name": "Pre-Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -438,27 +372,13 @@
 				{
 					"key": "A",
 					"name": "Pre-Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"v"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "v"],
 					"scale": "minor"
 				},
 				{
 					"key": "A",
 					"name": "Chorus",
-					"romanTokens": [
-						"i",
-						"v",
-						"iv",
-						"i",
-						"v",
-						"iv",
-						"i"
-					],
+					"romanTokens": ["i", "v", "iv", "i", "v", "iv", "i"],
 					"scale": "minor"
 				},
 				{
@@ -544,12 +464,7 @@
 							"length": 8,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -559,12 +474,7 @@
 							"length": 16,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -574,11 +484,7 @@
 							"length": 7,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -588,12 +494,7 @@
 							"length": 20,
 							"repeatCount": 5,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -603,12 +504,7 @@
 							"length": 16,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -618,12 +514,7 @@
 							"length": 8,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -633,12 +524,7 @@
 							"length": 16,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -648,12 +534,7 @@
 							"length": 16,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -663,12 +544,7 @@
 							"length": 16,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -678,12 +554,7 @@
 							"length": 8,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -693,12 +564,7 @@
 							"length": 8,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -708,12 +574,7 @@
 							"length": 16,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				},
@@ -723,12 +584,7 @@
 							"length": 16,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv",
-								"i"
-							]
+							"unit": ["i", "v", "iv", "i"]
 						}
 					]
 				}
@@ -746,11 +602,7 @@
 							"length": 7,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -760,11 +612,7 @@
 							"length": 15,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -774,11 +622,7 @@
 							"length": 7,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -788,11 +632,7 @@
 							"length": 19,
 							"repeatCount": 5,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -802,11 +642,7 @@
 							"length": 15,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -816,11 +652,7 @@
 							"length": 7,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -830,11 +662,7 @@
 							"length": 15,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -844,11 +672,7 @@
 							"length": 15,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -858,11 +682,7 @@
 							"length": 15,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -872,11 +692,7 @@
 							"length": 7,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -886,11 +702,7 @@
 							"length": 7,
 							"repeatCount": 2,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -900,11 +712,7 @@
 							"length": 15,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				},
@@ -914,11 +722,7 @@
 							"length": 15,
 							"repeatCount": 4,
 							"start": 0,
-							"unit": [
-								"i",
-								"v",
-								"iv"
-							]
+							"unit": ["i", "v", "iv"]
 						}
 					]
 				}

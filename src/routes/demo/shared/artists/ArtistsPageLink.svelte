@@ -1,9 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import {
-		ARTISTS_PAGE_PATH,
-		buildArtistsPageUrl
-	} from "./artistsPagePath.js";
+	import { ARTISTS_PAGE_PATH, buildArtistsPageUrl } from "./artistsPagePath.js";
 
 	const DEFAULT_LABEL = "artists page";
 	const DEFAULT_ARTIST_LABEL = "open on artists page";
@@ -14,11 +11,7 @@
 		class?: string;
 	};
 
-	const {
-		artistName,
-		children,
-		class: className = ""
-	}: Props = $props();
+	const { artistName, children, class: className = "" }: Props = $props();
 
 	const href = $derived(
 		artistName !== undefined

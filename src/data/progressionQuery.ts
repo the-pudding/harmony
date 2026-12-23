@@ -62,7 +62,8 @@ const parseRoman = (token: string): RomanChord | null => {
 					? "maj"
 					: "min";
 	return {
-		accidental: accidental === "b" || accidental === "♭" ? -1 : accidental ? 1 : 0,
+		accidental:
+			accidental === "b" || accidental === "♭" ? -1 : accidental ? 1 : 0,
 		degree: ROMAN_DEGREES.indexOf(numeral.toUpperCase()) + 1,
 		quality
 	};
@@ -76,7 +77,10 @@ const cleanDataToken = (token: string): string =>
 		.replace(/\([^)]*\)/g, "")
 		.replace(/\/.*$/, "")
 		.replace(/ø/g, "°")
-		.replace(/^([b#]?(?:VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)[°+]?).*$/, "$1");
+		.replace(
+			/^([b#]?(?:VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)[°+]?).*$/,
+			"$1"
+		);
 
 // Which scale the numerals are counted in. Accidentals mean they're written
 // against major (bIII, bVI, bVII); otherwise a minor tonic means minor.
@@ -126,7 +130,18 @@ const parseChordName = (token: string): NamedChord | null => {
 };
 
 const ACCIDENTAL_NOTE_NAMES = [
-	"C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"
+	"C",
+	"C#",
+	"D",
+	"Eb",
+	"E",
+	"F",
+	"F#",
+	"G",
+	"Ab",
+	"A",
+	"Bb",
+	"B"
 ];
 
 const romanNumeralFor = (degree: number, quality: Quality): string => {
@@ -140,7 +155,11 @@ const romanNumeralFor = (degree: number, quality: Quality): string => {
 // A chord named against a tonic and scale, as a roman numeral: its scale
 // degree when its root is in the scale, else the nearest degree flattened
 // or sharpened.
-const romanFor = (offset: number, quality: Quality, scale: ScaleName): string => {
+const romanFor = (
+	offset: number,
+	quality: Quality,
+	scale: ScaleName
+): string => {
 	const intervals = SCALE_INTERVALS[scale];
 	const inScale = intervals.indexOf(offset);
 	if (inScale !== -1) return romanNumeralFor(inScale + 1, quality);
@@ -177,8 +196,9 @@ export const chordsToRoman = (chords: NamedChord[]): KeyedChords => {
 			const isTonic = (chord: NamedChord) =>
 				offsetOf(chord) === 0 && chord.quality === tonicQuality;
 			const score =
-				chords.filter((chord) => isDiatonic(offsetOf(chord), chord.quality, scale))
-					.length *
+				chords.filter((chord) =>
+					isDiatonic(offsetOf(chord), chord.quality, scale)
+				).length *
 					10 +
 				(isTonic(chords[chords.length - 1]) ? 3 : 0) +
 				(isTonic(chords[0]) ? 2 : 0);
@@ -247,9 +267,16 @@ const coreProgressionByName = new Map(
 
 // One spelling of a progression, in one key frame, with its repeated
 // chords collapsed: runs[i] is the [first, last] token behind codes[i].
-type SpellingCodes = { tokens: string[]; codes: number[]; runs: [number, number][] };
+type SpellingCodes = {
+	tokens: string[];
+	codes: number[];
+	runs: [number, number][];
+};
 
-const spellingVariants = (spelling: string, scale?: ScaleName): SpellingCodes[] => {
+const spellingVariants = (
+	spelling: string,
+	scale?: ScaleName
+): SpellingCodes[] => {
 	const tokens = spelling.split("-");
 	const raw = romanCodes(
 		tokens.map((token) => parseRoman(cleanDataToken(token))),
@@ -302,7 +329,8 @@ const findInLoop = (codes: number[], query: number[]): number[] | null => {
 	if (query.length > looped.length) return null;
 	for (let start = 0; start < looped.length; start++) {
 		const indexes = query.map((_, index) => (start + index) % looped.length);
-		if (indexes.every((at, index) => looped[at] === query[index])) return indexes;
+		if (indexes.every((at, index) => looped[at] === query[index]))
+			return indexes;
 	}
 	return null;
 };
@@ -341,8 +369,10 @@ export const matchProgression = (
 	return best;
 };
 
-export const matchRank = (query: number[], progressionName: string): number | null =>
-	matchProgression(query, progressionName)?.rank ?? null;
+export const matchRank = (
+	query: number[],
+	progressionName: string
+): number | null => matchProgression(query, progressionName)?.rank ?? null;
 
 // A progression name's roman spelling, for display ("I–V–vi–IV").
 export const progressionSpelling = (progressionName: string): string =>

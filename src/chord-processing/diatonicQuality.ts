@@ -41,7 +41,10 @@ export const diatonicQualityForDegree = (
 // (minor iv, minor v, major III, major VII) never carry an explicit
 // accidental in this corpus; they're written as a plain degree number with
 // the "wrong" case for their scale.
-export const isNonDiatonicToken = (token: string, scale: ScaleName): boolean => {
+export const isNonDiatonicToken = (
+	token: string,
+	scale: ScaleName
+): boolean => {
 	const parsed = parseRomanToken(token);
 	if (!parsed) return false;
 	if (parsed.flat || parsed.sharp) return true;

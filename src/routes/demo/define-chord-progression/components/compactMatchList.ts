@@ -31,9 +31,7 @@ export const songTotalChordCount = (song: GroupedSong): number =>
 		0
 	);
 
-const annotationHasClaimedPositions = (
-	annotation: ChordAnnotation
-): boolean =>
+const annotationHasClaimedPositions = (annotation: ChordAnnotation): boolean =>
 	annotation.highlightPositionsBySection?.some(
 		(positions) => positions.length > 0
 	) ?? false;

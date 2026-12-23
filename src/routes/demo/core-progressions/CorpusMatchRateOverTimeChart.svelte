@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { area, curveMonotoneX, line as d3line, scaleLinear, tickStep } from "d3";
+	import {
+		area,
+		curveMonotoneX,
+		line as d3line,
+		scaleLinear,
+		tickStep
+	} from "d3";
 	import type { GroupedSong } from "../../../data/songBrowser.js";
 	import { toCalendarYear } from "../../../data/songYear.js";
 	import type { SongCoverageEntry } from "../define-chord-progression/compute-coverage-of-all-songs/index.js";
@@ -71,7 +77,8 @@
 		song.matchingProgressions.some((p) => progressionSet.has(p));
 
 	const points = $derived.by((): YearPoint[] => {
-		if (!corpusSongs || !yearDomain || matchProgressions.length === 0) return [];
+		if (!corpusSongs || !yearDomain || matchProgressions.length === 0)
+			return [];
 
 		const totals = new Map<number, number>();
 		const matched = new Map<number, number>();
@@ -101,10 +108,7 @@
 	});
 
 	const yMax = $derived(
-		Math.max(
-			...points.map((point) => point.matchPercent),
-			Y_MAX_BASELINE
-		)
+		Math.max(...points.map((point) => point.matchPercent), Y_MAX_BASELINE)
 	);
 
 	const strokeColor = $derived(

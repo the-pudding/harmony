@@ -70,8 +70,14 @@ describe("fitClusterEllipse2D", () => {
 
 describe("fitClusterEllipsoid3D", () => {
 	it("produces an oriented ellipsoid for elongated 3D clusters", () => {
-		const positions = Array.from({ length: 30 }, (_, index) =>
-			new THREE.Vector3(index * 0.03, (index % 2) * 0.002, (index % 3) * 0.001)
+		const positions = Array.from(
+			{ length: 30 },
+			(_, index) =>
+				new THREE.Vector3(
+					index * 0.03,
+					(index % 2) * 0.002,
+					(index % 3) * 0.001
+				)
 		);
 		const ellipsoid = fitClusterEllipsoid3D(positions, 0.01);
 		expect(ellipsoid).not.toBeNull();

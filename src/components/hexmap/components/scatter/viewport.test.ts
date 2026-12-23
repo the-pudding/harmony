@@ -253,7 +253,9 @@ describe("mapBox and mapFitTransform", () => {
 		const t = mapFitTransform(phone, "whole", 400);
 		expect(box.width / box.height).toBeGreaterThanOrEqual(MAP_ASPECT.min);
 		expect(t.applyX(box.x)).toBeGreaterThanOrEqual(MAP_WHOLE_MARGIN.min - 1e-9);
-		expect(t.applyY(box.y)).toBeGreaterThanOrEqual(400 + MAP_WHOLE_TEXT_GAP - 1e-9);
+		expect(t.applyY(box.y)).toBeGreaterThanOrEqual(
+			400 + MAP_WHOLE_TEXT_GAP - 1e-9
+		);
 		expect(t.applyY(box.y + box.height)).toBeLessThanOrEqual(
 			800 - MAP_WHOLE_MARGIN.min + 1e-9
 		);

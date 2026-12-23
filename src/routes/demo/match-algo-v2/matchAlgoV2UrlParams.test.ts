@@ -16,7 +16,9 @@ describe("matchAlgoV2UrlParams", () => {
 			selectedSongKey: "sia__chandelier"
 		});
 		expect(state.tab).toBe(MATCH_ALGO_V2_TAB_TRICKY);
-		expect(matchAlgoV2UrlStateToQueryString(state)).toBe("song=sia__chandelier");
+		expect(matchAlgoV2UrlStateToQueryString(state)).toBe(
+			"song=sia__chandelier"
+		);
 	});
 
 	it("round-trips overview tab and song", () => {

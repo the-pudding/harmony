@@ -38,7 +38,8 @@
 	// folding — see canonicalChordProgressionByName).
 	const displayChordProgression = $derived(
 		match.isCoreProgression
-			? (canonicalChordProgressionByName.get(match.name) ?? match.chordProgression)
+			? (canonicalChordProgressionByName.get(match.name) ??
+					match.chordProgression)
 			: match.chordProgression
 	);
 
@@ -52,9 +53,7 @@
 	const coverageFillWidth = $derived(
 		`${Math.min(Math.max(match.coveragePercent, 0), COVERAGE_PERCENT_MAX)}%`
 	);
-	const showChordProgression = $derived(
-		match.name !== displayChordProgression
-	);
+	const showChordProgression = $derived(match.name !== displayChordProgression);
 </script>
 
 <button
@@ -74,7 +73,11 @@
 	onmouseleave={() => onunhover?.()}
 	title={buttonTitle}
 >
-	<div class="coverage-fill" aria-hidden="true" style:width={coverageFillWidth}></div>
+	<div
+		class="coverage-fill"
+		aria-hidden="true"
+		style:width={coverageFillWidth}
+	></div>
 	<span class="prog-btn-content">
 		<span class="prog-main">
 			{#if match.name}
@@ -84,7 +87,9 @@
 				<span class="prog-chords">{displayChordProgression}</span>
 			{/if}
 		</span>
-		<span class="prog-percent">{match.matchCount}× <b>{coveragePercentRounded}%</b></span>
+		<span class="prog-percent"
+			>{match.matchCount}× <b>{coveragePercentRounded}%</b></span
+		>
 	</span>
 </button>
 

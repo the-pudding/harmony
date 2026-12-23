@@ -7,10 +7,7 @@
 	} from "$data/hand-reviewed-songs.js";
 	import type { GroupedSong } from "../../../../data/songBrowser.js";
 	import SongTooltip from "../../shared/SongTooltip.svelte";
-	import {
-		CHART_DOT_FILL,
-		CHART_DOT_HOVER_FILL
-	} from "../constants.js";
+	import { CHART_DOT_FILL, CHART_DOT_HOVER_FILL } from "../constants.js";
 	import {
 		beeswarmChartHeight,
 		dodgeBeeswarm
@@ -137,7 +134,9 @@
 
 	const isHighlighted = (song: SongEntry): boolean =>
 		activeHighlightProgressions !== null &&
-		song.matchingProgressions.some((p) => activeHighlightProgressions!.includes(p));
+		song.matchingProgressions.some((p) =>
+			activeHighlightProgressions!.includes(p)
+		);
 
 	const dodgedNodes = $derived.by((): DodgedNode[] => {
 		if (plotWidth <= 0 || songs === null || effectiveDomain === null) return [];
@@ -249,42 +248,43 @@
 					class="tick-label">{tick.year}</text
 				>
 			{/each}
-		{#each [false, true] as renderHighlighted (renderHighlighted)}
-			{#each dodgedNodes.filter((n) => isHighlighted(n) === renderHighlighted) as node (node.songKey)}
-				{@const isSelected = node.songKey === selectedSongKey}
-				{@const isHovered = node.songKey === hoveredSongKey}
-				{@const hasIssues = node.chordProgressionIssues !== undefined}
-				{@const isTricky = node.chordMatchingChallenges !== undefined}
-				{@const isDimmed = activeHighlightProgressions !== null && !isHighlighted(node)}
-				{@const r = isSelected ? SELECTED_DOT_RADIUS : DOT_RADIUS}
-				{@const cy = AXIS_Y - DOT_RADIUS - node.y}
-				{@const dotFill = dotFillFor(node, isHovered)}
-				<circle
-					cx={node.x}
-					{cy}
-					{r}
-					class="dot"
-					class:selected={isSelected}
-					class:dimmed={isDimmed}
-					class:hovered={isHovered}
-					class:color-by-group={colorByProgressionGroup}
-					class:has-issues={hasIssues && !colorByProgressionGroup}
-					class:tricky={isTricky && !hasIssues && !colorByProgressionGroup}
-					fill={colorByProgressionGroup ? (dotFill ?? undefined) : undefined}
-					onmouseenter={() => (hoveredSongKey = node.songKey)}
-					onmouseleave={() => (hoveredSongKey = null)}
-					onclick={() => selectSong(node.songKey)}
-					onkeydown={(e) => {
-						if (e.key === "Enter" || e.key === " ") selectSong(node.songKey);
-					}}
-					role="button"
-					tabindex={0}
-					aria-label="{node.title} ({toCalendarYear(node.year)}) — {Math.round(
-						node.coveragePercent
-					)}% explained"
-				/>
+			{#each [false, true] as renderHighlighted (renderHighlighted)}
+				{#each dodgedNodes.filter((n) => isHighlighted(n) === renderHighlighted) as node (node.songKey)}
+					{@const isSelected = node.songKey === selectedSongKey}
+					{@const isHovered = node.songKey === hoveredSongKey}
+					{@const hasIssues = node.chordProgressionIssues !== undefined}
+					{@const isTricky = node.chordMatchingChallenges !== undefined}
+					{@const isDimmed =
+						activeHighlightProgressions !== null && !isHighlighted(node)}
+					{@const r = isSelected ? SELECTED_DOT_RADIUS : DOT_RADIUS}
+					{@const cy = AXIS_Y - DOT_RADIUS - node.y}
+					{@const dotFill = dotFillFor(node, isHovered)}
+					<circle
+						cx={node.x}
+						{cy}
+						{r}
+						class="dot"
+						class:selected={isSelected}
+						class:dimmed={isDimmed}
+						class:hovered={isHovered}
+						class:color-by-group={colorByProgressionGroup}
+						class:has-issues={hasIssues && !colorByProgressionGroup}
+						class:tricky={isTricky && !hasIssues && !colorByProgressionGroup}
+						fill={colorByProgressionGroup ? (dotFill ?? undefined) : undefined}
+						onmouseenter={() => (hoveredSongKey = node.songKey)}
+						onmouseleave={() => (hoveredSongKey = null)}
+						onclick={() => selectSong(node.songKey)}
+						onkeydown={(e) => {
+							if (e.key === "Enter" || e.key === " ") selectSong(node.songKey);
+						}}
+						role="button"
+						tabindex={0}
+						aria-label="{node.title} ({toCalendarYear(
+							node.year
+						)}) — {Math.round(node.coveragePercent)}% explained"
+					/>
+				{/each}
 			{/each}
-		{/each}
 		</svg>
 
 		{#if undatedCount > 0}

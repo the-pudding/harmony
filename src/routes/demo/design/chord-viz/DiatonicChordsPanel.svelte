@@ -76,10 +76,7 @@
 						{#each CHORD_VIZ_ROWS as row (row.scale)}
 							<div class="row">
 								<span class="row-label">{row.label}</span>
-								<div
-									class="chords"
-									style:--chord-gap="{CHORD_OVERLAP_GAP}px"
-								>
+								<div class="chords" style:--chord-gap="{CHORD_OVERLAP_GAP}px">
 									{#each row.chords as chord (chord.degree)}
 										<WatercolorChord
 											{chord}

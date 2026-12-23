@@ -37,8 +37,7 @@ export const prioritizeSongsForComparison = (
 	];
 };
 
-const emptyComparison = (): CorpusComparison =>
-	aggregateCorpusComparison([]);
+const emptyComparison = (): CorpusComparison => aggregateCorpusComparison([]);
 
 export const createCorpusScoringState = () => {
 	let rows = $state<SongMetricsRow[]>([]);

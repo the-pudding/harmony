@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { ScaleName } from "../../../../chord-processing/scales.js";
-import type { SongCoverageEntry, SongProgressionCount } from "./computeSongCoverage.js";
+import type {
+	SongCoverageEntry,
+	SongProgressionCount
+} from "./computeSongCoverage.js";
 import {
 	coveragePercentForProgressions,
 	filterCoverageResultForProgressions,
@@ -39,7 +42,9 @@ const makeSong = (
 	...overrides
 });
 
-const makeResult = (songCoverages: SongCoverageEntry[]): AllSongsCoverageResult => ({
+const makeResult = (
+	songCoverages: SongCoverageEntry[]
+): AllSongsCoverageResult => ({
 	songCoverages,
 	progressionMatchRates: {},
 	progressionMatchCounts: {},
@@ -80,12 +85,15 @@ describe("coveragePercentForProgressions", () => {
 			songKey: "overlap",
 			coveragePercent: 100,
 			matchingProgressions: [AXIS, DOO_WOP],
-			progressionCounts: [makeCount(AXIS, 80, true), makeCount(DOO_WOP, 50, true)]
+			progressionCounts: [
+				makeCount(AXIS, 80, true),
+				makeCount(DOO_WOP, 50, true)
+			]
 		});
 
-		expect(
-			coveragePercentForProgressions(song, new Set([AXIS, DOO_WOP]))
-		).toBe(MAX_COVERAGE_PERCENT);
+		expect(coveragePercentForProgressions(song, new Set([AXIS, DOO_WOP]))).toBe(
+			MAX_COVERAGE_PERCENT
+		);
 	});
 });
 

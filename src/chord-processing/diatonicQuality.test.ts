@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { diatonicQualityForDegree, isNonDiatonicToken } from "./diatonicQuality.js";
+import {
+	diatonicQualityForDegree,
+	isNonDiatonicToken
+} from "./diatonicQuality.js";
 import { SCALE_INTERVALS, type ScaleName } from "./scale-intervals.js";
 
 describe("diatonicQualityForDegree", () => {
@@ -7,14 +10,30 @@ describe("diatonicQualityForDegree", () => {
 		const qualities = [1, 2, 3, 4, 5, 6, 7].map((d) =>
 			diatonicQualityForDegree("major", d)
 		);
-		expect(qualities).toEqual(["maj", "min", "min", "maj", "maj", "min", "dim"]);
+		expect(qualities).toEqual([
+			"maj",
+			"min",
+			"min",
+			"maj",
+			"maj",
+			"min",
+			"dim"
+		]);
 	});
 
 	it("matches standard natural-minor triad qualities (i ii° III iv v VI VII)", () => {
 		const qualities = [1, 2, 3, 4, 5, 6, 7].map((d) =>
 			diatonicQualityForDegree("minor", d)
 		);
-		expect(qualities).toEqual(["min", "dim", "maj", "min", "min", "maj", "maj"]);
+		expect(qualities).toEqual([
+			"min",
+			"dim",
+			"maj",
+			"min",
+			"min",
+			"maj",
+			"maj"
+		]);
 	});
 
 	it("produces a valid triad quality for every degree of every known scale", () => {

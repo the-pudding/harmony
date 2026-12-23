@@ -42,10 +42,7 @@
 		activeProgression={interactive ? pinnedProgression : null}
 		onselect={interactive
 			? (chordProgression) => {
-					pinnedProgression = togglePinned(
-						pinnedProgression,
-						chordProgression
-					);
+					pinnedProgression = togglePinned(pinnedProgression, chordProgression);
 				}
 			: ignoreSelect}
 	/>

@@ -94,9 +94,7 @@
 				: uniqueSortedMatches
 	);
 
-	const compactOverflow = $derived(
-		compact ? compactMatchList.overflow : null
-	);
+	const compactOverflow = $derived(compact ? compactMatchList.overflow : null);
 
 	const hiddenMatchCount = $derived(
 		compact
@@ -112,7 +110,9 @@
 		`--locked-match-list-height: ${LOCKED_MATCH_LIST_HEIGHT_REM}rem; --locked-match-list-columns: ${LOCKED_MATCH_LIST_COLUMN_COUNT}; --locked-match-list-rows: ${LOCKED_MATCH_LIST_ROW_COUNT}; --locked-match-list-gap: ${LOCKED_MATCH_LIST_GAP_REM}rem;`
 	);
 
-	const effectiveProgressionCount = $derived(effectiveProgressionCountFor(matches));
+	const effectiveProgressionCount = $derived(
+		effectiveProgressionCountFor(matches)
+	);
 
 	const hasMatches = $derived(uniqueSortedMatches.length > 0);
 	const showMatchList = $derived(hasMatches || lockMatchListHeight);
@@ -121,13 +121,18 @@
 
 	const focusedProgression = $derived(hoveredProgression ?? activeProgression);
 
-	const chordMatchingChallenges = $derived(getChordMatchingChallenges(song.songKey));
+	const chordMatchingChallenges = $derived(
+		getChordMatchingChallenges(song.songKey)
+	);
 </script>
 
 <div class="final-annotated-song" class:compact>
 	{#if showMetadata}
 		<SongMetadataHeader {song} />
-		<ChordProgressionIssuesNote songKey={song.songKey} size={compact ? "sm" : "md"} />
+		<ChordProgressionIssuesNote
+			songKey={song.songKey}
+			size={compact ? "sm" : "md"}
+		/>
 		{#if chordMatchingChallenges}
 			<ChordProgressionIssuesNote
 				songKey={song.songKey}
@@ -143,7 +148,9 @@
 		class="final-layout"
 		class:final-layout-chords-only={!hasMatches && !compact}
 		class:final-layout-compact={compact}
-		style={compact ? undefined : `--button-col-width: ${BUTTON_COLUMN_WIDTH_PERCENT}%; --chords-col-width: ${CHORDS_COLUMN_WIDTH_PERCENT}%; --column-gap: ${COLUMN_GAP_REM}rem;`}
+		style={compact
+			? undefined
+			: `--button-col-width: ${BUTTON_COLUMN_WIDTH_PERCENT}%; --chords-col-width: ${CHORDS_COLUMN_WIDTH_PERCENT}%; --column-gap: ${COLUMN_GAP_REM}rem;`}
 	>
 		{#if showMatchList}
 			<div
@@ -198,15 +205,15 @@
 						{#if effectiveProgressionCount !== null}
 							<span class="total-phrase"
 								>via <strong class="total-stat"
-									>{formatEffectiveProgressionCount(effectiveProgressionCount)}</strong
+									>{formatEffectiveProgressionCount(
+										effectiveProgressionCount
+									)}</strong
 								> effective progressions</span
 							>
 						{/if}
 					</span>
 					{#if hiddenMatchCount > 0}
-						<span class="hidden-count"
-							>{hiddenMatchCount} more not shown</span
-						>
+						<span class="hidden-count">{hiddenMatchCount} more not shown</span>
 					{/if}
 				</div>
 			</div>
@@ -267,7 +274,10 @@
 
 	.buttons-column-locked .buttons-grid {
 		display: grid;
-		grid-template-columns: repeat(var(--locked-match-list-columns), minmax(0, 1fr));
+		grid-template-columns: repeat(
+			var(--locked-match-list-columns),
+			minmax(0, 1fr)
+		);
 		grid-template-rows: repeat(var(--locked-match-list-rows), minmax(0, 1fr));
 		grid-auto-flow: column;
 		height: var(--locked-match-list-height);
@@ -282,7 +292,10 @@
 
 	.buttons-column-compact .buttons-grid {
 		display: grid;
-		grid-template-columns: repeat(var(--compact-match-list-columns), minmax(0, 1fr));
+		grid-template-columns: repeat(
+			var(--compact-match-list-columns),
+			minmax(0, 1fr)
+		);
 		grid-template-rows: repeat(var(--compact-match-list-rows), auto);
 		grid-auto-flow: column;
 		gap: var(--compact-match-list-gap);
