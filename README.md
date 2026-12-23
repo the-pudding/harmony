@@ -12,7 +12,7 @@ npm run dev
 
 ## Generating the song dataset locally
 
-Chord data lives in the sibling [`harmony-data`](../harmony-data) repo and is **not** committed to this project. The app reads `static/data/songs.json` (gitignored).
+Chord data lives in the sibling [`harmony-data`](../harmony-data) repo and is **not** committed to this project. The app reads `static/data/songs.json` (gitignored), which the build below writes along with `static/data/popular-ug.json` and `static/data/artists/` (both committed).
 
 The Billboard Hot 100 that `harmony-data` holds (`data/hot100.csv`, `hot100-clean.csv`) is received from the `foundational-billboard-hits-data` repo, which procures, repairs and updates it. To take new chart weeks or report a chart error, see `harmony-data`'s README, "Data sources"; do not patch the chart here or there.
 
@@ -24,10 +24,11 @@ npm run songs
 
 This runs [`tasks/build-songs.js`](tasks/build-songs.js), which:
 
-- reads corrected Top-20 songs from `../harmony-data/songs/corrected/`
+- reads the Top 20 songs' chords from `../harmony-data/songs/corrected/` (all from Ultimate Guitar; HookTheory is no longer a chord source), plus `songs/artist/` and `songs/popular-ug/`
 - joins Billboard tier flags and year from `../harmony-data/data/tracker.csv`, and popularity from `hot100-clean.csv` (the build fails if any is missing, or if any song ends up without a year or tier flags). A song's year is the year of its Hot 100 debut, its first chart week, not its peak (see "The year rule" in harmony-data's README); `year` in `songs.json` is a decimal year from tracker's `debut`. Songs without a tracker row use the same rule on `hot100-clean.csv` and `slug-year-aliases.csv`
 - converts chord data into the format used by the chord-search matcher
-- writes `static/data/songs.json` (full corrected Top-20 corpus, used by all `/demo/` pages)
+- applies `../harmony-data/data/key-review.csv` and `key-review-sections.csv`. Since December 2026 these change nothing: harmony-data's `key-review/` picks each song's key and writes it into the song files, and the song ledger then holds one `confirmed` row per song (the section ledger is empty)
+- writes `static/data/songs.json` (every Top 20 song with chords, used by the story's builds and all `/demo/` pages), `static/data/artists/` and `static/data/popular-ug.json`
 - then runs `npm run hexmap` to rebuild the story map's data from it (see [Story map data](#story-map-data-npm-run-hexmap))
 - then runs `npm run charts` to rebuild the story's chart data (see [Chart data](#chart-data-npm-run-charts))
 
@@ -68,7 +69,7 @@ The map on the story pages (`/`, via `HexMap.svelte`) doesn't compute anything f
 
 You don't need to rerun it for HexMap props (focus, labels, interaction, clustering and layout settings), the theme, screen size, or drawing code; those all apply in the browser.
 
-`npm run test` catches most stale data: [`hexMapSnapshot.test.ts`](src/data/hexMapSnapshot.test.ts) fails when the baked songs or coverage no longer match what the code computes, and when the core progressions, matching weights, song corrections or `songs.json` differ from what the snapshot was built from (the `inputsHash` written by the build; see [`hexMapInputsHash.ts`](src/data/hexMapInputsHash.ts)). Two people with the same commit, the same harmony-data commit **and the same Node major version** get a byte-identical `hexmap.json`. The layout depends on the Node version (identical inputs gave 76 clusters on Node 20, 79 on 22, 80 on 26), so the build refuses to run on a major other than the one in `.node-version` (also in `.nvmrc`, for nvm: run `nvm use`). If the test fails on one machine and not the other, compare `git -C ../harmony-data rev-parse HEAD` and rebuild `songs.json`. It doesn't check map positions or matching code changes, so rerun `npm run hexmap` after those.
+`npm run test` catches most stale data: [`hexMapSnapshot.test.ts`](src/data/hexMapSnapshot.test.ts) fails when the baked songs or coverage no longer match what the code computes, and when the core progressions, matching weights, song corrections or `songs.json` differ from what the snapshot was built from (the `inputsHash` written by the build; see [`hexMapInputsHash.ts`](src/data/hexMapInputsHash.ts)). Two people with the same commit, the same harmony-data commit **and the same Node major version** get a byte-identical `hexmap.json`. The layout depends on the Node version (when it was measured, identical inputs gave 76 clusters on Node 20, 79 on 22 and 80 on 26), so the build refuses to run on a major other than the one in `.node-version` (also in `.nvmrc`, for nvm: run `nvm use`). If the test fails on one machine and not the other, compare `git -C ../harmony-data rev-parse HEAD` and rebuild `songs.json`. It doesn't check map positions or matching code changes, so rerun `npm run hexmap` after those.
 
 ## Song review (`/demo/review`)
 
@@ -123,18 +124,7 @@ The cache key is a SHA-256 fingerprint of:
 
 ## Naming map clusters
 
-The story's hex map circles dense groups of songs and can label them (e.g. "doo wop", "axis"). Those names are shared, hand-curated data committed in [`src/data/named-clusters.ts`](src/data/named-clusters.ts) — not browser storage — so everyone who pulls the repo sees the same names.
-
-Each entry is `{ anchorSongKey, name }`. A cluster is identified by **one representative song**, not by its exact membership — membership shifts a little every time the embedding re-runs, but as long as that one song is still grouped there, the name still resolves. That song is also what shows as "highlighted" (a ring + label) on the map. Keep **one entry per name and per anchor song**; re-anchoring an existing cluster to a different song should replace its entry, not add a second one.
-
-There's no in-app editing — a browser page can't write to files on disk, and routing edits through the site only added a copy-paste step. To name, rename, or re-anchor a cluster:
-
-1. On the story's explorable map, find the song you want as the anchor (search, or click a point in the cluster) and copy its `songKey` — click through to its `/demo/define-chord-progression` page and read it out of the `?song=` URL param.
-2. Add or edit its entry directly in the `namedClusters` array in `src/data/named-clusters.ts`, e.g.:
-   ```ts
-   { anchorSongKey: "jason-mraz__im-yours", name: "axis" }
-   ```
-3. Commit and push as usual. Your collaborator picks it up on their next `git pull`.
+Cluster names are not hand-curated. Each cluster is named after its songs' most common main progression, by [`src/data/hexMapClusters.ts`](src/data/hexMapClusters.ts) (rules in [`progressionClusterNames.ts`](src/components/hexmap/embedding/clustering/progressionClusterNames.ts)); a named progression's name comes from [`core-progressions.ts`](src/data/core-progressions.ts), an unnamed one is shown by its Roman numerals. To rename a cluster, rename its progression there and run `npm run hexmap`.
 
 ## MIDI input, classification, search
 
@@ -189,7 +179,7 @@ This [starter template](https://github.com/the-pudding/svelte-starter) aims to q
 npm run dev
 ```
 
-Change the script in `package.json` to `"dev": "svelte-kit dev --host"` to test on your local network on a different device.
+Change the script in `package.json` to `"dev": "vite dev --host"` to test on your local network on a different device.
 
 ## Deploy
 
@@ -198,14 +188,18 @@ Check out the `Makefile` for specific tasks.
 ### Staging (on Github)
 
 ```bash
-npm run staging
+make staging
 ```
+
+This builds, copies `build` to `docs` and commits and pushes it.
 
 ### Production (on AWS for pudding.cool)
 
 ```bash
-npm run prodution
+make production
 ```
+
+This builds and runs `make pudding`, whose target is commented out in the `Makefile`, so it needs filling in first.
 
 ### Manual
 
@@ -284,21 +278,15 @@ import Example from "$components/helpers/Example.svelte";
 _Available_
 
 - `Scrolly.svelte`: Scrollytelling.
-
-_Need to migrate_
-
-- `ButtonSet.svelte`: Accessible button group inputs.
-- `Chunk.svelte`: Split text into smaller dom element chunks.
-- `Countdown.svelte`: Countdown timer text.
-- `DarkModeToggle.svelte`: A toggle button for dark mode.
-- `Figure.svelte`: A barebones chart figure component to handle slots.
-- `MotionToggle.svelte`: A toggle button to enable/disable front-end user motion preference.
-- `Range.svelte`: Customizable range slider.
-- `ShareLink.svelte`: Button to share link natively/copy to clipboard.
-- `SortTable.svelte`: Sortable semantic table with customizable props.
 - `Slider.svelte (and Slider.Slide.svelte)`: A slider widget, especially useful for swipe/slide stories.
 - `Tap.svelte`: Edge-of-screen tapping library, designed to integrate with slider.
 - `Tip.svelte`: Button that links to Strip payment link.
+- `CMS.svelte` (and `CMS.Details`, `CMS.Ol`, `CMS.Ul`): renders story text blocks.
+
+_Need to migrate_ (in `helpers/migrate/`)
+
+- `ShareLink.svelte`: Button to share link natively/copy to clipboard.
+- `SortTable.svelte`: Sortable semantic table with customizable props.
 - `Toggle.svelte`: Accessible toggle inputs.
 
 ### Headless Components
@@ -307,7 +295,7 @@ _Need to migrate_
 
 ### Layercake Chart Components
 
-Starter templates for various chart types to be used with [LayerCake](https://layercake.graphics/). Located in `src/components/layercake`.
+Starter templates for various chart types to be used with [LayerCake](https://layercake.graphics/). Located in `src/components/layercake/future/` and `src/components/layercake/migrate/` (not yet migrated).
 
 _Note:_ You must install the module `layercake` first.
 
@@ -322,22 +310,22 @@ Located in `src/actions`.
 
 ```js
 // Usage
-import example from "$actions/action.js";
+import example from "$actions/action";
 ```
 
-- `canTab.js`: enable/disable tabbing on child elements.
-- `checkOverlap.js`: Label overlapping detection. Loops through selection of nodes and adds a class to the ones that are overlapping. Once one is hidden it ignores it.
-- `focusTrap.js`: Enable a keyboard focus trap for modals and menus.
-- `keepWithinBox.js`: Offsets and element left/right to stay within parent.
-- `inView.js`: detect when an element enters or exits the viewport.
-- `resize.js`: detect when an element is resized.
+- `canTab.ts`: enable/disable tabbing on child elements.
+- `checkOverlap.ts`: Label overlapping detection. Loops through selection of nodes and adds a class to the ones that are overlapping. Once one is hidden it ignores it.
+- `focusTrap.ts`: Enable a keyboard focus trap for modals and menus.
+- `keepWithinBox.ts`: Offsets and element left/right to stay within parent.
+- `inView.ts`: detect when an element enters or exits the viewport.
+- `resize.ts`: detect when an element is resized.
 
 ### Runes
 
-These are located in `src/runes`. You can put custom ones in `src/runes/misc.js` or create unique files for more complex ones.
+These are located in `src/runes`. You can put custom ones in `src/runes/misc.svelte.ts` or create unique files for more complex ones (the story's own runes live here too).
 
 ```js
-import { example } from "$runes/misc/misc.js";
+import { example } from "$runes/misc.svelte";
 ```
 
 - `useWindowDimensions`: returns an object `{ width, height }` of the viewport dimensions. It is debounced for performance.
@@ -353,22 +341,21 @@ Located in `src/utils/`.
 
 ```js
 // Usage
-import example from "$utils/example.js";
+import example from "$utils/example";
 ```
 
-- `checkScrollDir.js`: Gets the user's scroll direction ("up" or "down")
-- `csvDownload.js`: Converts a flat array of data to CSV content ready to be used as an `href` value for download.
-- `generateId.js`: Generate an alphanumeric id.
-- `loadCsv.js`: Loads and parses a CSV file.
-- `loadImage.js`: Loads an image.
-- `loadJson.js`: Loads and parses a JSON file.
-- `loadPixels.js`: Loads the pixel data of an image via an offscreen canvas.
-- `localStorage.js`: Read and write to local storage.
-- `mapToArray.js`: Convenience function to convert a map to an array.
-- `move.js`: transform translate function shorthand.
-- `transformSvg.js`: Custom transition lets you apply an svg transform property with the in/out svelte transition. Parameters (with defaults):
-- `translate.js`: Convenience function for transform translate css.
-- `urlParams.js`: Get and set url parameters.
+- `checkScrollDir.ts`: Gets the user's scroll direction ("up" or "down")
+- `csvDownload.ts`: Converts a flat array of data to CSV content ready to be used as an `href` value for download.
+- `generateId.ts`: Generate an alphanumeric id.
+- `loadCsv.ts`: Loads and parses a CSV file.
+- `loadImage.ts`: Loads an image.
+- `loadJson.ts`: Loads and parses a JSON file.
+- `loadPixels.ts`: Loads the pixel data of an image via an offscreen canvas.
+- `localStorage.ts`: Read and write to local storage.
+- `mapToArray.ts`: Convenience function to convert a map to an array.
+- `transformSvg.ts`: Custom transition lets you apply an svg transform property with the in/out svelte transition. Parameters (with defaults):
+- `translate.ts`: Convenience function for transform translate css.
+- `urlParams.ts`: Get and set url parameters.
 
 ## Tips
 

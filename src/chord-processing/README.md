@@ -14,7 +14,7 @@ npm run dev
 
 Then open **http://localhost:5173/demo/chord-search** in Chrome or Edge and click **Connect MIDI** (auto-connects on load when MIDI is available).
 
-The interactive UI lives in `src/chord-search-demo/`; song data is in `src/chord-search-demo/songs.ts`.
+The interactive UI lives in `src/chord-search-demo/`; it loads the real songs from `/data/songs.json` (`npm run songs`); `src/chord-search-demo/songs.ts` holds a few sample songs.
 
 ## Usage
 
@@ -192,7 +192,7 @@ search.clear();
 
 A match is any contiguous window in the song's progression (with wrap-around for looped songs) whose chord suffixes, root-to-root semitone deltas, and bass-to-root intervals (for slash chords) match the search. Songs may specify an optional `bassNoteName` per chord (e.g. `{ noteName: "C", suffix: "major", bassNoteName: "G" }`).
 
-**Adjacent repeated chords** (same root, suffix, and slash bass as the previous step) are collapsed to a single chord when songs are built (`npm run songs`), when songs are loaded for search, and when building a search query. Harmonic rhythm duplicates from chart sources are treated as noise, so a progression stored as `C → F → F → D` matches a search for `C → F → D`.
+**Adjacent repeated chords** (same root, suffix, and slash bass as the previous step) are collapsed to a single chord when the chords are scraped (harmony-data's `ug-scrape.js` drops a chord name repeated back to back), when songs are loaded for search, and when building a search query. Harmonic rhythm duplicates from chart sources are treated as noise, so a progression stored as `C → F → F → D` matches a search for `C → F → D`.
 
 ## Extending chord types
 

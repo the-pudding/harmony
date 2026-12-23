@@ -1,6 +1,6 @@
 # Story map
 
-One set of song dots (about 7,300) that the story slides rearrange, highlight
+One set of song dots (about 7,200) that the story slides rearrange, highlight
 and zoom. Slides declare what the map should look like; the code animates there.
 
 | Concept    | What it is                                                                   | Where                                                                 |
