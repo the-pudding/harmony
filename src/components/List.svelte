@@ -21,9 +21,6 @@
 </figure>
 
 <style>
-	figure {
-	}
-
 	.title {
 		font-size: var(--14px);
 		font-weight: bold;

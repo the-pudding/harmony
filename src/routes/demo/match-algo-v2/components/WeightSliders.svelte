@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { DEFAULT_WEIGHTS, type MatchWeights } from "../match-algo-v2-logic/weights.js";
 
   type Props = {
@@ -16,7 +17,8 @@
     { key: "contiguousRepeat" as const, label: "repeat", description: "Reward for contiguous back-to-back repeats (1=0.25, 2=0.75, 3+=1.0). Higher = strongly prefer looping patterns." },
   ] as const;
 
-  let local = $state({ ...weights });
+  // A local copy to drag; the effect below keeps it in step with the prop.
+  let local = $state(untrack(() => ({ ...weights })));
 
   $effect(() => {
     local = { ...weights };

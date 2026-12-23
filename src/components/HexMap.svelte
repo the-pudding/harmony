@@ -385,8 +385,9 @@
 	// A focused cluster isn't labeled.
 	// Nor under an emphasis, which turns the hexes (and their labels) off: the
 	// labels would flash up as the scene changes, before the emphasis lands.
-	const labelsVisible = $derived(
-		!hideLabels &&
+	const labelsVisible = $derived.by(
+		() =>
+			!hideLabels &&
 			focusCluster === undefined &&
 			scene.songs.emphasized === null &&
 			emphasis === null
