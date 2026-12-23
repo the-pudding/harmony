@@ -6,9 +6,9 @@ This is how we went from Billboard charts to the map: which songs we used, where
 
 We started with every song that reached the top 20 of the Billboard Hot 100 between 1958 and 2026, using our own maintained copy of the weekly charts, which began as a public archive ([Kaggle](https://www.kaggle.com/datasets/ludmin/billboard)) and has since been repaired and kept up to date. That's 8,595 songs.
 
-For each song we looked for chords on two sites where musicians post them: [HookTheory](https://www.hooktheory.com) and [Ultimate Guitar](https://www.ultimate-guitar.com). We searched both for every song. When both had it, we kept the version that split the song into more distinct sections (verse, chorus, bridge and so on). On Ultimate Guitar, where a song often has several versions, we ranked them by how well the title and artist matched, combined with how many people had voted for and rated each version. We only used chord charts, not guitar tablature.
+For each song we looked for chords on [Ultimate Guitar](https://www.ultimate-guitar.com), a site where musicians post them. A song there often has several versions, so we ranked them by how well the title and artist matched, combined with how many people had voted for and rated each version. We only used chord charts, not guitar tablature. At first we also took chords from [HookTheory](https://www.hooktheory.com), but we switched to Ultimate Guitar alone and looked up each of those songs there instead.
 
-We found usable chords for 7,205 songs (84%). After removing 26 duplicates, that left **7,179 songs**, all of them from Ultimate Guitar.
+We found usable chords for **7,179 songs** (84%).
 
 Each song gets two numbers from the charts:
 
@@ -19,18 +19,18 @@ Each song gets two numbers from the charts:
 
 A chord chart lists a song's chords section by section. To compare songs written in different keys, we rewrote every chord by its position in the key, using Roman numerals. In C major, C is I, F is IV, G is V and A minor is vi; in G major, the same pattern is G, C, D and E minor. Uppercase numerals are major chords and lowercase are minor. So two songs that use the same pattern in different keys look identical to us.
 
-Each section has its own key and scale, because songs often change key or move between major and minor. Along the way:
+Each song is read in one key, except that when a song moves up a half or whole step late on (a "truck driver" key change), the sections after the change are read in the new key. Along the way:
 
 - When a chord repeats back to back (C, C, F), we counted it once (C, F). Charts often repeat a chord to show how long it lasts, and we were interested in the order of chords, not their timing.
 - We dropped chords of types we couldn't read, and sections left with no chords.
 
-**Checking keys.** A wrong key makes every Roman numeral in a song wrong, and chord sites don't always label keys correctly. So we built a statistical model of which chords tend to appear in which keys, trained on the songs themselves, and used it to flag songs whose labeled key fit their chords noticeably worse than another key did. That flagged 974 of the 7,260 songs. Each flagged song was reviewed against its chords (and, where needed, other sources) by an AI model following written instructions, and 627 keys were corrected. A second pass did the same for individual sections, to catch songs that change key partway through: 3,507 sections were reviewed and 563 corrected.
+**Checking keys.** A wrong key makes every Roman numeral in a song wrong, and chord sites don't always label keys correctly. So we built a statistical model that scores every possible key for a song from its chords: which chords it uses, which chords open and close it and its sections, and which chords lead into which. It learned from songs whose key people had labeled, and we checked it against songs we labeled ourselves without seeing its answer. Each song's key comes from the first of these that applies: our own label (49 songs); HookTheory, whose contributors mark each song's key, when it has the song and its chords line up with the Ultimate Guitar chart (2,228 songs); or the model (4,891 songs: 2,742 where it was confident, 911 where it was fairly confident, 460 where it was unsure, and 778 where the chords fit two keys, such as a major key and its relative minor, about equally well). The 11 songs added most recently keep the key our scraper found.
 
-**Fixing songs by hand.** For 24 songs whose charts were wrong in ways the checks above couldn't fix, we entered the chords by hand.
+**Checking matches by hand.** We looked by hand at the songs the search was least sure of: matches whose title or artist fit only partly, songs it couldn't find, and charts with only one or two sections. Where a chart was the wrong song or a fragment, we replaced it with a better one from Ultimate Guitar, or dropped the song if there was none. We didn't write or edit any song's chords ourselves.
 
 ### Naming progressions
 
-We wrote a list of **74 named chord progressions**, the familiar patterns songwriters reach for again and again. Each one is a short loop written in Roman numerals: for example, "axis of awesome" is I–V–vi–IV and "doo wop" is I–vi–IV–V. Most are four chords long, a few are three, five or six. Each is either major or minor, and they're grouped into four families: happy, major-y progressions (with the axis of awesome family nested inside them), minor-y progressions, and jazzy progressions.
+We wrote a list of **72 named chord progressions**, the familiar patterns songwriters reach for again and again. Each one is a short loop written in Roman numerals: for example, "axis of awesome" is I–V–vi–IV and "doo wop" is I–vi–IV–V. Most are four chords long; about a quarter are three, and two are five. Each is either major or minor, and they're grouped into four families: happy, major-y progressions (with the axis of awesome family nested inside them), minor-y progressions, and jazzy progressions.
 
 The names are ours. Some are standard terms, like the jazz ii–V–I. Others we named after a well-known song that uses the progression.
 
@@ -40,12 +40,12 @@ We looked for progressions one section at a time, reading each section from its 
 
 At each point in a section, we listed every progression that could start there:
 
-- **Any run of 3 to 6 chords starting there,** unless it just repeats a shorter pattern (I–V–I–V is I–V twice). This is how we find patterns we didn't name.
-- **Named progressions that do repeat a shorter pattern,** like I–V–I–V, which the first rule skips so it doesn't count two chords simply alternating as a progression unless we named it.
+- **Any run of 3 to 6 chords starting there,** unless part of it repeats back to back (I–V–vi–I–V–vi is I–V–vi twice). The exception is two chords going back and forth, like I–V–I–V, which we keep, since nothing else can cover a long stretch of two alternating chords. This is how we find patterns we didn't name.
+- **Our named progressions that go back and forth between two chords,** like i–VI–i–VI, each checked directly as well.
 
 We gave each candidate a score and kept the highest. The score adds up five things:
 
-1. **Named progression** (worth 0.8): a bonus when the candidate is one of our 74 named progressions.
+1. **Named progression** (worth 0.8): a bonus when the candidate is one of our 72 named progressions.
 2. **Length** (worth up to 1.0): four chords scores best (1.0), three almost as well (0.95), five and six much less (0.35 and 0.2). This keeps us from picking long, one-off runs.
 3. **Starting the section** (worth up to 1.0): full credit when the candidate starts on the section's first chord, 0.4 when it starts on the second (a one-chord lead-in), and 0.1 anywhere else.
 4. **Ending the section** (worth up to 0.5): full credit when its repeats run right to the end of the section, a little less when the section ends partway through one more repeat, and little otherwise.
@@ -62,7 +62,7 @@ Then we jumped past the chords the winner covered and repeated the process from 
 
 **Coverage.** For each song, a progression's coverage is the share of all the chords in the song, across every section, that it accounts for. Sections are counted as often as the chart writes them out, so a chorus that appears three times counts three times. A song where one progression accounts for most of the chords has high coverage of that progression. Runs we found that aren't one of our named progressions are named by their Roman numerals, like "I–V–I–IV".
 
-Across all 7,179 songs, the progressions we found account for 92% of chords on average. Our 74 named progressions account for 31% on average; 5,364 songs use at least one of them.
+Across all 7,179 songs, the progressions we found account for 91% of chords on average. Our 72 named progressions account for 29% on average; 5,162 songs use at least one of them.
 
 **A song's main progression and purity.** A song's main progression is the one covering the most of it. Its purity is how much of everything we matched in the song that main progression makes up. A song that's one progression from start to finish has a purity near 100%. A song that mixes many has a low one.
 
@@ -70,13 +70,13 @@ Across all 7,179 songs, the progressions we found account for 92% of chords on a
 
 Each dot on the map is a song, placed near the songs whose mix of progressions is most like its own.
 
-**Describing each song.** We described every song as a list of numbers, one per progression, each being that progression's coverage in the song. The list includes all 74 named progressions, plus the 1,754 unnamed ones found in at least four songs. Rarer ones would only add noise. Each list is then scaled to the same overall size, so a song's mix matters, not how many chords it has.
+**Describing each song.** We described every song as a list of numbers, one per progression, each being that progression's coverage in the song. The list includes all 72 named progressions, plus the 1,849 unnamed ones found in at least four songs. Rarer ones would only add noise. Each list is then scaled to the same overall size, so a song's mix matters, not how many chords it has.
 
 **Comparing songs.** Two songs are similar when the same progressions make up similar parts of them. We measured that with cosine similarity: it's 1 when two songs have the same mix and 0 when they share no progressions.
 
 **Laying out the map.** We used a method called UMAP (Uniform Manifold Approximation and Projection) to turn those comparisons into positions on a flat map. UMAP finds each song's 15 most similar songs and arranges all of them so that those neighbors end up close together. It doesn't place progressions at fixed spots: where things land comes entirely from which songs resemble which. Distances between nearby songs are meaningful; the distance between two faraway regions mostly isn't. The settings we used: 15 neighbors, a minimum spacing of 0.05, a spread of 1.2, and a fixed random seed. We used the umap-js library.
 
-UMAP is sensitive to tiny numerical differences: the same data gives a different layout on different versions of the software running it. So we build the map once, with a fixed version of every tool, and everyone sees that same map.
+UMAP is sensitive to tiny numerical differences: the same data gives a different layout on different versions of the software running it. So we build the map once, with a fixed version of every tool, and everyone sees that same map. When songs are added or change, the songs that didn't change keep their places and only the others are placed among them.
 
 ### Finding clusters
 
@@ -93,14 +93,14 @@ A cluster is a dense group of songs that mostly share one main progression. We f
 
 - Each cluster is named after its top progression.
 - Clusters with the same name that nearly touch are merged into one.
-- When the same progression forms clusters in different parts of the map, only the largest is labeled; the others are colored but not labeled.
+- When the same progression forms clusters in different parts of the map, only the largest is kept.
 - Finally, a song left out of every cluster joins the nearest cluster built on its own main progression if it's within twice the radius from step 1 of one of that cluster's songs. Each song that joins can bring in others near it. This catches songs that clearly belong to a progression but sit just past the edge of its densest part.
 
-The result is **91 clusters** holding 68% of the songs. The rest are gray.
+The result is **103 clusters** holding 71% of the songs. The rest are gray.
 
 ### Drawing the map
 
-Zoomed out, the map is drawn as hexagons. Each hexagon takes the color of the cluster holding at least half of its songs; otherwise it's gray. Each cluster has its own color, and clusters built on the same progression share one.
+Zoomed out, the map is drawn as hexagons. Each hexagon takes the color of the cluster holding at least half of its songs; otherwise it's gray. Each cluster's color comes from its progression's signature chord: besides the home chord, the one most particular to that progression.
 
 Zoomed in, the hexagons become dots, and within each cluster we rearrange them: the purest songs move to the middle and the most mixed to the edge. A song's distance from the center reflects how its purity ranks within the cluster, while its direction from the center stays where UMAP put it, so a mixed song still leans toward whatever else it plays. Songs at 90% purity or more would otherwise pile into one spot, so they're spread evenly around the middle. Songs outside every cluster stay where UMAP put them.
 
