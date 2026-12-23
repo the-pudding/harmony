@@ -247,7 +247,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `Here it is alongside ${count(stats.songCount)} Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
+							value: `Here it is alongside ${count(stats.songCount - 1)} other Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
 						}
 					],
 					map: {
