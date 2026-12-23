@@ -15,7 +15,7 @@
 	const { pickSong, pickCluster, pickArtist, clearArtist } = explore;
 	const featuredSongKeys = new Set(reference.map((d) => d.songKey));
 
-	const normalize = (text) =>
+	const fold = (text) =>
 		text
 			.normalize("NFD")
 			.replace(/\p{Diacritic}/gu, "")
@@ -24,9 +24,22 @@
 			.replace(/[^\p{L}\p{N}]+/gu, " ")
 			.trim();
 
+	// "and" reads the same as "&" (which folds away): "Kool and the Gang"
+	// finds "Kool & The Gang". Text that is nothing but "and" keeps it.
+	const normalize = (text) => {
+		const folded = fold(text);
+		return (
+			folded
+				.replace(/\band\b/g, " ")
+				.replace(/ +/g, " ")
+				.trim() || folded
+		);
+	};
+
 	let songs = $state.raw([]);
 	let clusters = $state.raw([]);
 	let artists = $state.raw([]);
+	let artistByName = new Map();
 	let query = $state("");
 	let open = $state(false);
 	let activeIndex = $state(0);
@@ -53,6 +66,7 @@
 						songKey,
 						title: titles[i],
 						artist,
+						artistNames: songArtists[i],
 						popularity: popularity[i],
 						clusterName: clusterNameByIndex.get(i) ?? null,
 						featured: featuredSongKeys.has(songKey),
@@ -62,7 +76,7 @@
 					};
 				});
 				// Each credited artist once, with all their songs.
-				const artistByName = new Map();
+				artistByName = new Map();
 				songArtists.forEach((names, i) => {
 					for (const name of names) {
 						let artist = artistByName.get(name);
@@ -197,11 +211,24 @@
 	const MAX_ARTIST_RESULTS = 4;
 	const artistResults = (q) => {
 		const words = q.split(" ");
-		return artists
-			.flatMap((artist) => {
-				if (!words.every((word) => artist.searchName.includes(word))) return [];
-				return [{ artist, rank: artist.searchName.startsWith(q) ? 0 : 1 }];
-			})
+		const named = artists.flatMap((artist) => {
+			if (!words.every((word) => artist.searchName.includes(word))) return [];
+			return [{ artist, rank: artist.searchName.startsWith(q) ? 0 : 1 }];
+		});
+		// A whole credit ("Kool & The Gang", "Dua Lipa DaBaby") names no one
+		// artist: offer the artists of the songs billed that way.
+		const billed = named.length
+			? []
+			: [
+					...new Set(
+						songs
+							.filter((song) =>
+								words.every((word) => song.searchArtist.includes(word))
+							)
+							.flatMap((song) => song.artistNames)
+					)
+				].map((name) => ({ artist: artistByName.get(name), rank: 2 }));
+		return [...named, ...billed]
 			.sort(
 				(a, b) => a.rank - b.rank || b.artist.popularity - a.artist.popularity
 			)

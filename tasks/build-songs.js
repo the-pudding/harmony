@@ -17,6 +17,7 @@ const SLUG_YEAR_ALIASES_PATH = path.join(
 	DATA_ROOT,
 	"data/slug-year-aliases.csv"
 );
+const SONG_ARTISTS_PATH = path.join(DATA_ROOT, "data/song-artists.csv");
 const BILLBOARD_TOP_RANK = 100;
 const MISSING_POPULARITY_SCORE = 0;
 const SONG_SOURCE_DIRS = [{ dirPath: path.join(DATA_ROOT, "songs/corrected") }];
@@ -181,10 +182,14 @@ const parseArtistsFromSlug = (artistSlug) => {
 		.filter(Boolean);
 };
 
+// A Top 20 song's artists are the curated ones harmony-data received
+// (data/song-artists.csv: split credits, one name per artist). Only songs
+// without them (album versions, lower tiers) have their credit split here.
 const resolveArtists = (trackerEntry, artistSlug) =>
-	trackerEntry?.artist
+	trackerEntry?.curatedArtists ??
+	(trackerEntry?.artist
 		? parseArtists(trackerEntry.artist)
-		: parseArtistsFromSlug(artistSlug);
+		: parseArtistsFromSlug(artistSlug));
 
 const billboardPopularityPoints = (rank) => BILLBOARD_TOP_RANK + 1 - rank;
 
@@ -595,12 +600,30 @@ const assertInputExists = (filePath, description) => {
 	}
 };
 
+// slug -> its artists' display names in billing order, from the file
+// harmony-data takes from foundational-billboard-hits-data. A person billed
+// with their own band is two artists ("Tom Petty", "The Heartbreakers"), so
+// picking the person finds their solo, band and guest songs alike.
+const loadCuratedArtists = () => {
+	assertInputExists(SONG_ARTISTS_PATH, "song-artists.csv (curated artists)");
+	const bySlug = new Map();
+	const rows = csvParse(fs.readFileSync(SONG_ARTISTS_PATH, "utf-8"));
+	for (const row of rows.sort((a, b) => a.position - b.position)) {
+		if (!bySlug.has(row.slug)) bySlug.set(row.slug, []);
+		bySlug.get(row.slug).push(row.name);
+	}
+	return bySlug;
+};
+
 const loadTrackerIndex = () => {
 	assertInputExists(TRACKER_PATH, "tracker.csv (Billboard tier flags)");
+	const curatedArtists = loadCuratedArtists();
 
 	return csvParse(fs.readFileSync(TRACKER_PATH, "utf-8")).reduce(
 		(index, row) => {
 			const humanKey = trackerKey(row.artist, row.song);
+			const artists = curatedArtists.get(row.slug);
+			if (artists) row.curatedArtists = artists;
 			if (row.slug) index.set(row.slug, row);
 			return index.set(humanKey, row);
 		},
