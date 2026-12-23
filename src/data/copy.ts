@@ -178,7 +178,7 @@ const percent = (value: number) => `${Math.round(value)}%`;
 const upToTen = (value: number) => `${Math.ceil(value / 10) * 10}%`;
 // A ratio as the text quotes it: "3x", or with a decimal, "2.1x".
 const times = (value: number, decimals = 0) => `${value.toFixed(decimals)}x`;
-// A count as the text quotes it: "7,260".
+// A count as the text quotes it: "7,179".
 const count = (value: number) => value.toLocaleString("en-US");
 // A percentage as odds: "1 in 10".
 const oneIn = (sharePercent: number) =>

@@ -4,15 +4,15 @@ This is how we went from Billboard charts to the map: which songs we used, where
 
 ### The songs
 
-We started with every song that reached the top 20 of the Billboard Hot 100 between 1958 and 2026, using a public archive of the weekly charts ([Kaggle](https://www.kaggle.com/datasets/ludmin/billboard)). That's 8,580 songs.
+We started with every song that reached the top 20 of the Billboard Hot 100 between 1958 and 2026, using our own maintained copy of the weekly charts, which began as a public archive ([Kaggle](https://www.kaggle.com/datasets/ludmin/billboard)) and has since been repaired and kept up to date. That's 8,595 songs.
 
 For each song we looked for chords on two sites where musicians post them: [HookTheory](https://www.hooktheory.com) and [Ultimate Guitar](https://www.ultimate-guitar.com). We searched both for every song. When both had it, we kept the version that split the song into more distinct sections (verse, chorus, bridge and so on). On Ultimate Guitar, where a song often has several versions, we ranked them by how well the title and artist matched, combined with how many people had voted for and rated each version. We only used chord charts, not guitar tablature.
 
-We found usable chords for 7,272 songs (85%). After removing a dozen duplicates, that left **7,260 songs**: 6,367 from Ultimate Guitar and 893 from HookTheory.
+We found usable chords for 7,205 songs (84%). After removing 26 duplicates, that left **7,179 songs**, all of them from Ultimate Guitar.
 
 Each song gets two numbers from the charts:
 
-- **Year:** the week it reached its highest position.
+- **Year:** the week it first appeared on the Hot 100 (its debut).
 - **Popularity:** every week a song spends on the Hot 100 earns it points, 100 for the No. 1 spot down to 1 for No. 100, and its popularity is the total. A song that sat near the top for months scores far higher than a one-week hit.
 
 ### The chords
@@ -62,7 +62,7 @@ Then we jumped past the chords the winner covered and repeated the process from 
 
 **Coverage.** For each song, a progression's coverage is the share of all the chords in the song, across every section, that it accounts for. Sections are counted as often as the chart writes them out, so a chorus that appears three times counts three times. A song where one progression accounts for most of the chords has high coverage of that progression. Runs we found that aren't one of our named progressions are named by their Roman numerals, like "I–V–I–IV".
 
-Across all 7,260 songs, the progressions we found account for 92% of chords on average. Our 74 named progressions account for 31% on average; 5,364 songs use at least one of them.
+Across all 7,179 songs, the progressions we found account for 92% of chords on average. Our 74 named progressions account for 31% on average; 5,364 songs use at least one of them.
 
 **A song's main progression and purity.** A song's main progression is the one covering the most of it. Its purity is how much of everything we matched in the song that main progression makes up. A song that's one progression from start to finish has a purity near 100%. A song that mixes many has a low one.
 
@@ -109,7 +109,7 @@ When you explore a cluster, songs outside it that have at least 40% of its progr
 ### What to keep in mind
 
 - **The charts come from fans.** Chord charts on these sites are written by users. They're often simplified, sometimes wrong, and reflect one person's take on a recording. We corrected what we could find, but errors remain.
-- **The songs are hits.** Only songs that reached the top 20 are included, and 15% of those are missing because we couldn't find their chords.
+- **The songs are hits.** Only songs that reached the top 20 are included, and 16% of those are missing because we couldn't find their chords.
 - **Some songs appear twice.** A handful of songs are in the data twice, for example an original and its re-recording, or the same single credited to different artists, and some were matched to the wrong song's chords. They show up as separate dots.
 - **The named progressions are our choice.** A different list would change which songs count as using a "named" progression and how clusters are named. Unnamed progressions still shape the map, since they're part of every song's description.
 - **Matching is a reading, not a ruling.** Our matching reads each section left to right and takes the best-scoring progression at each step. It's designed to find the loops a listener would hear, but a song can often be described more than one way.
