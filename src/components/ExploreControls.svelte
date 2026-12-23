@@ -61,7 +61,8 @@
 					}
 				}
 				songs = songKeys.map((songKey, i) => {
-					const artist = songArtists[i].join(", ");
+					// " · " between artists: names hold commas ("Tyler, The Creator").
+					const artist = songArtists[i].join(" · ");
 					return {
 						songKey,
 						title: titles[i],
