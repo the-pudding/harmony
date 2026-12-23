@@ -1,12 +1,12 @@
 {
-	"songCount": 7178,
+	"songCount": 7179,
 	"firstYear": 1958,
 	"lastYear": 2026,
 	"axisExampleCount": 21,
 	"axisOfAwesomeSongSharePercent": 3.246,
 	"axisOfAwesomeClusterSharePercent": 1.964,
-	"fourChordsFamilySongSharePercent": 12.747,
-	"primaryChordsSharePercent": 50.735,
+	"fourChordsFamilySongSharePercent": 12.746,
+	"primaryChordsSharePercent": 50.74,
 	"axisOfAwesomeIn2000s": {
 		"sharePercent": 8.677,
 		"timesOtherDecades": 3.267,
@@ -15,7 +15,7 @@
 	},
 	"dooWopIn50sAnd60s": {
 		"sharePercent": 10.12,
-		"timesOverall": 2.081
+		"timesOverall": 2.082
 	},
 	"oneProgressionSharePercentByDecade": {
 		"1950s": 9.184,
@@ -24,7 +24,7 @@
 		"1980s": 7.764,
 		"1990s": 17.194,
 		"2000s": 27.754,
-		"2010s": 38.969,
+		"2010s": 38.922,
 		"2020s": 33.741
 	}
 }
