@@ -28,6 +28,8 @@
 		LABEL_MORPH_MS,
 		LABEL_MORPH_HANDOFF,
 		HOVER_LABEL_FADE_MS,
+		NOT_PLAYING_ALPHA,
+		PLAYING_TWEEN_MS,
 		SMALL_TITLE_ZOOM,
 		HEX_MIN_SHARE_FADE,
 		DEFAULT_FOCUS_SCALE,
@@ -129,7 +131,11 @@
 		nearestSongAt
 	} from "./scatter/hitTesting.js";
 	import { resolveClick, type ClickAction } from "./scatter/clickIntent.js";
-	import { createPointStyle } from "./scatter/pointStyle.js";
+	import {
+		createPointStyle,
+		lerp,
+		type Spotlight
+	} from "./scatter/pointStyle.js";
 	import {
 		createScene,
 		prepareCanvas,
@@ -298,6 +304,7 @@
 		onSongHover = null,
 		mergedTitleClusterName = null,
 		restingOutlineAlpha = 1,
+		fadeOtherClusters = false,
 		beckonSongKey = null,
 		onMergedTitleAnchor = null,
 		pinCanvas = null,
@@ -1789,6 +1796,39 @@
 
 	const NO_SPOTLIGHT = { emphasis: new Map<string, number>(), fade: 0 };
 
+	// fadeOtherClusters: while a cluster is selected, every other cluster's
+	// outline and title fades as it does while a song plays (their dots
+	// don't). The cluster's name is kept while the fade goes back out.
+	let fadedAroundName = $state<string | null>(null);
+	$effect(() => {
+		if (fadeOtherClusters && selectedClusterName !== null) {
+			fadedAroundName = normalizeName(selectedClusterName);
+		}
+	});
+	const otherClustersFade = createFade({
+		get target() {
+			return fadeOtherClusters && selectedClusterName !== null ? 1 : 0;
+		},
+		riseMs: PLAYING_TWEEN_MS,
+		fallMs: PLAYING_TWEEN_MS,
+		onFrame: () => draw()
+	});
+	// A cluster's outline and title alpha: the spotlit song's fade, or the
+	// selected cluster's, whichever is fainter (they don't compound).
+	const clusterAnnotationFade = (
+		cluster: DensityCluster,
+		spot: Spotlight
+	): number => {
+		const spotAlpha = clusterSpotlightAlpha(cluster, spot);
+		const fade = otherClustersFade.current;
+		if (fade === 0 || fadedAroundName === null) return spotAlpha;
+		const name = resolvedClusterNames.get(cluster.hash);
+		if (name !== undefined && normalizeName(name) === fadedAroundName) {
+			return spotAlpha;
+		}
+		return Math.min(spotAlpha, lerp(1, NOT_PLAYING_ALPHA, fade));
+	};
+
 	// In hexMode, songs' region colors at the zoom's gradient (null otherwise):
 	// a marked song's fill inside its ring, else OUTLINE_COLOR.
 	const markFill = (): ((songKey: string) => string) | null =>
@@ -1930,6 +1970,11 @@
 							: (hoveredClusterHit?.cluster.hash ?? null),
 						drawnFraction: outlineDraw.current,
 						spotlight: markers ? spotlight.current : NO_SPOTLIGHT,
+						annotationAlpha: (cluster) =>
+							clusterAnnotationFade(
+								cluster,
+								markers ? spotlight.current : NO_SPOTLIGHT
+							),
 						restingOutlineAlpha,
 						activeClusterHashes: activeOutlineHashes
 					})
@@ -1940,7 +1985,7 @@
 						clusterHits,
 						resolvedClusterNames,
 						({ cluster }) =>
-							clusterSpotlightAlpha(
+							clusterAnnotationFade(
 								cluster,
 								markers ? spotlight.current : NO_SPOTLIGHT
 							),

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import ChevronLeft from "@lucide/svelte/icons/chevron-left";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
+	import ChevronUp from "@lucide/svelte/icons/chevron-up";
+	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 
 	type Direction = "left" | "right" | "up" | "down";
 
@@ -95,6 +97,18 @@
 							color={arrowStroke}
 							strokeWidth={arrowStrokeWidth}
 						/>
+					{:else if dir === "up"}
+						<ChevronUp
+							aria-hidden="true"
+							color={arrowStroke}
+							strokeWidth={arrowStrokeWidth}
+						/>
+					{:else if dir === "down"}
+						<ChevronDown
+							aria-hidden="true"
+							color={arrowStroke}
+							strokeWidth={arrowStrokeWidth}
+						/>
 					{/if}
 				</span>
 			{/if}
@@ -156,6 +170,30 @@
 		padding-right: var(--bleed);
 		border-right: none;
 		border-radius: var(--radius-md) 0 0 var(--radius-md);
+	}
+
+	/* the up and down tabs: the same, turned to sit on the top and bottom
+	   edges, centered */
+	button.notch.up,
+	button.notch.down {
+		width: 3.5rem !important;
+		height: calc(40px + var(--bleed)) !important;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	button.notch.up {
+		top: calc(-1 * var(--bleed));
+		padding-top: var(--bleed);
+		border-top: none;
+		border-radius: 0 0 var(--radius-md) var(--radius-md);
+	}
+
+	button.notch.down {
+		bottom: calc(-1 * var(--bleed));
+		padding-bottom: var(--bleed);
+		border-bottom: none;
+		border-radius: var(--radius-md) var(--radius-md) 0 0;
 	}
 
 	button.notch:disabled {

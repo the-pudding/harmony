@@ -38,6 +38,9 @@ export type ClusterOutlineOptions = {
 	drawnFraction: number;
 	// Fades clusters without the spotlit song along with their dots.
 	spotlight: Spotlight;
+	// Each cluster's annotation alpha, in place of the spotlight's alone
+	// (e.g. also fading clusters other than a selected one).
+	annotationAlpha?: ((cluster: DensityCluster) => number) | null;
 	// Scales every outline (stroke and name) but activeClusterHashes' (1:
 	// none), or each by its cluster's hash.
 	restingOutlineAlpha?: number | ((clusterHash: string) => number);
@@ -96,6 +99,7 @@ export const drawClusterOutlines = (
 		countClusterHash,
 		drawnFraction,
 		spotlight,
+		annotationAlpha = null,
 		restingOutlineAlpha = 1,
 		activeClusterHashes = null
 	}: ClusterOutlineOptions
@@ -136,7 +140,10 @@ export const drawClusterOutlines = (
 						cluster.hash,
 						name !== undefined,
 						CLUSTER_UNNAMED_STROKE_ALPHA
-					)) * clusterSpotlightAlpha(cluster, spotlight);
+					)) *
+			(annotationAlpha
+				? annotationAlpha(cluster)
+				: clusterSpotlightAlpha(cluster, spotlight));
 
 		const restingAlpha = activeClusterHashes?.has(cluster.hash)
 			? 1

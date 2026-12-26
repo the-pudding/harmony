@@ -87,6 +87,9 @@
 		// focusFrame) without locking it, and at dot zoom its title is left
 		// to its player (see onExploredTitleAnchor).
 		exploredClusterName?: string | null;
+		// While exploredClusterName is set, the other clusters' outlines and
+		// titles fade as they do while a song plays.
+		fadeOtherClusters?: boolean;
 		// A song picked in search: spotlit, and when it isn't in the explored
 		// cluster (or none is explored), the view zooms in on it instead.
 		searchedSongKey?: string | null;
@@ -159,6 +162,7 @@
 		playingSongKey = null,
 		playingClipProgressFraction = 0,
 		exploredClusterName = null,
+		fadeOtherClusters = false,
 		searchedSongKey = null,
 		onClusterPick = undefined,
 		onClusterFocus = undefined,
@@ -924,6 +928,7 @@
 				onStagedRevealChange={onStagedRevealChange ?? null}
 				onMovingChange={(moving) => (scatterMoving = moving)}
 				selectedClusterName={explorable ? exploredClusterName : null}
+				fadeOtherClusters={explorable && fadeOtherClusters}
 				zoomSongKey={explorable ? searchZoomSongKey : null}
 				{zoomSongKeys}
 				constellationSongKeys={zoomSongKeys}

@@ -31,7 +31,7 @@
 		withStageMap
 	} from "$components/storymap/mapScene";
 	import { chordify } from "$utils/chordify";
-	import { onMount, setContext, untrack } from "svelte";
+	import { onMount, setContext, tick, untrack } from "svelte";
 	import { loadHexMapSnapshot } from "$data/hexMapSnapshot.js";
 	import { storyMedia } from "$runes/storyMedia.svelte";
 	import { videoCues, videoSongKeys, videoStaggers } from "$data/videoCues";
@@ -60,8 +60,7 @@
 		UltimateGuitar,
 		RomanNumerals,
 		EffectiveProgressions,
-		ExploreControls,
-		Footer
+		ExploreControls
 	};
 
 	let slideCount = 0;
@@ -129,6 +128,40 @@
 	let onExploreSlide = $derived(
 		text?.some((block) => block.type === "ExploreControls") ?? false
 	);
+	// Below the explore slide's map, the footer: the down tab scrolls to it,
+	// and once there, the up tab returns to the story. Until the down tab is
+	// clicked it takes no room, so the page can't be scrolled down to it; back
+	// at the top, it closes again.
+	let footerOpen = $state(false);
+	let footerReached = false;
+	let footerEl = $state();
+	let footerHeight = $state(0);
+	let scrollY = $state(0);
+	let innerHeight = $state(0);
+	let onFooter = $derived(
+		onExploreSlide &&
+			footerHeight > 0 &&
+			scrollY >= Math.min(footerHeight, innerHeight) / 2
+	);
+	// Only the tabs move between the map and the footer: the page can't be
+	// scrolled by hand while the footer's open (scrolling by code still can).
+	$effect(() => {
+		document.documentElement.classList.toggle("scroll-locked", footerOpen);
+		return () => document.documentElement.classList.remove("scroll-locked");
+	});
+	$effect(() => {
+		if (onFooter) footerReached = true;
+		else if (footerReached && scrollY === 0) {
+			footerReached = false;
+			footerOpen = false;
+		}
+	});
+	const scrollToFooter = async () => {
+		footerOpen = true;
+		await tick();
+		footerEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+	};
+	const scrollToStory = () => window.scrollTo({ top: 0, behavior: "smooth" });
 	let StageComponent = $derived(
 		stageComponentName ? (components[stageComponentName] ?? null) : null
 	);
@@ -596,6 +629,9 @@
 		}
 		textLeaving = false;
 		backdropLifted = false;
+		if (window.scrollY > 0) window.scrollTo({ top: 0 });
+		footerOpen = false;
+		footerReached = false;
 		backdropCarried = keepsBackdrop;
 		cameraJumps = mapScene === null;
 		layoutJumps = !mapShown;
@@ -639,15 +675,27 @@
 		event.preventDefault();
 		canvas.dispatchEvent(new WheelEvent("wheel", event));
 	};
+	// With the footer open, a wheel over the map (while the tabs scroll it
+	// away) doesn't reach it to zoom it.
+	const onFooterWheel = (event) => {
+		if (!footerOpen) return;
+		if (event.ctrlKey) event.preventDefault();
+		event.stopPropagation();
+	};
 	// Safari's trackpad pinch also sends its own gesture events, which zoom
 	// the page unless cancelled.
 	const preventPageZoom = (event) => event.preventDefault();
 	$effect(() => {
 		// not passive, or preventDefault can't stop the page zooming
+		window.addEventListener("wheel", onFooterWheel, {
+			capture: true,
+			passive: false
+		});
 		window.addEventListener("wheel", onWindowWheel, { passive: false });
 		window.addEventListener("gesturestart", preventPageZoom);
 		window.addEventListener("gesturechange", preventPageZoom);
 		return () => {
+			window.removeEventListener("wheel", onFooterWheel, { capture: true });
 			window.removeEventListener("wheel", onWindowWheel);
 			window.removeEventListener("gesturestart", preventPageZoom);
 			window.removeEventListener("gesturechange", preventPageZoom);
@@ -700,6 +748,16 @@
 	const onTap = (dir) => {
 		// the arrow keys still call this while the methods are open
 		if (methodsOpen) return;
+		if (dir === "down") {
+			if (onExploreSlide && !onFooter) scrollToFooter();
+			return;
+		}
+		if (dir === "up") {
+			if (onFooter) scrollToStory();
+			return;
+		}
+		// the story's tabs are scrolled away with it
+		if (onFooter) return;
 		if (dir === "right" && slideI < allSlides.length - 1) {
 			// entering the piece from the title slide turns the sound on
 			if (slideI === 0) audio.muted = false;
@@ -714,11 +772,18 @@
 	ontap={onTap}
 	size="64px"
 	showArrows
-	disable={explore.chordsSongKey || methodsOpen || slideI === 0
-		? ["left", "right"]
-		: slideI === allSlides.length - 1
-			? ["right"]
-			: []}
+	directions={onExploreSlide
+		? ["left", "right", "up", "down"]
+		: ["left", "right"]}
+	disable={[
+		...(explore.chordsSongKey || methodsOpen || slideI === 0 || onFooter
+			? ["left", "right"]
+			: slideI === allSlides.length - 1
+				? ["right"]
+				: []),
+		...(methodsOpen || !onFooter ? ["up"] : []),
+		...(explore.chordsSongKey || methodsOpen || onFooter ? ["down"] : [])
+	]}
 	arrowStroke="#fff"
 	notch
 	pan={slideI === 1}
@@ -727,6 +792,7 @@
 
 <div
 	class="map-layer"
+	class:scrolls={footerOpen}
 	bind:this={mapLayerEl}
 	class:visible={mapShown}
 	class:backdrop={mapBackdrop}
@@ -750,6 +816,7 @@
 			: audio.clipProgressFraction}
 		onSampleClick={stageMap.onSongClick ?? explore.playSong}
 		exploredClusterName={explore.clusterName ?? null}
+		fadeOtherClusters={onExploreSlide && showClusterPanel}
 		onClusterFocus={(cluster) => {
 			cameraJumps = false;
 			textFocusCluster = cluster ?? undefined;
@@ -775,7 +842,7 @@
 	/>
 </div>
 
-<svelte:window onclick={onWindowClick} />
+<svelte:window onclick={onWindowClick} bind:scrollY bind:innerHeight />
 
 <!-- Played by clicking their dots; the progress ring is the only UI -->
 {#if copyScene && copyScene.songs.playable.length > 0 && !showClusterPanel && !pickedArtist}
@@ -959,7 +1026,24 @@
 	</div>
 </article>
 
-<canvas class="song-pins" bind:this={pinCanvasEl} aria-hidden="true"></canvas>
+{#if onExploreSlide}
+	<div
+		class="page-footer"
+		class:closed={!footerOpen}
+		bind:this={footerEl}
+		bind:clientHeight={footerHeight}
+		transition:fade={{ duration: 250 }}
+	>
+		<Footer />
+	</div>
+{/if}
+
+<canvas
+	class="song-pins"
+	class:scrolls={footerOpen}
+	bind:this={pinCanvasEl}
+	aria-hidden="true"
+></canvas>
 
 {#if explore.chordsSongKey}
 	<SongChordsDrawer
@@ -975,7 +1059,10 @@
 
 <IntroHints {slideI} />
 
-<MethodsModal bind:open={methodsOpen} showButton={onExploreSlide} />
+<MethodsModal
+	bind:open={methodsOpen}
+	showButton={onExploreSlide && !onFooter}
+/>
 
 <!-- not on the title slide: entering the piece turns the sound on -->
 {#if slideI !== 0}
@@ -1018,6 +1105,20 @@
 
 	.map-layer.faded {
 		opacity: 0.3;
+	}
+
+	/* with the footer open, the map is in the page's flow, over the first
+	   screen, and scrolls up and away above the footer; seamless to switch,
+	   since it opens and closes at the top */
+	.map-layer.scrolls,
+	.song-pins.scrolls {
+		position: absolute;
+		height: 100svh;
+	}
+
+	/* the overview inset is fixed to the screen: it would stay over the footer */
+	.map-layer.scrolls :global(.inset) {
+		display: none;
 	}
 
 	article {
@@ -1189,6 +1290,26 @@
 		.panel.artist {
 			padding-bottom: 3.25rem;
 		}
+	}
+
+	/* opaque, over the fixed map and song pins it scrolls up across */
+	.page-footer {
+		position: relative;
+		z-index: calc(var(--z-top) + 2);
+		background: var(--color-bg);
+		/* covers the screen once scrolled to; what doesn't fit scrolls inside */
+		height: 100svh;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	:global(html.scroll-locked) {
+		overflow: hidden;
+	}
+
+	/* mounted, so its stories load once, but taking no room to scroll into */
+	.page-footer.closed {
+		display: none;
 	}
 
 	.song-pins {

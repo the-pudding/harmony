@@ -1117,12 +1117,6 @@ const copy: Copy = {
 						visible: "true",
 						fit: "whole"
 					}
-				},
-				{
-					text: [],
-					stage: {
-						component: "Footer"
-					}
 				}
 			]
 		}

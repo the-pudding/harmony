@@ -226,6 +226,7 @@
 					> effective progressions
 				{/if}
 			</p>
+
 			<div class="chords">
 				<FullChordsOfASong
 					{song}
@@ -234,6 +235,11 @@
 					onHoverName={(name) => (hoveredProgression = name)}
 				/>
 			</div>
+
+			<p class="disclaimer">
+				<strong>Disclaimer:</strong> These chords are crowdsourced, and therefore
+				may not be perfect!
+			</p>
 		{/if}
 
 		{#if snapshot}
@@ -297,7 +303,8 @@
 		top: 0;
 		right: 0;
 		bottom: 0;
-		z-index: var(--z-overlay);
+		/* over the methods button, the mute toggle and the nav tabs */
+		z-index: calc(var(--z-overlay) + 1);
 		width: min(26rem, 100vw);
 		display: flex;
 		flex-direction: column;
@@ -389,6 +396,12 @@
 	.summary {
 		margin: 0;
 		font-size: 0.75rem;
+		color: #a1a1aa;
+	}
+
+	.disclaimer {
+		margin: 0;
+		font-size: 0.6rem;
 		color: #a1a1aa;
 	}
 

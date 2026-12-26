@@ -274,6 +274,9 @@ export type EmbeddingScatterProps = {
 	// Hex mode: how strongly cluster outlines draw at rest (1: full), all
 	// but the hovered title's, the selected cluster's and the playing song's.
 	restingOutlineAlpha?: number;
+	// While selectedClusterName is set, the other clusters' outlines and
+	// titles fade as they do while a song plays (not their dots).
+	fadeOtherClusters?: boolean;
 	// A song pulsing to ask for a click (null: none).
 	beckonSongKey?: string | null;
 	// Hex mode, at dot zoom: called to open or close a song's full chords
