@@ -537,9 +537,10 @@
 		{
 			"length": 14,
 			"listeningChanged": true,
+			"lyricsWouldHelp": true,
 			"section": 1,
 			"start": 0,
-			"text": "The current algo sort discourages this kind of giant matching. This one is tricky: what's actually happening in the song is there is these two big sections, and within the sections we have 2-chord quick hits and then no harmony, eg the opening V-vi, where the musical effect is that the entire line (hits + pause) implies the vi. So a boiled down version could be: vi, II, V, vi, repeated twice. There's yet another complication: in a way unused to UG, the trascriber actually helpfully notes the V twice back to back, in two pairs: IV-V and then the followig V-vi. This is exactly how a musician would want it notated, yet somewhere in our pipeline we collapse IV V V vi to just IV V vi, which isn't helpful here. A side issue to consider (how common is this?)"
+			"text": "The current algo sort discourages this kind of giant matching. This one is tricky: what's actually happening in the song is there is these two big sections, and within the sections we have 2-chord quick hits and then no harmony, eg the opening V-vi, where the musical effect is that the entire line (hits + pause) implies the vi. So a boiled down version could be: vi, II, V, vi, repeated twice. There's yet another complication: in a way unused to UG, the trascriber actually helpfully notes the V twice back to back, in two pairs: IV-V and then the followig V-vi. This is exactly how a musician would want it notated, yet somewhere in our pipeline we collapse IV V V vi to just IV V vi, which isn't helpful here. A side issue to consider (how common is this?) The quick 2-chord hits were each written very clearly at the start of each lyric line, so seeing the lyrics really would have helped with grouping."
 		},
 		{
 			"autoAcceptable": true,
@@ -556,6 +557,7 @@
 			],
 			"length": 7,
 			"listeningChanged": true,
+			"lyricsWouldHelp": true,
 			"section": 5,
 			"start": 0,
 			"text": "same as verse 1, tricky to match"
