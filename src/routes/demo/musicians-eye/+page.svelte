@@ -108,6 +108,22 @@
 
 	const songKey = $derived(page.url.searchParams.get("song"));
 
+	// The Ultimate Guitar tab the current song's chords came from: undefined
+	// while looking it up, null when there is none, which is likely a bug.
+	let ugUrl = $state<string | null | undefined>(undefined);
+	$effect(() => {
+		const key = songKey;
+		ugUrl = undefined;
+		if (!key) return;
+		void fetch(`${API}/ug-url?song=${encodeURIComponent(key)}`)
+			.then((res) => (res.ok ? res.json() : null))
+			.catch(() => null)
+			.then((found: { url: string | null } | null) => {
+				// A slow answer for a song already left is dropped.
+				if (key === songKey) ugUrl = found?.url ?? null;
+			});
+	});
+
 	onMount(() => {
 		const stored = localStorage.getItem(REVIEWER_STORAGE_KEY);
 		if (REVIEWERS.includes(stored as Reviewer)) reviewer = stored as Reviewer;
@@ -706,6 +722,13 @@
 								? ` · ${Math.floor(song.year)}`
 								: ""} · <code>{songKey}</code> ·
 							<a href={listenUrl} target="_blank" rel="noreferrer">listen</a> ·
+							{#if ugUrl}
+								<a href={ugUrl} target="_blank" rel="noreferrer"
+									>Ultimate Guitar</a
+								> ·
+							{:else if ugUrl === null}
+								<span class="error">no Ultimate Guitar link (bug?)</span> ·
+							{/if}
 							<a href="/demo/review/?song={encodeURIComponent(songKey)}"
 								>fix chords</a
 							>
