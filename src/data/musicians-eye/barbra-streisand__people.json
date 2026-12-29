@@ -1,0 +1,437 @@
+{
+	"at": "2026-12-29T19:13:35.810Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"ii",
+							"I",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"III",
+							"vi",
+							"II",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"VI",
+							"vi",
+							"V",
+							"bII"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"II",
+							"vi",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"I",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"I",
+							"v",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"iii",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"I",
+							"II",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"ii",
+							"I",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"I",
+							"ii",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"iii",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"I",
+							"II",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"ii",
+							"I",
+							"IV",
+							"bVII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"bVI",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "ab11e711",
+	"comments": [
+		{
+			"kind": "understandable",
+			"length": 7,
+			"listeningChanged": true,
+			"lyricsWouldHelp": true,
+			"section": 2,
+			"start": 12,
+			"text": ""
+		},
+		{
+			"kind": "understandable",
+			"length": 8,
+			"listeningChanged": true,
+			"lyricsWouldHelp": true,
+			"section": 3,
+			"start": 8,
+			"text": ""
+		},
+		{
+			"length": 5,
+			"listeningChanged": true,
+			"lyricsWouldHelp": true,
+			"section": 4,
+			"start": 0,
+			"text": ""
+		},
+		{
+			"cues": [
+				"bass-line"
+			],
+			"length": 8,
+			"listeningChanged": true,
+			"lyricsWouldHelp": true,
+			"section": 5,
+			"start": 0,
+			"text": ""
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"ii",
+							"I",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"III",
+							"vi",
+							"II",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"VI",
+							"vi",
+							"V",
+							"bII"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"vi",
+							"vi",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"vi",
+							"ii",
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"I",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"I",
+							"v",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"iii",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"IV",
+							"V",
+							"I",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 2,
+						"unit": [
+							"I",
+							"IV",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"I",
+							"ii",
+							"ii",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"iii",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"V",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"IV",
+							"bVII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"ii",
+							"bVI",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"lyricsWouldHelp": true,
+	"note": "Yes, seeing lyrics would help in this song, so does looking at how the baseline moves. That said, honestly this is gorgeous and nuanced song, and I don't think we should over-index on it, or expect our generalized matcher to do well with complex orchestral-based songs like this. I worry trying to apply generalized rules from this song might just overall hurt all other, more easily matchable songs.",
+	"sectionNotes": [],
+	"songKey": "barbra-streisand__people",
+	"source": "picked",
+	"verdict": "corrected"
+}
