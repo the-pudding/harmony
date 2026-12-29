@@ -1,0 +1,852 @@
+{
+	"at": "2026-12-29T18:00:24.458Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"iii",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"iii",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"vi",
+							"iii",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"III",
+							"vi",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"V",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"vi"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "2c24e296",
+	"comments": [
+		{
+			"kind": "understandable",
+			"length": 8,
+			"listeningChanged": true,
+			"section": 1,
+			"start": 0,
+			"text": "Listening to the song, you can hear 2 four-bar phrases, both starting on the vi and with the opening 2 bars \"vi-iii\". The first 4 bar phrase is repition of \"vi-X\" twice, the second containing a bar with two chords, \"I V\". The second 4 bar phrases ends on 2 bars of II, which is hard to know without hearing the songs (lyrics themselves don't hint at it, either). I guess the only real hint here is the repeating \"vi-iii\" plus the fact that it starts on the \"tonic\"-ish -- here you could say that we're in the key of A minor for this section, though the song is marked as C. The Am chord is effectively operating as a tonic, a home."
+		},
+		{
+			"cues": [
+				"same-start",
+				"tonic-start",
+				"bass-line"
+			],
+			"kind": "generalizable",
+			"length": 11,
+			"section": 3,
+			"start": 4,
+			"text": "Basically 3 4-chord progressions all starting on I. This is hard to see because the \"I\" is shared between the 2nd and 3rd four chord progressions (strange, because the actualy UG page helpfully writes I twice, once at the end of a lyric line, again at the start of the next! We should be preserving this!). Further adding confusion: in the 2nd, ii-iii are passing chords drawing a diatonic line from I to IV, making the full thing a diatonic walk up from I to V. Notably, in the UG page, the actually notate \"(ii-iii)\" with parentheses explicitly to indicate fast, passing chords. Not sure how common this is, but that could have been a hint if we'd kept it.",
+			"unboxed": "turnaround"
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"vi",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"vi",
+							"iii",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"vi",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"vi",
+							"iii",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"vi",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"vi",
+							"iii",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"V",
+							"I",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"III",
+							"vi",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"V",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "mr. brightside",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"I",
+							"IV",
+							"vi",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "roxette__fading-like-a-flower-every-time-you-leave",
+	"source": "picked",
+	"verdict": "corrected"
+}
