@@ -1,0 +1,398 @@
+{
+	"at": "2026-12-29T21:30:58.088Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"vi",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"vi",
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"iii",
+							"vi",
+							"iii",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			}
+		]
+	},
+	"by": "David",
+	"chordIssue": "missing-repeat",
+	"chordsFingerprint": "9f8658ae",
+	"comments": [
+		{
+			"cues": [
+				"repeats",
+				"cadence"
+			],
+			"kind": "generalizable",
+			"length": 8,
+			"listeningChanged": true,
+			"lyricsWouldHelp": true,
+			"section": 0,
+			"start": 6,
+			"text": "Here we find the overlapping chord issue again: the verse opens with a repeated phrase: I-bVI-bVII-I. But the secod appearing \"I\" is shared between both, so it's impossible to notate correctly. I've just grouped the first 3 chords so I can at least have 2 identical repeating progressions, even if they're not fully accurate. The UG page super accurately transcribes what we're hearing: each progresson sits one one distinct lyric line, and the I chord is repeated as a musician would expect/a matcher would need. // Seperately, the iii-vi-iii-vi appears as the clear (and correctly matched) progression opening Section 1.",
+			"unboxed": "shared-chord"
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 2,
+						"start": 7,
+						"unit": [
+							"iii",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"bVI",
+							"bVII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 2,
+						"start": 7,
+						"unit": [
+							"iii",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"iii",
+							"vi",
+							"iii",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"ii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": []
+			}
+		]
+	},
+	"lyricsWouldHelp": true,
+	"note": "If we'd used the actual chords as they were written in UG (along with the lyric line breaks) to guid, this song would have been annotated perfectly. Decent job otherwise, though.",
+	"sectionNotes": [],
+	"songKey": "gary-lewis-and-the-playboys__she-s-just-my-style",
+	"source": "random",
+	"verdict": "corrected"
+}
