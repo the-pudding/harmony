@@ -436,6 +436,7 @@
 			],
 			"kind": "generalizable",
 			"length": 11,
+			"lyricsWouldHelp": true,
 			"section": 3,
 			"start": 4,
 			"text": "Basically 3 4-chord progressions all starting on I. This is hard to see because the \"I\" is shared between the 2nd and 3rd four chord progressions (strange, because the actualy UG page helpfully writes I twice, once at the end of a lyric line, again at the start of the next! We should be preserving this!). Further adding confusion: in the 2nd, ii-iii are passing chords drawing a diatonic line from I to IV, making the full thing a diatonic walk up from I to V. Notably, in the UG page, the actually notate \"(ii-iii)\" with parentheses explicitly to indicate fast, passing chords. Not sure how common this is, but that could have been a hint if we'd kept it.",

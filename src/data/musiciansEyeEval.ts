@@ -229,6 +229,7 @@ const detailTally = (labels: readonly EyeLabel[]): string[] => {
 		...group("Chord issue", EYE_CHORD_ISSUES, (d, v) => d.chordIssue === v),
 		...[
 			["Had to hear the song to box this", count((d) => d.listeningChanged)],
+			["Seeing lyrics would have helped", count((d) => d.lyricsWouldHelp)],
 			["Matcher's version also acceptable", count((d) => d.autoAcceptable)]
 		].flatMap(([label, n]) => (n ? [`| Other | ${label} | ${n} |`] : []))
 	];

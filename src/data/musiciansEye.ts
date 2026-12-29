@@ -100,10 +100,12 @@ const labelIn = <T extends string>(
 //   a preference, not a fix.
 // - listeningChanged: the boxes come from hearing the song; from the chords
 //   alone the reviewer would have boxed it differently.
+// - lyricsWouldHelp: seeing the lyrics with the chords would have helped.
 export type EyeDetails = {
 	kind?: EyeCorrectionKind;
 	autoAcceptable?: boolean;
 	listeningChanged?: boolean;
+	lyricsWouldHelp?: boolean;
 	cues?: EyeCue[];
 	unboxed?: EyeUnboxedReason;
 	chordIssue?: EyeChordIssue;
@@ -118,6 +120,7 @@ export const detailsForSaving = (details: EyeDetails): EyeDetails => {
 		...(details.kind ? { kind: details.kind } : {}),
 		...(details.autoAcceptable ? { autoAcceptable: true } : {}),
 		...(details.listeningChanged ? { listeningChanged: true } : {}),
+		...(details.lyricsWouldHelp ? { lyricsWouldHelp: true } : {}),
 		...(cues.length ? { cues } : {}),
 		...(details.unboxed ? { unboxed: details.unboxed } : {}),
 		...(details.chordIssue ? { chordIssue: details.chordIssue } : {})
@@ -134,6 +137,7 @@ export const describeDetails = (details: EyeDetails): string[] => {
 		...(d.kind ? [`Kind: ${correctionKindLabel(d.kind)}`] : []),
 		...(d.autoAcceptable ? ["The matcher's version is also acceptable"] : []),
 		...(d.listeningChanged ? ["Had to hear the song to box this"] : []),
+		...(d.lyricsWouldHelp ? ["Seeing lyrics would have helped"] : []),
 		...(d.cues
 			? [`Cues: ${d.cues.map((cue) => labelIn(EYE_CUES, cue)).join("; ")}`]
 			: []),

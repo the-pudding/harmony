@@ -975,6 +975,17 @@
 												/>
 												Had to hear the song to box this
 											</label>
+											<label>
+												<input
+													type="checkbox"
+													checked={comment?.lyricsWouldHelp ?? false}
+													onchange={(e) =>
+														setDetail(adjustment, {
+															lyricsWouldHelp: e.currentTarget.checked
+														})}
+												/>
+												Seeing lyrics would have helped
+											</label>
 											<span class="cues">
 												<span class="muted">What I went by:</span>
 												{#each EYE_CUES as cue (cue.value)}
