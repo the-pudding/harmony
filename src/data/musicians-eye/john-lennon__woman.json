@@ -1,0 +1,647 @@
+{
+	"at": "2026-12-29T18:13:58.363Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "b75db03a",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"ii",
+							"iii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"coreName": "jazz doo wop",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "john-lennon__woman",
+	"source": "picked",
+	"verdict": "correct"
+}
