@@ -99,6 +99,7 @@
 	let layoutDraftKey = $state("");
 	let noteDraft = $state("");
 	let chordIssueDraft = $state<EyeChordIssue | "">("");
+	let lyricsDraft = $state(false);
 	// The key the reviewer hears the song in; "" keeps the charted key.
 	let keyDraft = $state("");
 	let commentsDraft = $state.raw<EyeComment[]>([]);
@@ -185,6 +186,7 @@
 		layoutDraft = freshLabel?.expected ?? autoLayout;
 		noteDraft = freshLabel?.note ?? "";
 		chordIssueDraft = freshLabel?.chordIssue ?? "";
+		lyricsDraft = freshLabel?.lyricsWouldHelp ?? false;
 		keyDraft = freshLabel?.key ?? "";
 		commentsDraft = freshLabel?.comments ?? [];
 		const sectionNotes = freshLabel?.sectionNotes ?? [];
@@ -280,6 +282,7 @@
 				!layoutsMatch(activeDraft, autoLayout) ||
 				noteDraft.trim() !== "" ||
 				chordIssueDraft !== "" ||
+				lyricsDraft ||
 				keyToSave !== "" ||
 				sectionNotesToSave.length > 0
 			);
@@ -287,6 +290,7 @@
 			!layoutsMatch(activeDraft, freshLabel.expected) ||
 			noteDraft.trim() !== freshLabel.note ||
 			chordIssueDraft !== (freshLabel.chordIssue ?? "") ||
+			lyricsDraft !== (freshLabel.lyricsWouldHelp ?? false) ||
 			keyToSave !== (freshLabel.key ?? "") ||
 			JSON.stringify(sectionNotesToSave) !==
 				JSON.stringify(freshLabel.sectionNotes ?? []) ||
@@ -419,6 +423,7 @@
 			expected: skipReason ? baseline : activeDraft,
 			note: noteDraft.trim(),
 			...(chordIssueDraft ? { chordIssue: chordIssueDraft } : {}),
+			...(lyricsDraft ? { lyricsWouldHelp: true } : {}),
 			...(keyToSave ? { key: keyToSave } : {}),
 			comments: corrected ? commentsToSave : [],
 			sectionNotes: sectionNotesToSave,
@@ -1057,15 +1062,21 @@
 								placeholder="What did the matcher miss, or what makes this song hard? If it's right but was close, say what else you'd accept."
 							></textarea>
 						</label>
-						<label class="field">
-							<span class="muted">Chord issue (optional)</span>
-							<select bind:value={chordIssueDraft}>
-								<option value="">None</option>
-								{#each EYE_CHORD_ISSUES as option (option.value)}
-									<option value={option.value}>{option.label}</option>
-								{/each}
-							</select>
-						</label>
+						<div class="song-fields">
+							<label class="field">
+								<span class="muted">Chord issue (optional)</span>
+								<select bind:value={chordIssueDraft}>
+									<option value="">None</option>
+									{#each EYE_CHORD_ISSUES as option (option.value)}
+										<option value={option.value}>{option.label}</option>
+									{/each}
+								</select>
+							</label>
+							<label class="field">
+								<input type="checkbox" bind:checked={lyricsDraft} />
+								<span class="muted">Seeing lyrics would have helped</span>
+							</label>
+						</div>
 						<div class="actions">
 							<button
 								type="button"
@@ -1430,6 +1441,13 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
+	}
+
+	.song-fields {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.25rem;
 	}
 
 	.field.column {

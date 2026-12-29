@@ -194,6 +194,8 @@ export type EyeLabel = {
 	comments: EyeComment[];
 	// Missing in labels saved before section notes existed.
 	sectionNotes?: EyeSectionNote[];
+	// Seeing the lyrics would have helped with the song as a whole.
+	lyricsWouldHelp?: boolean;
 	// The key the reviewer hears the song in (e.g. "E major"), when it
 	// differs from the charted key. Left out when unchanged.
 	key?: string;

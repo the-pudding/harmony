@@ -168,8 +168,11 @@ const songDetail = (result: EyeResult): string => {
 		`\`${label.songKey}\` · labelled "${label.verdict}" by ${label.by} · from the ${label.source} queue`
 	];
 	if (label.note.trim()) lines.push("", `Note: ${label.note.trim()}`);
-	if (label.chordIssue)
-		lines.push("", ...describeDetails({ chordIssue: label.chordIssue }));
+	const songDetails = describeDetails({
+		chordIssue: label.chordIssue,
+		lyricsWouldHelp: label.lyricsWouldHelp
+	});
+	if (songDetails.length) lines.push("", ...songDetails);
 	const sectionNotes = label.sectionNotes ?? [];
 	const sections = [
 		...new Set([
@@ -209,7 +212,8 @@ const detailTally = (labels: readonly EyeLabel[]): string[] => {
 	const all: EyeDetails[] = labels.flatMap((label) => [
 		...label.comments,
 		...(label.sectionNotes ?? []),
-		...(label.chordIssue ? [{ chordIssue: label.chordIssue }] : [])
+		...(label.chordIssue ? [{ chordIssue: label.chordIssue }] : []),
+		...(label.lyricsWouldHelp ? [{ lyricsWouldHelp: true }] : [])
 	]);
 	const corrections = labels.reduce((n, l) => n + l.comments.length, 0);
 	const count = (test: (d: EyeDetails) => boolean | undefined): number =>
