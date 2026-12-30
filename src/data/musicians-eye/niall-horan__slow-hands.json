@@ -1,0 +1,684 @@
+{
+	"at": "2026-12-30T06:13:57.418Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "viva la vida",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"V",
+							"I",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"V",
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"III",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"III",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"III",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"III",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"III",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"coreName": "go your own way",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "09a8ff0b",
+	"comments": [
+		{
+			"kind": "generalizable",
+			"length": 8,
+			"lyricsWouldHelp": true,
+			"section": 2,
+			"start": 6,
+			"text": "The main repition is I-vi-V (throughout much of the song), so we should be looking out for that. The IV-V is just a progression that fills in between adding variation, this would be clear from the UG page."
+		},
+		{
+			"cues": [
+				"repeats"
+			],
+			"kind": "generalizable",
+			"length": 11,
+			"lyricsWouldHelp": true,
+			"section": 3,
+			"start": 0,
+			"text": "Tricky? As a musician, I see the pattern IV-V-X repeating, with a IV-V turnaround at the end (similar to the verse). What makes this chorus musically compelling is how it never hits the tonic, creating a sense of antisipation/craving (as the singer craves his lover's body)."
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"vi",
+							"III"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"V",
+							"III"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"V",
+							"III"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"III",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"V",
+							"III"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"IV",
+							"V",
+							"III"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"IV",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"lyricsWouldHelp": true,
+	"note": "Good example of the matcher majorly missing what I think is attainable, especially with the lyrics to guide. Note I did just gropu the 2-chord IV-V, even though I know technically the current algorithm only looks for 3+ chord patterns (we can re-assess, but I think 2-chord patterns are dangerous/tricky to put in the mix, even if they're so clear here after matching other stuff).",
+	"sectionNotes": [
+		{
+			"section": 7,
+			"text": "This is spot on, lyrics might have made this consistently easy to spot: first four chords are basically one cluster, we get sorta a half cluster with IV-III at the end. The lyrics in the UG page really suggest that each chord is one full bar, since they each have a line, and the \"Fingertips putting on a show\" is repeated at the start of the bridge and at line 5, indicating a recapitulation and new progression."
+		}
+	],
+	"songKey": "niall-horan__slow-hands",
+	"source": "random",
+	"verdict": "corrected"
+}

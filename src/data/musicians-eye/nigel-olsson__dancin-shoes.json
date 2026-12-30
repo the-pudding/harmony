@@ -1,0 +1,677 @@
+{
+	"at": "2026-12-30T06:28:42.153Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"I",
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"I",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"V",
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"ii",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"vi",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "silly love songs",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"I",
+							"iii",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"I",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 15,
+						"unit": [
+							"V",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 19,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 23,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 27,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 31,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "402aec38",
+	"comments": [
+		{
+			"cues": [
+				"repeats",
+				"same-start",
+				"tonic-start"
+			],
+			"kind": "generalizable",
+			"length": 15,
+			"lyricsWouldHelp": true,
+			"section": 1,
+			"start": 0,
+			"text": "We shoud totally be able to match this sort of tonic-starting repeating slight variation that appears elsewhere in the song, especially if the lyrics are used."
+		},
+		{
+			"kind": "generalizable",
+			"length": 19,
+			"section": 3,
+			"start": 0,
+			"text": "Same as earlier chorus, except there's a repeating ii-V that a more advanced vamp finder should flag as 3 instances of the vamp in a row."
+		},
+		{
+			"length": 7,
+			"lyricsWouldHelp": true,
+			"section": 4,
+			"start": 0,
+			"text": ""
+		},
+		{
+			"length": 11,
+			"lyricsWouldHelp": true,
+			"section": 5,
+			"start": 0,
+			"text": ""
+		},
+		{
+			"length": 19,
+			"lyricsWouldHelp": true,
+			"section": 6,
+			"start": 0,
+			"text": "Same deal with this chorus, though it changes sections halfway through. Usually we have a system for catching sections in different keys, but there's no section break indication here, just the words \"KEY CHANGE:\" TODO: try and put a rule in this when parsing songs upstream?"
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 3,
+						"start": 12,
+						"unit": [
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"ii",
+							"I",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"iii",
+							"ii",
+							"V",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"vi",
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"iii",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 3,
+						"start": 12,
+						"unit": [
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 19,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 23,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 27,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 31,
+						"unit": [
+							"bII",
+							"iv",
+							"bV",
+							"bVI"
+						]
+					}
+				]
+			}
+		]
+	},
+	"lyricsWouldHelp": true,
+	"note": "",
+	"sectionNotes": [
+		{
+			"section": 0,
+			"text": "Good, 2 variations of vi-ii-X-V, and good call leaving off the I at the end, since for our purposes the algo should focus on matching similar core repeating progressions, not catching stray resolution chords."
+		}
+	],
+	"songKey": "nigel-olsson__dancin-shoes",
+	"source": "random",
+	"verdict": "corrected"
+}
