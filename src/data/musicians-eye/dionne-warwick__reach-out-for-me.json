@@ -1,0 +1,464 @@
+{
+	"at": "2026-12-30T03:27:53.658Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V",
+							"I"
+						]
+					},
+					{
+						"coreName": "jazz changes (diatonic)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"vi",
+							"ii",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"bVII",
+							"V",
+							"iii",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"II",
+							"iii",
+							"vi",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"II",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"ii",
+							"V",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"iii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"bVII",
+							"V",
+							"iii",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"II",
+							"iii",
+							"vi",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"II",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"ii",
+							"V",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"iii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "35440b7d",
+	"comments": [
+		{
+			"cues": [
+				"same-start",
+				"tonic-start"
+			],
+			"length": 8,
+			"lyricsWouldHelp": true,
+			"section": 0,
+			"start": 0,
+			"text": "This is really I-vi-V twice, with a passing ii in it."
+		},
+		{
+			"length": 8,
+			"listeningChanged": true,
+			"lyricsWouldHelp": true,
+			"section": 1,
+			"start": 4,
+			"text": "The 2nd \"I\" is shared with the (unmarked) second chord progression. Though the chord is written twice on UG!",
+			"unboxed": "shared-chord"
+		},
+		{
+			"length": 8,
+			"listeningChanged": true,
+			"section": 2,
+			"start": 0,
+			"text": "This one is tricky, and the way it's written on UG doesn't help much: really the chorus is a ii-V vamp. First issue: we don't currently capture 6 iterations of the vamps well (TODO). Second issue, it starts on a II, which can be somewhat misleading, although I'd like the new algo to maybe prize the fact ii-V is vamped so much? (or maybe this is too hard to generalize?)"
+		},
+		{
+			"cues": [
+				"bass-line"
+			],
+			"length": 5,
+			"listeningChanged": true,
+			"section": 6,
+			"start": 0,
+			"text": "Don't think we could catch this with a generalized algo. The only minor indicator that V IV are passing chords is (maybe?) that we have iii-IV-V moving diatonically, but that's somewhat of a stretch."
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"iii",
+							"vi",
+							"II"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"iii",
+							"vi",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 1,
+						"unit": [
+							"ii",
+							"V",
+							"ii",
+							"V"
+						]
+					},
+					{
+						"length": 2,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"ii",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"iii",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"bVII",
+							"V",
+							"iii",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"II",
+							"iii",
+							"vi",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"II",
+							"ii",
+							"V",
+							"ii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"ii",
+							"V",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 2,
+						"unit": [
+							"iii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"I",
+							"vi",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "",
+	"sectionNotes": [],
+	"songKey": "dionne-warwick__reach-out-for-me",
+	"source": "picked",
+	"verdict": "corrected"
+}
