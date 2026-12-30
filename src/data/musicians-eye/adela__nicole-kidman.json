@@ -1,0 +1,593 @@
+{
+	"at": "2026-12-30T03:32:58.727Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"v",
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "4b7099fb",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"v",
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 9,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"i",
+							"ii",
+							"v"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "literally just one loop :)",
+	"sectionNotes": [],
+	"songKey": "adela__nicole-kidman",
+	"source": "random",
+	"verdict": "correct"
+}

@@ -1,0 +1,952 @@
+{
+	"at": "2026-12-30T03:44:13.104Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"coreName": "(mini)axis of awesome",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"V",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"VI",
+							"ii",
+							"vii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"bii",
+							"V",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"bv",
+							"IV",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"II",
+							"ii",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"bv",
+							"V",
+							"VI",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"ii",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"vii",
+							"V",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"iii",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"III",
+							"ii",
+							"bv"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"bvi",
+							"V",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"bii",
+							"IV",
+							"VI"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordIssue": "wrong",
+	"chordsFingerprint": "b68c8b95",
+	"comments": [
+		{
+			"length": 7,
+			"listeningChanged": true,
+			"section": 2,
+			"start": 4,
+			"text": "second progression's V is kind of a passing chord into IV-V-I (itself sort of a turnaround). Not necessarily obvious"
+		}
+	],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"ii",
+							"iii",
+							"ii"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					},
+					{
+						"length": 6,
+						"repeatCount": 1,
+						"start": 6,
+						"unit": [
+							"I",
+							"iii",
+							"vi",
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"vi",
+							"V",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"V",
+							"vi",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"IV",
+							"V",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "imagine",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"IV"
+						]
+					},
+					{
+						"coreName": "Cheerleader (chorus)",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"I",
+							"IV",
+							"V",
+							"IV"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"VI",
+							"ii",
+							"vii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"bii",
+							"V",
+							"III"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"bv",
+							"IV",
+							"II"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"II",
+							"ii",
+							"iii"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"bv",
+							"V",
+							"VI",
+							"vi"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vii",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"V",
+							"ii",
+							"vi"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"vii",
+							"V",
+							"II"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"iii",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"III",
+							"ii",
+							"bv"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"iii",
+							"bvi",
+							"V",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"vi",
+							"bii",
+							"IV",
+							"VI"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "Overall good matching, with a few tricky spots. TODO: Verse 10-13 are actually an incorrect scrape of how to play the song with Capo III and \"Open\", not actually a part of the song.",
+	"sectionNotes": [],
+	"songKey": "styx__come-sail-away",
+	"source": "random",
+	"verdict": "corrected"
+}

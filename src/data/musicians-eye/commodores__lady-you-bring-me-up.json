@@ -1,0 +1,1710 @@
+{
+	"at": "2026-12-30T05:53:28.364Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"i",
+							"ii",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"iv",
+							"v",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 32,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 25,
+						"unit": [
+							"v",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 29,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"iv",
+							"v",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 32,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VI",
+							"VII",
+							"V",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"VI",
+							"VII",
+							"V",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"VI",
+							"VII",
+							"V",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"iv",
+							"v",
+							"i"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "1940ecb6",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"i",
+							"ii",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"iv",
+							"v",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 32,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 22,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 25,
+						"unit": [
+							"v",
+							"iv",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 29,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 20,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 24,
+						"unit": [
+							"iv",
+							"v",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 28,
+						"unit": [
+							"iv",
+							"v",
+							"VI",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 32,
+						"unit": [
+							"iv",
+							"v",
+							"iv"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"VI",
+							"VII",
+							"V",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 5,
+						"unit": [
+							"VI",
+							"VII",
+							"V",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 5,
+						"repeatCount": 1,
+						"start": 10,
+						"unit": [
+							"VI",
+							"VII",
+							"V",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 7,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					},
+					{
+						"coreName": "party rock",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 11,
+						"unit": [
+							"i",
+							"VII",
+							"VI"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 14,
+						"unit": [
+							"v",
+							"iv",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 18,
+						"unit": [
+							"VI",
+							"v",
+							"iv",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"i",
+							"VII",
+							"iv",
+							"v"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 16,
+						"unit": [
+							"iv",
+							"v",
+							"i"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "Warning: I only partially updated/corrected the first sections, to reflect how this song should be matched: it's basically just i-VII-VI-v-iv, with variations like a passing V at the end of that progresson of maybe omiting the VI so its just i-VII-v-iv. I'm struggling because I'm not able to match all the scraped chords to the actual UG page, which seem to have different chords at times (or maybe just differently named sections? no, cuz all sections seem here...)",
+	"sectionNotes": [],
+	"skipReason": "bad-chords",
+	"songKey": "commodores__lady-you-bring-me-up",
+	"source": "random",
+	"verdict": "skip"
+}

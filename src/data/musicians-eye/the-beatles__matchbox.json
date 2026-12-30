@@ -1,0 +1,319 @@
+{
+	"at": "2026-12-30T03:53:29.023Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "free fallin",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"coreName": "sweet home alabama",
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "01cfd2a3",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": []
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 1,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 3,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 1,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"I"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 1,
+						"unit": [
+							"I",
+							"IV",
+							"I"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"I",
+							"V"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "To a musician, this song is incredibly simple and familiar: it's just a 12 bar blues repeating over and over, one single loop. In it's UG transcription, sometimse it appears differently because a section appears to open with a V7, when in reality it's actually just that the opening lyrics are pickup notes from the previous 12-bar blues loop. Honestly not sure how to handle this, cuz as a musician I think of each 12-bar blues form as one giant standard progression. What I did was just mark the 6 first bars and 6 later bars, which is maybe an acceptable granularity to think of it as, too... but I could also have just highlighted ALL the chords as one progression :shrug:",
+	"sectionNotes": [],
+	"songKey": "the-beatles__matchbox",
+	"source": "random",
+	"verdict": "corrected"
+}

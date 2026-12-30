@@ -1,0 +1,390 @@
+{
+	"at": "2026-12-30T04:12:17.869Z",
+	"auto": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"bV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "IV-V vamp",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"i",
+							"VII",
+							"i"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"VII",
+							"i",
+							"VII",
+							"i"
+						]
+					}
+				]
+			}
+		]
+	},
+	"by": "David",
+	"chordsFingerprint": "9902abec",
+	"comments": [],
+	"expected": {
+		"sections": [
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"bV",
+							"V"
+						]
+					},
+					{
+						"length": 3,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					},
+					{
+						"coreName": "beat it",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"i",
+							"VII",
+							"i",
+							"VII"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"coreName": "IV-V vamp",
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"IV",
+							"V",
+							"IV",
+							"V"
+						]
+					}
+				]
+			},
+			{
+				"spans": [
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 0,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 4,
+						"unit": [
+							"V",
+							"IV",
+							"V",
+							"IV"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 8,
+						"unit": [
+							"V",
+							"i",
+							"VII",
+							"i"
+						]
+					},
+					{
+						"length": 4,
+						"repeatCount": 1,
+						"start": 12,
+						"unit": [
+							"VII",
+							"i",
+							"VII",
+							"i"
+						]
+					}
+				]
+			}
+		]
+	},
+	"note": "LOL hilariously wrong/investive chords. This entire song is basically just vamping on E7, no other chords, just a funky bassline.",
+	"sectionNotes": [],
+	"skipReason": "bad-chords",
+	"songKey": "kool-the-gang__hollywood-swinging",
+	"source": "random",
+	"verdict": "skip"
+}
