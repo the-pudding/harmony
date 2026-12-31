@@ -1,6 +1,6 @@
 # Slide fixes (round of 2026-12-30)
 
-Status: **waiting for David's go-ahead.** This file is the progress record: tick items and add a line under "Decisions" as phases land, so a fresh session can start from here alone.
+Status: **in progress** (go-ahead given 2026-12-30). This file is the progress record: tick items and add a line under "Decisions" as phases land, so a fresh session can start from here alone.
 
 Slide numbers are the `?slide=N` param (0 is the title slide).
 
@@ -9,24 +9,25 @@ Slide numbers are the `?slide=N` param (0 is the title slide).
 - **12, song order:** the songs swap, the sentences stay. Holy (95% axis of awesome) goes on top, Don't Stop Believin' (41%) below. Don't Stop Believin' still lands first, in the lower slot.
 - **13, opening line:** "Now that we have a way to capture which progression a song uses and how much it uses that progression, we can put every song on the same map."
 - **Nashville minor chords:** `6m`, so I-V-vi-IV is `1 5 6m 4`.
+- **Added during the work:** a loudness guard in `npm run build`, so songs added later can't ship un-normalized.
 - **33:** David picks from prototypes before anything ships.
 
 ## Phase 1: Text and small layout fixes
 
 Files: `src/data/copy.ts`, `Index.svelte` (styles), `EffectiveProgressions.svelte`.
 
-- [ ] **5:** cut the gap between the text and the big 3 list (`.text ol`, `margin-top: 3rem`, to about 1.25rem). Slides 28, 32 and 37 share the rule and tighten too.
-- [ ] **12:** remove the divider under Show/Hide chords (`.chords` has a `border-top`). Replace it with a light gray vertical line on the left of the opened chords, with the contents slightly indented. Slide 29 uses the same component and gets it too.
-- [ ] **12:** swap the songs (see Decisions).
-- [ ] **13:** new opening line (see Decisions).
-- [ ] **14:** "The Axis of Awesome comedy group was on to something: lots of songs rely heavily on this progression. That said, …" (rest unchanged)
-- [ ] **20:** keep "Here's **free fallin.**", then "Like all the big clusters on our tour so far, this one is defined using just the chords I, IV and V…" _Changed from "we've visited so far": readers have also visited axis of awesome (13-14), which has a vi. The tour starts at 18._
-- [ ] **28:** "Ok, but even if pop songs in aggregate use a variety of progressions, perhaps most individual pop songs just endlessly loop a single progression?"
-- [ ] **29:** two paragraphs:
+- [x] **5:** cut the gap between the text and the big 3 list (`.text ol`, `margin-top: 3rem`, to about 1.25rem). Slides 28, 32 and 37 share the rule and tighten too.
+- [x] **12:** remove the divider under Show/Hide chords (`.chords` has a `border-top`). Replace it with a light gray vertical line on the left of the opened chords, with the contents slightly indented. Slide 29 uses the same component and gets it too.
+- [x] **12:** swap the songs (see Decisions).
+- [x] **13:** new opening line (see Decisions).
+- [x] **14:** "The Axis of Awesome comedy group was on to something: lots of songs rely heavily on this progression. That said, …" (rest unchanged)
+- [x] **20:** keep "Here's **free fallin.**", then "Like all the big clusters on our tour so far, this one is defined using just the chords I, IV and V…" _Changed from "we've visited so far": readers have also visited axis of awesome (13-14), which has a vi. The tour starts at 18._
+- [x] **28:** "Ok, but even if pop songs in aggregate use a variety of progressions, perhaps most individual pop songs just endlessly loop a single progression?"
+- [x] **29:** two paragraphs:
   - "To answer this, though, we can't just count the number of progressions in each song: there are typically several inconsequential progressions sprinkled in once or twice, throwing off the count. To correct for that, we'll weight each progression by how much it's used." _(fixed "one or twice")_
   - "We'll call this the **effective progressions count**. With it, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1. A song using many progressions more equally scores higher."
-- [ ] **29:** swap the songs to match, by the same rule as 12: Drop Dead (93% one progression) first, Drivers License second.
-- [ ] **37:** "The Axis of Awesome comedy trio was joking, but the joke works because it's kind of true. …" (rest unchanged)
+- [x] **29:** swap the songs to match, by the same rule as 12: Drop Dead (93% one progression) first, Drivers License second.
+- [x] **37:** "The Axis of Awesome comedy trio was joking, but the joke works because it's kind of true. …" (rest unchanged)
 
 ## Phase 2: Loudness
 

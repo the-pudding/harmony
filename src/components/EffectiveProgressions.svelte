@@ -16,6 +16,9 @@
 		formatEffectiveProgressionCount
 	} from "$routes/demo/shared/progressionHomogeneity";
 	import SongAnchor from "$components/SongAnchor.svelte";
+	import { songDots } from "$runes/songDots.svelte";
+	import { PIN_TRAVEL_MS } from "$components/hexmap/components/scatter/constants";
+	import { prefersReducedMotion } from "svelte/motion";
 	import FullChordsOfASong from "$components/song-chords-drawer/FullChordsOfASong.svelte";
 	import ProgressionShareBar from "$components/hexmap/components/ProgressionShareBar.svelte";
 	import { mapColors } from "$runes/mapColors.svelte";
@@ -28,6 +31,21 @@
 	const effectiveVisible = $derived(
 		showEffective !== false && showEffective !== "false"
 	);
+
+	// Arriving, the songs already on screen travel here first; the others'
+	// marks wait for them to land, whatever their place in the list.
+	const travellers = untrack(() =>
+		arrivingForward && !prefersReducedMotion.current
+			? songs.filter((songKey) => songDots.anchors.has(songKey))
+			: []
+	);
+	let landed = $state(travellers.length === 0);
+	$effect(() => {
+		if (landed) return;
+		// a little early, so the stage isn't hidden again by a new mark
+		const timer = setTimeout(() => (landed = true), PIN_TRAVEL_MS);
+		return () => clearTimeout(timer);
+	});
 
 	// Songs with a synced clip play from their dot; others stay inert.
 	const clipFor = (songKey) => {
@@ -189,6 +207,7 @@
 						playing={playingKey === songKey}
 						progress={progressOf(songKey)}
 						travelDelayMs={arrivingForward ? ARRIVAL_TRAVEL_DELAY_MS : 0}
+						held={!landed && !travellers.includes(songKey)}
 					/>
 				</div>
 				{#if effectiveVisible && homogeneity}
@@ -301,8 +320,10 @@
 		font-size: var(--14px);
 	}
 
+	/* a rule down the side sets the opened chords apart from the song */
 	.chords {
-		padding-top: 0.5rem;
-		border-top: 1px solid var(--color-gray-800);
+		margin-top: 0.5rem;
+		padding-left: 0.75rem;
+		border-left: 1px solid var(--color-border);
 	}
 </style>

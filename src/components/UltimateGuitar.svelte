@@ -14,6 +14,7 @@
 		createAudio,
 		onStopAll
 	} from "$runes/audio.svelte";
+	import { STEM_CLIP_START } from "$data/dontStopBelievinStems";
 	import { clipOffsetSeconds } from "$data/syncedSongClips.js";
 	import { songDots } from "$runes/songDots.svelte";
 	import dontStopBelievinSvg from "$svg/ug/dont-stop-believin.svg";
@@ -88,10 +89,7 @@
 			`<rect y="${CROP_TOP}" width="${IMAGE_W}" height="${IMAGE_H}" mask="url(#m)"/></svg>`
 	)}")`;
 
-	// the stems are a clip of the full song starting here (found by
-	// cross-correlating all.mp3 against the full track)
-	const CLIP_START = 17.466;
-	const CLIP_END = song.region.endSeconds - CLIP_START;
+	const CLIP_END = song.region.endSeconds - STEM_CLIP_START;
 	const stemSrc = (stem) =>
 		`${base}/assets/audio/dont-stop-believin/${stem}.mp3`;
 
@@ -146,7 +144,7 @@
 		if (paused) return null;
 		let index = null;
 		song.chords.forEach((d, i) => {
-			if (d.seconds <= currentTime + CLIP_START) index = i;
+			if (d.seconds <= currentTime + STEM_CLIP_START) index = i;
 		});
 		return index;
 	});

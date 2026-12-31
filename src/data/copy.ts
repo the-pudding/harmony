@@ -479,8 +479,8 @@ const copy: Copy = {
 					stage: {
 						component: "EffectiveProgressions",
 						songs: [
-							"journey__don-t-stop-believin",
-							"justin-bieber-featuring-chance-the-rapper__holy"
+							"justin-bieber-featuring-chance-the-rapper__holy",
+							"journey__don-t-stop-believin"
 						],
 						showEffective: "false"
 					}
@@ -495,7 +495,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"With those two ideas, which progressions a song uses and how much, we can put every song on the same map."
+								"Now that we have a way to capture which progression a song uses and how much it uses that progression, we can put every song on the same map."
 						},
 						{
 							type: "text",
@@ -518,7 +518,7 @@ const copy: Copy = {
 					text: [
 						{
 							type: "text",
-							value: `They were onto something: lots of songs rely heavily on this progression. That said, what you see here is just ${percent(stats.axisOfAwesomeClusterSharePercent)} of the songs on the map.`
+							value: `The Axis of Awesome comedy group was on to something: lots of songs rely heavily on this progression. That said, what you see here is just ${percent(stats.axisOfAwesomeClusterSharePercent)} of the songs on the map.`
 						},
 						{
 							type: "text",
@@ -635,7 +635,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"So far, visiting the biggest clusters, we've only seen the chords <span class=chord>I</span>, <span class=chord>IV</span>, and <span class=chord>V</span>"
+								"Like all the big clusters on our tour so far, this one is defined using just the chords <span class=chord>I</span>, <span class=chord>IV</span> and <span class=chord>V</span>."
 						}
 					],
 					textArrives: "atOnce",
@@ -841,7 +841,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"Ok, but even if pop songs pull from a variety of progressions, perhaps each song just endlessly loops that single progression, without creativity or nuance?"
+								"Ok, but even if pop songs in aggregate use a variety of progressions, perhaps most individual pop songs just endlessly loop a single progression?"
 						},
 						{
 							type: "ol",
@@ -868,19 +868,19 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"If we want to count the number of progressions in a song, we should weight them by how often they appear."
+								"To answer this, though, we can't just count the number of progressions in each song: there are typically several inconsequential progressions sprinkled in once or twice, throwing off the count. To correct for that, we'll weight each progression by how much it's used."
 						},
 						{
 							type: "text",
 							value:
-								"We'll call that a song's number of <strong>effective progressions</strong>. That way, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1, while a song that spreads its time across many progressions scores higher."
+								"We'll call this the <strong>effective progressions count</strong>. With it, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1. A song using many progressions more equally scores higher."
 						}
 					],
 					stage: {
 						component: "EffectiveProgressions",
 						songs: [
-							"olivia-rodrigo__drivers-license",
-							"olivia-rodrigo__drop-dead"
+							"olivia-rodrigo__drop-dead",
+							"olivia-rodrigo__drivers-license"
 						]
 					}
 				},
@@ -1072,7 +1072,7 @@ const copy: Copy = {
 						{
 							type: "text",
 							value:
-								"The Axis of Awesome were joking, but the joke works because it's kind of true. Pop does lean on the same few chords, it is getting loopier, and it often recycles the same progressions over time."
+								"The Axis of Awesome comedy trio was joking, but the joke works because it's kind of true. Pop does lean on the same few chords, it is getting loopier, and it often recycles the same progressions over time."
 						},
 						{
 							type: "text",

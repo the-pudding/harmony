@@ -24,6 +24,8 @@
 		// 0 to 1 through the playing clip.
 		progress?: number;
 		travelDelayMs?: number;
+		// Keeps the box but asks for no mark yet.
+		held?: boolean;
 	};
 
 	const {
@@ -35,7 +37,8 @@
 		onclick,
 		playing = false,
 		progress = 0,
-		travelDelayMs = 0
+		travelDelayMs = 0,
+		held = false
 	}: Props = $props();
 
 	// The label's title and the "Artist (year)" line beneath it.
@@ -113,7 +116,7 @@
 		{onclick}
 		onpointerenter={() => (hovered = true)}
 		onpointerleave={() => (hovered = false)}
-		{@attach anchor}
+		{@attach held ? undefined : anchor}
 	></button>
 {:else}
 	<span
@@ -122,7 +125,7 @@
 		style:height="{height}px"
 		role="img"
 		aria-label={name}
-		{@attach anchor}
+		{@attach held ? undefined : anchor}
 	></span>
 {/if}
 

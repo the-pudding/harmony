@@ -1394,7 +1394,7 @@
 		--num-width: 1.1em;
 		font-size: var(--36px);
 		font-family: var(--font-serif);
-		margin-top: 3rem;
+		margin-top: 1.25rem;
 		padding-left: var(--num-width);
 		list-style: none;
 		counter-reset: item;
