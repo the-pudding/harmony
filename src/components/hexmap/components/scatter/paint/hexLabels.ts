@@ -49,6 +49,7 @@ export const drawHexRegionLabels = (
 		layout,
 		draw,
 		isAllowed,
+		shownNameOf = (name) => name,
 		keepAll = false,
 		extraBottom = 0,
 		textAlphaOf = null,
@@ -59,6 +60,9 @@ export const drawHexRegionLabels = (
 		layout: HexLayout;
 		draw: boolean;
 		isAllowed: (name: string) => boolean;
+		// A label's name as it's written on the map (e.g. its numerals as
+		// numbers); every other option, and the returned spots, take the name.
+		shownNameOf?: (name: string) => string;
 		// Place every allowed label, nudging any that would collide (see
 		// placeCenteredLabels), with extraBottom px kept free under each.
 		keepAll?: boolean;
@@ -167,7 +171,7 @@ export const drawHexRegionLabels = (
 		const nameWidthOf = (text: string) => {
 			if (namesOnHover) return 0;
 			context.font = fontOf(text);
-			return context.measureText(text).width;
+			return context.measureText(shownNameOf(text)).width;
 		};
 		// Keyed by name, which each placed block comes back with.
 		const blocks = requests.map((request) => {
@@ -225,7 +229,7 @@ export const drawHexRegionLabels = (
 		: placeCenteredLabels(requests, {
 				measure: (text) => {
 					context.font = fontOf(text);
-					return context.measureText(text).width;
+					return context.measureText(shownNameOf(text)).width;
 				},
 				width: viewport.width,
 				height: viewport.height,
@@ -263,9 +267,9 @@ export const drawHexRegionLabels = (
 			context.font = fontOf(text);
 			context.strokeStyle = themeColors.labelHalo;
 			context.lineWidth = 3;
-			context.strokeText(text, x, nameY);
+			context.strokeText(shownNameOf(text), x, nameY);
 			context.fillStyle = themeColors.labelText;
-			context.fillText(text, x, nameY);
+			context.fillText(shownNameOf(text), x, nameY);
 		}
 		context.globalAlpha = baseAlpha;
 	}

@@ -25,6 +25,8 @@
 </script>
 
 <script lang="ts">
+	import { shownName } from "$runes/chordNotation.svelte.js";
+
 	type Props = {
 		segments: ProgressionShareSegment[];
 		// How many rows labels can stack into before one that still doesn't
@@ -89,7 +91,8 @@
 			const labeled = segment.labeled ?? segment.color !== undefined;
 			if (!labeled || barWidth === 0) continue;
 			const text =
-				segment.labelText ?? `${Math.round(segment.percent)}% ${segment.name}`;
+				segment.labelText ??
+				`${Math.round(segment.percent)}% ${shownName(segment.name)}`;
 			const width = text.length * charWidth;
 			const left = Math.min(
 				Math.max(labelAlign === "start" ? segmentLeft : center - width / 2, 0),

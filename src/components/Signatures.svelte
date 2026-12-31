@@ -1,6 +1,7 @@
 <script>
 	import { tick as nextTick, untrack } from "svelte";
 	import Chord from "$components/Chord.svelte";
+	import { shownName } from "$runes/chordNotation.svelte";
 	import { signatureProgressions } from "$data/signatureProgressions";
 	import { activeChordIndex } from "$utils/activeChordIndex";
 	import { attachAudio, audio, onStopAll } from "$runes/audio.svelte";
@@ -260,7 +261,7 @@
 			<div class="label" aria-live="polite">
 				<div class="decade">{slide.label}</div>
 				<strong class="progression" style:color={progressionColor}
-					>{slide.name}</strong
+					>{shownName(slide.name)}</strong
 				>
 				<span
 					class="chords"

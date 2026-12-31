@@ -8,6 +8,11 @@
 		progressionSpelling
 	} from "$data/progressionQuery.js";
 	import { highlightSegments } from "$data/searchHighlight.js";
+	import {
+		chordNotation,
+		shownChord,
+		shownName
+	} from "$runes/chordNotation.svelte";
 
 	const FEATURED_EMOJI = "🔊";
 
@@ -113,7 +118,9 @@
 		);
 	});
 
-	const parsed = $derived(detectQuery(query));
+	const parsed = $derived(
+		detectQuery(query, { acceptNumbers: chordNotation.nashville })
+	);
 
 	const plain = (text) => [{ text, match: false }];
 
@@ -122,7 +129,7 @@
 	const spellingSegments = ({ tokens, matched }) =>
 		tokens.flatMap((token, i) => [
 			...(i > 0 ? [{ text: "–", match: matched[i - 1] && matched[i] }] : []),
-			{ text: token, match: matched[i] }
+			{ text: shownChord(token), match: matched[i] }
 		]);
 
 	const songResults = (q) => {
@@ -175,7 +182,7 @@
 				type: "cluster",
 				key: cluster.name,
 				cluster,
-				title: plain(cluster.name),
+				title: plain(shownName(cluster.name)),
 				detail: [
 					...spellingSegments(match),
 					...plain(` · ${cluster.songCount} songs`)
@@ -188,7 +195,7 @@
 		const words = q.split(" ");
 		return clusters
 			.flatMap((cluster) => {
-				const name = normalize(cluster.name);
+				const name = normalize(shownName(cluster.name));
 				if (!words.every((word) => name.includes(word))) return [];
 				return [{ cluster, rank: name.startsWith(q) ? 0 : 1 }];
 			})
@@ -199,9 +206,9 @@
 				type: "cluster",
 				key: cluster.name,
 				cluster,
-				title: highlightSegments(cluster.name, words),
+				title: highlightSegments(shownName(cluster.name), words),
 				detail: plain(
-					`${cluster.progressionNames.map(progressionSpelling).join(" · ")} · ${cluster.songCount} songs`
+					`${cluster.progressionNames.map((name) => shownName(progressionSpelling(name))).join(" · ")} · ${cluster.songCount} songs`
 				)
 			}));
 	};
@@ -303,7 +310,7 @@
 		if (result.type === "cluster") {
 			pickedSongKey = null;
 			clearArtist();
-			query = result.cluster.name;
+			query = shownName(result.cluster.name);
 			pickCluster(result.cluster.name);
 		} else if (
 			result.type === "artist" &&
@@ -358,7 +365,9 @@
 	<div class="search">
 		<input
 			type="search"
-			placeholder="Search artists and songs. Or, progressions: 'ii V I' or 'Dm G C'"
+			placeholder="Search artists and songs. Or, progressions: '{shownName(
+				'ii V I'
+			)}' or 'Dm G C'"
 			autocomplete="off"
 			spellcheck="false"
 			role="combobox"
@@ -389,7 +398,9 @@
 			<ul id={listId} role="listbox">
 				{#if parsed.kind !== "text"}
 					<li class="heading" role="presentation">
-						Progression: {parsed.romanTokens.join(" → ")}{#if parsed.keyLabel}
+						Progression: {parsed.romanTokens
+							.map(shownChord)
+							.join(" → ")}{#if parsed.keyLabel}
 							<span class="key"> in {parsed.keyLabel}</span>{/if}
 					</li>
 				{/if}

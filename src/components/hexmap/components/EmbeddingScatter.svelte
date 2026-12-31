@@ -8,6 +8,7 @@
 		zoomIdentity,
 		type ZoomTransform
 	} from "d3";
+	import { shownName } from "$runes/chordNotation.svelte.js";
 	import { createDelayedHoverTooltip } from "../../../routes/demo/shared/delayedHoverTooltip.svelte.js";
 	import { createClickAfterDragGuard } from "../../../routes/demo/shared/clickAfterDragGuard.js";
 	import {
@@ -441,6 +442,12 @@
 
 	const resolvedClusterNames = $derived(
 		clusterNames ?? new Map<string, string>()
+	);
+	// The names as painted; everything else looks clusters up by the above.
+	const shownClusterNames = $derived(
+		new Map(
+			[...resolvedClusterNames].map(([hash, name]) => [hash, shownName(name)])
+		)
 	);
 
 	// The cluster title under the pointer, by name.
@@ -1290,8 +1297,8 @@
 			if (alpha <= 0) continue;
 			context.globalAlpha = alpha;
 			context.font = hexLabelFont(px, family);
-			context.strokeText(name, x, y);
-			context.fillText(name, x, y);
+			context.strokeText(shownName(name), x, y);
+			context.fillText(shownName(name), x, y);
 		}
 		context.restore();
 		shownLabels = [
@@ -1606,6 +1613,7 @@
 						draw: showLabels && hexLabelFade.current > 0,
 						isAllowed: (name) =>
 							labelNameSet === null || labelNameSet.has(normalizeName(name)),
+						shownNameOf: shownName,
 						// Named labels are all shown, since the slide names them.
 						keepAll: labelNameSet !== null,
 						chordBlockOf: labelChords ? chordBlockSize : null,
@@ -1922,7 +1930,7 @@
 		hoverOutlineShown = pickUnoverlappedClusters(
 			scene.context,
 			hits,
-			showClusterNames ? resolvedClusterNames : new Map(),
+			showClusterNames ? shownClusterNames : new Map(),
 			hoverOutlineShown
 		);
 		stepHoverOutlineFades(hoverOutlineShown);
@@ -1932,7 +1940,7 @@
 		drawClusterOutlines(scene, {
 			clusters: drawn.map((i) => outlined[i]),
 			memberIndexes: drawn.map((i) => memberIndexes[i]),
-			names: resolvedClusterNames,
+			names: shownClusterNames,
 			emphasizedClusterHashes: null,
 			familyEmphasisSongKeys: null,
 			showNames: showClusterNames,
@@ -1992,7 +2000,7 @@
 				? drawClusterOutlines(scene, {
 						clusters,
 						memberIndexes: clusterMemberIndexes,
-						names: resolvedClusterNames,
+						names: shownClusterNames,
 						emphasizedClusterHashes,
 						familyEmphasisSongKeys,
 						// Hex maps title clusters in HTML instead (see titleSpots).

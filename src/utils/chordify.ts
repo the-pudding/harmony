@@ -3,6 +3,7 @@ import type { Attachment } from "svelte/attachments";
 import Chord from "$components/Chord.svelte";
 import Motif from "$components/motifs/Motif.svelte";
 import { isMotifName } from "$components/motifs/motifs";
+import { formatChord } from "../chord-processing/chordNotation.js";
 import type { KeyTonality } from "$routes/demo/design/chord-viz/diatonicChords.js";
 
 // roman numeral w/ optional accidental, quality, extension, or secondary (e.g. bVII, ii7, vii°, V/V)
@@ -40,16 +41,19 @@ const glue = (el: HTMLElement) => {
 
 // replaces span.chord ("IV") and span.chords ("I-V-vi-IV") text w/ watercolor chords
 // add data-tonality="minor" to a span for the minor palette (default major)
+// add data-notation="nashville" to always draw numbers, whatever the reader chose
 export const chordify: Attachment<HTMLElement> = (node) => {
 	const instances: ReturnType<typeof mount>[] = [];
 
 	const fill = (el: HTMLElement, romans: string[]) => {
 		const tonality: KeyTonality =
 			el.dataset.tonality === "minor" ? "minor" : "major";
+		const alwaysNumbers = el.dataset.notation === "nashville";
 		el.textContent = "";
 		romans.forEach((roman) => {
+			const label = alwaysNumbers ? formatChord(roman, "nashville") : undefined;
 			instances.push(
-				mount(Chord, { target: el, props: { chord: roman, tonality } })
+				mount(Chord, { target: el, props: { chord: roman, tonality, label } })
 			);
 		});
 	};

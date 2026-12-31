@@ -16,6 +16,7 @@
 	import WatercolorProgressionChords from "$routes/demo/design/chord-viz/WatercolorProgressionChords.svelte";
 	import { progressionTokensOf } from "$routes/demo/design/chord-viz/topProgressions.js";
 	import { DEFAULT_WATERCOLOR_SETTINGS } from "$routes/demo/design/chord-viz/watercolor.js";
+	import { shownName } from "$runes/chordNotation.svelte.js";
 	import { romanRe } from "$utils/chordify";
 	import type { ClusterRegion } from "../../embedding/layout/hexBins.js";
 	import TooltipCard from "./TooltipCard.svelte";
@@ -66,7 +67,7 @@
 		{#if titlePrefix}
 			{titlePrefix}
 		{/if}
-		{region.name}
+		{shownName(region.name)}
 	</div>
 	{#if chords.length > 0}
 		<div class="chords">

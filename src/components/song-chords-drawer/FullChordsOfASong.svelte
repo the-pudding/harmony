@@ -7,6 +7,7 @@
 	// share bar) highlights that progression's boxes and fades the rest.
 	import Chord from "$components/Chord.svelte";
 	import type { GroupedSong } from "$data/songBrowser.js";
+	import { shownName } from "$runes/chordNotation.svelte.js";
 	import { mapColors } from "$runes/mapColors.svelte.js";
 	import { UNCOLORED_PROGRESSION_COLOR } from "$components/hexmap/components/ProgressionShareBar.svelte";
 	import { formatRomanTokenFromParsed } from "../../chord-processing/romanNumerals.js";
@@ -86,8 +87,8 @@
 							segment.name !== highlightedName}
 						style:--group-color={borderColorOf(segment)}
 						title={segment.name === segment.chordProgression
-							? segment.chordProgression
-							: `${segment.name} (${segment.chordProgression})`}
+							? shownName(segment.chordProgression ?? "")
+							: `${shownName(segment.name ?? "")} (${shownName(segment.chordProgression ?? "")})`}
 						onpointerenter={onHoverName
 							? () => onHoverName(segment.name)
 							: undefined}

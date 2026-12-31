@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ClusterTitle from "$components/ClusterTitle.svelte";
+	import { shownName } from "$runes/chordNotation.svelte.js";
 	import type { ClusterTitleSpot } from "./clusterTitles.js";
 
 	// Each cluster's small title under its outline at dot zoom (see
@@ -51,7 +52,7 @@
 			style:--fade={title.opacity}
 			style:--name-fade={nameFadeOf?.(title.name) ?? 1}
 			style:--chords-fade={chordsFade}
-			aria-label="Explore {title.name}"
+			aria-label="Explore {shownName(title.name)}"
 			onpointerenter={() => hover(title.name)}
 			onpointerleave={() => hover(null)}
 			onclick={(event) => {

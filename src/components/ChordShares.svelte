@@ -6,6 +6,7 @@
 	} from "$routes/demo/design/chord-viz/chordPalettes.js";
 	import ProgressionShareBar from "$components/hexmap/components/ProgressionShareBar.svelte";
 	import Chord from "$components/Chord.svelte";
+	import { shownChord } from "$runes/chordNotation.svelte";
 
 	const FEATURED = ["I", "IV", "V"];
 	// How many of the biggest other chords get their name on the bar (each
@@ -35,21 +36,23 @@
 
 	// Every other chord as its own gray sliver, biggest first; only the
 	// first few are named, on the bar.
-	const segments = [
-		...featured,
-		...raw
-			.filter((d) => !FEATURED.includes(d.chord))
-			.map((d, i) => ({
-				name: d.chord,
-				percent: +d.percent,
-				color: "var(--color-gray-600)",
-				labeled: PERCENT_LABELED_OTHERS.includes(d.chord),
-				labelText: `${Math.round(+d.percent)}%`,
-				labelColor: "white",
-				barLabel: i < NAMED_OTHER_COUNT ? d.chord : undefined,
-				barLabelColor: "var(--color-fg)"
-			}))
-	];
+	const segments = $derived(
+		[
+			...featured,
+			...raw
+				.filter((d) => !FEATURED.includes(d.chord))
+				.map((d, i) => ({
+					name: d.chord,
+					percent: +d.percent,
+					color: "var(--color-gray-600)",
+					labeled: PERCENT_LABELED_OTHERS.includes(d.chord),
+					labelText: `${Math.round(+d.percent)}%`,
+					labelColor: "white",
+					barLabel: i < NAMED_OTHER_COUNT ? d.chord : undefined,
+					barLabelColor: "var(--color-fg)"
+				}))
+		].map((d) => ({ ...d, barLabel: d.barLabel && shownChord(d.barLabel) }))
+	);
 </script>
 
 <figure id="chord-shares">

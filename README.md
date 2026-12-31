@@ -118,6 +118,12 @@ Section 3's effective-progression charts aren't among them: they're drawn by the
 
 To add a chart, write a function in `tasks/build-charts.ts` that returns an array of rows, and add `{ file, build }` to its `charts` array.
 
+## Chord notation (roman numerals or Nashville numbers)
+
+Readers can switch the story to the Nashville Number System on slide 10, or open it with `?notation=nashville`. Roman numerals stay the only form in the data, the copy, matching and lookups; numbers are made only for display, by `shownChord` and `shownName` in [`chordNotation.svelte.ts`](src/runes/chordNotation.svelte.ts). Anything new that shows a chord or a progression's name as text should go through them (`<Chord>` already does).
+
+[`tasks/check-notation.ts`](tasks/check-notation.ts) steps through the whole story in a headless Chrome and fails on any numeral left behind. With a dev server running: `npx vite-node tasks/check-notation.ts -- --port 5173` (add `--roman` to check the default instead).
+
 ## Coverage cache (IndexedDB)
 
 All `/demo/` pages that run the core-progression coverage algorithm (`define-chord-progression`, `core-progressions`, `artists`) cache the result in the browser's IndexedDB so the worker-pool computation only runs once.

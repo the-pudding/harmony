@@ -8,6 +8,7 @@
 	import Slide from "$components/helpers/Slider.Slide.svelte";
 	import Video from "$components/Video.svelte";
 	import NerdNote from "$components/NerdNote.svelte";
+	import NotationText from "$components/NotationText.svelte";
 	import Player from "$components/Player.svelte";
 	import ClusterBeeswarm from "$components/ClusterBeeswarm.svelte";
 	import ArtistProgressions from "$components/ArtistProgressions.svelte";
@@ -55,6 +56,7 @@
 		Landing,
 		Video,
 		NerdNote,
+		NotationText,
 		List,
 		ChordShares,
 		Signatures,
@@ -426,7 +428,7 @@
 	});
 	// Measured off screen; only plain text and lists, so components in the
 	// text aren't mounted twice.
-	const MEASURED_BLOCK_TYPES = ["text", "ol", "NerdNote"];
+	const MEASURED_BLOCK_TYPES = ["text", "ol", "NerdNote", "NotationText"];
 	// Also the slides beside this one, so a slide's text height is known
 	// the moment it arrives: otherwise the map would frame itself under the
 	// last slide's text first, then move once the new text is measured.

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from "svelte/transition";
+	import { shownName } from "$runes/chordNotation.svelte.js";
 	import { ROTATING_LABEL_FADE_MS } from "./constants.js";
 	import type { RotatingLabel } from "./rotatingLabels.svelte.js";
 	import type { Point2D } from "./types.js";
@@ -28,7 +29,7 @@
 		style:--label-halo={haloColor}
 		transition:fade={{ duration: ROTATING_LABEL_FADE_MS }}
 	>
-		{label.text}
+		{shownName(label.text)}
 	</span>
 {/each}
 

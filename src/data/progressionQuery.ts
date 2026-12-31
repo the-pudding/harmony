@@ -7,6 +7,7 @@
 // progression, so a progression also matches when shifted to its relative
 // key (vi-IV-I-V ≡ i-VI-III-VII).
 import { noteNameToPitchClass } from "../chord-processing/chord-classifier/notes.js";
+import { romanFromNumber } from "../chord-processing/chordNotation.js";
 import { diatonicQualityForDegree } from "../chord-processing/diatonicQuality.js";
 import {
 	SCALE_INTERVALS,
@@ -234,8 +235,16 @@ export type ProgressionQuery =
 
 const TOKEN_SEPARATORS = /[\s,\-–—→>|]+/;
 
-export const detectQuery = (text: string): ProgressionQuery => {
-	const tokens = text.trim().split(TOKEN_SEPARATORS).filter(Boolean);
+// With acceptNumbers, chords can also be typed as Nashville numbers
+// ("1 5 6m 4"); they come back as roman numerals.
+export const detectQuery = (
+	text: string,
+	{ acceptNumbers = false }: { acceptNumbers?: boolean } = {}
+): ProgressionQuery => {
+	const typed = text.trim().split(TOKEN_SEPARATORS).filter(Boolean);
+	const tokens = acceptNumbers
+		? typed.map((token) => romanFromNumber(token) ?? token)
+		: typed;
 	if (tokens.length < MIN_PROGRESSION_CHORDS) return { kind: "text" };
 
 	const romans = tokens.map(parseRoman);

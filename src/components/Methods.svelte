@@ -1,8 +1,11 @@
 <script lang="ts">
 	// The story's methods, written in src/data/methods.md. Only the
 	// Markdown that file uses is supported: ## and ### headings, paragraphs,
-	// "- " and "1. " lists, **bold**, *italic* and [links](url).
+	// "- " and "1. " lists, **bold**, *italic* and [links](url), plus
+	// {{numerals|numbers}} for words that depend on the reader's chord
+	// notation. Runs of numerals (I–V–vi–IV) follow it on their own.
 	import methods from "$data/methods.md?raw";
+	import { chordNotation, shownName } from "$runes/chordNotation.svelte.js";
 
 	const escapeHtml = (text: string): string =>
 		text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -41,7 +44,15 @@
 			.join("\n");
 	};
 
-	const html = toHtml(methods);
+	const inNotation = (markdown: string): string =>
+		shownName(
+			markdown.replace(
+				/\{\{([^|{}]*)\|([^|{}]*)\}\}/g,
+				chordNotation.nashville ? "$2" : "$1"
+			)
+		);
+
+	const html = $derived(toHtml(inNotation(methods)));
 </script>
 
 <section class="methods" id="methods">

@@ -1,6 +1,7 @@
 <script>
 	import { getContext, untrack } from "svelte";
 	import Chord from "$components/Chord.svelte";
+	import { shownChord } from "$runes/chordNotation.svelte";
 
 	let {
 		degree,
@@ -52,7 +53,7 @@
 		? `${FLIP_DELAY + (degree - 1) * FLIP_STAGGER}s`
 		: null}
 	disabled={!flippable}
-	aria-label="{showNumeral ? roman : `${letter}${marker}`}{flippable
+	aria-label="{showNumeral ? shownChord(roman) : `${letter}${marker}`}{flippable
 		? ', click to flip'
 		: ''}"
 	onclick={() => {

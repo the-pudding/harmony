@@ -1,6 +1,6 @@
 # Slide fixes (round of 2026-12-30)
 
-Status: **in progress** (go-ahead given 2026-12-30). This file is the progress record: tick items and add a line under "Decisions" as phases land, so a fresh session can start from here alone.
+Status: **all phases built** (2026-12-30); what's left is David's checks at the end. This file is the progress record: tick items and add a line under "Decisions" as phases land, so a fresh session can start from here alone.
 
 Slide numbers are the `?slide=N` param (0 is the title slide).
 
@@ -108,12 +108,14 @@ _Done. Video height at 1280x600: 243px (was 357, running off the screen); unchan
 
 **Places that show numerals as plain text, and so need the function called:**
 
-- [ ] names of clusters and progressions that have no nickname (map labels painted on canvas, tooltips, share bars, cluster titles, search results). The roman name stays the lookup key.
-- [ ] the explore search's "Progression: …" line; the search box also accepts numbers (`1 5 6m 4`) while the option is on
-- [ ] hover titles in the song drawer, and screen reader labels on chords
-- [ ] slide 10's sentence about roman numerals, which gets a Nashville version so it matches what's drawn
+- [x] names of clusters and progressions that have no nickname (map labels painted on canvas, tooltips, share bars, cluster titles, search results). The roman name stays the lookup key.
+- [x] the explore search's "Progression: …" line; the search box also accepts numbers (`1 5 6m 4`) while the option is on
+- [x] hover titles in the song drawer, and screen reader labels on chords
+- [x] slide 10's sentence about roman numerals, which gets a Nashville version so it matches what's drawn
 
 **Nothing left behind:** a script loads every slide, the drawer, search and the methods with the option on, and fails on any roman numeral still in the page's text or labels. Canvas text can't be read that way, so those labels are checked in screenshots.
+
+_Done. The check is `tasks/check-notation.ts` (see README, "Chord notation"). Minor-key chords convert literally (`i VI VII` is `1m 6 7`), without Nashville's flats, which would need the key._
 
 ## Phase 8: Slide 33 on small screens (David picks)
 
@@ -136,5 +138,6 @@ The annotation's two stacked lines (year, then note) sit above the plot, on top 
 
 ## For David to check at the end
 
+- The Nashville note's wording on slide 10, and whether minor keys should use flats (phase 7)
 - Volume by ear, on a laptop and an iPhone (phase 2)
 - The pace of the tour (18-20, 24) and the 12, 23 and 25 transitions

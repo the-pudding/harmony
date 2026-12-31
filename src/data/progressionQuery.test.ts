@@ -57,6 +57,25 @@ describe("detectQuery", () => {
 		});
 	});
 
+	it("reads Nashville numbers only when they're accepted", () => {
+		const numbers = { acceptNumbers: true };
+		for (const text of ["1 5 6m 4", "1-5-6m-4"]) {
+			expect(detectQuery(text).kind).toBe("text");
+			expect(detectQuery(text, numbers)).toMatchObject({
+				kind: "roman",
+				romanTokens: ["I", "V", "vi", "IV"]
+			});
+		}
+		expect(detectQuery("♭7 4 1", numbers)).toEqual(
+			expect.objectContaining({ codes: codesOf("bVII IV I") })
+		);
+		// numerals and chord names still work, and titles are still titles
+		expect(detectQuery("ii V I", numbers).kind).toBe("roman");
+		expect(detectQuery("Dm G C", numbers).kind).toBe("chords");
+		expect(detectQuery("99 Problems", numbers).kind).toBe("text");
+		expect(detectQuery("1985", numbers).kind).toBe("text");
+	});
+
 	it("matches chord names and their roman translation the same way", () => {
 		expect(codesOf("Dm G C")).toEqual(codesOf("ii V I"));
 		expect(codesOf("G D Em C")).toEqual(codesOf("I V vi IV"));

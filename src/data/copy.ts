@@ -153,7 +153,11 @@ export type CopyStage = {
 
 // A block of slide text: a paragraph of HTML ("text"), or a component's
 // props, e.g. { type: "NerdNote", value: { summary, content } } for a
-// "🤓 {summary}" aside that opens to show content (HTML, small).
+// "🤓 {summary}" aside that opens to show content (HTML, small), with a switch
+// to Nashville numbers under it when it has a notationToggle (its label); or
+// { type: "NotationText", value: { roman, nashville } } for a paragraph worded
+// differently for each notation. Chords are always written as roman numerals
+// here, and drawn as numbers for readers who chose those.
 export type CopyTextBlock =
 	| { type: "text"; value: string }
 	| { type: string; value: Record<string, unknown> };
@@ -441,9 +445,22 @@ const copy: Copy = {
 								"Every song has a home base chord, also known as its key, that it keeps returning to."
 						},
 						{
-							type: "text",
-							value:
-								"Musicians will sometimes use roman numerals instead of chord names, describing each chord by its distance from home. The <span class=chord>I</span> is the home base chord, the <span class=chord>ii</span> is a step away along the circle, the <span class=chord>iii</span> is another step away, so on and so forth."
+							type: "NotationText",
+							value: {
+								roman:
+									"Musicians will sometimes use roman numerals instead of chord names, describing each chord by its distance from home. The <span class=chord>I</span> is the home base chord, the <span class=chord>ii</span> is a step away along the circle, the <span class=chord>iii</span> is another step away, so on and so forth.",
+								nashville:
+									"Musicians will sometimes use numbers instead of chord names, describing each chord by its distance from home. The <span class=chord>I</span> is the home base chord, the <span class=chord>ii</span> is a step away along the circle, the <span class=chord>iii</span> is another step away, so on and so forth."
+							}
+						},
+						{
+							type: "NerdNote",
+							value: {
+								summary: "Prefer the Nashville Number System?",
+								content:
+									"Some musicians, especially in Nashville, write plain numbers instead of roman numerals: <span class=chords data-notation=nashville>I-V-vi-IV</span>. The m marks a minor chord. Switch it on and we'll use them for the rest of the story.",
+								notationToggle: "Use numbers"
+							}
 						}
 					],
 					stage: {

@@ -9,12 +9,13 @@
 	import { appearanceFor } from "./chordAppearanceLookup.js";
 	import type { ChordPalette } from "./chordPalettes.js";
 	import WatercolorFilters from "./WatercolorFilters.svelte";
+	import { shownChord } from "$runes/chordNotation.svelte.js";
 
 	type Props = {
 		chord: VizChord;
 		settings: WatercolorSettings;
 		palette: ChordPalette;
-		// text shown on the chord instead of its roman numeral (e.g. "Am")
+		// text shown on the chord instead of its numeral (e.g. "Am")
 		label?: string;
 	};
 
@@ -26,6 +27,9 @@
 	const appearance = $derived(
 		appearanceFor(chord.tonality, chord.roman, palette)
 	);
+	// The numeral, or the number for readers who chose those; the color and
+	// shape above always come from the numeral.
+	const text = $derived(label ?? shownChord(chord.roman));
 </script>
 
 <svg
@@ -33,7 +37,7 @@
 	viewBox={CHORD_VIEWBOX}
 	style:--chord-size="{CHORD_SIZE}px"
 	role="img"
-	aria-label={label ?? chord.roman}
+	aria-label={text}
 >
 	<defs>
 		<WatercolorFilters {ids} seed={chord.seed} {settings} />
@@ -46,8 +50,7 @@
 		/>
 	</g>
 	<path class="pencil" d={appearance.path} filter="url(#{ids.pencil})" />
-	<text class="label" fill={appearance.colors.text}>{label ?? chord.roman}</text
-	>
+	<text class="label" fill={appearance.colors.text}>{text}</text>
 </svg>
 
 <style>

@@ -17,20 +17,20 @@ Each song gets two numbers from the charts:
 
 ### The chords
 
-A chord chart lists a song's chords section by section. To compare songs written in different keys, we rewrote every chord by its position in the key, using Roman numerals. In C major, C is I, F is IV, G is V and A minor is vi; in G major, the same pattern is G, C, D and E minor. Uppercase numerals are major chords and lowercase are minor. So two songs that use the same pattern in different keys look identical to us.
+A chord chart lists a song's chords section by section. To compare songs written in different keys, we rewrote every chord by its position in the key, using {{Roman numerals|the numbers of the Nashville Number System}}. In C major, C is {{I|1}}, F is {{IV|4}}, G is {{V|5}} and A minor is {{vi|6m}}; in G major, the same pattern is G, C, D and E minor. {{Uppercase numerals are major chords and lowercase are minor.|An m marks a minor chord; plain numbers are major.}} So two songs that use the same pattern in different keys look identical to us.
 
 Each song is read in one key, except that when a song moves up a half or whole step late on (a "truck driver" key change), the sections after the change are read in the new key. Along the way:
 
 - When a chord repeats back to back (C, C, F), we counted it once (C, F). Charts often repeat a chord to show how long it lasts, and we were interested in the order of chords, not their timing.
 - We dropped chords of types we couldn't read, and sections left with no chords.
 
-**Checking keys.** A wrong key makes every Roman numeral in a song wrong, and chord sites don't always label keys correctly. So we built a statistical model that scores every possible key for a song from its chords: which chords it uses, which chords open and close it and its sections, and which chords lead into which. It learned from songs whose key people had labeled, and we checked it against songs we labeled ourselves without seeing its answer. Each song's key comes from the first of these that applies: our own label (49 songs); HookTheory, whose contributors mark each song's key, when it has the song and its chords line up with the Ultimate Guitar chart (2,228 songs); or the model (4,891 songs: 2,742 where it was confident, 911 where it was fairly confident, 460 where it was unsure, and 778 where the chords fit two keys, such as a major key and its relative minor, about equally well). The 11 songs added most recently keep the key our scraper found.
+**Checking keys.** A wrong key makes every {{Roman numeral|number}} in a song wrong, and chord sites don't always label keys correctly. So we built a statistical model that scores every possible key for a song from its chords: which chords it uses, which chords open and close it and its sections, and which chords lead into which. It learned from songs whose key people had labeled, and we checked it against songs we labeled ourselves without seeing its answer. Each song's key comes from the first of these that applies: our own label (49 songs); HookTheory, whose contributors mark each song's key, when it has the song and its chords line up with the Ultimate Guitar chart (2,228 songs); or the model (4,891 songs: 2,742 where it was confident, 911 where it was fairly confident, 460 where it was unsure, and 778 where the chords fit two keys, such as a major key and its relative minor, about equally well). The 11 songs added most recently keep the key our scraper found.
 
 **Checking matches by hand.** We looked by hand at the songs the search was least sure of: matches whose title or artist fit only partly, songs it couldn't find, and charts with only one or two sections. Where a chart was the wrong song or a fragment, we replaced it with a better one from Ultimate Guitar, or dropped the song if there was none. We didn't write or edit any song's chords ourselves.
 
 ### Naming progressions
 
-We wrote a list of **72 named chord progressions**, the familiar patterns songwriters reach for again and again. Each one is a short loop written in Roman numerals: for example, "axis of awesome" is I–V–vi–IV and "doo wop" is I–vi–IV–V. Most are four chords long; about a quarter are three, and two are five. Each is either major or minor, and they're grouped into four families: happy, major-y progressions (with the axis of awesome family nested inside them), minor-y progressions, and jazzy progressions.
+We wrote a list of **72 named chord progressions**, the familiar patterns songwriters reach for again and again. Each one is a short loop written in {{Roman numerals|numbers}}: for example, "axis of awesome" is I–V–vi–IV and "doo wop" is I–vi–IV–V. Most are four chords long; about a quarter are three, and two are five. Each is either major or minor, and they're grouped into four families: happy, major-y progressions (with the axis of awesome family nested inside them), minor-y progressions, and jazzy progressions.
 
 The names are ours. Some are standard terms, like the jazz ii–V–I. Others we named after a well-known song that uses the progression.
 
@@ -58,9 +58,9 @@ Then we jumped past the chords the winner covered and repeated the process from 
 - Extra notes don't matter. A seventh or an added note, as in Cmaj7, G7 or Cadd9, is treated as the plain chord, and a suspended chord counts as major. This keeps simple and fancier versions of a progression together.
 - Where a named progression spells out a particular extended chord, the song has to use that chord too.
 - Bass notes under a chord (C/G) are ignored.
-- A named progression has to start on the chord it's written with. I–V–vi–IV has to start on the I, so a section going IV–I–V–vi doesn't count as that progression rotated. One named progression, "jazz changes (dominant-y)", may start anywhere.
+- A named progression has to start on the chord it's written with. I–V–vi–IV has to start on the {{I|1}}, so a section going IV–I–V–vi doesn't count as that progression rotated. One named progression, "jazz changes (dominant-y)", may start anywhere.
 
-**Coverage.** For each song, a progression's coverage is the share of all the chords in the song, across every section, that it accounts for. Sections are counted as often as the chart writes them out, so a chorus that appears three times counts three times. A song where one progression accounts for most of the chords has high coverage of that progression. Runs we found that aren't one of our named progressions are named by their Roman numerals, like "I–V–I–IV".
+**Coverage.** For each song, a progression's coverage is the share of all the chords in the song, across every section, that it accounts for. Sections are counted as often as the chart writes them out, so a chorus that appears three times counts three times. A song where one progression accounts for most of the chords has high coverage of that progression. Runs we found that aren't one of our named progressions are named by their {{Roman numerals|numbers}}, like "I–V–I–IV".
 
 Across all 7,179 songs, the progressions we found account for 91% of chords on average. Our 72 named progressions account for 29% on average; 5,162 songs use at least one of them.
 

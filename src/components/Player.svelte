@@ -1,5 +1,6 @@
 <script>
 	import ClusterTitle from "$components/ClusterTitle.svelte";
+	import { shownName } from "$runes/chordNotation.svelte";
 	import { committedSyncedSongs } from "$data/syncedSongs";
 	import {
 		featuredClusterOf,
@@ -191,7 +192,7 @@
 	>
 		<ClusterTitle
 			cluster={chordsShownCluster}
-			title={title ?? cluster}
+			title={title ?? (cluster && shownName(cluster))}
 			chords={currentTimeData}
 			{currentTime}
 			playing={currentSong !== undefined}

@@ -1,4 +1,5 @@
 <script>
+	import { shownName } from "$runes/chordNotation.svelte";
 	import SyncedChords from "$components/SyncedChords.svelte";
 	import {
 		SMALL_TITLE_ZOOM,
@@ -66,7 +67,7 @@
 				? TITLE_NAME_LINE_HEIGHT
 				: null}
 		>
-			{title ?? cluster}
+			{title ?? shownName(cluster ?? "")}
 			{#if showPlay}
 				<button class="play" aria-label={playLabel} onclick={onPlay}>
 					<span class="speaker" aria-hidden="true">🔊</span>
