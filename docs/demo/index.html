@@ -4,12 +4,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-		<link href="../_app/immutable/entry/start.DI36YFWz.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CsatSneC.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/start.DtO17YTl.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B9g2Ic2f.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BOwYVEbd.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CW9CPEbK.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/Bw4Iw1ne.js" rel="modulepreload">
-		<link href="../_app/immutable/entry/app.CWf8kGyj.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BpmsPit3.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.BLtufTj6.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/PPVm8Dsz.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/QgqgmcAc.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/D7N9kSSM.js" rel="modulepreload">
@@ -19,15 +19,15 @@
 		<link href="../_app/immutable/chunks/Bdrye-pO.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DsX6hnQG.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/rZqrSiGR.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/0.DA3GWde0.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.bguXai6G.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/IF__7FSI.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CEevxyl3.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/nkrGAqcc.js" rel="modulepreload">
 		<link href="../_app/immutable/nodes/2.bcaB4bP6.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/4.DF7XmrQ2.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BRlMhN6V.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/4.Dr_DGhUG.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/83I3dfg_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/tt-9__N8.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BGGTUj09.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/u82TdWHX.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DDUzr303.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DoYzK6f_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CuUaDOpB.js" rel="modulepreload">
 		
@@ -222,7 +222,7 @@ const percent = (value: number) => `${Math.round(value)}%`;
 const upToTen = (value: number) => `${Math.ceil(value / 10) * 10}%`;
 // A ratio as the text quotes it: "3x", or with a decimal, "2.1x".
 const times = (value: number, decimals = 0) => `${value.toFixed(decimals)}x`;
-// A count as the text quotes it: "7,260".
+// A count as the text quotes it: "7,179".
 const count = (value: number) => value.toLocaleString("en-US");
 // A percentage as odds: "1 in 10".
 const oneIn = (sharePercent: number) =>
@@ -291,7 +291,7 @@ const copy: Copy = {
      text: [
       {
        type: "text",
-       value: `Here it is alongside ${count(stats.songCount)} Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
+       value: `Here it is alongside ${count(stats.songCount - 1)} other Billboard top-20 hits from ${stats.firstYear} to ${stats.lastYear}.`
       }
      ],
      map: {
@@ -1161,12 +1161,6 @@ const copy: Copy = {
       visible: "true",
       fit: "whole"
      }
-    },
-    {
-     text: [],
-     stage: {
-      component: "Footer"
-     }
     }
    ]
   }
@@ -1178,15 +1172,15 @@ export default copy;
 			
 			<script>
 				{
-					__sveltekit_195rn02 = {
+					__sveltekit_lz5gev = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.DI36YFWz.js"),
-						import("../_app/immutable/entry/app.CWf8kGyj.js")
+						import("../_app/immutable/entry/start.DtO17YTl.js"),
+						import("../_app/immutable/entry/app.BLtufTj6.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 2, 4],
