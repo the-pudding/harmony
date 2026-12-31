@@ -127,9 +127,28 @@
 		opacity: 0.6;
 	}
 
+	/* the swatch overflows its card, so the numeral reads at small circle
+	   sizes without moving the card, the home outline or the arrows */
 	.watercolor :global(svg) {
-		width: 100%;
-		height: 100%;
+		--chord-label-size: 1.65rem;
+		width: 150%;
+		height: 150%;
+		margin: -25%;
+	}
+
+	/* phone-sized circles need more still */
+	@container (max-width: 180px) {
+		.watercolor :global(svg) {
+			--chord-label-size: 1.75rem;
+			width: 180%;
+			height: 180%;
+			margin: -40%;
+		}
+	}
+
+	/* four characters on the smallest blob */
+	.card .watercolor :global(svg[aria-label="vii°"]) {
+		--chord-label-size: 1.35rem;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

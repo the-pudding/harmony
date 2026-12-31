@@ -109,10 +109,11 @@ describe("anchorPose", () => {
 });
 
 describe("idlePlayIconAlpha", () => {
-	it("hides the icon at a title's size and shows it at a play button's", () => {
-		expect(idlePlayIconAlpha(7)).toBe(0);
-		expect(idlePlayIconAlpha(10)).toBe(0);
-		expect(idlePlayIconAlpha(18)).toBe(0.5);
+	it("shows the icon on every anchor's size, fading in from a map dot's", () => {
+		expect(idlePlayIconAlpha(3)).toBe(0);
+		expect(idlePlayIconAlpha(6)).toBe(0.5);
+		expect(idlePlayIconAlpha(7)).toBe(1);
+		expect(idlePlayIconAlpha(12)).toBe(1);
 		expect(idlePlayIconAlpha(26)).toBe(1);
 	});
 });

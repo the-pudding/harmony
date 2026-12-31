@@ -249,7 +249,6 @@ export const createSongPins = ({
 					anchor?.playable,
 					anchor?.playing,
 					anchor?.playing && anchor.progress.toFixed(3),
-					anchor?.hovered,
 					look.fill,
 					look.textColor,
 					look.lines.flat().map(({ text }) => text)
@@ -278,7 +277,7 @@ export const createSongPins = ({
 				: anchor?.playable
 					? {
 							kind: "play",
-							alpha: anchor.hovered ? 1 : idlePlayIconAlpha(pose.r)
+							alpha: idlePlayIconAlpha(pose.r)
 						}
 					: { kind: "none" }
 		};

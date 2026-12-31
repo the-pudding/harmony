@@ -60,9 +60,6 @@
 		summary ? `${summary.title} by ${summary.artists.join(", ")}` : songKey
 	);
 
-	// Read by the map on every frame it draws the mark, not reactive.
-	let hovered = false;
-
 	// The nearest ancestor that scrolls, which clips the mark.
 	const scrollParentOf = (el: HTMLElement): HTMLElement | null => {
 		for (let parent = el.parentElement; parent; parent = parent.parentElement) {
@@ -97,9 +94,6 @@
 			get progress() {
 				return progress;
 			},
-			get hovered() {
-				return hovered;
-			},
 			get travelDelayMs() {
 				return travelDelayMs;
 			}
@@ -114,8 +108,6 @@
 		aria-label="Play {name}"
 		aria-pressed={playing}
 		{onclick}
-		onpointerenter={() => (hovered = true)}
-		onpointerleave={() => (hovered = false)}
 		{@attach held ? undefined : anchor}
 	></button>
 {:else}

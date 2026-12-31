@@ -69,7 +69,8 @@
 	}
 
 	.label {
-		font-size: 1.125rem;
+		/* the story sets this larger where its swatches are small */
+		font-size: var(--chord-label-size, 1.125rem);
 		font-weight: 600;
 		text-anchor: middle;
 		dominant-baseline: central;

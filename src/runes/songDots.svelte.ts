@@ -22,7 +22,6 @@ export type DotAnchor = {
 	playing: boolean;
 	// 0 to 1 through the playing clip.
 	progress: number;
-	hovered: boolean;
 	// How long the mark waits before travelling here.
 	travelDelayMs: number;
 };

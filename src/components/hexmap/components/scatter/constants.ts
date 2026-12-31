@@ -181,7 +181,7 @@ export const INTRODUCE_FADE_MS = 1000;
 // Those set off for their anchors this long after the fade.
 export const INTRODUCE_LABEL_HOLD_MS = 300;
 // A pinned mark's dot radius at each size of anchor (see SongAnchor).
-export const SONG_ANCHOR_RADIUS = { tag: 7, title: 10, play: 26 } as const;
+export const SONG_ANCHOR_RADIUS = { tag: 7, title: 12, play: 26 } as const;
 // Space between a marker's edge and its label.
 export const OUTLINED_LABEL_GAP = 6;
 export const OUTLINED_LABEL_LINE_HEIGHT = SONG_LABEL_LINE_HEIGHT_PX;

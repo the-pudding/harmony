@@ -58,8 +58,10 @@ _Done. The Don't Stop Believin' stems play one at a time, so their gain comes fr
 
 ## Phase 3: Chord and dot legibility
 
-- [ ] **6-12:** song dots always show their play icon, not only on hover. On 12 the dot is small, and `idlePlayIconAlpha` (`songPinMath.ts`) hides the icon at that size on purpose; the dot may need to grow slightly for the icon to read. While playing, the progress ring behaves as now.
-- [ ] **10-11:** bigger numerals, in the circles and in the chords inside the text. Enlarge both the swatch and, more so, the lettering on it. Limit it to the story: `/demo` pages share the drawing component. Check that `vii°` still fits and that neighbors on the circle don't touch, including at 1.5x while playing.
+- [x] **6-12:** song dots always show their play icon, not only on hover. On 12 the dot is small, and `idlePlayIconAlpha` (`songPinMath.ts`) hides the icon at that size on purpose; the dot may need to grow slightly for the icon to read. While playing, the progress ring behaves as now.
+- [x] **10-11:** bigger numerals, in the circles and in the chords inside the text. Enlarge both the swatch and, more so, the lettering on it. Limit it to the story: `/demo` pages share the drawing component. Check that `vii°` still fits and that neighbors on the circle don't touch, including at 1.5x while playing.
+
+_Done. The bigger text chords apply to every slide's text, not only 10-11, so they don't change size mid-story._
 
 ## Phase 4: Map position and pace
 

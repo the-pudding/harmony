@@ -1160,6 +1160,15 @@
 			opacity 400ms ease;
 	}
 
+	/* bigger chords than elsewhere (app.css), the lettering more than the
+	   swatch; margins keep the room they take in a line, so lines stay even */
+	.text :global(:is(span.chord, span.chords) svg) {
+		--chord-label-size: 1.65rem;
+		width: 2.8em;
+		height: 2.8em;
+		margin: -0.9em -0.525em;
+	}
+
 	.text-measure {
 		position: absolute;
 		top: 0;
