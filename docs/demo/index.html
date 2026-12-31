@@ -4,12 +4,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-		<link href="../_app/immutable/entry/start.DtO17YTl.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/B9g2Ic2f.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/start.CDR3tFOb.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BmvZPcIm.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BOwYVEbd.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CW9CPEbK.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BpmsPit3.js" rel="modulepreload">
-		<link href="../_app/immutable/entry/app.BLtufTj6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BLox35m6.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.BTx3KKbV.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/PPVm8Dsz.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/QgqgmcAc.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/D7N9kSSM.js" rel="modulepreload">
@@ -19,15 +19,15 @@
 		<link href="../_app/immutable/chunks/Bdrye-pO.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DsX6hnQG.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/rZqrSiGR.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/0.bguXai6G.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.Cwz2ybcF.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/IF__7FSI.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/nkrGAqcc.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D9HQ69cK.js" rel="modulepreload">
 		<link href="../_app/immutable/nodes/2.bcaB4bP6.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/4.Dr_DGhUG.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/4.D6hHmUu4.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/83I3dfg_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/tt-9__N8.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BGGTUj09.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DDUzr303.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/fwWWWbZh.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DoYzK6f_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CuUaDOpB.js" rel="modulepreload">
 		
@@ -523,8 +523,8 @@ const copy: Copy = {
      stage: {
       component: "EffectiveProgressions",
       songs: [
-       "journey__don-t-stop-believin",
-       "justin-bieber-featuring-chance-the-rapper__holy"
+       "justin-bieber-featuring-chance-the-rapper__holy",
+       "journey__don-t-stop-believin"
       ],
       showEffective: "false"
      }
@@ -539,7 +539,7 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "With those two ideas, which progressions a song uses and how much, we can put every song on the same map."
+        "Now that we have a way to capture which progression a song uses and how much it uses that progression, we can put every song on the same map."
       },
       {
        type: "text",
@@ -562,7 +562,7 @@ const copy: Copy = {
      text: [
       {
        type: "text",
-       value: `They were onto something: lots of songs rely heavily on this progression. That said, what you see here is just ${percent(stats.axisOfAwesomeClusterSharePercent)} of the songs on the map.`
+       value: `The Axis of Awesome comedy group was on to something: lots of songs rely heavily on this progression. That said, what you see here is just ${percent(stats.axisOfAwesomeClusterSharePercent)} of the songs on the map.`
       },
       {
        type: "text",
@@ -679,7 +679,7 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "So far, visiting the biggest clusters, we've only seen the chords &lt;span class=chord>I&lt;/span>, &lt;span class=chord>IV&lt;/span>, and &lt;span class=chord>V&lt;/span>"
+        "Like all the big clusters on our tour so far, this one is defined using just the chords &lt;span class=chord>I&lt;/span>, &lt;span class=chord>IV&lt;/span> and &lt;span class=chord>V&lt;/span>."
       }
      ],
      textArrives: "atOnce",
@@ -885,7 +885,7 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "Ok, but even if pop songs pull from a variety of progressions, perhaps each song just endlessly loops that single progression, without creativity or nuance?"
+        "Ok, but even if pop songs in aggregate use a variety of progressions, perhaps most individual pop songs just endlessly loop a single progression?"
       },
       {
        type: "ol",
@@ -912,19 +912,19 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "If we want to count the number of progressions in a song, we should weight them by how often they appear."
+        "To answer this, though, we can't just count the number of progressions in each song: there are typically several inconsequential progressions sprinkled in once or twice, throwing off the count. To correct for that, we'll weight each progression by how much it's used."
       },
       {
        type: "text",
        value:
-        "We'll call that a song's number of &lt;strong>effective progressions&lt;/strong>. That way, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1, while a song that spreads its time across many progressions scores higher."
+        "We'll call this the &lt;strong>effective progressions count&lt;/strong>. With it, a song dominated by one progression, with a couple of others sprinkled in, scores close to 1. A song using many progressions more equally scores higher."
       }
      ],
      stage: {
       component: "EffectiveProgressions",
       songs: [
-       "olivia-rodrigo__drivers-license",
-       "olivia-rodrigo__drop-dead"
+       "olivia-rodrigo__drop-dead",
+       "olivia-rodrigo__drivers-license"
       ]
      }
     },
@@ -1116,7 +1116,7 @@ const copy: Copy = {
       {
        type: "text",
        value:
-        "The Axis of Awesome were joking, but the joke works because it's kind of true. Pop does lean on the same few chords, it is getting loopier, and it often recycles the same progressions over time."
+        "The Axis of Awesome comedy trio was joking, but the joke works because it's kind of true. Pop does lean on the same few chords, it is getting loopier, and it often recycles the same progressions over time."
       },
       {
        type: "text",
@@ -1172,15 +1172,15 @@ export default copy;
 			
 			<script>
 				{
-					__sveltekit_lz5gev = {
+					__sveltekit_1xuiabg = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.DtO17YTl.js"),
-						import("../_app/immutable/entry/app.BLtufTj6.js")
+						import("../_app/immutable/entry/start.CDR3tFOb.js"),
+						import("../_app/immutable/entry/app.BTx3KKbV.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 2, 4],
