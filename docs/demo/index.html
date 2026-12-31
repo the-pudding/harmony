@@ -4,12 +4,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-		<link href="../_app/immutable/entry/start.CtkH9m3u.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/3gxj-Qse.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/start.BNa5haMx.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/HpZoqJmj.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BOwYVEbd.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CW9CPEbK.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BCkGQinP.js" rel="modulepreload">
-		<link href="../_app/immutable/entry/app.oE94Dnbr.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C8C782GG.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.Qh8MYG0B.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/PPVm8Dsz.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/QgqgmcAc.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/D7N9kSSM.js" rel="modulepreload">
@@ -19,15 +19,15 @@
 		<link href="../_app/immutable/chunks/Bdrye-pO.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DsX6hnQG.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/rZqrSiGR.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/0.ljUS6kUk.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.D3O9Dvxn.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/IF__7FSI.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/Dbbjfi0v.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Dej1G6R8.js" rel="modulepreload">
 		<link href="../_app/immutable/nodes/2.bcaB4bP6.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/4.Dzy20ZjO.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/4.DRedfb_q.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/83I3dfg_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/tt-9__N8.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BGGTUj09.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BzOloPKg.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CBKJHC8b.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DoYzK6f_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CuUaDOpB.js" rel="modulepreload">
 		
@@ -173,6 +173,11 @@ export type CopyMap = {
  // order, then everyone else; the slide's stage waits until they're in.
  // Not when going back.
  revealClusters?: CopyList;
+ // What waits for the map to come to rest, one step at a time: "colors"
+ // (the last slide's stay through the move, then crossfade to this one's
+ // colorClusters) and "labels" (they fade in once it stops, even with
+ // hexesDuringZoom). Not when going back.
+ afterMove?: CopyList;
  // "true" arriving from another layout: the map first moves the songs to
  // their places zoomed out, then zooms in on focusCluster / focusSong.
  zoomAfterMove?: string;
@@ -781,12 +786,13 @@ const copy: Copy = {
         'These four chords (the "four chords") show up again and again on this map, just sometimes in a different order.'
       }
      ],
-     textArrives: "atOnce",
      map: {
       visible: "true",
       fit: "whole",
       movable: "false",
       hoverable: "false",
+      hexesDuringZoom: "true",
+      afterMove: "colors, labels",
       colorClusters: "axis of awesome",
       showLabels: "axis of awesome",
       labelChords: "true"
@@ -836,6 +842,7 @@ const copy: Copy = {
       fit: "whole",
       movable: "false",
       hexesDuringZoom: "true",
+      afterMove: "labels",
       colorClusters:
        "whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
       showLabels:
@@ -1176,15 +1183,15 @@ export default copy;
 			
 			<script>
 				{
-					__sveltekit_1qcz7w5 = {
+					__sveltekit_1a6x6pk = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.CtkH9m3u.js"),
-						import("../_app/immutable/entry/app.oE94Dnbr.js")
+						import("../_app/immutable/entry/start.BNa5haMx.js"),
+						import("../_app/immutable/entry/app.Qh8MYG0B.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 2, 4],
