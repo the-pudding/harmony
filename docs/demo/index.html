@@ -4,12 +4,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-		<link href="../_app/immutable/entry/start.CTMKWmm1.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/Bzk-q3H-.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/start.BiUgRoJ5.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C_uIC6K3.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BOwYVEbd.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CW9CPEbK.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DWpb99P6.js" rel="modulepreload">
-		<link href="../_app/immutable/entry/app.DOH9mzCJ.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/dRTTzKzk.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.QWv6MiE1.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/PPVm8Dsz.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/QgqgmcAc.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/D7N9kSSM.js" rel="modulepreload">
@@ -19,15 +19,15 @@
 		<link href="../_app/immutable/chunks/Bdrye-pO.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DsX6hnQG.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/rZqrSiGR.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/0.BKb49rpR.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.rEb_b0jA.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/IF__7FSI.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DFrd1f9S.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D8C5baZX.js" rel="modulepreload">
 		<link href="../_app/immutable/nodes/2.bcaB4bP6.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/4.b-aRINP2.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/4.B6yLyZ9o.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/83I3dfg_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/tt-9__N8.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BGGTUj09.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/fwWWWbZh.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C4I7Puts.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DoYzK6f_.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/CuUaDOpB.js" rel="modulepreload">
 		
@@ -78,8 +78,11 @@ export type CopyMap = {
  // (the default) fills out to near the screen's edges and never gets
  // narrower than a small tablet, so a phone crops its sides; "whole"
  // keeps all of it in view below the text with a wide margin, even on a
- // phone, for slides where every cluster and label has to be seen. Either way it's never
- // wider than a small laptop's screen.
+ // phone, for slides where every cluster and label has to be seen; "low"
+ // is "edge" zoomed out slightly and moved down, clear of most of the text,
+ // and depends only on the screen, so it holds still across slides however
+ // long their texts are. Whichever it is, it's never wider than a small
+ // laptop's screen.
  fit?: string;
  // "true" keeps the previous slide's zoomed-out view exactly, whatever
  // this slide's text (e.g. a long text over a map that's just background).
@@ -590,7 +593,7 @@ const copy: Copy = {
      textArrives: "firstBlockFirst",
      map: {
       visible: "true",
-      fit: "edge",
+      fit: "low",
       dots: "true",
       hideLabels: "true",
       hidePlayer: "true",
@@ -608,7 +611,7 @@ const copy: Copy = {
      ],
      map: {
       visible: "true",
-      fit: "edge",
+      fit: "low",
       hoverable: "false",
       movable: "false"
      }
@@ -633,7 +636,7 @@ const copy: Copy = {
      ],
      map: {
       visible: "true",
-      fit: "edge",
+      fit: "low",
       hoverable: "false",
       movable: "false"
      }
@@ -1172,15 +1175,15 @@ export default copy;
 			
 			<script>
 				{
-					__sveltekit_1j7qaxk = {
+					__sveltekit_uk6wm1 = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.CTMKWmm1.js"),
-						import("../_app/immutable/entry/app.DOH9mzCJ.js")
+						import("../_app/immutable/entry/start.BiUgRoJ5.js"),
+						import("../_app/immutable/entry/app.QWv6MiE1.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 2, 4],
