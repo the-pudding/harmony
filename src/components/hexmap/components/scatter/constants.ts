@@ -32,6 +32,10 @@ export const MAP_EDGE_TOP = {
 	max: 400,
 	minWidth: 600
 } as const;
+// The "low" fit: the "edge" view, zoomed to zoom times that, its top this far
+// down the canvas (fraction of height); zoomed out further where its bottom
+// would pass the canvas's by more than overflow of the height (short screens).
+export const MAP_LOW = { zoom: 0.85, top: 0.32, overflow: 0.05 } as const;
 export const MAX_ZOOM = 40;
 // How far past the plot's edges the view can pan, in screen pixels.
 export const PAN_EDGE_PADDING = 200;
@@ -54,7 +58,7 @@ export const SONG_FOCUS_SCALE = 10;
 export const FOCUS_TRANSITION_MS = 900;
 // Scripted focus changes (focusClusterName / focusSongKey) move slower,
 // since they happen without the user asking to move the map.
-export const SCRIPTED_FOCUS_TRANSITION_MS = 2000;
+export const SCRIPTED_FOCUS_TRANSITION_MS = 3000;
 // Scripted zoom out to the full map: slow enough to read as dots, then hexes.
 export const ZOOM_OUT_TRANSITION_MS = 3200;
 // Going from one zoomed-out view to another (e.g. a slide's "edge" fit to

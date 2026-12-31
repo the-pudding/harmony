@@ -237,7 +237,7 @@ const LAYOUT_NAMES = [
 	"progressionOverTime"
 ] as const;
 const FRAME_NAMES = ["text", "full"] as const;
-const FIT_NAMES = ["edge", "whole"] as const;
+const FIT_NAMES = ["edge", "whole", "low"] as const;
 const TOOLTIP_NAMES = ["full", "basic", "label"] as const;
 
 const parseBoolean = (value: unknown): boolean | undefined =>

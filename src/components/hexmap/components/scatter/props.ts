@@ -120,7 +120,8 @@ export type EmbeddingScatterProps = {
 	focusFrame?: { top: number; height: number } | null;
 	// How a boxed layout (the UMAP) rests when zoomed out: "whole" (the
 	// default) is all in view with a margin; "edge" fills out to near the
-	// canvas's edges, cropping its sides on a phone (see mapFitTransform).
+	// canvas's edges, cropping its sides on a phone; "low" is "edge" a
+	// little smaller and lower (see mapFitTransform).
 	mapFit?: MapFit;
 	// The bottom of any text over the map, in canvas pixels: a "whole" map
 	// rests below it.

@@ -5,6 +5,7 @@ import {
 	MAP_ASPECT,
 	MAP_EDGE_MARGIN,
 	MAP_EDGE_MIN_WIDTH,
+	MAP_LOW,
 	MAP_MAX_WIDTH,
 	MAP_WHOLE_MARGIN,
 	MAP_WHOLE_TEXT_GAP,
@@ -289,5 +290,35 @@ describe("mapBox and mapFitTransform", () => {
 		const box = mapBox(laptop);
 		expect(t.applyY(box.y)).toBeCloseTo(MAP_EDGE_MARGIN);
 		expect(t.applyY(box.y + box.height)).toBeCloseTo(600 - MAP_EDGE_MARGIN);
+	});
+
+	it("rests the low view smaller and lower than the edge one", () => {
+		for (const screen of [
+			{ width: 1440, height: 900 },
+			{ width: 1280, height: 640 },
+			{ width: 390, height: 844 },
+			{ width: 2560, height: 1440 }
+		]) {
+			const box = mapBox(screen);
+			const edge = mapFitTransform(screen, "edge");
+			const low = mapFitTransform(screen, "low");
+			const centerY = (t: typeof low) => t.applyY(box.y + box.height / 2);
+			expect(low.k).toBeLessThan(edge.k);
+			expect(centerY(low)).toBeGreaterThanOrEqual(centerY(edge) - 1e-9);
+			expect(low.applyY(box.y)).toBeGreaterThanOrEqual(
+				screen.height * MAP_LOW.top - 1e-9
+			);
+			// runs off the bottom a little at most
+			expect(low.applyY(box.y + box.height)).toBeLessThanOrEqual(
+				screen.height * (1 + MAP_LOW.overflow) + 1e-9
+			);
+		}
+	});
+
+	it("places the low view by the screen alone, whatever the text", () => {
+		const screen = { width: 1440, height: 900 };
+		expect(mapFitTransform(screen, "low", 400)).toEqual(
+			mapFitTransform(screen, "low", 150)
+		);
 	});
 });

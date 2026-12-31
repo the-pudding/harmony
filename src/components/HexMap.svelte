@@ -22,6 +22,7 @@
 	import { mapColors } from "$runes/mapColors.svelte.js";
 	import { onMount, untrack } from "svelte";
 	import { fade } from "svelte/transition";
+	import type { MapFit } from "$components/hexmap/components/scatter/viewport.js";
 	import { zoomIdentity, type ZoomTransform } from "d3";
 	import EmbeddingScatter from "$components/hexmap/components/EmbeddingScatter.svelte";
 	import HexDensityLegend from "$components/hexmap/components/HexDensityLegend.svelte";
@@ -194,7 +195,7 @@
 	// the view, leaves both as they were: zooming out of a cluster on the
 	// explore slide (or after a focused slide) rests the same way, and a
 	// held slide's own text doesn't move the map.
-	let lastMapFit: "edge" | "whole" = "edge";
+	let lastMapFit: MapFit = "edge";
 	let lastTextBottom = 0;
 	const settingRest = $derived(
 		scene.camera.kind === "home" && !scene.camera.hold

@@ -11,6 +11,7 @@ import {
 	MAP_EDGE_MARGIN,
 	MAP_EDGE_MIN_WIDTH,
 	MAP_EDGE_TOP,
+	MAP_LOW,
 	MAP_MAX_WIDTH,
 	MAP_BOX_MARGIN,
 	MAP_WHOLE_MARGIN,
@@ -145,8 +146,10 @@ export const boxedToPlot = (
 // (the bottom of any text over the map, in canvas pixels), with
 // MAP_WHOLE_MARGIN around it, zooming out if it doesn't fit; "edge" zooms in until the box reaches MAP_EDGE_MARGIN from
 // the canvas's sides or top and bottom (no wider than MAP_MAX_WIDTH), and
-// at least to MAP_EDGE_MIN_WIDTH wide, cropping its sides on a phone.
-export type MapFit = "edge" | "whole";
+// at least to MAP_EDGE_MIN_WIDTH wide, cropping its sides on a phone;
+// "low" is "edge" zoomed out a little and moved down, out from under most
+// of the text (see MAP_LOW). Like "edge", it ignores textBottom.
+export type MapFit = "edge" | "whole" | "low";
 
 // How much lower the "edge" map starts on a tall screen (see MAP_EDGE_TOP).
 export const edgeTopInset = ({
@@ -191,11 +194,19 @@ export const mapFitTransform = (
 		(bottom - top) / box.height,
 		MAP_MAX_WIDTH / box.width
 	);
-	const scale = Math.max(fill, MAP_EDGE_MIN_WIDTH / box.width);
+	let scale = Math.max(fill, MAP_EDGE_MIN_WIDTH / box.width);
+	let centerY = (top + bottom) / 2;
+	if (fit === "low") {
+		const lowTop = size.height * MAP_LOW.top;
+		const room = size.height * (1 + MAP_LOW.overflow) - lowTop;
+		scale = Math.min(scale * MAP_LOW.zoom, room / box.height);
+		// never higher than "edge" (a very tall screen already starts it low)
+		centerY = Math.max(centerY, lowTop + (box.height * scale) / 2);
+	}
 	return zoomIdentity
 		.translate(
 			size.width / 2 - (box.x + box.width / 2) * scale,
-			(top + bottom) / 2 - (box.y + box.height / 2) * scale
+			centerY - (box.y + box.height / 2) * scale
 		)
 		.scale(scale);
 };

@@ -10,7 +10,7 @@ Slide numbers are the `?slide=N` param (0 is the title slide).
 - **13, opening line:** "Now that we have a way to capture which progression a song uses and how much it uses that progression, we can put every song on the same map."
 - **Nashville minor chords:** `6m`, so I-V-vi-IV is `1 5 6m 4`.
 - **Added during the work:** a loudness guard in `npm run build`, so songs added later can't ship un-normalized.
-- **33:** David picks from prototypes before anything ships.
+- **33:** David picked **D**: short label ("Axis of Awesome video") plus a tighter header, shared by 33-35. The annotation itself took no height (A, B and C gained nothing); the header did. Plot height at 1280x640 goes from 38 to about 113px.
 
 ## Phase 1: Text and small layout fixes
 
@@ -65,8 +65,10 @@ _Done. The bigger text chords apply to every slide's text, not only 10-11, so th
 
 ## Phase 4: Map position and pace
 
-- [ ] **15-17:** a new resting position for the map (a third `fit` value beside `edge` and `whole`): zoomed out slightly and moved down, clear of most of the text. It holds perfectly still across the three slides even though their texts differ in length. Other slides keep their framing.
-- [ ] **18-20, 24:** slower camera moves. All scripted moves to a cluster share `SCRIPTED_FOCUS_TRANSITION_MS` (now 2000); start at 3000 and tune by watching. This is the standard timing, so 13 and 36 slow down too.
+- [x] **15-17:** a new resting position for the map (a third `fit` value beside `edge` and `whole`): zoomed out slightly and moved down, clear of most of the text. It holds perfectly still across the three slides even though their texts differ in length. Other slides keep their framing.
+- [x] **18-20, 24:** slower camera moves. All scripted moves to a cluster share `SCRIPTED_FOCUS_TRANSITION_MS` (now 2000); start at 3000 and tune by watching. This is the standard timing, so 13 and 36 slow down too.
+
+_Done. The new value is `fit: "low"`, placed by screen size alone. Slide 17's long text still covers the top of the map._
 
 ## Phase 5: Transitions
 
@@ -113,12 +115,13 @@ _Done. The bigger text chords apply to every slide's text, not only 10-11, so th
 
 The annotation's two stacked lines (year, then note) sit above the plot, on top of the text and the progression header, so the line gets squashed.
 
-- [ ] Build three versions on a `/demo` page, each at phone, short laptop and desktop size:
+- [x] Build three versions on a `/demo` page, each at phone, short laptop and desktop size:
   - **A.** One line, inside the empty upper left of the plot, taking no height of its own.
   - **B.** A shorter label ("Axis of Awesome video") beside the dashed rule; the year is already on the axis.
   - **C.** Only a marker on the line; the slide's text already says the sketch was performed in 2009.
-- [ ] Report the plot's height in pixels for each, against today's, and also try tightening the header above the chart, which may save more than the annotation does.
-- [ ] David picks; build it; delete the demo page.
+- [x] Report the plot's height in pixels for each, against today's, and also try tightening the header above the chart, which may save more than the annotation does.
+- [x] David picks (D); the demo page is deleted.
+- [ ] Build D.
 
 ## How it runs
 
@@ -131,4 +134,3 @@ The annotation's two stacked lines (year, then note) sit above the plot, on top 
 
 - Volume by ear, on a laptop and an iPhone (phase 2)
 - The pace of the tour (18-20, 24) and the 12, 23 and 25 transitions
-- The slide 33 pick

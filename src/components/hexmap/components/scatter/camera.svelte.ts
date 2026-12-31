@@ -66,8 +66,11 @@ export const createCamera = (input: CameraInput) => {
 	let zoomBehavior: ReturnType<typeof zoom<HTMLCanvasElement, unknown>> | null =
 		null;
 
+	// The resting view goes exactly where it was put, as when it's jumped to:
+	// a "low" one sits past the pan limit, and would otherwise rest elsewhere
+	// after a move than on a fresh load.
 	const constrain = (t: ZoomTransform) =>
-		view.constrainTransform(input.viewSize, t);
+		t === input.homeTransform ? t : view.constrainTransform(input.viewSize, t);
 
 	const isThere = (target: ZoomTransform): boolean => {
 		const { k, x, y } = untrack(() => input.transform);

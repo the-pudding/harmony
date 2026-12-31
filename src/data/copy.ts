@@ -34,8 +34,11 @@ export type CopyMap = {
 	// (the default) fills out to near the screen's edges and never gets
 	// narrower than a small tablet, so a phone crops its sides; "whole"
 	// keeps all of it in view below the text with a wide margin, even on a
-	// phone, for slides where every cluster and label has to be seen. Either way it's never
-	// wider than a small laptop's screen.
+	// phone, for slides where every cluster and label has to be seen; "low"
+	// is "edge" zoomed out slightly and moved down, clear of most of the text,
+	// and depends only on the screen, so it holds still across slides however
+	// long their texts are. Whichever it is, it's never wider than a small
+	// laptop's screen.
 	fit?: string;
 	// "true" keeps the previous slide's zoomed-out view exactly, whatever
 	// this slide's text (e.g. a long text over a map that's just background).
@@ -546,7 +549,7 @@ const copy: Copy = {
 					textArrives: "firstBlockFirst",
 					map: {
 						visible: "true",
-						fit: "edge",
+						fit: "low",
 						dots: "true",
 						hideLabels: "true",
 						hidePlayer: "true",
@@ -564,7 +567,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						fit: "edge",
+						fit: "low",
 						hoverable: "false",
 						movable: "false"
 					}
@@ -589,7 +592,7 @@ const copy: Copy = {
 					],
 					map: {
 						visible: "true",
-						fit: "edge",
+						fit: "low",
 						hoverable: "false",
 						movable: "false"
 					}

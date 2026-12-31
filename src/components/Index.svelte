@@ -1160,6 +1160,12 @@
 			opacity 400ms ease;
 	}
 
+	/* no lone last word (or chord) on a line; on .text, so the off-screen
+	   measuring copy wraps the same way */
+	.text :global(p) {
+		text-wrap: pretty;
+	}
+
 	/* bigger chords than elsewhere (app.css), the lettering more than the
 	   swatch; margins keep the room they take in a line, so lines stay even */
 	.text :global(:is(span.chord, span.chords) svg) {
