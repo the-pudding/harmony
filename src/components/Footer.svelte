@@ -7,6 +7,8 @@
 	import type { StoryFeedItem, StoryRecirc } from "$types/footer";
 
 	const base = "https://pudding.cool";
+	// Always shown first: it's closely related to this story.
+	const PINNED_URL = "2024/11/love-songs";
 	let stories = $state<StoryRecirc[]>([]);
 	let storyCount = $state(0);
 
@@ -54,8 +56,12 @@
 			storyCount = filtered.length;
 
 			const numStories = recircImages ? 4 : 3;
-			if (recent) stories = recent ? withSlug.slice(0, numStories) : [];
-			else stories = shuffle(withSlug).slice(0, numStories);
+			const pinned = withSlug.filter((d) => d.url === PINNED_URL);
+			const others = withSlug.filter((d) => d.url !== PINNED_URL);
+			stories = [...pinned, ...(recent ? others : shuffle(others))].slice(
+				0,
+				numStories
+			);
 		}
 	});
 </script>
