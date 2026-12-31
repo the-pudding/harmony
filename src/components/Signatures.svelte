@@ -1,7 +1,6 @@
 <script>
 	import { tick as nextTick, untrack } from "svelte";
 	import Chord from "$components/Chord.svelte";
-	import { CHORD_SIZE } from "$routes/demo/design/chord-viz/watercolor.js";
 	import { signatureProgressions } from "$data/signatureProgressions";
 	import { activeChordIndex } from "$utils/activeChordIndex";
 	import { attachAudio, audio, onStopAll } from "$runes/audio.svelte";
@@ -34,8 +33,9 @@
 	const slides = signatureProgressions;
 
 	// chords use the global `span.chords[data-chords]` spacing (as in Player),
-	// which sizes them at 2.5em; this font size keeps them at their full size
-	const CHORD_FONT_SIZE = CHORD_SIZE / 2.5;
+	// which sizes them at 2.5em; smaller than their full size, so the chart
+	// keeps its height on small screens
+	const CHORD_FONT_SIZE = 24;
 
 	// the years a decade label covers: "1990s" → 1990–2000, "1950s-60s" → 1950–1970
 	const decadeSpan = (label) => {
@@ -241,8 +241,8 @@
 	<figure class="signatures" bind:this={figureEl}>
 		<div class="header">
 			<!-- slides run newest first, so left (back in time) is the next one;
-			     a hidden arrow keeps its space so the label stays centered -->
-			<div class="arrow-slot">
+			     the arrows sit beside the chords, leaving the title the width -->
+			<div class="arrow-slot back">
 				<button
 					class:hidden={!canGoBack}
 					class:beckoning={canGoBack && !wentBack}
@@ -279,7 +279,7 @@
 					{/each}
 				</span>
 			</div>
-			<div class="arrow-slot">
+			<div class="arrow-slot forward">
 				<button
 					class:hidden={!canGoForward}
 					aria-hidden={!canGoForward}
@@ -312,20 +312,32 @@
 		width: 100%;
 		max-width: calc(700px + 2rem);
 		padding-inline: 1rem;
-		margin: 1rem auto 0;
+		margin: 0 auto;
 	}
 
+	/* no margins, and one line of title: every px here comes off the chart */
 	.header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 0.5rem;
+		position: relative;
 	}
 
 	.label {
-		flex: 1;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: baseline;
+		column-gap: 0.6rem;
+		/* a little into the gutters, so the longest names fit beside their
+		   decade on a 360px phone */
+		margin-inline: -0.5rem;
 		text-align: center;
+	}
+
+	/* narrower still, every decade sits over its name, so the header's height,
+	   and the chart's, hold still from one to the next */
+	@media (max-width: 349px) {
+		.decade {
+			flex-basis: 100%;
+		}
 	}
 
 	.decade {
@@ -359,14 +371,22 @@
 	}
 
 	.chords {
-		display: block;
-		margin-top: 0.75em;
+		flex-basis: 100%;
+		margin-top: 0.2em;
 	}
 
 	/* the default button, as beside the cluster names (ClusterTitle) */
 	.arrow-slot {
-		position: relative;
-		flex: none;
+		position: absolute;
+		bottom: 0;
+	}
+
+	.back {
+		left: 0;
+	}
+
+	.forward {
+		right: 0;
 	}
 
 	.hidden {
@@ -391,9 +411,11 @@
 		}
 	}
 
+	/* under its arrow, clear of the title, in the room the chart keeps empty
+	   over its plot */
 	.cta {
 		position: absolute;
-		bottom: calc(100% + 0.5rem);
+		top: calc(100% + 0.5rem);
 		left: 0;
 		width: 7rem;
 		font-family: var(--font-sans);
@@ -402,6 +424,21 @@
 		color: #fff;
 		opacity: 0.8;
 		pointer-events: none;
+	}
+
+	/* and the arrows move out, clear of four chords */
+	@media (max-width: 349px) {
+		.back {
+			left: -0.5rem;
+		}
+
+		.forward {
+			right: -0.5rem;
+		}
+
+		.cta {
+			top: calc(100% + 0.25rem);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

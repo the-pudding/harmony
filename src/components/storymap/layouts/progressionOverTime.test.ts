@@ -301,7 +301,7 @@ describe("progressionOverTime layout", () => {
 				"progressionOverTime:annotation:1985"
 			)
 		);
-		expect(notes).toHaveLength(3);
+		expect(notes).toHaveLength(2);
 		for (const note of notes)
 			expect((note as { enter?: number }).enter).toBe(2);
 	});

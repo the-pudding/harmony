@@ -25,7 +25,7 @@ import type { Guide, Layout, LayoutFrame } from "./types.js";
 // Years, end exclusive.
 export type YearSpan = { start: number; end: number };
 
-// A year marked with a rule and a note, drawn after the chart settles.
+// A year marked with a rule and a label, drawn after the chart settles.
 export type ChartAnnotation = { year: number; text: string };
 
 export type ProgressionOverTimeParams = {
@@ -85,7 +85,7 @@ const textWidth = (text: string, sizePx: number) =>
 const NOTE_WORD_GAP_PX = 5;
 // The note's gap beside an annotation's rule.
 const NOTE_RULE_GAP_PX = 8;
-// An annotation's note sits this far under the frame's top, its dashed
+// An annotation's label sits this far under the frame's top, its dashed
 // rule running from it down to the x axis.
 const ANNOTATION_NOTE_PX = 10;
 // When guides appear, arriving from another layout (see Guide's enter):
@@ -523,8 +523,9 @@ const peakNote = (
 	];
 };
 
-// A dashed rule up the year's column from the x axis to a note, both drawn once the
-// chart has settled.
+// A dashed rule up the year's column from the x axis to a one-line label, both
+// drawn once the chart has settled. The year itself isn't written: the x axis
+// places it, and the chart needs the height.
 const annotationGuides = (
 	frame: LayoutFrame,
 	plot: Plot,
@@ -532,25 +533,12 @@ const annotationGuides = (
 ): Guide[] => {
 	if (year < TIMELINE_FIRST_YEAR || year > TIMELINE_LAST_YEAR) return [];
 	const x = columnX(plot, year + 0.5);
-	// The year over its note, beside the rule's top: to its right, or to
-	// its left if the note would run off the frame.
-	const yearY = frame.height - ANNOTATION_NOTE_PX;
-	const noteY = yearY - NOTE_LINE_PX;
+	// Beside the rule's top: to its right, or to its left if it would run
+	// off the frame.
+	const labelY = frame.height - ANNOTATION_NOTE_PX;
 	const right =
 		x + NOTE_RULE_GAP_PX + textWidth(text, CHART_LABEL_SIZE_PX.medium) <=
 		frame.width - RIGHT_PX;
-	const label = (part: string, partText: string, y: number): Guide => ({
-		kind: "label",
-		id: `progressionOverTime:annotation:${year}:${part}`,
-		text: partText,
-		x: (x + (right ? 1 : -1) * NOTE_RULE_GAP_PX) / frame.width,
-		y: y / frame.height,
-		align: right ? "left" : "right",
-		color: ANNOTATION_COLOR,
-		size: "medium",
-		layer: "over",
-		enter: ENTER.annotation
-	});
 	return [
 		{
 			kind: "line",
@@ -560,14 +548,24 @@ const annotationGuides = (
 				{ x: x / frame.width, y: plot.y / frame.height },
 				{
 					x: x / frame.width,
-					y: (yearY + CHART_LABEL_SIZE_PX.medium / 2) / frame.height
+					y: (labelY + CHART_LABEL_SIZE_PX.medium / 2) / frame.height
 				}
 			],
 			enter: ENTER.annotation,
 			dashed: true,
 			fadeDown: true
 		},
-		label("year", String(year), yearY),
-		label("note", text, noteY)
+		{
+			kind: "label",
+			id: `progressionOverTime:annotation:${year}:note`,
+			text,
+			x: (x + (right ? 1 : -1) * NOTE_RULE_GAP_PX) / frame.width,
+			y: labelY / frame.height,
+			align: right ? "left" : "right",
+			color: ANNOTATION_COLOR,
+			size: "medium",
+			layer: "over",
+			enter: ENTER.annotation
+		}
 	];
 };

@@ -121,7 +121,7 @@ The annotation's two stacked lines (year, then note) sit above the plot, on top 
   - **C.** Only a marker on the line; the slide's text already says the sketch was performed in 2009.
 - [x] Report the plot's height in pixels for each, against today's, and also try tightening the header above the chart, which may save more than the annotation does.
 - [x] David picks (D); the demo page is deleted.
-- [ ] Build D.
+- [x] Build D. Phones also show "00s 10s 20s" on the axis, so the decades don't crowd. On 34 the "Click to go back" hint sits under its arrow.
 
 ## How it runs
 

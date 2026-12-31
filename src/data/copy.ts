@@ -22,8 +22,9 @@ export type CopyMap = {
 	// songs; the Signatures stage picks the progression and the decade it
 	// highlights).
 	layout?: string;
-	// progressionOverTime: years marked with a rule and a note, faded in
-	// once the chart settles, each "YYYY: note".
+	// progressionOverTime: years marked with a rule and a one-line label,
+	// faded in once the chart settles, each "YYYY: label". The year places
+	// the rule; only the label is written.
 	chartAnnotations?: CopyList;
 	// "text" (default) sits below the story text; "full" fills the screen.
 	frame?: string;
@@ -995,7 +996,7 @@ const copy: Copy = {
 					map: {
 						visible: "true",
 						layout: "progressionOverTime",
-						chartAnnotations: "2009: Axis of Awesome video released",
+						chartAnnotations: "2009: Axis of Awesome video",
 						movable: "false",
 						tooltip: "basic"
 					}
