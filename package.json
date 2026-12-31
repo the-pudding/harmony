@@ -18,6 +18,7 @@
 		"style": "node tasks/style-dictionary.js",
 		"vtt": "node tasks/vtt-timer.js",
 		"clean-mp3": "vite-node tasks/clean-mp3.ts",
+		"prebuild": "vite-node tasks/check-loudness.ts",
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",

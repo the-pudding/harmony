@@ -7,7 +7,9 @@ export const audio = $state({
 	clipProgressFraction: 0
 });
 
-export const AUDIO_VOLUME = 0.3;
+// Every file is baked to one loudness (tasks/loudness.ts), so this one level
+// sets how loud the app is. iPhones ignore it and play the files as they are.
+export const AUDIO_VOLUME = 0.45;
 
 // a Svelte attachment for <audio>/<video>: {@attach attachAudio}. Applies the
 // app's volume and keeps the element following the global mute toggle.

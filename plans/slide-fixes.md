@@ -47,12 +47,14 @@ Measured on the current files (integrated loudness, LUFS; higher is louder):
 
 David's two examples check out: slide 3 is the loudest video, and La Bamba is about 14 LU quieter than Shivers.
 
-- [ ] Normalize every file to **-20 LUFS**, using gain only (no compression). The quietest clips have enough headroom to get there without clipping.
-- [ ] Bake it into the files instead of setting a volume per file in the browser: iPhones ignore volume set by a web page, so today they play everything at full level.
-- [ ] Song clips: do it inside `tasks/clean-mp3.ts`, in the encode it already does, measuring the stretch that plays. New clips then come out right automatically, and `--check` reports any that are off.
-- [ ] Videos, isolated chords and the Don't Stop Believin' stems: a one-off pass from the committed originals; video picture copied untouched. The stems play together, so all three get the same gain.
-- [ ] Set `AUDIO_VOLUME` (now 0.3) so typical playback is a little quieter than today's median song. Starting point 0.45; David judges by ear.
-- [ ] Check: re-measure everything, all within 1 LU of the target, and clip lengths and start offsets unchanged so chords stay in sync.
+- [x] Normalize every file to **-20 LUFS**, using gain only (no compression). The quietest clips have enough headroom to get there without clipping.
+- [x] Bake it into the files instead of setting a volume per file in the browser: iPhones ignore volume set by a web page, so today they play everything at full level.
+- [x] Song clips: do it inside `tasks/clean-mp3.ts`, in the encode it already does, measuring the stretch that plays. New clips then come out right automatically, and `--check` reports any that are off.
+- [x] Videos, isolated chords and the Don't Stop Believin' stems: a one-off pass from the committed originals; video picture copied untouched. The stems play together, so all three get the same gain.
+- [x] Set `AUDIO_VOLUME` (now 0.3) so typical playback is a little quieter than today's median song. Starting point 0.45; David judges by ear.
+- [x] Check: re-measure everything, all within 1 LU of the target, and clip lengths and start offsets unchanged so chords stay in sync.
+
+_Done. The Don't Stop Believin' stems play one at a time, so their gain comes from the full mix. Most full songs aren't on David's machine, so those clips were re-encoded from the committed ones. `npm run build` fails on any off-level file (`tasks/check-loudness.ts`); `npm run clean-mp3` fixes them._
 
 ## Phase 3: Chord and dot legibility
 

@@ -491,16 +491,16 @@
 		"fullSongSha1": "2160bfbab50503b8aa1ae60a3239d59d244d569c",
 		"bitrate": "160k"
 	},
-	"rihanna-kanye-west-paul-mccartney__fourfiveseconds": {
-		"offsetSeconds": 8.333,
-		"endSeconds": 28.896,
-		"fullSongSha1": "27b128d526bc546b1e3d852f2eb418314921b86d",
-		"bitrate": "160k"
-	},
 	"rihanna-featuring-mikky-ekko__stay": {
 		"offsetSeconds": 67.554,
 		"endSeconds": 86.93,
 		"fullSongSha1": "2f04b307c5ccbbb234ced1265d66f3832ad84a07",
+		"bitrate": "160k"
+	},
+	"rihanna-kanye-west-paul-mccartney__fourfiveseconds": {
+		"offsetSeconds": 8.333,
+		"endSeconds": 28.896,
+		"fullSongSha1": "27b128d526bc546b1e3d852f2eb418314921b86d",
 		"bitrate": "160k"
 	},
 	"saja-boys-andrew-choi-neckwav-danny-chung-kevin-woo-samuil-lee__soda-pop": {

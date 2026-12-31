@@ -71,6 +71,15 @@ You don't need to rerun it for HexMap props (focus, labels, interaction, cluster
 
 `npm run test` catches most stale data: [`hexMapSnapshot.test.ts`](src/data/hexMapSnapshot.test.ts) fails when the baked songs or coverage no longer match what the code computes, and when the core progressions, matching weights, song corrections or `songs.json` differ from what the snapshot was built from (the `inputsHash` written by the build; see [`hexMapInputsHash.ts`](src/data/hexMapInputsHash.ts)). Two people with the same commit, the same harmony-data commit **and the same Node major version** get a byte-identical `hexmap.json`. The layout depends on the Node version (when it was measured, identical inputs gave 76 clusters on Node 20, 79 on 22 and 80 on 26), so the build refuses to run on a major other than the one in `.node-version` (also in `.nvmrc`, for nvm: run `nvm use`). If the test fails on one machine and not the other, compare `git -C ../harmony-data rev-parse HEAD` and rebuild `songs.json`. It doesn't check map positions or matching code changes, so rerun `npm run hexmap` after those.
 
+## Adding audio
+
+Every audio and video file plays at one loudness. It's baked into the files, since iPhones ignore a web page's volume, and `npm run build` fails on any file that's off.
+
+- **A synced song:** put the full MP3 in `full-synced-songs/` (gitignored) as `{artist}__{song}.mp3`, sync its chords in `/demo/record`, then run `npm run clean-mp3`. It cuts the clip the site plays, at the right level.
+- **Anything else** (a video in `static/assets/video`, an isolated chord in `static/assets/audio/progression`, a stem): drop it in place and run `npm run clean-mp3`. It re-encodes what's off, keeping the original in `.audio-backups/`.
+
+Commit the media along with `src/data/syncedSongClips.json` and `src/data/mediaLoudness.json`. `npm run clean-mp3 -- --check` lists what's out of date without changing anything. Needs ffmpeg (`brew install ffmpeg`); building doesn't, unless a file has changed since it was last measured.
+
 ## Song review (`/demo/review`)
 
 `npm run dev`, then open `/demo/review`. It's for checking each song on two counts, its **chords** and its **matching** (which progressions cover which chords), fixing either, and checking off each one. A song counts as approved, in the progress bar and `review-summary.csv`, once both are checked. It works only in dev, since it saves files through a local API.

@@ -1,0 +1,867 @@
+{
+	"audio/dont-stop-believin/all.mp3": {
+		"sha1": "fa6dcd1e94ca928c5f734432ad67e5149a7954c2",
+		"startSeconds": 0,
+		"endSeconds": 8.234,
+		"lufs": -20,
+		"truePeakDb": -7.3
+	},
+	"audio/dont-stop-believin/instrumental.mp3": {
+		"sha1": "f85aebf97319be8cc379f67576040e86ddfe37d1"
+	},
+	"audio/dont-stop-believin/vocals.mp3": {
+		"sha1": "bbbf359d3bf770e64b89cdf33561a423aec1ff48"
+	},
+	"audio/progression/A_I-V-vi-IV.mp3": {
+		"sha1": "1b705fb30768be5017e3554eb1e35fd9d6c111b9",
+		"lufs": -20.2,
+		"truePeakDb": -2.7
+	},
+	"audio/progression/B_I-V-vi-IV.mp3": {
+		"sha1": "9da9f7363c0dd50b6f92e5de3a1179cc49472a1c",
+		"lufs": -20,
+		"truePeakDb": -1.8
+	},
+	"audio/progression/C_I-V-vi-IV.mp3": {
+		"sha1": "415c30b87d0d604612a9bd15d84e91902518bbdd",
+		"lufs": -20.2,
+		"truePeakDb": -4.7
+	},
+	"audio/progression/E_I-V-vi-IV.mp3": {
+		"sha1": "083c2734d5896cb2509d5509ece205d4f8aad07d",
+		"lufs": -20,
+		"truePeakDb": -4.4
+	},
+	"audio/progression/Eb_I-V-vi-IV.mp3": {
+		"sha1": "d871edfa43431d302556a9f9fa4e6eefd1d11f9e",
+		"lufs": -20,
+		"truePeakDb": -4
+	},
+	"audio/synced-songs/a-great-big-world-christina-aguilera__say-something.mp3": {
+		"sha1": "812dd73f8f4e95a8ba89f11033ea4b72e97e9b51",
+		"startSeconds": 1,
+		"endSeconds": 31.413,
+		"lufs": -20,
+		"truePeakDb": -8.1
+	},
+	"audio/synced-songs/adele__rolling-in-the-deep.mp3": {
+		"sha1": "2f3115aab186fa592a5f270a6b47e2d9c44cb885",
+		"startSeconds": 1,
+		"endSeconds": 20.809,
+		"lufs": -20,
+		"truePeakDb": -9.6
+	},
+	"audio/synced-songs/adele__send-my-love-to-your-new-lover.mp3": {
+		"sha1": "f75387044ceeec6ad7337aadf425ebcf61f3c05a",
+		"startSeconds": 1,
+		"endSeconds": 24.707,
+		"lufs": -20,
+		"truePeakDb": -9.5
+	},
+	"audio/synced-songs/adele__someone-like-you.mp3": {
+		"sha1": "60d6e97b9322104c7f162f16cf520a4aecc74e45",
+		"startSeconds": 1,
+		"endSeconds": 37.439,
+		"lufs": -20,
+		"truePeakDb": -10.4
+	},
+	"audio/synced-songs/al-green__sha-la-la-make-me-happy.mp3": {
+		"sha1": "6c42f3ed8bec96e8902cd43faf157a8dde877b7a",
+		"startSeconds": 1,
+		"endSeconds": 18.731,
+		"lufs": -20.7,
+		"truePeakDb": -3.4
+	},
+	"audio/synced-songs/alicia-keys__no-one.mp3": {
+		"sha1": "26119cee26de37b929b5a188699a1ebc7badc86f",
+		"startSeconds": 1,
+		"endSeconds": 33.234,
+		"lufs": -20,
+		"truePeakDb": -8.1
+	},
+	"audio/synced-songs/backstreet-boys__everybody-backstreet-s-back.mp3": {
+		"sha1": "54c9390f5cbea2a4480f5e823a4e0718b82ef4c6",
+		"startSeconds": 1,
+		"endSeconds": 19.615,
+		"lufs": -20,
+		"truePeakDb": -9.5
+	},
+	"audio/synced-songs/bad-bunny__voy-a-llevarte-pa-pr.mp3": {
+		"sha1": "1abe9c8ed68cf5f13f4b8d5322ec824334597939",
+		"startSeconds": 1,
+		"endSeconds": 20.987,
+		"lufs": -19.9,
+		"truePeakDb": -10.8
+	},
+	"audio/synced-songs/ben-e-king__stand-by-me.mp3": {
+		"sha1": "0d0f2b364da9c01ccc5b90ed3d8a43bf2d687c6b",
+		"startSeconds": 1,
+		"endSeconds": 31.717,
+		"lufs": -20.4,
+		"truePeakDb": -4.3
+	},
+	"audio/synced-songs/beyonce__halo.mp3": {
+		"sha1": "b2d64a49370daf70dd06bdf0a97297717ebdfa76",
+		"startSeconds": 1,
+		"endSeconds": 26.058,
+		"lufs": -20,
+		"truePeakDb": -5.1
+	},
+	"audio/synced-songs/beyonce__if-i-were-a-boy.mp3": {
+		"sha1": "74f8d8b0abb53bc301d29a61bbd21ecfafb062b5",
+		"startSeconds": 1,
+		"endSeconds": 24.002,
+		"lufs": -20,
+		"truePeakDb": -8.2
+	},
+	"audio/synced-songs/billie-eilish__what-was-i-made-for.mp3": {
+		"sha1": "ef99ef739ad54dd99943eb49d774a4a29227d73f",
+		"startSeconds": 0,
+		"endSeconds": 25.137,
+		"lufs": -20,
+		"truePeakDb": -5.9
+	},
+	"audio/synced-songs/bobby-vee__rubber-ball.mp3": {
+		"sha1": "bc9d746e9157de4247cfb29c142af1925efc6cb0",
+		"startSeconds": 0,
+		"endSeconds": 9.465,
+		"lufs": -20,
+		"truePeakDb": -8.6
+	},
+	"audio/synced-songs/brandy-monica__the-boy-is-mine.mp3": {
+		"sha1": "26de0e7290f8bd31a6f4325b7e3c6f7cc992cd5d",
+		"startSeconds": 1,
+		"endSeconds": 21.916,
+		"lufs": -20,
+		"truePeakDb": -5.4
+	},
+	"audio/synced-songs/bruno-mars__just-the-way-you-are.mp3": {
+		"sha1": "4aa9f59b5ad9103a13f4ecfbb04b57e4360f9a8b",
+		"startSeconds": 1,
+		"endSeconds": 38.301,
+		"lufs": -20,
+		"truePeakDb": -12.2
+	},
+	"audio/synced-songs/calvin-harris-featuring-florence-welch__sweet-nothing.mp3": {
+		"sha1": "edc449f67d6cb36604ce1b4df649a80432030d25",
+		"startSeconds": 1,
+		"endSeconds": 31.53,
+		"lufs": -20,
+		"truePeakDb": -8.7
+	},
+	"audio/synced-songs/camila-cabello-featuring-dababy__my-oh-my.mp3": {
+		"sha1": "470fdc077036e335ca2f4fa8427df8575ac4e7d9",
+		"startSeconds": 1,
+		"endSeconds": 19.584,
+		"lufs": -20.1,
+		"truePeakDb": -8.5
+	},
+	"audio/synced-songs/carpenters__please-mr-postman.mp3": {
+		"sha1": "050bd1ed166b52d117e140d6efebfad49c7609e3",
+		"startSeconds": 1,
+		"endSeconds": 29.902,
+		"lufs": -20,
+		"truePeakDb": -6
+	},
+	"audio/synced-songs/carrie-underwood__before-he-cheats.mp3": {
+		"sha1": "1b8ec055cae1cb50d23c490bab2bc2916231ec2c",
+		"startSeconds": 1,
+		"endSeconds": 20.646,
+		"lufs": -20,
+		"truePeakDb": -6.3
+	},
+	"audio/synced-songs/chappell-roan__good-luck-babe.mp3": {
+		"sha1": "758846912b12ef6e73788c1f06f2fde0f290b495",
+		"startSeconds": 1,
+		"endSeconds": 17.801,
+		"lufs": -19.9,
+		"truePeakDb": -9.9
+	},
+	"audio/synced-songs/chappell-roan__pink-pony-club.mp3": {
+		"sha1": "1aa7b9b23dbb9caafeda0d428b8bb253ee5e3738",
+		"startSeconds": 1,
+		"endSeconds": 19.19,
+		"lufs": -20,
+		"truePeakDb": -10.1
+	},
+	"audio/synced-songs/christina-aguilera__genie-in-a-bottle.mp3": {
+		"sha1": "7951bf6ec28b15f823ca9e91eabf260f2e38d579",
+		"startSeconds": 1,
+		"endSeconds": 23.014,
+		"lufs": -20,
+		"truePeakDb": -7.9
+	},
+	"audio/synced-songs/coldplay__paradise.mp3": {
+		"sha1": "3cd152b3eb21fcbcdfdc57e4a3884cb9b79d0dc3",
+		"startSeconds": 1,
+		"endSeconds": 15.328,
+		"lufs": -20,
+		"truePeakDb": -11.7
+	},
+	"audio/synced-songs/coldplay__viva-la-vida.mp3": {
+		"sha1": "2fd0d6c76bb80ad277f4029cf54e78f69e27d0b9",
+		"startSeconds": 1,
+		"endSeconds": 22.991,
+		"lufs": -20,
+		"truePeakDb": -7.1
+	},
+	"audio/synced-songs/dababy-featuring-roddy-ricch__rockstar.mp3": {
+		"sha1": "9671b6253fcd86e44492b665386cba52517c3f38",
+		"startSeconds": 0.09,
+		"endSeconds": 16.329,
+		"lufs": -20,
+		"truePeakDb": -4.9
+	},
+	"audio/synced-songs/darius-rucker__wagon-wheel.mp3": {
+		"sha1": "9452a4a525fbd79dcd1349bfbd3b87789c14f592",
+		"startSeconds": 1,
+		"endSeconds": 7.878,
+		"lufs": -20.1,
+		"truePeakDb": -10.3
+	},
+	"audio/synced-songs/deep-blue-something__breakfast-at-tiffany-s.mp3": {
+		"sha1": "706e4c7582a18aa73e38950f2ad9b0338ca51836",
+		"startSeconds": 0,
+		"endSeconds": 26.361,
+		"lufs": -20.2,
+		"truePeakDb": -5.1
+	},
+	"audio/synced-songs/demi-lovato__cool-for-the-summer.mp3": {
+		"sha1": "9f5278bb658c1f55cdd62bc6aa486ab32df4a30f",
+		"startSeconds": 1,
+		"endSeconds": 26.565,
+		"lufs": -20.1,
+		"truePeakDb": -6
+	},
+	"audio/synced-songs/disney-s-friends-for-change__send-it-on.mp3": {
+		"sha1": "671305ec49a821469bd49f734bec655e66fb4dc9",
+		"startSeconds": 1,
+		"endSeconds": 15.568,
+		"lufs": -20,
+		"truePeakDb": -12.6
+	},
+	"audio/synced-songs/don-mclean__american-pie-parts-i-ii.mp3": {
+		"sha1": "16176d335c25c9f58c72c8a7944e37ad385a2f2f",
+		"startSeconds": 1,
+		"endSeconds": 11.845,
+		"lufs": -20,
+		"truePeakDb": -9.9
+	},
+	"audio/synced-songs/dr-dre__dre-day.mp3": {
+		"sha1": "4d0e6059f47986512c3504d398dc15a5a046041a",
+		"startSeconds": 1,
+		"endSeconds": 21.833,
+		"lufs": -20,
+		"truePeakDb": -5.3
+	},
+	"audio/synced-songs/duran-duran__come-undone.mp3": {
+		"sha1": "281f1a344a7b4ec1c898cf605c83523ab3d777bb",
+		"startSeconds": 1,
+		"endSeconds": 23.167,
+		"lufs": -20,
+		"truePeakDb": -7.2
+	},
+	"audio/synced-songs/ed-sheeran__shivers.mp3": {
+		"sha1": "09da086d48a0cdfd3fb2a2f0b3df47e3d1146049",
+		"startSeconds": 1,
+		"endSeconds": 28.434,
+		"lufs": -20,
+		"truePeakDb": -10.7
+	},
+	"audio/synced-songs/eddie-rabbitt__i-love-a-rainy-night.mp3": {
+		"sha1": "002089a612ddfa5c8ca4bca1cc01f07c165b31e9",
+		"startSeconds": 1,
+		"endSeconds": 16.067,
+		"lufs": -20,
+		"truePeakDb": -7.3
+	},
+	"audio/synced-songs/enrique-iglesias__hero.mp3": {
+		"sha1": "3705e7fabf524f3bcedeffa5866e566de82375b5",
+		"startSeconds": 1,
+		"endSeconds": 26.733,
+		"lufs": -20,
+		"truePeakDb": -8.7
+	},
+	"audio/synced-songs/eurythmics__sweet-dreams-are-made-of-this.mp3": {
+		"sha1": "08129e7cf1018522e07c8f3a98220278406e62c3",
+		"startSeconds": 1,
+		"endSeconds": 16.634,
+		"lufs": -20,
+		"truePeakDb": -5.8
+	},
+	"audio/synced-songs/fine-young-cannibals__she-drives-me-crazy.mp3": {
+		"sha1": "e35d809c7da9c7520e1d03ce53c3b91915c1fd42",
+		"startSeconds": 1,
+		"endSeconds": 19.027,
+		"lufs": -19.9,
+		"truePeakDb": -7.6
+	},
+	"audio/synced-songs/fleetwood-mac__go-your-own-way.mp3": {
+		"sha1": "4b6d8af22c3a179c1bf8971c2fd84e9d5c405eaf",
+		"startSeconds": 1,
+		"endSeconds": 22.283,
+		"lufs": -20,
+		"truePeakDb": -5.9
+	},
+	"audio/synced-songs/flo-rida__good-feeling.mp3": {
+		"sha1": "980d217e9aa2c436224875eba186aa9a518ff6b1",
+		"startSeconds": 1,
+		"endSeconds": 16.217,
+		"lufs": -20,
+		"truePeakDb": -8.6
+	},
+	"audio/synced-songs/hanson__mmmbop.mp3": {
+		"sha1": "e2a6a5337d3006d1b3255d2836382a2052c3d261",
+		"startSeconds": 1,
+		"endSeconds": 14.825,
+		"lufs": -20,
+		"truePeakDb": -7.2
+	},
+	"audio/synced-songs/harry-styles__daylight.mp3": {
+		"sha1": "3f5fe98312f5183b437154ee88f6d551a628263e",
+		"startSeconds": 1,
+		"endSeconds": 23.526,
+		"lufs": -20,
+		"truePeakDb": -10.8
+	},
+	"audio/synced-songs/heart__alone.mp3": {
+		"sha1": "8dbe18777ded76bdac7dee2021f32d583f6b045e",
+		"startSeconds": 1,
+		"endSeconds": 17.907,
+		"lufs": -20,
+		"truePeakDb": -9.9
+	},
+	"audio/synced-songs/henry-lee-summer__i-wish-i-had-a-girl.mp3": {
+		"sha1": "77db6f62967f98b8d683e3074869a28375b57963",
+		"startSeconds": 1,
+		"endSeconds": 31.58,
+		"lufs": -20,
+		"truePeakDb": -7.8
+	},
+	"audio/synced-songs/imagine-dragons__believer.mp3": {
+		"sha1": "5fefd5edb7a3a91934980f5382cefaaa1d36e604",
+		"startSeconds": 1,
+		"endSeconds": 23.486,
+		"lufs": -20,
+		"truePeakDb": -9.5
+	},
+	"audio/synced-songs/jason-derulo__whatcha-say.mp3": {
+		"sha1": "c2714167cb12ef4c42d83d97df26671990ca3f4d",
+		"startSeconds": 1,
+		"endSeconds": 28.319,
+		"lufs": -20,
+		"truePeakDb": -9.8
+	},
+	"audio/synced-songs/jay-sean-featuring-lil-wayne__down.mp3": {
+		"sha1": "33664d2097f89f2457099ea1692d6506d0ce217e",
+		"startSeconds": 1,
+		"endSeconds": 23.968,
+		"lufs": -20,
+		"truePeakDb": -10.9
+	},
+	"audio/synced-songs/jelly-roll__need-a-favor.mp3": {
+		"sha1": "c4d0a130de97a4a70acf14a10c23073a8b50c9e2",
+		"startSeconds": 1,
+		"endSeconds": 25.489,
+		"lufs": -20,
+		"truePeakDb": -11.7
+	},
+	"audio/synced-songs/jessica-simpson__take-my-breath-away.mp3": {
+		"sha1": "e4577300d2d99143824b5b83d9e6a2719d91b375",
+		"startSeconds": 1,
+		"endSeconds": 20.605,
+		"lufs": -20,
+		"truePeakDb": -4.1
+	},
+	"audio/synced-songs/joan-jett-the-blackhearts__i-love-rock-n-roll.mp3": {
+		"sha1": "1f861903049ad984c748eed68caa540727a92d1e",
+		"startSeconds": 1,
+		"endSeconds": 12.284,
+		"lufs": -20,
+		"truePeakDb": -10.1
+	},
+	"audio/synced-songs/john-cougar__jack-diane.mp3": {
+		"sha1": "a1c485d1837d8fb32a308afd41ca88ca72454f49",
+		"startSeconds": 1,
+		"endSeconds": 19.445,
+		"lufs": -19.9,
+		"truePeakDb": -6.2
+	},
+	"audio/synced-songs/john-lennon-plastic-ono-band__imagine.mp3": {
+		"sha1": "6cc95327f0229d2b2723dbd69850cbde96039cfc",
+		"startSeconds": 1,
+		"endSeconds": 26.279,
+		"lufs": -20,
+		"truePeakDb": -6.1
+	},
+	"audio/synced-songs/journey__don-t-stop-believin.mp3": {
+		"sha1": "a1bce2eb0a6f777f12b03a5c9635dd2aee301a27",
+		"startSeconds": 1,
+		"endSeconds": 10.062,
+		"lufs": -20,
+		"truePeakDb": -7.1
+	},
+	"audio/synced-songs/juice-wrld-the-weeknd__smile.mp3": {
+		"sha1": "be31716b1cdacd9eafdceeb664116a0529e7771d",
+		"startSeconds": 1,
+		"endSeconds": 26.155,
+		"lufs": -20,
+		"truePeakDb": -9.9
+	},
+	"audio/synced-songs/julia-michaels__issues.mp3": {
+		"sha1": "4609147a87ec2e3e57a5144cf98ef0eca28e17f1",
+		"startSeconds": 1,
+		"endSeconds": 26.644,
+		"lufs": -20.1,
+		"truePeakDb": -9.3
+	},
+	"audio/synced-songs/justin-bieber-featuring-chance-the-rapper__holy.mp3": {
+		"sha1": "cb1e38a0c602515e7ae58adea7282b9db5b0bcc4",
+		"startSeconds": 1,
+		"endSeconds": 12.047,
+		"lufs": -20,
+		"truePeakDb": -12
+	},
+	"audio/synced-songs/katy-perry__the-one-that-got-away.mp3": {
+		"sha1": "74856cae043281716ae38c558b5dcf90b8778942",
+		"startSeconds": 1,
+		"endSeconds": 31.466,
+		"lufs": -20,
+		"truePeakDb": -9.7
+	},
+	"audio/synced-songs/katy-perry__wide-awake.mp3": {
+		"sha1": "1c9b620b649e3ae0a2816055e89f96511b6f62c5",
+		"startSeconds": 1,
+		"endSeconds": 25.763,
+		"lufs": -20,
+		"truePeakDb": -6.8
+	},
+	"audio/synced-songs/kelly-clarkson__stronger-what-doesn-t-kill-you.mp3": {
+		"sha1": "2292abb4e734a036d475ca5194e447249e05ad26",
+		"startSeconds": 1,
+		"endSeconds": 27.839,
+		"lufs": -19.9,
+		"truePeakDb": -11.3
+	},
+	"audio/synced-songs/lady-gaga__poker-face.mp3": {
+		"sha1": "5187c543726de9b5e780a1159cb5b50bb74b4f1e",
+		"startSeconds": 1,
+		"endSeconds": 17.378,
+		"lufs": -20,
+		"truePeakDb": -10.4
+	},
+	"audio/synced-songs/laura-branigan__self-control.mp3": {
+		"sha1": "f373d91d737f1ae0c2f4695ed62bc0c90c08d969",
+		"startSeconds": 1,
+		"endSeconds": 18.813,
+		"lufs": -20,
+		"truePeakDb": -5.9
+	},
+	"audio/synced-songs/los-lobos__la-bamba.mp3": {
+		"sha1": "a06a460bb05b35305b7b4dc45b629b543efc1876",
+		"startSeconds": 1,
+		"endSeconds": 21.371,
+		"lufs": -20.5,
+		"truePeakDb": -5.8
+	},
+	"audio/synced-songs/lou-reed__walk-on-the-wild-side.mp3": {
+		"sha1": "54c7aee15b004722c552a831bcf1508e48eb1b5d",
+		"startSeconds": 1,
+		"endSeconds": 19.918,
+		"lufs": -20,
+		"truePeakDb": -1.1
+	},
+	"audio/synced-songs/maroon-5-featuring-cardi-b__girls-like-you.mp3": {
+		"sha1": "9ca09eaf9aa03a65f53eb447b98cc530b4aec966",
+		"startSeconds": 1,
+		"endSeconds": 24.313,
+		"lufs": -20,
+		"truePeakDb": -8.6
+	},
+	"audio/synced-songs/maroon-5-featuring-wiz-khalifa__payphone.mp3": {
+		"sha1": "0f774260ab61c3723b517c43d9bff809352fced4",
+		"startSeconds": 1,
+		"endSeconds": 37.217,
+		"lufs": -20,
+		"truePeakDb": -7
+	},
+	"audio/synced-songs/meghan-trainor__dear-future-husband.mp3": {
+		"sha1": "1e337a91989a319b780b33e0c8cb1e9d25ddf763",
+		"startSeconds": 1,
+		"endSeconds": 25.277,
+		"lufs": -20,
+		"truePeakDb": -10
+	},
+	"audio/synced-songs/michael-jackson__beat-it.mp3": {
+		"sha1": "c7c16903bdadaa11d0bd219471eb7c55e54b7d67",
+		"startSeconds": 1,
+		"endSeconds": 15.088,
+		"lufs": -20.1,
+		"truePeakDb": -10.2
+	},
+	"audio/synced-songs/michael-jackson__dirty-diana.mp3": {
+		"sha1": "1e262fe467af5c43c374ab558494c4b9e27ba38a",
+		"startSeconds": 1,
+		"endSeconds": 16.45,
+		"lufs": -20,
+		"truePeakDb": -7.2
+	},
+	"audio/synced-songs/miley-cyrus__used-to-be-young.mp3": {
+		"sha1": "69c4e2716274a986b93c12c00b72016fed3ed3f3",
+		"startSeconds": 1,
+		"endSeconds": 27.529,
+		"lufs": -20,
+		"truePeakDb": -12.2
+	},
+	"audio/synced-songs/miley-cyrus__we-can-t-stop.mp3": {
+		"sha1": "49238d63b078a8afe1f5e3778b4a6ad7764f551a",
+		"startSeconds": 1,
+		"endSeconds": 25.319,
+		"lufs": -19.9,
+		"truePeakDb": -8.8
+	},
+	"audio/synced-songs/morgan-wallen__more-than-my-hometown.mp3": {
+		"sha1": "5ac6e6de0b1819ef7394397fcdd5af449ac118b0",
+		"startSeconds": 1,
+		"endSeconds": 32.517,
+		"lufs": -20,
+		"truePeakDb": -12
+	},
+	"audio/synced-songs/nelly__just-a-dream.mp3": {
+		"sha1": "87fef7b921448daa0a4d50fe52cda64d4fe05844",
+		"startSeconds": 1,
+		"endSeconds": 23.585,
+		"lufs": -19.9,
+		"truePeakDb": -10.1
+	},
+	"audio/synced-songs/noah-kahan__stick-season.mp3": {
+		"sha1": "c93f571980fc1d30b087fd052c78d4231dc5f161",
+		"startSeconds": 1,
+		"endSeconds": 33.884,
+		"lufs": -19.9,
+		"truePeakDb": -8.7
+	},
+	"audio/synced-songs/olivia-rodrigo__drivers-license.mp3": {
+		"sha1": "3f354e7d5086ae0899e95c9e2799affc318747bc",
+		"startSeconds": 1,
+		"endSeconds": 13.362,
+		"lufs": -20,
+		"truePeakDb": -7
+	},
+	"audio/synced-songs/olivia-rodrigo__drop-dead.mp3": {
+		"sha1": "3469bccb835e3935a79ed0eabc52188785768801",
+		"startSeconds": 1,
+		"endSeconds": 30.63,
+		"lufs": -20,
+		"truePeakDb": -8.7
+	},
+	"audio/synced-songs/onerepublic__counting-stars.mp3": {
+		"sha1": "82afcba71e92922a1425b7391c73e0d7b230197d",
+		"startSeconds": 1,
+		"endSeconds": 24.492,
+		"lufs": -20,
+		"truePeakDb": -8.7
+	},
+	"audio/synced-songs/phil-collins__in-the-air-tonight.mp3": {
+		"sha1": "c22319e4e86c30e48f5802a15055fd5990e3421b",
+		"startSeconds": 1,
+		"endSeconds": 21.331,
+		"lufs": -19.3,
+		"truePeakDb": -3.3
+	},
+	"audio/synced-songs/pitbull-featuring-ke-ha__timber.mp3": {
+		"sha1": "dc228dc773e3160196eeb77a367b6b972a466df9",
+		"startSeconds": 1,
+		"endSeconds": 23.867,
+		"lufs": -20,
+		"truePeakDb": -11.7
+	},
+	"audio/synced-songs/plain-white-t-s__hey-there-delilah.mp3": {
+		"sha1": "2c80c1875622fe3d17ad73e77ab6c9bec65a0df9",
+		"startSeconds": 1,
+		"endSeconds": 19.666,
+		"lufs": -20,
+		"truePeakDb": -10
+	},
+	"audio/synced-songs/prince__i-could-never-take-the-place-of-your-man.mp3": {
+		"sha1": "4495ee4282dce9654b952160d7d3b9a1e7002a12",
+		"startSeconds": 1,
+		"endSeconds": 18.547,
+		"lufs": -20.1,
+		"truePeakDb": -5.9
+	},
+	"audio/synced-songs/r-e-m__bang-and-blame.mp3": {
+		"sha1": "6255f5d31245e6c256caf600235d2eb92d667289",
+		"startSeconds": 1,
+		"endSeconds": 25.123,
+		"lufs": -20,
+		"truePeakDb": -5.3
+	},
+	"audio/synced-songs/ray-charles-and-his-orchestra-with-the-raelettes__hit-the-road-jack.mp3": {
+		"sha1": "67ad5724726b6b14813eb192ffd587975f2d7aea",
+		"startSeconds": 0,
+		"endSeconds": 17.026,
+		"lufs": -20,
+		"truePeakDb": -6.1
+	},
+	"audio/synced-songs/rihanna-featuring-calvin-harris__we-found-love.mp3": {
+		"sha1": "526f33228fb4fd7d65d0c452b0b75a3a3219273e",
+		"startSeconds": 1,
+		"endSeconds": 31.173,
+		"lufs": -20,
+		"truePeakDb": -10.7
+	},
+	"audio/synced-songs/rihanna-featuring-mikky-ekko__stay.mp3": {
+		"sha1": "3ea8231bb6fb121a95768d9bc0a74f98b4311f80",
+		"startSeconds": 1,
+		"endSeconds": 18.376,
+		"lufs": -20,
+		"truePeakDb": -10.3
+	},
+	"audio/synced-songs/rihanna-kanye-west-paul-mccartney__fourfiveseconds.mp3": {
+		"sha1": "32475ac68a1d27f04f3a24d7907055536cc68b06",
+		"startSeconds": 1,
+		"endSeconds": 19.563,
+		"lufs": -20,
+		"truePeakDb": -7.1
+	},
+	"audio/synced-songs/saja-boys-andrew-choi-neckwav-danny-chung-kevin-woo-samuil-lee__soda-pop.mp3": {
+		"sha1": "238603e92820760b949a1b09130724371eed8104",
+		"startSeconds": 1,
+		"endSeconds": 16.348,
+		"lufs": -20.1,
+		"truePeakDb": -8.4
+	},
+	"audio/synced-songs/salt-n-pepa__push-it.mp3": {
+		"sha1": "21389c8c183c01dfa822b84d7bdc7a0c928e0545",
+		"startSeconds": 1,
+		"endSeconds": 16.628,
+		"lufs": -20,
+		"truePeakDb": -7.8
+	},
+	"audio/synced-songs/sean-kingston__beautiful-girls.mp3": {
+		"sha1": "a951d54f0dfac271cfd344b6ce3d20b4114698eb",
+		"startSeconds": 1,
+		"endSeconds": 31.767,
+		"lufs": -20.1,
+		"truePeakDb": -5
+	},
+	"audio/synced-songs/shania-twain__you-re-still-the-one.mp3": {
+		"sha1": "bd27f42cde8866e7ff7e3677edeaa1be96e0aa2f",
+		"startSeconds": 1,
+		"endSeconds": 29.739,
+		"lufs": -20,
+		"truePeakDb": -5.3
+	},
+	"audio/synced-songs/sheryl-crow__strong-enough.mp3": {
+		"sha1": "5067468b62c500d28c36db891e2afb8f851d8632",
+		"startSeconds": 1,
+		"endSeconds": 29.411,
+		"lufs": -20,
+		"truePeakDb": -4.1
+	},
+	"audio/synced-songs/sheryl-crow__the-first-cut-is-the-deepest.mp3": {
+		"sha1": "0028d3d6ea3ad962344f45cba30c81560c9f48b0",
+		"startSeconds": 1,
+		"endSeconds": 19.147,
+		"lufs": -20.1,
+		"truePeakDb": -9.8
+	},
+	"audio/synced-songs/spin-doctors__little-miss-can-t-be-wrong.mp3": {
+		"sha1": "902327ab68b86bf3aba9b91b466313506dd92f79",
+		"startSeconds": 1,
+		"endSeconds": 17.721,
+		"lufs": -20,
+		"truePeakDb": -5.5
+	},
+	"audio/synced-songs/t-i-featuring-rihanna__live-your-life.mp3": {
+		"sha1": "c27080481e6296b0e7c608f32bd18c783358bdb3",
+		"startSeconds": 1,
+		"endSeconds": 25.915,
+		"lufs": -20,
+		"truePeakDb": -10.2
+	},
+	"audio/synced-songs/taylor-swift__all-too-well-taylor-s-version.mp3": {
+		"sha1": "0c904eae79777d29ffe34655ccd0f65119a28e40",
+		"startSeconds": 1,
+		"endSeconds": 32.008,
+		"lufs": -20,
+		"truePeakDb": -9.8
+	},
+	"audio/synced-songs/taylor-swift__bad-blood-taylor-s-version.mp3": {
+		"sha1": "83476429fb131eb93cc623fa289959ea6b71df87",
+		"startSeconds": 1,
+		"endSeconds": 12.683,
+		"lufs": -20,
+		"truePeakDb": -9.2
+	},
+	"audio/synced-songs/taylor-swift__lover.mp3": {
+		"sha1": "e2de2a50e359751853f29686d7a50a29778d8231",
+		"startSeconds": 1,
+		"endSeconds": 22.134,
+		"lufs": -20,
+		"truePeakDb": -7.7
+	},
+	"audio/synced-songs/taylor-swift__my-tears-ricochet.mp3": {
+		"sha1": "9e2e2eb34d6353b6260ab398400e2a16e1247fa2",
+		"startSeconds": 1,
+		"endSeconds": 30.933,
+		"lufs": -19.9,
+		"truePeakDb": -8.4
+	},
+	"audio/synced-songs/taylor-swift__we-are-never-ever-getting-back-together.mp3": {
+		"sha1": "8faa1cd373fa86c7a850891ca8e64770ce5a468d",
+		"startSeconds": 1,
+		"endSeconds": 18.01,
+		"lufs": -20,
+		"truePeakDb": -9.1
+	},
+	"audio/synced-songs/taylor-swift__you-belong-with-me.mp3": {
+		"sha1": "2a404266392461dffa745b432189661bf5250cac",
+		"startSeconds": 1,
+		"endSeconds": 19.31,
+		"lufs": -19.9,
+		"truePeakDb": -11
+	},
+	"audio/synced-songs/taylor-swift__you-re-on-your-own-kid.mp3": {
+		"sha1": "f0707a18c4c78af5e8f643e40f614b8792be9ec9",
+		"startSeconds": 1,
+		"endSeconds": 33.054,
+		"lufs": -20,
+		"truePeakDb": -10.6
+	},
+	"audio/synced-songs/the-beatles__let-it-be.mp3": {
+		"sha1": "267e52e21ae910f9cc5a6a733cbdcc416da4778b",
+		"startSeconds": 1,
+		"endSeconds": 7.761,
+		"lufs": -20.9,
+		"truePeakDb": -8.3
+	},
+	"audio/synced-songs/the-beatles__twist-and-shout.mp3": {
+		"sha1": "7d564cb0f7c5e4cc3e36b967cf38c55d6de56224",
+		"startSeconds": 1,
+		"endSeconds": 23.601,
+		"lufs": -20.1,
+		"truePeakDb": -9.3
+	},
+	"audio/synced-songs/the-drifters__there-goes-my-baby.mp3": {
+		"sha1": "472391a4f02994e2d48a4b8c98207abc4d62fd7d",
+		"startSeconds": 1,
+		"endSeconds": 30.736,
+		"lufs": -20.1,
+		"truePeakDb": -8.8
+	},
+	"audio/synced-songs/the-human-beinz__nobody-but-me.mp3": {
+		"sha1": "91e23d32a46c377382e1c7ae1915e84d7c6ac1c1",
+		"startSeconds": 1,
+		"endSeconds": 15.015,
+		"lufs": -19.9,
+		"truePeakDb": -6.9
+	},
+	"audio/synced-songs/the-jimi-hendrix-experience__all-along-the-watchtower.mp3": {
+		"sha1": "d985134be03414cfd15c19e58dbba5faeb61ed1e",
+		"startSeconds": 1,
+		"endSeconds": 18.466,
+		"lufs": -20,
+		"truePeakDb": -7.9
+	},
+	"audio/synced-songs/the-killers__mr-brightside.mp3": {
+		"sha1": "e95d06ab0775f609388a5fba22e5b1129d42a5df",
+		"startSeconds": 1,
+		"endSeconds": 27.155,
+		"lufs": -20,
+		"truePeakDb": -13.2
+	},
+	"audio/synced-songs/the-police__wrapped-around-your-finger.mp3": {
+		"sha1": "0bf816cd367d0999da56dbd8f4b5b07f129fb349",
+		"startSeconds": 1,
+		"endSeconds": 23.85,
+		"lufs": -20,
+		"truePeakDb": -4.1
+	},
+	"audio/synced-songs/the-tokens__the-lion-sleeps-tonight.mp3": {
+		"sha1": "1abdb6361e8de3956219afcda8b872541b5c00f2",
+		"startSeconds": 1,
+		"endSeconds": 16.847,
+		"lufs": -20,
+		"truePeakDb": -9.9
+	},
+	"audio/synced-songs/the-turtles__happy-together.mp3": {
+		"sha1": "90919cd0389fab0d9f2a5043945390871a8d6100",
+		"startSeconds": 1,
+		"endSeconds": 33.319,
+		"lufs": -20,
+		"truePeakDb": -4.3
+	},
+	"audio/synced-songs/tom-petty__free-fallin.mp3": {
+		"sha1": "e46f6e9c13e0c65501371ec2f62febabd10ced5e",
+		"startSeconds": 1,
+		"endSeconds": 23.892,
+		"lufs": -20,
+		"truePeakDb": -3.6
+	},
+	"audio/synced-songs/toto__africa.mp3": {
+		"sha1": "eccf50ca7487fec10425fc60ea52a32bc674f94d",
+		"startSeconds": 1,
+		"endSeconds": 16.287,
+		"lufs": -20,
+		"truePeakDb": -9
+	},
+	"audio/synced-songs/tracy-chapman__fast-car.mp3": {
+		"sha1": "e8d7bcbbd54f55fa54e5a336f93a22901b85e3bb",
+		"startSeconds": 1,
+		"endSeconds": 19.997,
+		"lufs": -20,
+		"truePeakDb": -1.4
+	},
+	"audio/synced-songs/train__drops-of-jupiter-tell-me.mp3": {
+		"sha1": "c421f47412c5f13447b589f408a188fd415b3090",
+		"startSeconds": 1,
+		"endSeconds": 25.583,
+		"lufs": -20,
+		"truePeakDb": -7
+	},
+	"audio/synced-songs/usher-and-alicia-keys__my-boo.mp3": {
+		"sha1": "dd00b2528c5de5e37f76db898d41bc760e1a0d6f",
+		"startSeconds": 1,
+		"endSeconds": 23.941,
+		"lufs": -20,
+		"truePeakDb": -6.6
+	},
+	"audio/synced-songs/van-morrison__brown-eyed-girl.mp3": {
+		"sha1": "3c125de7e3645f6ff6cb34c614580daded7e0514",
+		"startSeconds": 1,
+		"endSeconds": 20.294,
+		"lufs": -19.9,
+		"truePeakDb": -6.7
+	},
+	"audio/synced-songs/walk-the-moon__shut-up-and-dance.mp3": {
+		"sha1": "34664ca567ecf6dc391ba7390dd3acebc9fe9648",
+		"startSeconds": 1,
+		"endSeconds": 16.768,
+		"lufs": -20.1,
+		"truePeakDb": -11.4
+	},
+	"audio/synced-songs/wings__silly-love-songs.mp3": {
+		"sha1": "8648dc0ab3d27ae82dd50209d97a0a83428d54c9",
+		"startSeconds": 1,
+		"endSeconds": 16.626,
+		"lufs": -20,
+		"truePeakDb": -5.6
+	},
+	"video/dead-simple.mp4": {
+		"sha1": "55848fc1456b5c255445277508e988decca18ee6",
+		"lufs": -20,
+		"truePeakDb": -10.7
+	},
+	"video/examples.mp4": {
+		"sha1": "472d3f8cd109016e3339d0672649965de8dca528",
+		"lufs": -20,
+		"truePeakDb": -9.4
+	},
+	"video/shania.mp4": {
+		"sha1": "d5944fa36083fb1c72a448fa3f29baaab6250218",
+		"lufs": -20.1,
+		"truePeakDb": -6.6
+	}
+}
