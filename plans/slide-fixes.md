@@ -90,9 +90,11 @@ _Done. Key press to text fully in: 12 takes 2.4s, 23 takes 2.2s (was 4.7s), 25 t
 
 ## Phase 6: Slide 22 video on short screens
 
-- [ ] The video shrinks to the room left under the text, so its progress bar is always on screen.
-- [ ] The three chords on top keep a large fixed size instead of shrinking with it.
-- [ ] Check at 1280x600, 1366x768, 1440x900 and a phone. If the text alone nearly fills the shortest one, the video keeps a minimum height and the text's spacing tightens.
+- [x] The video shrinks to the room left under the text, so its progress bar is always on screen.
+- [x] The three chords on top keep a large fixed size instead of shrinking with it.
+- [x] Check at 1280x600, 1366x768, 1440x900 and a phone. If the text alone nearly fills the shortest one, the video keeps a minimum height and the text's spacing tightens.
+
+_Done. Video height at 1280x600: 243px (was 357, running off the screen); unchanged at 1440x900 and on a phone._
 
 ## Phase 7: Nashville Number System option
 

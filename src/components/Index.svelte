@@ -380,6 +380,9 @@
 			explore.playSong(firstSong ?? null);
 	};
 
+	// A video in the text (not on the stage) shrinks to the room left under
+	// it, so the text box takes its height from the layout, not from here.
+	let textHasVideo = $derived(text.some((block) => block.type === "Video"));
 	let textHeight = $state();
 	// The text box as drawn, which lags textHeight while its height animates.
 	let textBoxHeight = $state(0);
@@ -884,7 +887,9 @@
 			class:map-moving={mapMoving}
 			bind:this={textBoxEl}
 			onclick={onTextClick}
-			style:height={textBoxTarget ? `${textBoxTarget}px` : null}
+			style:height={textBoxTarget && !textHasVideo
+				? `${textBoxTarget}px`
+				: null}
 			bind:clientHeight={textBoxHeight}
 			in:fade={{ duration: 250 }}
 		>
@@ -900,6 +905,7 @@
 							class:waiting={slideText.waiting}
 							class:leaving={textLeaving}
 							class:first-block-leads={slideText.firstBlockLeads}
+							class:with-video={textHasVideo}
 							in:arriveText
 							out:fade={{ duration: 150 }}
 							bind:clientHeight={incomingTextHeight}
@@ -1174,6 +1180,41 @@
 	   dots' destination) slides as the box resizes */
 	.text.resizes-unseen {
 		transition: height 0s 100ms;
+	}
+
+	/* a video under the text: the box may shrink to the screen, and everything
+	   down to the video is a flex column so only the video gives way. Margins
+	   don't collapse there, so paragraphs keep just their top one. */
+	.text:has(.with-video) {
+		flex: 0 1 auto;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.text:has(.with-video) .text-inner {
+		min-height: 0;
+		grid-template-rows: minmax(0, 1fr);
+		padding-bottom: 0;
+	}
+
+	.text-inner > div.with-video {
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		/* the video works out its natural height from this width */
+		container-type: inline-size;
+	}
+
+	.text-inner > div.with-video > :global(p) {
+		margin-bottom: 0;
+	}
+
+	/* little room even for the text */
+	@media (max-width: 600px) and (max-height: 700px), (max-height: 500px) {
+		.text-inner > div.with-video > :global(p) {
+			margin-top: 0.5rem;
+		}
 	}
 
 	/* no lone last word (or chord) on a line; on .text, so the off-screen

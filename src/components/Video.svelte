@@ -8,6 +8,8 @@
 	import { cueAt, videoCues } from "$data/videoCues";
 	import { storyMedia } from "$runes/storyMedia.svelte";
 
+	// Without onStage it sits in the story text, shrinking to the room left
+	// under it (see with-video in Index.svelte).
 	// onStage: centered under the story text, leaving a band of map below it;
 	// its bottom edge is published for the map's frame. autoplay (true, or
 	// "true" from the copy) starts it playing as soon as it's shown.
@@ -259,6 +261,42 @@
 		margin: 0 auto;
 	}
 
+	/* in the text: as tall as the video at full width, or whatever room is
+	   left, down to a minimum. --clearance keeps the progress bar off the
+	   screen's edge. 654x480 is the one such video's (shania) size. */
+	figure:not(.stage) {
+		--clearance: 0.75rem;
+		--bar: 10px;
+		width: 100%;
+		height: auto;
+		margin-top: 1rem;
+		padding-bottom: var(--clearance);
+		flex: 0 1
+			calc(
+				min(100cqw - 2rem, 654px) * 480 / 654 + var(--bar) + var(--clearance)
+			);
+		min-height: calc(9rem + var(--bar) + var(--clearance));
+		container-type: size;
+	}
+
+	/* narrower, the sound hint by the mute button reaches under the video */
+	@media (max-width: 870px) {
+		figure:not(.stage) {
+			--clearance: 6.5rem;
+		}
+	}
+
+	figure:not(.stage) .video-wrapper {
+		width: fit-content;
+		margin: 0 auto;
+	}
+
+	figure:not(.stage) video {
+		height: min(100cqh - var(--bar), 100cqw * 480 / 654);
+		max-height: none;
+		aspect-ratio: 654 / 480;
+	}
+
 	.progress {
 		height: 10px;
 		background: rgba(255, 255, 255, 0.2);
@@ -280,11 +318,14 @@
 		opacity: 0.75;
 	}
 
+	/* a fixed size whatever the video's: low in it, but on a small one held
+	   up off the progress bar */
 	.shania-player {
 		position: absolute;
-		top: 50%;
+		bottom: max(2.25rem, 50% - 6.25rem);
 		left: 50%;
-		transform: translate(-50%, 100%);
+		transform: translateX(-50%);
+		white-space: nowrap;
 		pointer-events: none;
 		opacity: 1;
 		transition: opacity 0.3s;
