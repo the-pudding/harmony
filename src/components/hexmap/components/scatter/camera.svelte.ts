@@ -8,11 +8,11 @@ import {
 	FLY_TO_ZOOM_OUT_FACTOR,
 	FOCUS_TRANSITION_MS,
 	HEX_FOCUS_SCALE,
+	HEX_ZOOM,
 	HOME_REFIT_TRANSITION_MS,
 	MAX_ZOOM,
 	MIN_ZOOM,
 	SCRIPTED_FOCUS_TRANSITION_MS,
-	ZOOM_OUT_MIN_SCALE_RATIO,
 	ZOOM_OUT_TRANSITION_MS,
 	ZOOM_SONG_HEX_FACTOR
 } from "./constants.js";
@@ -20,9 +20,10 @@ import type { FocusFrame, Point2D, ViewSize } from "./types.js";
 import * as view from "./viewport.js";
 
 // How long a scripted move to the full map takes: a slow zoom out from a
-// cluster or song, or a quick refit from one zoomed-out view to another.
-export const homeMoveMs = (fromScale: number, toScale: number): number =>
-	fromScale >= toScale * ZOOM_OUT_MIN_SCALE_RATIO
+// cluster or song (which rest at dot zoom), or a quick refit from one
+// zoomed-out view to another, however different their sizes.
+export const homeMoveMs = (fromScale: number): number =>
+	fromScale >= HEX_ZOOM.dotsAtZoom
 		? ZOOM_OUT_TRANSITION_MS
 		: HOME_REFIT_TRANSITION_MS;
 
@@ -243,7 +244,7 @@ export const createCamera = (input: CameraInput) => {
 			canvas,
 			constrained,
 			focus === null
-				? homeMoveMs(untrack(() => input.transform).k, constrained.k)
+				? homeMoveMs(untrack(() => input.transform).k)
 				: SCRIPTED_FOCUS_TRANSITION_MS
 		);
 		if (animates) input.onScriptedMoveChange(true);
@@ -286,7 +287,7 @@ export const createCamera = (input: CameraInput) => {
 			groupFitScale = null;
 			untrack(() => {
 				const home = constrain(input.homeTransform);
-				animateTo(canvas, home, homeMoveMs(input.transform.k, home.k));
+				animateTo(canvas, home, homeMoveMs(input.transform.k));
 			});
 			return;
 		}
@@ -346,7 +347,8 @@ export const createCamera = (input: CameraInput) => {
 			jumpTo(canvas, target);
 			return;
 		}
-		animateTo(canvas, target, FOCUS_TRANSITION_MS);
+		const animates = animateTo(canvas, target, FOCUS_TRANSITION_MS);
+		if (animates) input.onScriptedMoveChange(true);
 	});
 
 	// When a song is selected off screen, flies to it, zooming out a bit.

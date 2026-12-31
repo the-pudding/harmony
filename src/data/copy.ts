@@ -129,6 +129,11 @@ export type CopyMap = {
 	// order, then everyone else; the slide's stage waits until they're in.
 	// Not when going back.
 	revealClusters?: CopyList;
+	// What waits for the map to come to rest, one step at a time: "colors"
+	// (the last slide's stay through the move, then crossfade to this one's
+	// colorClusters) and "labels" (they fade in once it stops, even with
+	// hexesDuringZoom). Not when going back.
+	afterMove?: CopyList;
 	// "true" arriving from another layout: the map first moves the songs to
 	// their places zoomed out, then zooms in on focusCluster / focusSong.
 	zoomAfterMove?: string;
@@ -737,12 +742,13 @@ const copy: Copy = {
 								'These four chords (the "four chords") show up again and again on this map, just sometimes in a different order.'
 						}
 					],
-					textArrives: "atOnce",
 					map: {
 						visible: "true",
 						fit: "whole",
 						movable: "false",
 						hoverable: "false",
+						hexesDuringZoom: "true",
+						afterMove: "colors, labels",
 						colorClusters: "axis of awesome",
 						showLabels: "axis of awesome",
 						labelChords: "true"
@@ -792,6 +798,7 @@ const copy: Copy = {
 						fit: "whole",
 						movable: "false",
 						hexesDuringZoom: "true",
+						afterMove: "labels",
 						colorClusters:
 							"whatcha say, viva la vida, mr. brightside, never getting back together, doo wop, shivers, axis of awesome",
 						showLabels:

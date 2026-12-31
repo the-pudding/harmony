@@ -101,7 +101,17 @@ export const drawLabelBeside = (
 ) => {
 	const labelPx = SONG_LABEL_STYLE.title.fontSizePx;
 	const pose = besideLabelWithin(
-		{ x, y, r, labelPx, labelDx: 0, labelDy: 0, labelAlpha: alpha, fill: "" },
+		{
+			x,
+			y,
+			r,
+			labelPx,
+			labelDx: 0,
+			labelDy: 0,
+			alpha: 1,
+			labelAlpha: alpha,
+			fill: ""
+		},
 		measureSongLabel(context, lines, labelPx),
 		rightEdge - OUTLINED_LABEL_PADDING
 	);

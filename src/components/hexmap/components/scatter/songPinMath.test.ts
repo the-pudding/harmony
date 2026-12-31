@@ -19,6 +19,7 @@ const pose = (x: number, y: number, r = 10): PinPose => ({
 	labelDx: 16,
 	labelDy: -14,
 	labelPx: 12,
+	alpha: 1,
 	labelAlpha: 1,
 	fill: "#ffffff"
 });
@@ -71,7 +72,7 @@ describe("anchorPose", () => {
 		const { lineHeight, gap } = labelMetrics(20);
 		const target = anchorPose(
 			rect,
-			{ radius: 10, label: "beside", labelPx: 20, align: "start" },
+			{ radius: 10, label: "beside", labelPx: 20, align: "start", opacity: 1 },
 			{ lineCount: 2, textWidth: 120, fill: "#ffffff" }
 		);
 		expect(target).toEqual({
@@ -81,6 +82,7 @@ describe("anchorPose", () => {
 			labelDx: 10 + gap,
 			labelDy: -lineHeight,
 			labelPx: 20,
+			alpha: 1,
 			labelAlpha: 1,
 			fill: "#ffffff"
 		});
@@ -91,7 +93,7 @@ describe("anchorPose", () => {
 		const { gap } = labelMetrics(12);
 		const target = anchorPose(
 			rect,
-			{ radius: 10, label: "beside", labelPx: 12, align: "center" },
+			{ radius: 10, label: "beside", labelPx: 12, align: "center", opacity: 1 },
 			{ lineCount: 2, textWidth: 100, fill: "#ffffff" }
 		);
 		expect(target.x).toBe(100 + (300 - (20 + gap + 100)) / 2 + 10);
@@ -100,7 +102,7 @@ describe("anchorPose", () => {
 	it("hides the label of an unlabeled anchor", () => {
 		const target = anchorPose(
 			rect,
-			{ radius: 7, label: "none", labelPx: 12, align: "center" },
+			{ radius: 7, label: "none", labelPx: 12, align: "center", opacity: 1 },
 			{ lineCount: 2, textWidth: 100, fill: "#ffffff" }
 		);
 		expect(target.x).toBe(250);
@@ -125,6 +127,26 @@ describe("poseAt's fill", () => {
 		expect(poseAt(pin, 0, target).fill).toBe("rgb(0, 0, 0)");
 		expect(poseAt(pin, 500, target).fill).toBe("rgb(128, 128, 128)");
 		expect(poseAt(pin, 1000, target).fill).toBe("#ffffff");
+	});
+});
+
+describe("a faded anchor", () => {
+	it("draws the mark at the anchor's opacity, and fades it in on its way back", () => {
+		const target = anchorPose(
+			{ left: 0, top: 0, width: 300, height: 40 },
+			{
+				radius: 10,
+				label: "beside",
+				labelPx: 12,
+				align: "start",
+				opacity: 0
+			},
+			{ lineCount: 2, textWidth: 100, fill: "#ffffff" }
+		);
+		expect(target.alpha).toBe(0);
+		const pin = createPin(target, 0, 900);
+		expect(poseAt(pin, 450, pose(100, 0)).alpha).toBe(0.5);
+		expect(poseAt(pin, 900, pose(100, 0)).alpha).toBe(1);
 	});
 });
 

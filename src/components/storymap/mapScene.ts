@@ -98,10 +98,20 @@ export type MapScene = {
 		tooltip: "full" | "basic" | "label";
 	};
 	player: { hidden: boolean };
+	// What waits for the map to come to rest before it changes: which
+	// clusters are colored (they crossfade then), and the labels.
+	afterMove: { colors: boolean; labels: boolean };
 	// Arriving from another layout, these songs move first (together), then
 	// these clusters' songs, one cluster at a time in order, then everyone
 	// else.
 	reveal: { songs: readonly string[]; clusters: readonly string[] };
+};
+
+// A scene arrived at in one go, e.g. going back.
+const NO_REVEAL: MapScene["reveal"] = { songs: [], clusters: [] };
+const NOTHING_AFTER_MOVE: MapScene["afterMove"] = {
+	colors: false,
+	labels: false
 };
 
 // What a block with no keys but `visible` parses to.
@@ -142,7 +152,8 @@ export const DEFAULT_MAP_SCENE: MapScene = {
 		tooltip: "full"
 	},
 	player: { hidden: false },
-	reveal: { songs: [], clusters: [] }
+	afterMove: NOTHING_AFTER_MOVE,
+	reveal: NO_REVEAL
 };
 
 // Behind a slide with no `{.map}` block: the map is hidden, and every song
@@ -182,7 +193,8 @@ export const STAGE_SCENE: MapScene = {
 		tooltip: "full"
 	},
 	player: { hidden: true },
-	reveal: { songs: [], clusters: [] }
+	afterMove: NOTHING_AFTER_MOVE,
+	reveal: NO_REVEAL
 };
 
 const KNOWN_KEYS = new Set<string>([
@@ -225,6 +237,7 @@ const KNOWN_KEYS = new Set<string>([
 	"hidePlayer",
 	"revealSongs",
 	"revealClusters",
+	"afterMove",
 	"zoomAfterMove"
 ] satisfies (keyof CopyMap)[]);
 
@@ -238,6 +251,7 @@ const LAYOUT_NAMES = [
 ] as const;
 const FRAME_NAMES = ["text", "full"] as const;
 const FIT_NAMES = ["edge", "whole", "low"] as const;
+const AFTER_MOVE_NAMES = ["colors", "labels"] as const;
 const TOOLTIP_NAMES = ["full", "basic", "label"] as const;
 
 const parseBoolean = (value: unknown): boolean | undefined =>
@@ -274,6 +288,17 @@ const parseAnnotations = (value: unknown): ChartAnnotation[] =>
 		}
 		return [{ year: +match[1], text: match[2] }];
 	});
+
+// What waits for the map to rest, by name.
+const parseAfterMove = (value: unknown): MapScene["afterMove"] => {
+	const names = parseList(value) ?? [];
+	for (const name of names) {
+		if (!AFTER_MOVE_NAMES.some((known) => known === name)) {
+			warn(`unknown afterMove "${name}" (ignored)`);
+		}
+	}
+	return { colors: names.includes("colors"), labels: names.includes("labels") };
+};
 
 // Null when the slide shows no map. Unknown keys and values warn in dev.
 export const parseMapScene = (
@@ -378,12 +403,20 @@ export const parseMapScene = (
 			tooltip
 		},
 		player: { hidden: parseBoolean(copyMap.hidePlayer) ?? false },
+		afterMove: parseAfterMove(copyMap.afterMove),
 		reveal: {
 			songs: parseList(copyMap.revealSongs) ?? [],
 			clusters: parseList(copyMap.revealClusters) ?? []
 		}
 	};
 };
+
+// The scene without its staging, for arriving at it in one go.
+export const withoutStaging = (scene: MapScene): MapScene => ({
+	...scene,
+	reveal: NO_REVEAL,
+	afterMove: NOTHING_AFTER_MOVE
+});
 
 // What the slide's stage component asks of the map (see stageMap.svelte.ts):
 // the chart it features, and its own songs, playable on the map.

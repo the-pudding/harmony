@@ -18,6 +18,8 @@ export type DotAnchor = {
 	labelPx: number;
 	// Where the dot (and its label) sit in the box.
 	align: "start" | "center";
+	// The mark's, for one that fades in with its part of the slide.
+	opacity: number;
 	playable: boolean;
 	playing: boolean;
 	// 0 to 1 through the playing clip.

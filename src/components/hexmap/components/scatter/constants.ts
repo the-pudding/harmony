@@ -64,9 +64,6 @@ export const ZOOM_OUT_TRANSITION_MS = 3200;
 // Going from one zoomed-out view to another (e.g. a slide's "edge" fit to
 // the next one's "whole"): a refit, not a zoom out, so quick.
 export const HOME_REFIT_TRANSITION_MS = 900;
-// A scripted move to the full map counts as a zoom out (not a refit) when
-// the view is zoomed in at least this many times as far as it.
-export const ZOOM_OUT_MIN_SCALE_RATIO = 1.5;
 // How much of the screen a focused cluster fills. Its bounding box is
 // scaled to fit within this fraction of both the viewport's width and
 // height, leaving breathing room around the edge.
@@ -325,6 +322,9 @@ export const HEX_THEME_COLORS = {
 		muted: "#ededef"
 	}
 } as const;
+// The clusters' crossfade to a new scene's colors, when they wait for the map
+// to rest (see recolor.svelte.ts).
+export const COLORS_AFTER_MOVE_FADE_MS = 600;
 // The hex density's crossfade from the cluster colors (see hexDensity).
 export const HEX_DENSITY_FADE_MS = 900;
 // Lifts low densities so a hex with a few of the songs still shows them.

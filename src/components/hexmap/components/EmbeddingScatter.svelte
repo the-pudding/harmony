@@ -119,6 +119,7 @@
 		othersFadeTiming
 	} from "./scatter/introduction.js";
 	import { createFade } from "./scatter/fade.svelte.js";
+	import { createRecolor } from "./scatter/recolor.svelte.js";
 	import { createSpotlightTween } from "./scatter/spotlightTween.svelte.js";
 	import { createOutlineFade } from "./scatter/outlineFade.svelte.js";
 	import { createCamera } from "./scatter/camera.svelte.js";
@@ -220,6 +221,8 @@
 		dimmedAlpha = DIMMED_SONG_ALPHA,
 		dimToGray = false,
 		coloredClusterNames = null,
+		colorsAfterMove = false,
+		labelsAfterMove = false,
 		hexes = true,
 		hexesDuringZoom = false,
 		holdHexes = false,
@@ -322,15 +325,17 @@
 
 	// With only some clusters colored, the unclustered hexes take the same
 	// flat muted gray as the uncolored clusters (see regionFills).
-	const hexColors = $derived.by(() => {
+	const hexColorsWith = (coloredNames: readonly string[] | null) => {
 		const colors = HEX_THEME_COLORS[theme];
-		if (coloredClusterNames === null) return colors;
+		if (coloredNames === null) return colors;
 		return {
 			...colors,
 			unmatched: colors.muted,
 			ambiguous: colors.muted
 		};
-	});
+	};
+	// (Closures here and below, as recolor is made further down.)
+	const hexColors = $derived.by(() => hexColorsWith(recolor.names));
 
 	let containerEl = $state<HTMLDivElement | null>(null);
 	let canvasEl = $state<HTMLCanvasElement | null>(null);
@@ -859,24 +864,52 @@
 				)
 	);
 
-	const regionFills = $derived(
+	const regionFillsWith = (coloredNames: readonly string[] | null) =>
 		createRegionFills({
 			colorByRegionName: regionColorByName,
-			themeColors: hexColors,
+			themeColors: hexColorsWith(coloredNames),
 			regionBySongKey: clusterRegionBySongKey,
 			strayRegionBySongKey,
 			sharesBySongKey: progressionSharesBySongKey,
 			isColored:
-				coloredClusterNames === null
+				coloredNames === null
 					? null
 					: (name) =>
-							coloredClusterNames.some((colored) =>
-								sameClusterName(colored, name)
-							),
-			grayFill:
-				coloredClusterNames === null ? null : HEX_THEME_COLORS[theme].muted
-		})
+							coloredNames.some((colored) => sameClusterName(colored, name)),
+			grayFill: coloredNames === null ? null : HEX_THEME_COLORS[theme].muted
+		});
+	const regionFills = $derived.by(() => regionFillsWith(recolor.names));
+
+	// The colors a crossfade leaves (see recolor.svelte.ts), while one runs.
+	const outgoingColors = $derived.by(
+		() =>
+			recolor.outgoing && {
+				fills: regionFillsWith(recolor.outgoing.names),
+				hexColors: hexColorsWith(recolor.outgoing.names)
+			}
 	);
+	const blendRecolor = createFillBlend();
+	const shownRegionFill: RegionFills["regionFill"] = (...args) => {
+		const fill = regionFills.regionFill(...args);
+		return outgoingColors
+			? blendRecolor(
+					outgoingColors.fills.regionFill(...args),
+					fill,
+					recolor.progress
+				)
+			: fill;
+	};
+	const shownHexColors = () =>
+		outgoingColors
+			? {
+					...hexColors,
+					ambiguous: blendRecolor(
+						outgoingColors.hexColors.ambiguous,
+						hexColors.ambiguous,
+						recolor.progress
+					)
+				}
+			: hexColors;
 
 	// The hovered hex's cluster, as dated songs in their fully zoomed-in
 	// dot colors, for the tooltip's beeswarm.
@@ -1310,7 +1343,7 @@
 			y: transition.y,
 			alpha: transition.alpha,
 			indexOf: songs.indexOf,
-			themeColors: hexColors
+			themeColors: shownHexColors()
 		});
 		drawAxisLabels(scene, axisLabels);
 		const guides = guideSets();
@@ -1546,7 +1579,7 @@
 		drawHexes(scene, {
 			layout,
 			mode: hexStyle,
-			regionFill: regionFills.regionFill,
+			regionFill: shownRegionFill,
 			selectedSongKey,
 			hoveredRegionId: hoveredHex?.region.id ?? null,
 			watercolorLayer,
@@ -2300,6 +2333,7 @@
 			y,
 			r,
 			labelPx,
+			alpha: 1,
 			labelAlpha: labeled ? 1 : 0,
 			fill: markInnerFillOf(songKey)
 		};
@@ -2458,13 +2492,20 @@
 		fallMs: 0,
 		onFrame: draw
 	});
+	// Out while a scene shows none, so the next one's always fade in.
+	const hexLabelTarget = () =>
+		(showLabels || showRotatingLabels) &&
+		hexesFullyShown &&
+		hexDensity === null &&
+		densityGone &&
+		!(labelsAfterMove && cameraMovingByScript)
+			? 1
+			: 0;
 	// Whether the labels, and the density, are faded all the way out
 	// (updated as their fades step). A density there from the start shows
 	// at once, with no labels.
 	let densityGone = $state(untrack(() => hexDensity === null));
-	let labelsGone = $state(
-		untrack(() => !hexesFullyShown || hexDensity !== null)
-	);
+	let labelsGone = $state(untrack(() => hexLabelTarget() === 0));
 	// A hex density waits for the labels to fade out, and they wait for it
 	// to fade out; a jump (instantCamera) skips both fades.
 	const densityInstant = $derived(
@@ -2472,7 +2513,7 @@
 	);
 	const hexLabelFade = createFade({
 		get target() {
-			return hexesFullyShown && hexDensity === null && densityGone ? 1 : 0;
+			return hexLabelTarget();
 		},
 		riseMs: HEX_LABEL_FADE_IN_MS,
 		get fallMs() {
@@ -2511,15 +2552,17 @@
 	const outlinesDrawing = $derived(
 		hexMode && showClusterOutlines && !outlineDraw.settled
 	);
-	const moving = $derived(
-		!transition.revealArrived ||
+	const moving = $derived.by(
+		() =>
+			!transition.revealArrived ||
 			cameraMovingByScript ||
 			!hexFade.settled ||
 			!hexLabelFade.settled ||
 			!densityFade.settled ||
 			(hexDensity !== null && densityGone) ||
 			outlinesDrawing ||
-			marksReturning
+			marksReturning ||
+			recolor.running
 	);
 	$effect(() => onMovingChange?.(moving));
 
@@ -2641,6 +2684,19 @@
 			// rerun (restarting the move) on every frame's transform.
 			scriptedMoveFromK = moving ? untrack(() => transform.k) : null;
 		}
+	});
+
+	const recolor = createRecolor({
+		get names() {
+			return coloredClusterNames;
+		},
+		get waits() {
+			return colorsAfterMove;
+		},
+		get atRest() {
+			return !cameraMovingByScript && transition.settled && hexFade.settled;
+		},
+		onFrame: () => draw()
 	});
 
 	// Repaints whenever anything draw() reads changes.

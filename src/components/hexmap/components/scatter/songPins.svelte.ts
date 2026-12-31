@@ -260,7 +260,7 @@ export const createSongPins = ({
 		const playing = anchor?.playing ?? false;
 		return {
 			fill: pose.fill,
-			alpha: 1,
+			alpha: pose.alpha,
 			...markerWidths({
 				restingRadius: pose.r,
 				emphasis: playing ? 1 : 0,
@@ -313,11 +313,12 @@ export const createSongPins = ({
 			);
 		}
 		for (const { pose, look, maxWidth, clip } of frames) {
-			if (pose.labelAlpha <= 0 || look.lines.length === 0) continue;
+			if (pose.alpha * pose.labelAlpha <= 0 || look.lines.length === 0)
+				continue;
 			clipped(context, clip, () =>
 				drawSongLabel(context, pose, {
 					lines: look.lines,
-					alpha: pose.labelAlpha,
+					alpha: pose.alpha * pose.labelAlpha,
 					textColor: look.textColor,
 					haloColor: look.haloColor,
 					maxWidth

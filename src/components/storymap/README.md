@@ -25,6 +25,13 @@ Booleans are the strings `true` / `false`.
 flies in alone, then everyone else, then the hexes, then the slide's stage.
 `revealSongs` puts its songs in a stage of their own before the clusters
 (slide 29 lands the previous slide's two anchored songs first).
+`afterMove` lists what waits for the camera to rest: `colors` (the last
+slide's stay through the move, then crossfade to `colorClusters`; see
+`scatter/recolor.svelte.ts`) and `labels`. Slide 23 uses both, so the map moves,
+then the rest goes gray as its label comes in, then the text shows; 25 uses
+`labels`, zooming out with its clusters already colored. A dimmed map
+(`backdrop`) on the slide before fades up during the move. Going back skips
+all of this staging (`withoutStaging`).
 
 Section 3's charts are layouts too (`layouts/effectiveProgressions.ts`): the
 songs stack into bars by effective-progression band, and the labels and the
@@ -59,7 +66,9 @@ The `songDots` registry is `src/runes/songDots.svelte.ts`; pins are in
 A slide with no `{.map}` block uses `STAGE_SCENE`: other stars go offstage and
 only anchored songs stay.
 Stage components get `arrivingForward`; a forward-arriving new stage waits
-until its dots arrive. When it's reached from the zoomed-out hex map (slide
+until its dots arrive. An anchor's `opacity` fades its song's mark with the part
+of the stage it's in: on slide 12 the song carried over lands first, its bar
+fades in with the stage, and then the other song does, mark and all. When it's reached from the zoomed-out hex map (slide
 28 to 29), its songs are introduced first: the hexes give way to dots, the
 anchored songs are labeled in place while everyone else fades, and then they
 travel (`introduceAnchoredSongs`; the schedule is

@@ -21,6 +21,7 @@
 	import { sameClusterName } from "$data/clusterName.js";
 	import { mapColors } from "$runes/mapColors.svelte.js";
 	import { onMount, untrack } from "svelte";
+	import { prefersReducedMotion } from "svelte/motion";
 	import { fade } from "svelte/transition";
 	import type { MapFit } from "$components/hexmap/components/scatter/viewport.js";
 	import { zoomIdentity, type ZoomTransform } from "d3";
@@ -916,6 +917,9 @@
 				dimmedAlpha={emphasis === null ? undefined : EMPHASIS_DIMMED_SONG_ALPHA}
 				dimToGray={emphasis !== null}
 				coloredClusterNames={hexColorClusters}
+				colorsAfterMove={scene.afterMove.colors &&
+					!prefersReducedMotion.current}
+				labelsAfterMove={scene.afterMove.labels}
 				filledSongKeys={shownSceneEmphasis?.color ? emphasis : null}
 				emphasisFillColor={shownSceneEmphasis?.color ?? null}
 				{hexDensity}

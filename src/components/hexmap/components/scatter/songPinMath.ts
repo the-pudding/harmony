@@ -11,9 +11,13 @@ import {
 import { lerp } from "./pointStyle.js";
 import type { MarkPose } from "./paint/songMark.js";
 
-// A mark's pose plus how visible its label is and its dot's fill, which
-// blends between the anchor's look and the map's as it travels.
-export type PinPose = MarkPose & { labelAlpha: number; fill: string };
+// A mark's pose plus how visible it and its label are and its dot's fill,
+// which blends between the anchor's look and the map's as it travels.
+export type PinPose = MarkPose & {
+	alpha: number;
+	labelAlpha: number;
+	fill: string;
+};
 
 // A pinned song's mark easing from a frozen pose to a live target, which
 // may move while it travels (an anchor being laid out, a dot on the map).
@@ -63,6 +67,7 @@ export const poseAt = (pin: Pin, nowMs: number, target: PinPose): PinPose => {
 		labelDx: lerp(from.labelDx, target.labelDx, t),
 		labelDy: lerp(from.labelDy, target.labelDy, t),
 		labelPx: lerp(from.labelPx, target.labelPx, t),
+		alpha: lerp(from.alpha, target.alpha, t),
 		labelAlpha: lerp(from.labelAlpha, target.labelAlpha, t),
 		fill:
 			from.fill === target.fill
@@ -116,12 +121,14 @@ export const anchorPose = (
 		radius,
 		label,
 		labelPx,
-		align
+		align,
+		opacity
 	}: {
 		radius: number;
 		label: "none" | "beside";
 		labelPx: number;
 		align: "start" | "center";
+		opacity: number;
 	},
 	{
 		lineCount,
@@ -143,6 +150,7 @@ export const anchorPose = (
 		labelDx: radius + gap,
 		labelDy: -(lineCount * lineHeight) / 2,
 		labelPx,
+		alpha: opacity,
 		labelAlpha: labeled ? 1 : 0,
 		fill
 	};

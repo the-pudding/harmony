@@ -72,19 +72,21 @@ _Done. The new value is `fit: "low"`, placed by screen size alone. Slide 17's lo
 
 ## Phase 5: Transitions
 
-- [ ] **12:** arrival in steps, with both slots' space reserved from the start so nothing shifts:
+- [x] **12:** arrival in steps, with both slots' space reserved from the start so nothing shifts:
   1. Don't Stop Believin' travels from the circles to its place.
   2. Its bar and button fade in.
   3. Holy's dot, title and bar fade in above.
   4. The text.
-- [ ] **23:** one thing at a time:
+- [x] **23:** one thing at a time:
   1. Text and video fade out.
   2. The map brightens and moves to its new position.
   3. Everything but axis of awesome fades to gray, and its label appears.
   4. The text.
-- [ ] **25:** zoom out with the six clusters already highlighted, then fade in the names and chords on top.
+- [x] **25:** zoom out with the six clusters already highlighted, then fade in the names and chords on top.
 
 23 and 25 are the same need, so they get one new map setting in the copy: `afterMove`, a list of what waits for the camera to rest (`colors`, `labels`). 23 uses both, 25 only `labels`. Going backward skips the staging, like the existing reveals; so does reduced motion.
+
+_Done. Key press to text fully in: 12 takes 2.4s, 23 takes 2.2s (was 4.7s), 25 takes 4.1s._
 
 ## Phase 6: Slide 22 video on short screens
 

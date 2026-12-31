@@ -5,6 +5,7 @@ import {
 	DEFAULT_MAP_SCENE,
 	parseMapScene,
 	STAGE_SCENE,
+	withoutStaging,
 	withStageMap,
 	type MapScene
 } from "./mapScene.js";
@@ -326,6 +327,21 @@ describe("parseMapScene", () => {
 		});
 	});
 
+	it("reads afterMove as a list, nothing waiting by default", () => {
+		const nothing = { colors: false, labels: false };
+		expect(parse({}).afterMove).toEqual(nothing);
+		expect(STAGE_SCENE.afterMove).toEqual(nothing);
+		expect(parse({ afterMove: "labels" }).afterMove).toEqual({
+			colors: false,
+			labels: true
+		});
+		const both = { colors: true, labels: true };
+		expect(parse({ afterMove: "colors, labels" }).afterMove).toEqual(both);
+		expect(parse({ afterMove: ["colors", " labels "] }).afterMove).toEqual(
+			both
+		);
+	});
+
 	it("reads labels, interaction, fit and the player", () => {
 		const scene = parse({
 			hideLabels: "true",
@@ -389,6 +405,17 @@ describe("parseMapScene warnings", () => {
 		expect(warn).toHaveBeenCalledTimes(1);
 	});
 
+	it("warns about an unknown afterMove name and ignores it", () => {
+		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+		const scene = parseMapScene({
+			visible: "true",
+			afterMove: "color, labels"
+		});
+		expect(scene?.afterMove).toEqual({ colors: false, labels: true });
+		expect(warn).toHaveBeenCalledTimes(1);
+		expect(warn.mock.calls[0][0]).toContain('"color"');
+	});
+
 	it("stays quiet for known keys", () => {
 		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 		parseMapScene({ visible: "true", movable: "false", dimmed: "true" });
@@ -408,6 +435,19 @@ describe("STAGE_SCENE", () => {
 		expect(
 			parseMapScene({ visible: "true", layout: "offstage" })!.layout
 		).toEqual({ name: "umap" });
+	});
+});
+
+describe("withoutStaging", () => {
+	it("drops the reveal and what waits for the move, and nothing else", () => {
+		const block: CopyMap = { visible: "true", colorClusters: "doo wop" };
+		const staged = parseMapScene({
+			...block,
+			revealSongs: "a",
+			revealClusters: "doo wop",
+			afterMove: "colors, labels"
+		})!;
+		expect(withoutStaging(staged)).toEqual(parseMapScene(block));
 	});
 });
 

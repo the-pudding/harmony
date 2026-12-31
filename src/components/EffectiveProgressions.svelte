@@ -17,14 +17,18 @@
 	} from "$routes/demo/shared/progressionHomogeneity";
 	import SongAnchor from "$components/SongAnchor.svelte";
 	import { songDots } from "$runes/songDots.svelte";
-	import { PIN_TRAVEL_MS } from "$components/hexmap/components/scatter/constants";
-	import { prefersReducedMotion } from "svelte/motion";
+	import { holdTextFor } from "$runes/textGate.svelte";
+	import { cubicInOut } from "svelte/easing";
+	import { prefersReducedMotion, Tween } from "svelte/motion";
 	import FullChordsOfASong from "$components/song-chords-drawer/FullChordsOfASong.svelte";
 	import ProgressionShareBar from "$components/hexmap/components/ProgressionShareBar.svelte";
 	import { mapColors } from "$runes/mapColors.svelte";
 
 	// Lets the previous stage fade out before the dots leave it.
 	const ARRIVAL_TRAVEL_DELAY_MS = 150;
+	// The stage's own fade in, once the dots land (.stage-slot in Index).
+	const STAGE_FADE_MS = 400;
+	const LATER_SONGS_FADE_MS = 400;
 
 	let { songs = [], showEffective = true, arrivingForward = false } = $props();
 
@@ -32,20 +36,26 @@
 		showEffective !== false && showEffective !== "false"
 	);
 
-	// Arriving, the songs already on screen travel here first; the others'
-	// marks wait for them to land, whatever their place in the list.
-	const travellers = untrack(() =>
-		arrivingForward && !prefersReducedMotion.current
-			? songs.filter((songKey) => songDots.anchors.has(songKey))
-			: []
-	);
-	let landed = $state(travellers.length === 0);
-	$effect(() => {
-		if (landed) return;
-		// a little early, so the stage isn't hidden again by a new mark
-		const timer = setTimeout(() => (landed = true), PIN_TRAVEL_MS);
-		return () => clearTimeout(timer);
+	// Arriving, the songs already on screen travel here first, whatever their
+	// place in the list, and their bars fade in with the stage. The others
+	// follow, mark and all, in the room kept for them.
+	const laterSongs = untrack(() => {
+		if (!arrivingForward || prefersReducedMotion.current) return [];
+		const later = songs.filter((songKey) => !songDots.anchors.has(songKey));
+		return later.length < songs.length ? later : [];
 	});
+	const laterOpacity = new Tween(laterSongs.length > 0 ? 0 : 1, {
+		delay: STAGE_FADE_MS,
+		duration: LATER_SONGS_FADE_MS,
+		easing: cubicInOut
+	});
+	$effect(() => {
+		if (!songDots.arrived || laterOpacity.target === 1) return;
+		laterOpacity.target = 1;
+		holdTextFor(STAGE_FADE_MS + LATER_SONGS_FADE_MS);
+	});
+	const opacityOf = (songKey) =>
+		laterSongs.includes(songKey) ? laterOpacity.current : 1;
 
 	// Songs with a synced clip play from their dot; others stay inert.
 	const clipFor = (songKey) => {
@@ -195,7 +205,7 @@
 <figure id="effective-progressions">
 	{#each analyses as analysis (analysis.songKey)}
 		{@const { songKey, song, homogeneity } = analysis}
-		<section class="song">
+		<section class="song" style:opacity={opacityOf(songKey)}>
 			<header>
 				<div class="title-row">
 					<SongAnchor
@@ -207,7 +217,7 @@
 						playing={playingKey === songKey}
 						progress={progressOf(songKey)}
 						travelDelayMs={arrivingForward ? ARRIVAL_TRAVEL_DELAY_MS : 0}
-						held={!landed && !travellers.includes(songKey)}
+						opacity={opacityOf(songKey)}
 					/>
 				</div>
 				{#if effectiveVisible && homogeneity}
@@ -222,14 +232,13 @@
 				{/if}
 			</header>
 
-			{#if song === undefined}
-				<p class="muted">Loading…</p>
-			{:else if song === null}
+			{#if song === null}
 				<p class="muted">Couldn’t find {songKey}</p>
 			{:else}
+				<!-- there from the start, so nothing moves when the song loads -->
 				<div class="bar">
 					<ProgressionShareBar
-						segments={segmentsFor(analysis)}
+						segments={song ? segmentsFor(analysis) : []}
 						highlightedName={hovered[songKey] ?? null}
 						onHoverName={(name) => (hovered[songKey] = name)}
 					/>
@@ -237,13 +246,14 @@
 
 				<button
 					class="toggle"
+					disabled={!song}
 					aria-expanded={!!expanded[songKey]}
 					onclick={() => (expanded[songKey] = !expanded[songKey])}
 				>
 					{expanded[songKey] ? "Hide" : "Show"} chords
 				</button>
 
-				{#if expanded[songKey]}
+				{#if song && expanded[songKey]}
 					<div class="chords">
 						<FullChordsOfASong
 							{song}
@@ -311,6 +321,8 @@
 	.bar {
 		--bar-height: 1.5rem;
 		--label-size-px: 12px;
+		/* the bar, then its label's gap and line (see ProgressionShareBar) */
+		min-height: calc(var(--bar-height) + 0.25rem + 9.6px * 1.4);
 		font-family: var(--font-mono);
 	}
 

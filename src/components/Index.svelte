@@ -28,6 +28,7 @@
 	import {
 		parseMapScene,
 		STAGE_SCENE,
+		withoutStaging,
 		withStageMap
 	} from "$components/storymap/mapScene";
 	import { chordify } from "$utils/chordify";
@@ -193,7 +194,6 @@
 	// that cluster, and clicking it again lets go; the slide's own
 	// focusCluster comes back then, and on the next visit
 	let textFocusCluster = $state();
-	// Going back, the map moves in one go, without the staged reveal.
 	// zoomAfterMove: the camera stays zoomed out while the songs move to their
 	// places (from the map's first move to its rest), then zooms in. Hexes
 	// stay out meanwhile, so the map stays dots from start to finish.
@@ -217,9 +217,8 @@
 				: map
 		);
 		if (scene === null) return null;
-		const staged = movedForward
-			? scene
-			: { ...scene, reveal: { songs: [], clusters: [] } };
+		// Going back, the map moves in one go.
+		const staged = movedForward ? scene : withoutStaging(scene);
 		return textFocusCluster === undefined
 			? staged
 			: { ...staged, camera: { kind: "cluster", name: textFocusCluster } };
@@ -596,7 +595,8 @@
 	// backdrop: the map sits at 20% behind the slide's text. It fades down
 	// before the text shows. Leaving the slide, the text fades out first,
 	// then the map fades back up, then the slide changes (another tap
-	// meanwhile leaves at once). "withText" instead waits for the map to come
+	// meanwhile leaves at once); into a slide with afterMove, the map fades up
+	// as it moves, since the rest waits for it anyway. "withText" instead waits for the map to come
 	// to rest (e.g. zoom out), then fades it down, more slowly and to 30%, as
 	// the text shows. From one backdrop slide into a "withText" one, the map
 	// stays down throughout.
@@ -621,7 +621,12 @@
 			mapBackdrop && allSlides[i].map?.backdrop === "withText";
 		if (mapBackdrop && !textLeaving && !keepsBackdrop) {
 			textLeaving = true;
+			const fadesUpMoving = i > slideI && allSlides[i].map?.afterMove;
 			backdropTimer = setTimeout(() => {
+				if (fadesUpMoving) {
+					goToSlide(i);
+					return;
+				}
 				backdropLifted = true;
 				backdropTimer = setTimeout(() => goToSlide(i), MAP_BACKDROP_FADE_MS);
 			}, TEXT_LEAVE_MS);
@@ -872,6 +877,10 @@
 		<div
 			class="text frosted"
 			class:empty={slideText.waiting && !slideText.firstBlockLeads}
+			class:leaving={textLeaving}
+			class:resizes-unseen={slideText.waiting &&
+				stageArrivesForward &&
+				!songDots.arrived}
 			class:map-moving={mapMoving}
 			bind:this={textBoxEl}
 			onclick={onTextClick}
@@ -1160,6 +1169,13 @@
 			opacity 400ms ease;
 	}
 
+	/* the stage below is hidden until its songs' dots land: once the last one
+	   has faded out, it goes straight to its place, so nothing in it (nor the
+	   dots' destination) slides as the box resizes */
+	.text.resizes-unseen {
+		transition: height 0s 100ms;
+	}
+
 	/* no lone last word (or chord) on a line; on .text, so the off-screen
 	   measuring copy wraps the same way */
 	.text :global(p) {
@@ -1227,7 +1243,13 @@
 		transition-delay: 300ms;
 	}
 
+	/* TEXT_LEAVE_MS: the text's blur over a backdrop map goes with it */
+	.text.frosted.leaving::before {
+		opacity: 0;
+	}
+
 	/* the text waits out the map's move: drop the blur along with the text */
+	.text.frosted.leaving::before,
 	.text.frosted.empty.map-moving::before {
 		transition: opacity 150ms ease;
 	}

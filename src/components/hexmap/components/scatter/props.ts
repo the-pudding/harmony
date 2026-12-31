@@ -43,6 +43,12 @@ export type EmbeddingScatterProps = {
 	// Only these clusters (by name) keep their color; every other cluster's
 	// hexes and dots are drawn in grayscale. Null colors them all.
 	coloredClusterNames?: readonly string[] | null;
+	// On: a change of coloredClusterNames waits for the map to come to rest,
+	// and the hexes then crossfade to it.
+	colorsAfterMove?: boolean;
+	// On: the hex labels stay out through a scripted move, and fade in once
+	// it ends.
+	labelsAfterMove?: boolean;
 	// Off: a hex layout stays as dots at every zoom. On by default.
 	hexes?: boolean;
 	// On: hexes fade in during a scripted zoom out, once it reaches hex

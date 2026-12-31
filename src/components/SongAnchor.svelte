@@ -24,8 +24,8 @@
 		// 0 to 1 through the playing clip.
 		progress?: number;
 		travelDelayMs?: number;
-		// Keeps the box but asks for no mark yet.
-		held?: boolean;
+		// The mark's, for one that fades in with its part of the slide.
+		opacity?: number;
 	};
 
 	const {
@@ -38,7 +38,7 @@
 		playing = false,
 		progress = 0,
 		travelDelayMs = 0,
-		held = false
+		opacity = 1
 	}: Props = $props();
 
 	// The label's title and the "Artist (year)" line beneath it.
@@ -85,6 +85,9 @@
 			get align() {
 				return align;
 			},
+			get opacity() {
+				return opacity;
+			},
 			get playable() {
 				return onclick !== undefined;
 			},
@@ -108,7 +111,7 @@
 		aria-label="Play {name}"
 		aria-pressed={playing}
 		{onclick}
-		{@attach held ? undefined : anchor}
+		{@attach anchor}
 	></button>
 {:else}
 	<span
@@ -117,7 +120,7 @@
 		style:height="{height}px"
 		role="img"
 		aria-label={name}
-		{@attach held ? undefined : anchor}
+		{@attach anchor}
 	></span>
 {/if}
 
